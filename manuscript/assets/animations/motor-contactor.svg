@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480" role="img" aria-labelledby="mcTitle mcDesc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="mcTitle">PLC 输出经中间继电器驱动接触器的动画示意</title>
+  <desc id="mcDesc">左侧 24 伏控制回路：PLC 的 Y0 输出驱动 KA 线圈，KA 常开触点接通 KM 线圈，两个线圈各并联续流二极管。右侧三相主回路：KM 主触点闭合后三相电机旋转。</desc>
+  <rect width="920" height="480" fill="#ffffff"/>
+
+  <text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937">PLC 输出 → 中间继电器 KA → 接触器 KM → 三相电机</text>
+
+  <!-- 区域标题与隔离线 -->
+  <text x="230" y="56" font-size="12" fill="#5b6472" text-anchor="middle">24 V 控制回路</text>
+  <text x="690" y="56" font-size="12" fill="#5b6472" text-anchor="middle">三相主回路</text>
+  <line x1="455" y1="46" x2="455" y2="452" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="447" y="260" font-size="10" fill="#5b6472" text-anchor="end" transform="rotate(-90 447 260)">电气隔离</text>
+
+  <!-- ============ 控制回路 ============ -->
+  <g>
+    <!-- 母排 -->
+    <line x1="40" y1="78" x2="440" y2="78" stroke="#b91c1c" stroke-width="2.5"/>
+    <text x="40" y="70" font-size="12" font-weight="700" fill="#b91c1c">+24 V</text>
+    <line x1="40" y1="400" x2="440" y2="400" stroke="#475569" stroke-width="2.5"/>
+    <text x="40" y="420" font-size="12" font-weight="700" fill="#475569">0 V</text>
+
+    <!-- PLC 块 -->
+    <rect x="40" y="130" width="110" height="120" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <text x="95" y="156" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">PLC</text>
+    <text x="95" y="180" font-size="11" fill="#1f2937" text-anchor="middle">晶体管输出</text>
+    <text x="95" y="202" font-size="11" fill="#1f2937" text-anchor="middle">Y0（PNP）</text>
+    <text x="95" y="226" font-size="10" fill="#5b6472" text-anchor="middle">COM → 0 V</text>
+    <line x1="95" y1="78" x2="95" y2="130" stroke="#475569" stroke-width="2"/>
+    <line x1="95" y1="250" x2="95" y2="400" stroke="#475569" stroke-width="2"/>
+
+    <!-- 第一支路：Y0 → KA 线圈 → 0 V -->
+    <line x1="150" y1="190" x2="190" y2="190" stroke="#475569" stroke-width="2"/>
+    <rect x="190" y="172" width="40" height="36" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+    <text x="210" y="228" font-size="11" fill="#1f2937" text-anchor="middle">KA 线圈</text>
+    <line x1="230" y1="190" x2="270" y2="190" stroke="#475569" stroke-width="2"/>
+    <line x1="270" y1="190" x2="270" y2="400" stroke="#475569" stroke-width="2"/>
+    <!-- KA 续流二极管（阴极接 + 侧） -->
+    <polyline points="190,172 190,148 230,148 230,172" fill="none" stroke="#475569" stroke-width="1.5"/>
+    <path d="M216 141 L216 155 L202 148 Z" fill="#1f2937"/>
+    <line x1="202" y1="141" x2="202" y2="155" stroke="#1f2937" stroke-width="2"/>
+    <text x="238" y="146" font-size="9" fill="#5b6472">D1</text>
+
+    <!-- 第二支路：+24 V → KA 常开触点 → KM 线圈 → 0 V -->
+    <line x1="350" y1="78" x2="350" y2="300" stroke="#475569" stroke-width="2"/>
+    <line x1="350" y1="300" x2="320" y2="300" stroke="#475569" stroke-width="2"/>
+    <!-- KA 常开触点（闭合） -->
+    <line x1="284" y1="300" x2="316" y2="300" stroke="#1f2937" stroke-width="2.5"/>
+    <line x1="284" y1="292" x2="284" y2="308" stroke="#1f2937" stroke-width="2"/>
+    <line x1="316" y1="292" x2="316" y2="308" stroke="#1f2937" stroke-width="2"/>
+    <text x="300" y="282" font-size="10" fill="#5b6472" text-anchor="middle">KA 常开触点</text>
+    <line x1="284" y1="300" x2="260" y2="300" stroke="#475569" stroke-width="2"/>
+    <rect x="220" y="282" width="40" height="36" rx="3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+    <text x="240" y="338" font-size="11" fill="#1f2937" text-anchor="middle">KM 线圈</text>
+    <line x1="220" y1="300" x2="190" y2="300" stroke="#475569" stroke-width="2"/>
+    <line x1="190" y1="300" x2="190" y2="400" stroke="#475569" stroke-width="2"/>
+    <!-- KM 续流二极管 -->
+    <polyline points="220,282 220,258 260,258 260,282" fill="none" stroke="#475569" stroke-width="1.5"/>
+    <path d="M246 251 L246 265 L232 258 Z" fill="#1f2937"/>
+    <line x1="232" y1="251" x2="232" y2="265" stroke="#1f2937" stroke-width="2"/>
+    <text x="268" y="256" font-size="9" fill="#5b6472">D2</text>
+  </g>
+
+  <!-- ============ 三相主回路 ============ -->
+  <g>
+    <!-- 三相线 -->
+    <line x1="490" y1="110" x2="640" y2="110" stroke="#475569" stroke-width="2.5"/>
+    <line x1="490" y1="140" x2="640" y2="140" stroke="#475569" stroke-width="2.5"/>
+    <line x1="490" y1="170" x2="640" y2="170" stroke="#475569" stroke-width="2.5"/>
+    <text x="476" y="114" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">L1</text>
+    <text x="476" y="144" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">L2</text>
+    <text x="476" y="174" font-size="11" font-weight="700" fill="#1f2937" text-anchor="end">L3</text>
+
+    <!-- QF 断路器（框示意） -->
+    <rect x="540" y="90" width="70" height="100" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="575" y="84" font-size="10" fill="#5b6472" text-anchor="middle">QF</text>
+
+    <!-- KM 主触点（闭合） -->
+    <g stroke="#1f2937" stroke-width="2.5">
+      <line x1="640" y1="110" x2="686" y2="110"/>
+      <line x1="640" y1="140" x2="686" y2="140"/>
+      <line x1="640" y1="170" x2="686" y2="170"/>
+      <line x1="640" y1="102" x2="640" y2="118"/>
+      <line x1="686" y1="102" x2="686" y2="118"/>
+      <line x1="640" y1="132" x2="640" y2="148"/>
+      <line x1="686" y1="132" x2="686" y2="148"/>
+      <line x1="640" y1="162" x2="640" y2="178"/>
+      <line x1="686" y1="162" x2="686" y2="178"/>
+    </g>
+    <line x1="663" y1="102" x2="663" y2="178" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="663" y="84" font-size="10" fill="#5b6472" text-anchor="middle">KM 主触点（吸合）</text>
+
+    <!-- 到电机的连线 -->
+    <polyline points="686,110 720,110 720,265 746,265" fill="none" stroke="#475569" stroke-width="2.5"/>
+    <polyline points="686,140 700,140 700,285 743,285" fill="none" stroke="#475569" stroke-width="2.5"/>
+    <polyline points="686,170 710,170 710,305 746,305" fill="none" stroke="#475569" stroke-width="2.5"/>
+
+    <!-- 电机 -->
+    <circle cx="805" cy="285" r="62" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>
+    <g>
+      <line x1="805" y1="285" x2="805" y2="243" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+      <line x1="805" y1="285" x2="841" y2="306" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+      <line x1="805" y1="285" x2="769" y2="306" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="805" cy="285" r="11" fill="#64748b"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 805 285" to="360 805 285" dur="1.2s" repeatCount="indefinite"/>
+    </g>
+    <text x="805" y="375" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">M 3~</text>
+  </g>
+
+  <text x="24" y="446" font-size="11" fill="#1f2937">Y0 只驱动 KA 线圈；KA 常开触点再接通 KM 线圈，KM 主触点闭合后三相电机旋转。</text>
+  <text x="24" y="466" font-size="11" fill="#5b6472">示意：急停/安全门须由独立硬接线安全链切断 KM 线圈或动力电源；线圈电压、触点容量与抑制元件按器件手册选择，动画转速不代表实际转速。</text>
+</svg>

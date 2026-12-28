@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="enTitle enDesc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="enTitle">增量式编码器 A/B 正交波形动画</title>
+  <desc id="enDesc">左侧码盘顺时针旋转，顶部 A 相传感器和右侧 B 相传感器相隔 90 度；右侧显示两路方波，A 相上升沿比 B 相超前四分之一周期，即 90 度电角度。</desc>
+  <defs>
+    <clipPath id="waveClip"><rect x="380" y="100" width="500" height="190"/></clipPath>
+    <g id="waveA">
+      <polyline points="0,140 40,140 40,170 80,170" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g id="waveB">
+      <polyline points="0,230 20,230 20,200 60,200 60,230 100,230" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="920" height="420" fill="#ffffff"/>
+
+  <text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937">增量式编码器 A/B 正交脉冲（正转：A 超前 B 90° 电角度）</text>
+
+  <!-- 码盘 -->
+  <g>
+    <circle cx="170" cy="215" r="100" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <circle cx="170" cy="215" r="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- 旋转组：8 个槽 + 1 个定位标记 -->
+    <g>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#94a3b8"/>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#94a3b8" transform="rotate(45 170 215)"/>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#1f2937" transform="rotate(90 170 215)"/>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#94a3b8" transform="rotate(135 170 215)"/>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#94a3b8" transform="rotate(180 170 215)"/>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#94a3b8" transform="rotate(225 170 215)"/>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#94a3b8" transform="rotate(270 170 215)"/>
+      <rect x="166" y="117" width="8" height="14" rx="2" fill="#94a3b8" transform="rotate(315 170 215)"/>
+      <circle cx="170" cy="215" r="22" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="170" y1="215" x2="170" y2="175" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 170 215" to="360 170 215" dur="8s" repeatCount="indefinite"/>
+    </g>
+    <!-- 固定传感器窗口 -->
+    <rect x="162" y="102" width="16" height="12" rx="2" fill="#2563eb"/>
+    <text x="170" y="96" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">A 相</text>
+    <rect x="276" y="207" width="12" height="16" rx="2" fill="#d97706"/>
+    <text x="294" y="220" font-size="12" font-weight="700" fill="#d97706">B 相</text>
+    <text x="170" y="348" font-size="12" fill="#5b6472" text-anchor="middle">码盘顺时针（正转）</text>
+  </g>
+
+  <!-- 波形 -->
+  <text x="368" y="148" font-size="12" font-weight="700" fill="#2563eb" text-anchor="end">A</text>
+  <text x="368" y="222" font-size="12" font-weight="700" fill="#d97706" text-anchor="end">B</text>
+  <g clip-path="url(#waveClip)">
+    <g>
+      <use href="#waveA" x="0"/>
+      <use href="#waveA" x="80"/>
+      <use href="#waveA" x="160"/>
+      <use href="#waveA" x="240"/>
+      <use href="#waveA" x="320"/>
+      <use href="#waveA" x="400"/>
+      <use href="#waveA" x="480"/>
+      <use href="#waveA" x="560"/>
+      <use href="#waveA" x="640"/>
+      <use href="#waveA" x="720"/>
+      <use href="#waveA" x="800"/>
+      <use href="#waveA" x="880"/>
+      <use href="#waveB" x="0"/>
+      <use href="#waveB" x="80"/>
+      <use href="#waveB" x="160"/>
+      <use href="#waveB" x="240"/>
+      <use href="#waveB" x="320"/>
+      <use href="#waveB" x="400"/>
+      <use href="#waveB" x="480"/>
+      <use href="#waveB" x="560"/>
+      <use href="#waveB" x="640"/>
+      <use href="#waveB" x="720"/>
+      <use href="#waveB" x="800"/>
+      <use href="#waveB" x="880"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-80 0" dur="1s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  <rect x="380" y="100" width="500" height="190" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+
+  <text x="630" y="318" font-size="12" fill="#5b6472" text-anchor="middle">一个脉冲周期 T：A 上升沿到 B 上升沿相差 T/4（90° 电角度）</text>
+
+  <text x="24" y="384" font-size="12" fill="#1f2937">正转时 A 超前 B；反转时 B 超前 A，控制器据此判断方向并计数。</text>
+  <text x="24" y="404" font-size="11" fill="#5b6472">示意动画：码盘转速与波形宽度不按真实频率比例，仅说明相位关系。</text>
+</svg>
