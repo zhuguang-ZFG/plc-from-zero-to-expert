@@ -4,7 +4,7 @@
 
 - 在线阅读：<https://zhuguang-zfg.github.io/plc-from-zero-to-expert/>
 - 目录与写作约定：[`manuscript/00-目录.md`](manuscript/00-目录.md)
-- 当前样章：第 1–6 章；其余章节目前是规划目录，不代表已完成内容。
+- 当前样章：第 1–7 章；其余章节目前是规划目录，不代表已完成内容。
 
 ## 本地预览
 

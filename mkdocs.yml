@@ -16,6 +16,7 @@ nav:
       - 第 4 章：工程环境: ch04.md
       - 第 5 章：IEC 61131-3 语言体系: ch05.md
       - 第 6 章：数据类型、变量与作用域: ch06.md
+      - 第 7 章：结构化文本（ST）精要: ch07.md
 
 theme:
   name: material
