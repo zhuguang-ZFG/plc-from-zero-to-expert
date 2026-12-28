@@ -4,7 +4,8 @@
 
 - 在线阅读：<https://zhuguang-zfg.github.io/plc-from-zero-to-expert/>
 - 目录与写作约定：[`manuscript/00-目录.md`](manuscript/00-目录.md)
-- 当前样章：第 1–7 章；其余章节目前是规划目录，不代表已完成内容。
+- 全书内容：6 篇 24 章 + 6 个附录（约 36 万字），每章含可运行参考代码、实验、小结、能力自检与习题。
+- 实验与素材索引：[附录 E](manuscript/appendix-e.md)；参考资料：[附录 D](manuscript/appendix-d.md)。
 
 ## 本地预览
 
