@@ -1,0 +1,41 @@
+:root {
+  --fg: #1f2937;
+  --muted: #5b6472;
+  --border: #cbd5e1;
+  --surface: #f8fafc;
+  --accent: #2563eb;
+  --success: #15803d;
+  --warning: #b45309;
+  --error: #b91c1c;
+}
+
+[data-md-color-scheme="slate"] {
+  --fg: #e5e7eb;
+  --muted: #aab4c2;
+  --border: #475569;
+  --surface: #1e293b;
+  --accent: #93c5fd;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #f87171;
+}
+
+.md-typeset svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.md-typeset img {
+  height: auto;
+}
+
+.md-typeset .mermaid-diagram {
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.md-typeset .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}

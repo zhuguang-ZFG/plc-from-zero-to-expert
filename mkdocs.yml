@@ -1,0 +1,59 @@
+site_name: PLC 从入门到精通
+site_description: 基于汇川 InoProShop 与 IEC 61131-3 的 PLC 入门到工程化学习手册
+site_url: https://zhuguang-zfg.github.io/plc-from-zero-to-expert/
+repo_name: zhuguang-ZFG/plc-from-zero-to-expert
+repo_url: https://github.com/zhuguang-ZFG/plc-from-zero-to-expert
+docs_dir: manuscript
+site_dir: site
+
+nav:
+  - 首页: index.md
+  - 目录: 00-目录.md
+  - 样章:
+      - 第 1 章：PLC 全景: ch01.md
+      - 第 2 章：扫描周期: ch02.md
+      - 第 3 章：硬件与电气基础: ch03.md
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - scheme: slate
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid-source
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - assets/site.css
+
+extra_javascript:
+  - https://unpkg.com/mermaid@11.17.2/dist/mermaid.min.js
+  - assets/mermaid-init.js

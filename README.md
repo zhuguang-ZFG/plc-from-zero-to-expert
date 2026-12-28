@@ -1,0 +1,32 @@
+# PLC 从入门到精通
+
+基于汇川 InoProShop、IEC 61131-3 和工程实践编写的中文 PLC 学习手册。
+
+- 在线阅读：<https://zhuguang-zfg.github.io/plc-from-zero-to-expert/>
+- 目录与写作约定：[`manuscript/00-目录.md`](manuscript/00-目录.md)
+- 当前样章：第 1–3 章；其余章节目前是规划目录，不代表已完成内容。
+
+## 本地预览
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m mkdocs serve
+```
+
+## 构建
+
+```bash
+python -m mkdocs build --strict
+```
+
+静态站点输出到 `site/`，不会提交到仓库。推送到 `main` 后，GitHub Actions 会构建并部署 GitHub Pages。
+
+## 许可与第三方素材
+
+本仓库原创正文、原创图示与站点配置采用 **CC BY-SA 4.0**。第三方图片和动画继续使用各自的许可与署名要求，见第 3 章的“图片来源与许可”。汇川官方产品样本只作为外链引用；仓库不重新分发官方产品照片。贡献者提交新图像时，必须附来源、作者、许可和必要的改编说明。
+
+- [CC BY-SA 4.0 法律文本](https://creativecommons.org/licenses/by-sa/4.0/legalcode)
+- [贡献与勘误建议](https://github.com/zhuguang-ZFG/plc-from-zero-to-expert/issues)
