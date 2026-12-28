@@ -13,6 +13,7 @@ nav:
       - 第 1 章：PLC 全景: ch01.md
       - 第 2 章：扫描周期: ch02.md
       - 第 3 章：硬件与电气基础: ch03.md
+      - 第 4 章：工程环境: ch04.md
 
 theme:
   name: material
