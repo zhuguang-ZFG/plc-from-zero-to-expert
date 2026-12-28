@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">清洗工位 CASE 状态机动画（12 状态 + 6 类异常）</title>
+  <desc id="dsc">高亮框按正常工艺流程依次移动，任一异常跳转 ST_Fault 并维持安全输出；复位后才允许回到 ST_Init。</desc>
+  <rect width="920" height="520" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >清洗工位 CASE 状态机动画（12 状态 + 6 类异常）</text>
+<line x1="178" y1="122" x2="202" y2="122" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="202,122 196.9,125.2 196.9,118.8" fill="#94a3b8"/>
+<line x1="338" y1="122" x2="362" y2="122" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="362,122 356.9,125.2 356.9,118.8" fill="#94a3b8"/>
+<line x1="498" y1="122" x2="522" y2="122" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="522,122 516.9,125.2 516.9,118.8" fill="#94a3b8"/>
+<line x1="658" y1="122" x2="682" y2="122" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="682,122 676.9,125.2 676.9,118.8" fill="#94a3b8"/>
+<line x1="750" y1="144" x2="750" y2="230" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="750,230 746.8,224.9 753.2,224.9" fill="#94a3b8"/>
+<line x1="682" y1="252" x2="658" y2="252" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="658,252 663.1,248.8 663.1,255.2" fill="#94a3b8"/>
+<line x1="522" y1="252" x2="498" y2="252" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="498,252 503.1,248.8 503.1,255.2" fill="#94a3b8"/>
+<line x1="362" y1="252" x2="338" y2="252" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="338,252 343.1,248.8 343.1,255.2" fill="#94a3b8"/>
+<line x1="270" y1="230" x2="270" y2="144" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="270,144 273.2,149.1 266.8,149.1" fill="#94a3b8"/>
+<text x="288" y="190" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="start" >下一循环</text>
+<line x1="750" y1="274" x2="688" y2="360" stroke="#b91c1c" stroke-width="1.8" />
+<polygon points="688,360 688.4,354.0 693.6,357.8" fill="#b91c1c"/>
+<text x="750" y="330" font-size="9.5" font-weight="600" fill="#b91c1c" text-anchor="middle" >任意状态异常</text>
+<line x1="552" y1="382" x2="398" y2="382" stroke="#b45309" stroke-width="1.8" />
+<polygon points="398,382 403.1,378.8 403.1,385.2" fill="#b45309"/>
+<text x="475" y="400" font-size="9.5" font-weight="600" fill="#b45309" text-anchor="middle" >人工复位</text>
+<polyline points="262,382 30,382 30,122 42,122" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="24" y1="122" x2="42" y2="122" stroke="#b45309" stroke-width="1.8" />
+<polygon points="42,122 36.9,125.2 36.9,118.8" fill="#b45309"/>
+<rect x="42" y="100" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="110" y="127" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Init</text>
+<rect x="42" y="100" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="0.0s" repeatCount="indefinite"/></rect>
+<rect x="202" y="100" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="270" y="127" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Idle</text>
+<rect x="202" y="100" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="1.2s" repeatCount="indefinite"/></rect>
+<rect x="362" y="100" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="430" y="127" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_DoorCheck</text>
+<rect x="362" y="100" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="2.4s" repeatCount="indefinite"/></rect>
+<rect x="522" y="100" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="590" y="127" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Fill</text>
+<rect x="522" y="100" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="3.6s" repeatCount="indefinite"/></rect>
+<rect x="682" y="100" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="750" y="127" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Heat</text>
+<rect x="682" y="100" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="4.8s" repeatCount="indefinite"/></rect>
+<rect x="682" y="230" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="750" y="257" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Spray</text>
+<rect x="682" y="230" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="6.0s" repeatCount="indefinite"/></rect>
+<rect x="522" y="230" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="590" y="257" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Drain</text>
+<rect x="522" y="230" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="7.2s" repeatCount="indefinite"/></rect>
+<rect x="362" y="230" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="430" y="257" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Dry</text>
+<rect x="362" y="230" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="8.4s" repeatCount="indefinite"/></rect>
+<rect x="202" y="230" width="136" height="44" rx="6" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.6" />
+<text x="270" y="257" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Done</text>
+<rect x="202" y="230" width="136" height="44" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="9.6s" repeatCount="indefinite"/></rect>
+<rect x="42" y="230" width="136" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" />
+<text x="110" y="257" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Paused</text>
+<rect x="262" y="360" width="136" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" />
+<text x="330" y="387" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Resetting</text>
+<rect x="552" y="360" width="136" height="44" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" />
+<text x="620" y="387" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >ST_Fault</text>
+<text x="430" y="448" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="middle" >任意状态 → 急停 / 安全门开 / 超温 / 进水超时 / 加热超时 / 喷淋泵故障 / 排水超时 → ST_Fault（安全输出全断）</text>
+<text x="430" y="476" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="middle" >ST_Fault 每周期维持安全态；只有急停解除、门关且温度安全时按复位才进入 ST_Resetting → ST_Init（不自动启动）。</text>
+<text x="430" y="502" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="middle" >对应第 10 章 10.8 实验；代码用 CASE + 枚举实现，必须有 ELSE 兜底。</text>
+</svg>

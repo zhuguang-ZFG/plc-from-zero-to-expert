@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="730" viewBox="0 0 920 730" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">顶层联锁梯形图：模式互锁、安全前置、报警汇总与输出驱动</title>
+  <desc id="dsc">对应第 15 章 PRG_Main：L4 调度层只做模式与安全前置、报警汇总与单一输出驱动，设备工艺封装在 L2/L3 功能块内。</desc>
+  <rect width="920" height="730" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >顶层联锁梯形图：模式互锁、安全前置、报警汇总与输出驱动</text>
+<line x1="66" y1="82" x2="66" y2="670" stroke="#1e293b" stroke-width="3.5" />
+<line x1="854" y1="82" x2="854" y2="670" stroke="#1e293b" stroke-width="3.5" />
+<rect x="66" y="54" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="72" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 1  模式互锁：手动/自动互斥，避免同时激活</text>
+<line x1="66" y1="120" x2="124" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="120" x2="156" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="102" x2="124" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="102" x2="156" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xAutoSel</text>
+<text x="140" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >旋钮打到自动</text>
+<line x1="156" y1="120" x2="264" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="120" x2="296" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="102" x2="264" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="102" x2="296" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="259" y1="141" x2="301" y2="99" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xManualSel</text>
+<text x="280" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >非手动(常闭)</text>
+<line x1="296" y1="120" x2="746" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 104 Q 736 120 747 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 104 Q 784 120 773 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="124" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >S</text>
+<text x="760" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >g_xAutoMode</text>
+<text x="760" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >自动模式</text>
+<line x1="784" y1="120" x2="854" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="66" y1="200" x2="124" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="200" x2="156" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="182" x2="124" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="182" x2="156" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="176" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xManualSel</text>
+<text x="140" y="230" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >旋钮打到手动</text>
+<line x1="156" y1="200" x2="264" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="200" x2="296" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="182" x2="264" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="182" x2="296" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<line x1="259" y1="221" x2="301" y2="179" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="176" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xAutoSel</text>
+<text x="280" y="230" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >非自动(常闭)</text>
+<line x1="296" y1="200" x2="746" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 184 Q 736 200 747 216" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 184 Q 784 200 773 216" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="204" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >S</text>
+<text x="760" y="176" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >g_xManualMode</text>
+<text x="760" y="230" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >手动模式</text>
+<line x1="784" y1="200" x2="854" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<rect x="66" y="250" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="268" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 2  安全前置：急停与安全继电器反馈均正常才允许使能</text>
+<line x1="66" y1="316" x2="124" y2="316" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="316" x2="156" y2="316" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="298" x2="124" y2="334" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="298" x2="156" y2="334" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="292" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xDI_EStopNC</text>
+<text x="140" y="346" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >急停未按下</text>
+<line x1="156" y1="316" x2="264" y2="316" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="316" x2="296" y2="316" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="298" x2="264" y2="334" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="298" x2="296" y2="334" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="292" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xDI_SafetyRelayOk</text>
+<text x="280" y="346" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >安全继电器反馈</text>
+<line x1="296" y1="316" x2="746" y2="316" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 300 Q 736 316 747 332" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 300 Q 784 316 773 332" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="292" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xSafeToRun</text>
+<text x="760" y="346" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >送往 L2/L3</text>
+<line x1="784" y1="316" x2="854" y2="316" stroke="#1e293b" stroke-width="2.4" />
+<path d="M66 316 H124 M156 316 H264 M296 316 H746" fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
+<rect x="66" y="370" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="388" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 3  报警汇总：按位汇入报警字（HMI 按同一张码表显示）</text>
+<line x1="66" y1="436" x2="124" y2="436" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="436" x2="156" y2="436" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="418" x2="124" y2="454" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="418" x2="156" y2="454" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="412" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >fbStationA.xFault</text>
+<text x="140" y="466" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >A 工位故障</text>
+<line x1="156" y1="436" x2="746" y2="436" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 420 Q 736 436 747 452" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 420 Q 784 436 773 452" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="440" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >S</text>
+<text x="760" y="412" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >g_wAlarmWord.0</text>
+<text x="760" y="466" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >置位 bit0</text>
+<line x1="784" y1="436" x2="854" y2="436" stroke="#1e293b" stroke-width="2.4" />
+<line x1="66" y1="516" x2="124" y2="516" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="516" x2="156" y2="516" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="498" x2="124" y2="534" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="498" x2="156" y2="534" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="492" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >fbStationB.xFault</text>
+<text x="140" y="546" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >B 工位故障</text>
+<line x1="156" y1="516" x2="746" y2="516" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 500 Q 736 516 747 532" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 500 Q 784 516 773 532" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="520" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >S</text>
+<text x="760" y="492" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >g_wAlarmWord.1</text>
+<text x="760" y="546" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >置位 bit1</text>
+<line x1="784" y1="516" x2="854" y2="516" stroke="#1e293b" stroke-width="2.4" />
+<path d="M66 436 H124 M156 436 H746" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0.5s" repeatCount="indefinite"/></path>
+<rect x="66" y="570" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="588" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 4  总使能输出（单一写入，安全与报警联动）</text>
+<line x1="66" y1="636" x2="124" y2="636" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="636" x2="156" y2="636" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="618" x2="124" y2="654" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="618" x2="156" y2="654" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="612" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xSafeToRun</text>
+<text x="140" y="666" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >安全前置</text>
+<line x1="156" y1="636" x2="264" y2="636" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="636" x2="296" y2="636" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="618" x2="264" y2="654" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="618" x2="296" y2="654" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="612" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xNoActiveAlarm</text>
+<text x="280" y="666" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >无停机级报警</text>
+<line x1="296" y1="636" x2="746" y2="636" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 620 Q 736 636 747 652" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 620 Q 784 636 773 652" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="612" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xDO_MainContactor</text>
+<text x="760" y="666" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >主接触器</text>
+<line x1="784" y1="636" x2="854" y2="636" stroke="#1e293b" stroke-width="2.4" />
+<text x="70" y="708" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >安全边界：急停与安全回路直接切断 STO/动力接触器；本梯形图仅做状态显示与协同停机，不得作为安全功能（第 20 章）。</text>
+</svg>

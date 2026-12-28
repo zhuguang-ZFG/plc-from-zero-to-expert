@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="840" viewBox="0 0 920 840" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">完整梯形图示例：传送带联锁（启停 + 2 s 堵料 + 故障锁存 + 复位）</title>
+  <desc id="dsc">对应第 8 章 8.7 实验的四个网络：故障锁存、TON 堵料定时、运行状态锁存与单一输出驱动；绿色虚线表示能流，橙色标注定时确认段。</desc>
+  <rect width="920" height="840" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >完整梯形图示例：传送带联锁（启停 + 2 s 堵料 + 故障锁存 + 复位）</text>
+<line x1="66" y1="82" x2="66" y2="710" stroke="#1e293b" stroke-width="3.5" />
+<line x1="854" y1="82" x2="854" y2="710" stroke="#1e293b" stroke-width="3.5" />
+<rect x="66" y="54" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="72" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 10  故障锁存：急停或连续堵料置位，复位须急停解除</text>
+<line x1="66" y1="120" x2="124" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="120" x2="156" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="102" x2="124" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="102" x2="156" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="119" y1="141" x2="161" y2="99" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
+<text x="140" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >急停断开(常闭)</text>
+<line x1="156" y1="120" x2="264" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="120" x2="296" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="102" x2="264" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="102" x2="296" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xPhotoBlocked</text>
+<text x="280" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >光电遮挡</text>
+<line x1="296" y1="120" x2="404" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="120" x2="436" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="102" x2="404" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="436" y1="102" x2="436" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<text x="420" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >tonJam.Q</text>
+<text x="420" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >2 s 到时</text>
+<line x1="436" y1="120" x2="746" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 104 Q 736 120 747 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 104 Q 784 120 773 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="124" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >S</text>
+<text x="760" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xFault</text>
+<text x="760" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >置位锁存</text>
+<line x1="784" y1="120" x2="854" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="66" y1="200" x2="124" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="200" x2="156" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="182" x2="124" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="182" x2="156" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="176" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xReset</text>
+<text x="140" y="230" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >清料后复位</text>
+<line x1="156" y1="200" x2="264" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="200" x2="296" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="182" x2="264" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="182" x2="296" y2="218" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="176" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
+<text x="280" y="230" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >急停未解除不可复位</text>
+<line x1="296" y1="200" x2="746" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 184 Q 736 200 747 216" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 184 Q 784 200 773 216" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="204" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >R</text>
+<text x="760" y="176" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xFault</text>
+<text x="760" y="230" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >复位</text>
+<line x1="784" y1="200" x2="854" y2="200" stroke="#1e293b" stroke-width="2.4" />
+<path d="M66 200 H124 M156 200 H264 M296 200 H746" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.4s" begin="0s" repeatCount="indefinite"/></path>
+<rect x="66" y="254" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="272" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 20  堵料确认定时器（TON：每周期无条件调用，IN 必须稳定）</text>
+<line x1="66" y1="320" x2="124" y2="320" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="320" x2="156" y2="320" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="302" x2="124" y2="338" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="302" x2="156" y2="338" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="296" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xConveyorRun</text>
+<text x="140" y="350" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >仅运行时计时</text>
+<line x1="156" y1="320" x2="264" y2="320" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="320" x2="296" y2="320" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="302" x2="264" y2="338" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="302" x2="296" y2="338" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="296" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xPhotoBlocked</text>
+<text x="280" y="350" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >光电被遮挡</text>
+<line x1="296" y1="320" x2="416" y2="320" stroke="#1e293b" stroke-width="2.4" />
+<rect x="430" y="278" width="170" height="96" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+<text x="515.0" y="296" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle" >TON  tonJam</text>
+<line x1="416" y1="320" x2="430" y2="320" stroke="#475569" stroke-width="2" />
+<text x="436" y="324" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >IN</text>
+<line x1="416" y1="346" x2="430" y2="346" stroke="#475569" stroke-width="2" />
+<text x="436" y="350" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >PT</text>
+<text x="594" y="324" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >Q</text>
+<line x1="600" y1="320" x2="614" y2="320" stroke="#475569" stroke-width="2" />
+<text x="594" y="350" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >ET</text>
+<line x1="600" y1="346" x2="614" y2="346" stroke="#475569" stroke-width="2" />
+<text x="515.0" y="364" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >PT := T#2S</text>
+<line x1="614" y1="320" x2="746" y2="320" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 304 Q 736 320 747 336" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 304 Q 784 320 773 336" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="296" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xJam</text>
+<text x="760" y="350" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >堵料确认</text>
+<line x1="784" y1="320" x2="854" y2="320" stroke="#1e293b" stroke-width="2.4" />
+<path d="M66 320 H124 M156 320 H264 M296 320 H416 M614 320 H746" fill="none" stroke="#b45309" stroke-width="2.6" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.4s" begin="0s" repeatCount="indefinite"/></path>
+<rect x="66" y="400" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="418" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 30  运行状态锁存（单一写入 xRunLatch）</text>
+<line x1="66" y1="466" x2="124" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="466" x2="156" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="448" x2="124" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="448" x2="156" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="442" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xStart</text>
+<text x="140" y="496" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >启动</text>
+<line x1="156" y1="466" x2="264" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="466" x2="296" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="448" x2="264" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="448" x2="296" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<line x1="259" y1="487" x2="301" y2="445" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="442" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xStop</text>
+<text x="280" y="496" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >停止(常闭)</text>
+<line x1="296" y1="466" x2="404" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="466" x2="436" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="448" x2="404" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<line x1="436" y1="448" x2="436" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<text x="420" y="442" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
+<text x="420" y="496" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >急停未按下</text>
+<line x1="436" y1="466" x2="544" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="544" y1="466" x2="576" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="544" y1="448" x2="544" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<line x1="576" y1="448" x2="576" y2="484" stroke="#1e293b" stroke-width="2.4" />
+<line x1="539" y1="487" x2="581" y2="445" stroke="#1e293b" stroke-width="2.4" />
+<text x="560" y="442" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xFault</text>
+<text x="560" y="496" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >无故障(常闭)</text>
+<line x1="576" y1="466" x2="746" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 450 Q 736 466 747 482" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 450 Q 784 466 773 482" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="470" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >S</text>
+<text x="760" y="442" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xRunLatch</text>
+<text x="760" y="496" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >置位</text>
+<line x1="784" y1="466" x2="854" y2="466" stroke="#1e293b" stroke-width="2.4" />
+<line x1="66" y1="546" x2="124" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="546" x2="156" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="528" x2="124" y2="564" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="528" x2="156" y2="564" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="522" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xStop</text>
+<text x="140" y="576" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >停止</text>
+<line x1="156" y1="546" x2="264" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="546" x2="296" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="528" x2="264" y2="564" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="528" x2="296" y2="564" stroke="#1e293b" stroke-width="2.4" />
+<line x1="259" y1="567" x2="301" y2="525" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="522" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
+<text x="280" y="576" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >急停断开(常闭)</text>
+<line x1="296" y1="546" x2="404" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="546" x2="436" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="528" x2="404" y2="564" stroke="#1e293b" stroke-width="2.4" />
+<line x1="436" y1="528" x2="436" y2="564" stroke="#1e293b" stroke-width="2.4" />
+<text x="420" y="522" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xFault</text>
+<text x="420" y="576" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >故障触发</text>
+<line x1="436" y1="546" x2="746" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 530 Q 736 546 747 562" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 530 Q 784 546 773 562" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="550" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >R</text>
+<text x="760" y="522" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xRunLatch</text>
+<text x="760" y="576" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >复位</text>
+<line x1="784" y1="546" x2="854" y2="546" stroke="#1e293b" stroke-width="2.4" />
+<rect x="66" y="600" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="618" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 40  物理输出驱动（单一写入 xContactorOut）</text>
+<line x1="66" y1="666" x2="124" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="666" x2="156" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="648" x2="124" y2="684" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="648" x2="156" y2="684" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="642" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xRunLatch</text>
+<text x="140" y="696" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >运行锁存</text>
+<line x1="156" y1="666" x2="264" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="666" x2="296" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="648" x2="264" y2="684" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="648" x2="296" y2="684" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="642" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
+<text x="280" y="696" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >急停未按下</text>
+<line x1="296" y1="666" x2="404" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="666" x2="436" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<line x1="404" y1="648" x2="404" y2="684" stroke="#1e293b" stroke-width="2.4" />
+<line x1="436" y1="648" x2="436" y2="684" stroke="#1e293b" stroke-width="2.4" />
+<line x1="399" y1="687" x2="441" y2="645" stroke="#1e293b" stroke-width="2.4" />
+<text x="420" y="642" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xFault</text>
+<text x="420" y="696" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >无故障(常闭)</text>
+<line x1="436" y1="666" x2="746" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 650 Q 736 666 747 682" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 650 Q 784 666 773 682" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="642" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xContactorOut</text>
+<text x="760" y="696" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >接触器输出</text>
+<line x1="784" y1="666" x2="854" y2="666" stroke="#1e293b" stroke-width="2.4" />
+<path d="M66 666 H124 M156 666 H264 M296 666 H404 M436 666 H746" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.4s" begin="0s" repeatCount="indefinite"/></path>
+<text x="70" y="752" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >图例：绿色虚线 = 能流导通方向；橙色 = 定时/滤波确认段；S/R = 置位/复位线圈（部分编辑器要求拆为独立网络，并按“先复位后置位”排列）。</text>
+<text x="70" y="776" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >安全边界：普通 PLC 程序不能替代安全回路；实机急停须经安全继电器切断动力/STO（第 20 章）。</text>
+</svg>

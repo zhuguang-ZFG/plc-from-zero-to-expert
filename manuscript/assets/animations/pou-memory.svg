@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">POU 内存模型动画：FUNCTION 无状态 vs FUNCTION_BLOCK 多实例</title>
+  <desc id="dsc">左侧两次函数调用各自重新初始化局部 VAR，不保留跨周期状态；右侧两个 FB 实例拥有独立数据区，TON 与锁存位互不干扰。</desc>
+  <rect width="920" height="450" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >POU 内存模型动画：FUNCTION 无状态 vs FUNCTION_BLOCK 多实例</text>
+<rect x="24" y="52" width="420" height="370" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+<rect x="476" y="52" width="420" height="370" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+<text x="44" y="78" font-size="13" font-weight="700" fill="#2563eb" text-anchor="start" >FUNCTION F_ScaleAI（无状态）</text>
+<text x="496" y="78" font-size="13" font-weight="700" fill="#15803d" text-anchor="start" >FUNCTION_BLOCK FB_Conveyor（有状态、多实例）</text>
+<rect x="44" y="106" width="130" height="56" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2" />
+<text x="109" y="130" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >调用 1</text>
+<text x="109" y="148" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >wRaw = 0</text>
+<rect x="44" y="200" width="130" height="56" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2" />
+<text x="109" y="224" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >调用 2</text>
+<text x="109" y="242" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >wRaw = 27648</text>
+<rect x="250" y="140" width="160" height="96" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+<text x="330" y="168" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >F_ScaleAI</text>
+<text x="330" y="190" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="middle" >VAR rSpan</text>
+<text x="330" y="212" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="middle" >每次调用重新建立</text>
+<text x="44" y="300" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >返回 0.0  →  返回 100.0</text>
+<text x="44" y="330" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >函数内 VAR 不跨调用保持；</text>
+<text x="44" y="350" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >禁止读写全局变量与物理输出。</text>
+<text x="44" y="386" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="start" >需要记忆请用 VAR_STAT 或改为 FB</text>
+<circle r="5" fill="#2563eb"><animateMotion path="M174 134 H250" dur="2.6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="2.6s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#2563eb"><animateMotion path="M410 170 H440 V228 H174" dur="2.6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="2.6s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#2563eb"><animateMotion path="M174 228 H250" dur="2.6s" begin="1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></circle>
+<rect x="496" y="106" width="175" height="128" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+<text x="583" y="128" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >fbConvA（实例 A）</text>
+<rect x="512" y="144" width="143" height="36" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1.2" />
+<text x="583" y="167" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle" >tonJam  ET=1.2s</text>
+<rect x="512" y="188" width="143" height="36" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="1.2" />
+<text x="583" y="211" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle" >xRunLatch = TRUE</text>
+<rect x="701" y="106" width="175" height="128" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+<text x="788" y="128" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >fbConvB（实例 B）</text>
+<rect x="717" y="144" width="143" height="36" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2" />
+<text x="788" y="167" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle" >tonJam  ET=0.0s</text>
+<rect x="717" y="188" width="143" height="36" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2" />
+<text x="788" y="211" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle" >xRunLatch = FALSE</text>
+<text x="496" y="278" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >每周期无条件调用两个实例：</text>
+<text x="496" y="302" font-size="11" font-weight="600" fill="#15803d" text-anchor="start" >fbConvA(...);  fbConvB(...);</text>
+<text x="496" y="332" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >实例数据区相互独立；不要把 FB 实例</text>
+<text x="496" y="352" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >声明在 VAR_TEMP，否则状态每周期清零。</text>
+<text x="496" y="386" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start" >平台化复用与多工位调度的基础（第 9 章）</text>
+<circle cx="583" cy="162" r="3" fill="#15803d"><animate attributeName="r" values="3;7;3" keyTimes="0;0.12;0.3" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.4;1" keyTimes="0;0.12;0.3" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle>
+<circle cx="788" cy="206" r="3" fill="#b45309"><animate attributeName="r" values="3;7;3" keyTimes="0;0.12;0.3" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.4;1" keyTimes="0;0.12;0.3" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+</svg>

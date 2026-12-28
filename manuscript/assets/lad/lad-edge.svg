@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">边沿检测的梯形图表达：P/N 触点与 R_TRIG / F_TRIG</title>
+  <desc id="dsc">上升沿/下降沿触点或标准边沿功能块产生宽度为一个调用周期的脉冲；下方时序带展示输入跳变与单周期输出脉冲。</desc>
+  <rect width="920" height="600" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >边沿检测的梯形图表达：P/N 触点与 R_TRIG / F_TRIG</text>
+<line x1="66" y1="82" x2="66" y2="330" stroke="#1e293b" stroke-width="3.5" />
+<line x1="854" y1="82" x2="854" y2="330" stroke="#1e293b" stroke-width="3.5" />
+<rect x="66" y="54" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="72" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 1  上升沿：按钮按下瞬间产生一个扫描周期的脉冲</text>
+<line x1="66" y1="120" x2="124" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="120" x2="156" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="102" x2="124" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="102" x2="156" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<text x="164" y="112" font-size="11" font-weight="700" fill="#b45309" text-anchor="start" >P</text>
+<text x="140" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xStart</text>
+<text x="140" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >P 上升沿</text>
+<line x1="156" y1="120" x2="366" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<rect x="380" y="74" width="160" height="92" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+<text x="460.0" y="92" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle" >R_TRIG  rtStart</text>
+<line x1="366" y1="116" x2="380" y2="116" stroke="#475569" stroke-width="2" />
+<text x="386" y="120" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >CLK</text>
+<text x="534" y="120" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >Q</text>
+<line x1="540" y1="116" x2="554" y2="116" stroke="#475569" stroke-width="2" />
+<text x="460.0" y="156" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >每周期调用</text>
+<line x1="554" y1="120" x2="706" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 707 104 Q 696 120 707 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 733 104 Q 744 120 733 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="720" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xStartPulse</text>
+<text x="720" y="150" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >单周期脉冲</text>
+<line x1="744" y1="120" x2="854" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<path d="M66 120 H124 M156 120 H366 M554 120 H706" fill="none" stroke="#15803d" stroke-width="2.6" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="2.6s" begin="0s" repeatCount="indefinite"/></path>
+<rect x="66" y="200" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="218" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 2  下降沿：急停常闭断开瞬间置位急停事件</text>
+<line x1="66" y1="266" x2="124" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="266" x2="156" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="248" x2="124" y2="284" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="248" x2="156" y2="284" stroke="#1e293b" stroke-width="2.4" />
+<text x="164" y="258" font-size="11" font-weight="700" fill="#b45309" text-anchor="start" >N</text>
+<text x="140" y="242" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
+<text x="140" y="296" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >N 下降沿</text>
+<line x1="156" y1="266" x2="366" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<rect x="380" y="220" width="160" height="92" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+<text x="460.0" y="238" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle" >F_TRIG  ftEStop</text>
+<line x1="366" y1="262" x2="380" y2="262" stroke="#475569" stroke-width="2" />
+<text x="386" y="266" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >CLK</text>
+<text x="534" y="266" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >Q</text>
+<line x1="540" y1="262" x2="554" y2="262" stroke="#475569" stroke-width="2" />
+<text x="460.0" y="302" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >每周期调用</text>
+<line x1="554" y1="266" x2="706" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 707 250 Q 696 266 707 282" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 733 250 Q 744 266 733 282" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="720" y="242" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopPulse</text>
+<text x="720" y="296" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >锁存/记录用</text>
+<line x1="744" y1="266" x2="854" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<rect x="66" y="356" width="788" height="180" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="78" y="376" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start" >时序带（示意）：输出脉冲宽度 = 一个调用周期；若下游任务周期更长，可能漏采该脉冲</text>
+<text x="78" y="410" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >xStart</text>
+<text x="78" y="470" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >rtStart.Q</text>
+<polyline points="110,408 240,408 240,390 520,390 520,408 820,408" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<polyline points="110,468 240,468 240,450 280,450 280,468 520,468 520,450 560,450 560,468 820,468" fill="none" stroke="#15803d" stroke-width="2.5"/>
+<text x="260" y="444" font-size="10" font-weight="600" fill="#15803d" text-anchor="middle" >1 个扫描周期</text>
+<text x="540" y="444" font-size="10" font-weight="600" fill="#15803d" text-anchor="middle" >1 个扫描周期</text>
+<g><line x1="110" y1="384" x2="110" y2="490" stroke="#b45309" stroke-width="2"/><animateTransform attributeName="transform" type="translate" from="0 0" to="710 0" dur="6s" repeatCount="indefinite"/></g>
+<text x="78" y="562" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >首次扫描陷阱：上电时按钮已按下会产生一次假上升沿；用初始化 xPrev := clk 与工艺层前置条件双重防护（第 11 章 11.3）。</text>
+</svg>

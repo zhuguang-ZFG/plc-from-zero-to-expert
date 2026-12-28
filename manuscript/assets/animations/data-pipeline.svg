@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">产线数据管道动画：PLC → OPC UA → SCADA/MES → 数据库 → OEE</title>
+  <desc id="dsc">每条记录带时间戳、设备 ID、批次号与版本；PLC 实时控制独立运行，上层网络中断不得影响设备安全。</desc>
+  <rect width="920" height="430" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >产线数据管道动画：PLC → OPC UA → SCADA/MES → 数据库 → OEE</text>
+<rect x="40" y="130" width="140" height="96" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+<text x="110" y="162" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >PLC / 设备层</text>
+<text x="110" y="190" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >状态 · 产量 · 报警</text>
+<rect x="220" y="130" width="140" height="96" rx="6" fill="#eef2ff" stroke="#2563eb" stroke-width="2" />
+<text x="290" y="162" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >OPC UA Server</text>
+<text x="290" y="190" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >地址空间 · 订阅/死区</text>
+<rect x="400" y="130" width="140" height="96" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+<text x="470" y="162" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >SCADA / MES</text>
+<text x="470" y="190" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >工单 · 配方 · 追溯</text>
+<rect x="580" y="130" width="140" height="96" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+<text x="650" y="162" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >SQL / 时序库</text>
+<text x="650" y="190" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >批次 · 曲线 · 审计</text>
+<rect x="760" y="130" width="140" height="96" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+<text x="830" y="162" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >OEE 报表</text>
+<text x="830" y="190" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >A × P × Q</text>
+<line x1="180" y1="178" x2="198" y2="178" stroke="#475569" stroke-width="2.4" />
+<polygon points="198,178 192.9,181.2 192.9,174.8" fill="#475569"/>
+<line x1="360" y1="178" x2="378" y2="178" stroke="#475569" stroke-width="2.4" />
+<polygon points="378,178 372.9,181.2 372.9,174.8" fill="#475569"/>
+<line x1="540" y1="178" x2="558" y2="178" stroke="#475569" stroke-width="2.4" />
+<polygon points="558,178 552.9,181.2 552.9,174.8" fill="#475569"/>
+<line x1="720" y1="178" x2="738" y2="178" stroke="#475569" stroke-width="2.4" />
+<polygon points="738,178 732.9,181.2 732.9,174.8" fill="#475569"/>
+<circle r="5" fill="#2563eb"><animateMotion path="M180 178 H220 M360 178 H400 M540 178 H580 M720 178 H760" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#15803d"><animateMotion path="M180 178 H220 M360 178 H400 M540 178 H580 M720 178 H760" dur="4s" begin="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4s" begin="2s" repeatCount="indefinite"/></circle>
+<rect x="40" y="264" width="860" height="142" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="56" y="288" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >数据完整性要求（第 22 章）</text>
+<text x="56" y="312" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >① 记录字段：timestamp（统一 NTP/PTP）、device_id、batch_id、recipe_rev、plc_version、tag、value、unit。</text>
+<text x="56" y="336" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >② 关系库存工单/批次/追溯与报警历史；时序库存高频过程值；消息队列承担断网缓存与补传。</text>
+<text x="56" y="360" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >③ OPC UA 启用 Sign &amp; Encrypt 与证书认证，关闭匿名访问；控制网与办公网按 IEC 62443 分段。</text>
+<text x="56" y="386" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="start" >④ OEE = 可用率 A × 性能率 P × 质量率 Q；统计口径须在验收前与生产方约定。</text>
+</svg>

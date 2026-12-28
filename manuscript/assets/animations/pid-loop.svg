@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">PID 闭环控制回路动画（含扰动与抗积分饱和）</title>
+  <desc id="dsc">设定值 SP 与反馈 PV 求差得到 e，位置式 PID 输出 u 驱动一阶对象，测量反馈回到求和点；输出限幅同时回算积分项防止饱和。</desc>
+  <rect width="920" height="430" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >PID 闭环控制回路动画（含扰动与抗积分饱和）</text>
+<circle cx="150" cy="180" r="24" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="150" y="185" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle" >+ −</text>
+<text x="60" y="168" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >SP 设定值</text>
+<text x="150" y="140" font-size="10.5" font-weight="600" fill="#5b6472" text-anchor="middle" >e = SP − PV</text>
+<line x1="60" y1="180" x2="124" y2="180" stroke="#2563eb" stroke-width="2.4" />
+<polygon points="124,180 118.1,183.8 118.1,176.2" fill="#2563eb"/>
+<line x1="174" y1="180" x2="260" y2="180" stroke="#2563eb" stroke-width="2.4" />
+<polygon points="260,180 254.1,183.8 254.1,176.2" fill="#2563eb"/>
+<rect x="260" y="126" width="200" height="108" rx="6" fill="#eef2ff" stroke="#2563eb" stroke-width="2" />
+<text x="360" y="154" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle" >PID（位置式）</text>
+<text x="360" y="178" font-size="11" font-weight="400" fill="#1f2937" text-anchor="middle" >P: Kp·e    I: Kp∫e/Ti</text>
+<text x="360" y="198" font-size="11" font-weight="400" fill="#1f2937" text-anchor="middle" >D: Kp·Td·de/dt</text>
+<text x="360" y="220" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle" >限幅 + 积分回算（抗饱和）</text>
+<line x1="460" y1="180" x2="540" y2="180" stroke="#2563eb" stroke-width="2.4" />
+<polygon points="540,180 534.1,183.8 534.1,176.2" fill="#2563eb"/>
+<rect x="540" y="130" width="220" height="100" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+<text x="650" y="160" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle" >执行器 + 被控对象</text>
+<text x="650" y="186" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="middle" >一阶惯性：τ · dPV/dt + PV = K·u</text>
+<text x="650" y="210" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="middle" >温度 / 压力 / 流量 / 液位</text>
+<line x1="760" y1="180" x2="850" y2="180" stroke="#15803d" stroke-width="2.4" />
+<polygon points="850,180 844.1,183.8 844.1,176.2" fill="#15803d"/>
+<text x="858" y="184" font-size="12" font-weight="700" fill="#15803d" text-anchor="start" >PV</text>
+<line x1="820" y1="180" x2="820" y2="320" stroke="#15803d" stroke-width="2.2" />
+<polygon points="820,320 816.2,314.1 823.8,314.1" fill="#15803d"/>
+<line x1="820" y1="320" x2="150" y2="320" stroke="#15803d" stroke-width="2.2" />
+<polygon points="150,320 155.9,316.2 155.9,323.8" fill="#15803d"/>
+<line x1="150" y1="320" x2="150" y2="206" stroke="#15803d" stroke-width="2.2" />
+<polygon points="150,206 153.8,211.9 146.2,211.9" fill="#15803d"/>
+<text x="485" y="340" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle" >测量反馈 PV（含传感器噪声与滤波，采样周期 Ts）</text>
+<line x1="650" y1="90" x2="650" y2="128" stroke="#b91c1c" stroke-width="2.2" />
+<polygon points="650,128 646.2,122.1 653.8,122.1" fill="#b91c1c"/>
+<text x="650" y="82" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="middle" >扰动（负载变化 / 环境温度）</text>
+<circle r="5" fill="#2563eb"><animateMotion path="M60 180 H126 M174 180 H260 M460 180 H540 M760 180 H840" dur="3.6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3.6s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#15803d"><animateMotion path="M820 180 V320 H150 V206" dur="3.6s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3.6s" begin="0.5s" repeatCount="indefinite"/></circle>
+<circle r="4" fill="#b91c1c"><animateMotion path="M650 90 V128" dur="3.6s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3.6s" begin="1.8s" repeatCount="indefinite"/></circle>
+<text x="56" y="392" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >先 PI 后 PID：Kp 决定响应速度，Ti 消除静差，Td 抑制超调但对噪声敏感；手自动切换前预置积分项实现无扰切换（第 12 章）。</text>
+</svg>

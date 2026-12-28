@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="700" viewBox="0 0 920 700" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">IEC 定时/计数功能块的梯形图表达与时序动画</title>
+  <desc id="dsc">TON、TOF、CTU 在 LAD 中以功能块框出现，引脚标注 IN/PT/Q/ET 与 CU/R/PV/Q/CV；底部时序带展示 TON 的 ET 累积与 Q 翻转。</desc>
+  <rect width="920" height="700" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >IEC 定时/计数功能块的梯形图表达与时序动画</text>
+<line x1="66" y1="82" x2="66" y2="520" stroke="#1e293b" stroke-width="3.5" />
+<line x1="854" y1="82" x2="854" y2="520" stroke="#1e293b" stroke-width="3.5" />
+<rect x="66" y="54" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="72" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 1  TON 接通延时：连续遮挡 2 s 才确认堵料</text>
+<line x1="66" y1="120" x2="124" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="120" x2="156" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="102" x2="124" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="102" x2="156" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xRun</text>
+<line x1="156" y1="120" x2="264" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="120" x2="296" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<line x1="264" y1="102" x2="264" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<line x1="296" y1="102" x2="296" y2="138" stroke="#1e293b" stroke-width="2.4" />
+<text x="280" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xPhotoBlocked</text>
+<line x1="296" y1="120" x2="416" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<rect x="430" y="72" width="170" height="98" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+<text x="515.0" y="90" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle" >TON  tonJam</text>
+<line x1="416" y1="114" x2="430" y2="114" stroke="#475569" stroke-width="2" />
+<text x="436" y="118" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >IN</text>
+<line x1="416" y1="140" x2="430" y2="140" stroke="#475569" stroke-width="2" />
+<text x="436" y="144" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >PT</text>
+<text x="594" y="118" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >Q</text>
+<line x1="600" y1="114" x2="614" y2="114" stroke="#475569" stroke-width="2" />
+<text x="594" y="144" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >ET</text>
+<line x1="600" y1="140" x2="614" y2="140" stroke="#475569" stroke-width="2" />
+<text x="515.0" y="160" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >PT := T#2S</text>
+<line x1="614" y1="120" x2="746" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 104 Q 736 120 747 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 104 Q 784 120 773 136" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="96" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xJam</text>
+<line x1="784" y1="120" x2="854" y2="120" stroke="#1e293b" stroke-width="2.4" />
+<path d="M66 120 H124 M156 120 H264 M296 120 H416 M614 120 H746" fill="none" stroke="#b45309" stroke-width="2.6" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
+<rect x="66" y="200" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="218" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 2  TOF 断开延时：润滑触发后继续运行 3 s</text>
+<line x1="66" y1="266" x2="124" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="266" x2="156" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="248" x2="124" y2="284" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="248" x2="156" y2="284" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="242" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xLubeCmd</text>
+<line x1="156" y1="266" x2="416" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<rect x="430" y="218" width="170" height="98" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+<text x="515.0" y="236" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle" >TOF  tofLube</text>
+<line x1="416" y1="260" x2="430" y2="260" stroke="#475569" stroke-width="2" />
+<text x="436" y="264" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >IN</text>
+<line x1="416" y1="286" x2="430" y2="286" stroke="#475569" stroke-width="2" />
+<text x="436" y="290" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >PT</text>
+<text x="594" y="264" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >Q</text>
+<line x1="600" y1="260" x2="614" y2="260" stroke="#475569" stroke-width="2" />
+<text x="594" y="290" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >ET</text>
+<line x1="600" y1="286" x2="614" y2="286" stroke="#475569" stroke-width="2" />
+<text x="515.0" y="306" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >PT := T#3S</text>
+<line x1="614" y1="266" x2="746" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 250 Q 736 266 747 282" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 250 Q 784 266 773 282" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="242" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xLubeOut</text>
+<line x1="784" y1="266" x2="854" y2="266" stroke="#1e293b" stroke-width="2.4" />
+<rect x="66" y="346" width="788" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
+<text x="74" y="364" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 3  CTU 加计数：满 24 箱置位批次完成</text>
+<line x1="66" y1="412" x2="124" y2="412" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="412" x2="156" y2="412" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="394" x2="124" y2="430" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="394" x2="156" y2="430" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="388" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xBoxPulse</text>
+<text x="140" y="442" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >上升沿计数</text>
+<line x1="156" y1="412" x2="416" y2="412" stroke="#1e293b" stroke-width="2.4" />
+<rect x="430" y="364" width="170" height="110" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.8" />
+<text x="515.0" y="382" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle" >CTU  ctuBoxes</text>
+<line x1="416" y1="406" x2="430" y2="406" stroke="#475569" stroke-width="2" />
+<text x="436" y="410" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >CU</text>
+<line x1="416" y1="432" x2="430" y2="432" stroke="#475569" stroke-width="2" />
+<text x="436" y="436" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >R</text>
+<text x="594" y="410" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >Q</text>
+<line x1="600" y1="406" x2="614" y2="406" stroke="#475569" stroke-width="2" />
+<text x="594" y="436" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="end" >CV</text>
+<line x1="600" y1="432" x2="614" y2="432" stroke="#475569" stroke-width="2" />
+<text x="515.0" y="464" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >PV := 24</text>
+<line x1="614" y1="412" x2="746" y2="412" stroke="#1e293b" stroke-width="2.4" />
+<path d="M 747 396 Q 736 412 747 428" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<path d="M 773 396 Q 784 412 773 428" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+<text x="760" y="388" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xBatchFull</text>
+<line x1="784" y1="412" x2="854" y2="412" stroke="#1e293b" stroke-width="2.4" />
+<line x1="66" y1="492" x2="124" y2="492" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="492" x2="156" y2="492" stroke="#1e293b" stroke-width="2.4" />
+<line x1="124" y1="474" x2="124" y2="510" stroke="#1e293b" stroke-width="2.4" />
+<line x1="156" y1="474" x2="156" y2="510" stroke="#1e293b" stroke-width="2.4" />
+<text x="140" y="468" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xReset</text>
+<text x="140" y="522" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >计数清零</text>
+<line x1="156" y1="492" x2="416" y2="492" stroke="#1e293b" stroke-width="2.4" />
+<rect x="66" y="552" width="788" height="126" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="78" y="572" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start" >TON 时序带（示意）：IN 持续为 TRUE 时 ET 累积，ET ≥ PT 时 Q 置位；IN 转 FALSE 时 Q 与 ET 立即清零</text>
+<line x1="90" y1="594" x2="830" y2="594" stroke="#e2e8f0" stroke-width="1" />
+<line x1="90" y1="634" x2="830" y2="634" stroke="#e2e8f0" stroke-width="1" />
+<text x="78" y="598" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >IN</text>
+<text x="78" y="638" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >Q</text>
+<polyline points="90,594 230,594 230,576 630,576 630,594 830,594" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<polyline points="90,634 490,634 490,616 630,616 630,634 830,634" fill="none" stroke="#15803d" stroke-width="2.5"/>
+<text x="230" y="616" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >IN↑ 开始计时</text>
+<text x="490" y="608" font-size="10" font-weight="600" fill="#b45309" text-anchor="middle" >ET = PT</text>
+<text x="630" y="654" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >IN↓ 立即复位</text>
+<g><line x1="90" y1="580" x2="90" y2="644" stroke="#b45309" stroke-width="2"/><animateTransform attributeName="transform" type="translate" from="0 0" to="740 0" dur="6s" repeatCount="indefinite"/></g>
+</svg>
