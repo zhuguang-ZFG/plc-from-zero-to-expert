@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">故障诊断五层信息与通信故障树动画</title>
+  <desc id="dsc">按 LED → 诊断缓冲 → 程序诊断 → Trace → 上位机日志顺序取证，再按物理层/配置层/设备层/程序层逐层排除。</desc>
+  <rect width="920" height="450" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >故障诊断五层信息与通信故障树动画</text>
+<rect x="30" y="70" width="160" height="86" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="110" y="98" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >L1 硬件 LED</text>
+<text x="110" y="124" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >供电 / 总线 / 模块在网</text>
+<rect x="30" y="70" width="160" height="86" rx="5" fill="none" stroke="#15803d" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.16;0.20" dur="10s" begin="0.0s" repeatCount="indefinite"/></rect>
+<rect x="210" y="70" width="160" height="86" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="290" y="98" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >L2 诊断缓冲</text>
+<text x="290" y="124" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >时间戳 + 事件码</text>
+<rect x="210" y="70" width="160" height="86" rx="5" fill="none" stroke="#15803d" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.16;0.20" dur="10s" begin="2.0s" repeatCount="indefinite"/></rect>
+<rect x="390" y="70" width="160" height="86" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="470" y="98" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >L3 程序诊断</text>
+<text x="470" y="124" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >报警字 / 错误计数 / 状态快照</text>
+<rect x="390" y="70" width="160" height="86" rx="5" fill="none" stroke="#15803d" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.16;0.20" dur="10s" begin="4.0s" repeatCount="indefinite"/></rect>
+<rect x="570" y="70" width="160" height="86" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="650" y="98" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >L4 Trace</text>
+<text x="650" y="124" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >时序 / 抖动 / 间歇现象</text>
+<rect x="570" y="70" width="160" height="86" rx="5" fill="none" stroke="#15803d" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.16;0.20" dur="10s" begin="6.0s" repeatCount="indefinite"/></rect>
+<rect x="750" y="70" width="160" height="86" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+<text x="830" y="98" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >L5 上位机日志</text>
+<text x="830" y="124" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >HMI / SCADA 历史</text>
+<rect x="750" y="70" width="160" height="86" rx="5" fill="none" stroke="#15803d" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.16;0.20" dur="10s" begin="8.0s" repeatCount="indefinite"/></rect>
+<line x1="190" y1="113" x2="210" y2="113" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="210,113 204.9,116.2 204.9,109.8" fill="#94a3b8"/>
+<line x1="370" y1="113" x2="390" y2="113" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="390,113 384.9,116.2 384.9,109.8" fill="#94a3b8"/>
+<line x1="550" y1="113" x2="570" y2="113" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="570,113 564.9,116.2 564.9,109.8" fill="#94a3b8"/>
+<line x1="730" y1="113" x2="750" y2="113" stroke="#94a3b8" stroke-width="1.8" />
+<polygon points="750,113 744.9,116.2 744.9,109.8" fill="#94a3b8"/>
+<rect x="30" y="190" width="880" height="240" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+<text x="46" y="214" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >通信故障树（由外到内、先物理后程序）</text>
+<rect x="46" y="236" width="404" height="76" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
+<text x="58" y="260" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >物理层</text>
+<text x="58" y="284" font-size="9.8" font-weight="400" fill="#1f2937" text-anchor="start" >供电 · A/B 极性 · 终端电阻 · 屏蔽接地 · 线缆干扰</text>
+<rect x="46" y="328" width="404" height="76" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+<text x="58" y="352" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >配置层</text>
+<text x="58" y="376" font-size="9.8" font-weight="400" fill="#1f2937" text-anchor="start" >站号/波特率/校验 · ESI/GSD 版本 · PDO/DC · 周期预算</text>
+<rect x="470" y="236" width="404" height="76" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+<text x="482" y="260" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >设备层</text>
+<text x="482" y="284" font-size="9.8" font-weight="400" fill="#1f2937" text-anchor="start" >从站报警 · 未就绪 · 看门狗 · 地址冲突</text>
+<rect x="470" y="328" width="404" height="76" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+<text x="482" y="352" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >程序层</text>
+<text x="482" y="376" font-size="9.8" font-weight="400" fill="#1f2937" text-anchor="start" >超时/重试 · 多任务争用 · 断线未联动安全态</text>
+<text x="46" y="418" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >原则：先读诊断缓冲再换件；通信故障必须联动工艺安全态，保持上次有效值并置 xComFault，不得清 0（第 14、21 章）。</text>
+</svg>

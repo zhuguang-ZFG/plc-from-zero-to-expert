@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">ST 求值顺序动画：AND 不短路 vs AND_THEN 短路保护</title>
+  <desc id="dsc">CODESYS 的 AND 总是求值两侧，索引越界会停机；AND_THEN 或嵌套 IF 在左侧为假时跳过右侧访问。</desc>
+  <rect width="920" height="450" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >ST 求值顺序动画：AND 不短路 vs AND_THEN 短路保护</text>
+<rect x="30" y="58" width="420" height="280" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+<rect x="470" y="58" width="420" height="280" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+<text x="48" y="84" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="start" >错误：IF (i &gt;= 1) AND (aData[i] &gt; 0.0)</text>
+<text x="488" y="84" font-size="11.5" font-weight="700" fill="#15803d" text-anchor="start" >正确：IF (i &gt;= 1) AND_THEN (aData[i] &gt; 0.0)</text>
+<text x="48" y="126" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" >i = 0</text>
+<text x="48" y="162" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >① 左侧 i &gt;= 1 → FALSE</text>
+<text x="48" y="196" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >② AND 仍求值右侧 aData[0]</text>
+<text x="48" y="230" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="start" >③ 数组越界 → 运行时停机！</text>
+<rect x="48" y="260" width="380" height="56" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6" />
+<text x="64" y="284" font-size="10" font-weight="600" fill="#1f2937" text-anchor="start" >同理：用 AND 保护指针、除数、FIND 结果</text>
+<text x="64" y="304" font-size="10" font-weight="400" fill="#5b6472" text-anchor="start" >都会在 CODESYS 中触发右侧求值。</text>
+<circle r="5" fill="#b91c1c"><animateMotion path="M48 162 H300 V196 H300 V230" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3s" begin="0s" repeatCount="indefinite"/></circle>
+<text x="488" y="126" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" >i = 0</text>
+<text x="488" y="162" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >① 左侧 i &gt;= 1 → FALSE</text>
+<text x="488" y="196" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="start" >② AND_THEN 跳过右侧求值</text>
+<text x="488" y="230" font-size="11" font-weight="700" fill="#15803d" text-anchor="start" >③ 条件安全为假，程序继续运行</text>
+<rect x="488" y="260" width="380" height="56" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.6" />
+<text x="504" y="284" font-size="10" font-weight="600" fill="#1f2937" text-anchor="start" >跨平台首选嵌套 IF（不依赖 CODESYS 扩展）；</text>
+<text x="504" y="304" font-size="10" font-weight="400" fill="#5b6472" text-anchor="start" >或先判断边界，再单独访问 aData[i]。</text>
+<circle r="5" fill="#15803d"><animateMotion path="M488 162 H760" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3s" begin="0s" repeatCount="indefinite"/></circle>
+<rect x="30" y="362" width="860" height="68" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="46" y="386" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start" >另两个高频坑：① 整数除法 7 / 2 = 3（先转 REAL）；② REAL 用 = 比较几乎永不成立（用 ABS(a-b) &lt;= EPS）。</text>
+<text x="46" y="412" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >函数调用参数赋值顺序是任意的：不要写带副作用的参数表达式；FB 必须每周期无条件调用（第 7 章 7.1、7.3）。</text>
+</svg>

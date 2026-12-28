@@ -68,16 +68,28 @@
 | `assets/animations/encoder-ab-phase.svg` | 增量编码器 A/B 正交波形与判向 | 第 3、13 章 |
 | `assets/animations/motor-contactor.svg` | PLC 输出经中间继电器驱动接触器与三相电机 | 第 3、15 章 |
 | `assets/animations/analog-4-20ma-loop.svg` | 两线制 4–20 mA 电流回路（4 mA 与 20 mA 对比） | 第 3、12 章 |
+| `assets/animations/learning-path.svg` | L1–L4 能力分级与三阶段学习路线 | 第 1 章 |
+| `assets/animations/inoproshop-project.svg` | InoProShop 工程树、多任务调度与下载流程 | 第 4 章 |
+| `assets/animations/language-compare.svg` | 同一逻辑的 ST / LAD / SFC 对照与 Ed4 变化 | 第 5 章 |
+| `assets/animations/data-types-scope.svg` | 数据类型族与作用域/保持性内存 | 第 6 章 |
+| `assets/animations/st-eval-order.svg` | AND 不短路越界 vs AND_THEN 短路保护 | 第 7 章 |
+| `assets/animations/fbd-signal-flow.svg` | FBD 信号流与 EN/ENO 陷阱 | 第 8 章 |
 | `assets/animations/pou-memory.svg` | FUNCTION 无状态 vs FUNCTION_BLOCK 多实例内存模型 | 第 9 章 |
 | `assets/animations/wash-state-machine.svg` | 清洗工位 12 状态 CASE 状态机与异常复位回路 | 第 10 章 |
 | `assets/animations/timer-jitter.svg` | 1 ms 与 10 ms 任务下 TON 定时误差对比 | 第 11 章 |
 | `assets/animations/pid-loop.svg` | PID 闭环回路、扰动与抗积分饱和 | 第 12 章 |
 | `assets/animations/axis-homing.svg` | 单轴回零、软限位与硬限位减速距离 | 第 13 章 |
 | `assets/animations/modbus-poll.svg` | Modbus RTU 主从轮询、请求/响应帧与 CRC | 第 14 章 |
+| `assets/animations/ethercat-dc.svg` | EtherCAT 菊花链帧转发与 DC 同步 | 第 14、16 章 |
 | `assets/animations/cam-flyknife.svg` | 两轴电子凸轮飞剪同步与 CAM 表曲线 | 第 16 章 |
+| `assets/animations/platform-h5u-am.svg` | H5U/AutoShop 与 AM/InoProShop 对照与迁移 | 第 17 章 |
+| `assets/animations/hmi-closed-loop.svg` | HMI 报警与配方闭环、变量映射 | 第 18 章 |
+| `assets/animations/tia-mapping.svg` | InoProShop/CODESYS 与 TIA Portal 概念映射 | 第 19 章 |
 | `assets/animations/safety-loop.svg` | 双通道急停、安全继电器、EDM 与 STO | 第 20 章 |
+| `assets/animations/fault-tree.svg` | 五层诊断信息与通信故障树 | 第 21 章 |
 | `assets/animations/data-pipeline.svg` | PLC→OPC UA→SCADA/MES→数据库→OEE 数据管道 | 第 22 章 |
 | `assets/animations/double-buffer.svg` | 共享缓冲竞态撕裂 vs 双缓冲快照 | 第 23 章 |
+| `assets/animations/library-layers.svg` | L0–L4 平台化库分层与配置驱动 | 第 24 章 |
 
 ### 照片与第三方素材（许可与署名见第 3 章“图片来源与许可”）
 

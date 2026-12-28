@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">同一逻辑的三种语言实现：ST / LAD / SFC（三台泵轮换）</title>
+  <desc id="dsc">IEC 61131-3 Ed4 五种语言中 IL 已移除；按团队能力、可维护性与审查难度选型，面板高亮依次轮播。</desc>
+  <rect width="920" height="450" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >同一逻辑的三种语言实现：ST / LAD / SFC（三台泵轮换）</text>
+<rect x="30" y="66" width="270" height="270" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+<text x="165" y="94" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle" >ST 结构化文本</text>
+<text x="46" y="130" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >CASE iPump OF</text>
+<text x="46" y="156" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >1: ...</text>
+<text x="46" y="182" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >2: ...</text>
+<text x="46" y="208" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >3: ...</text>
+<text x="46" y="234" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >END_CASE;</text>
+<text x="165" y="308" font-size="10.5" font-weight="600" fill="#5b6472" text-anchor="middle" >算法/数组/状态机首选</text>
+<rect x="30" y="66" width="270" height="270" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.30;0.34" dur="9s" begin="0s" repeatCount="indefinite"/></rect>
+<rect x="325" y="66" width="270" height="270" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+<text x="460" y="94" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle" >LAD 梯形图</text>
+<text x="341" y="130" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >Network 1: 启动互锁</text>
+<text x="341" y="156" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >Network 2: 泵1 / 泵2 / 泵3</text>
+<text x="341" y="182" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >Network 3: 故障汇总</text>
+<text x="460" y="308" font-size="10.5" font-weight="600" fill="#5b6472" text-anchor="middle" >联锁直观，电工易审查</text>
+<rect x="325" y="66" width="270" height="270" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.30;0.34" dur="9s" begin="3s" repeatCount="indefinite"/></rect>
+<rect x="620" y="66" width="270" height="270" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+<text x="755" y="94" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle" >SFC 顺序功能图</text>
+<text x="636" y="130" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >Step1 泵1 → T1</text>
+<text x="636" y="156" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >Step2 泵2 → T2</text>
+<text x="636" y="182" font-size="10.5" font-weight="500" fill="#1f2937" text-anchor="start" >Step3 泵3 → T3</text>
+<text x="755" y="308" font-size="10.5" font-weight="600" fill="#5b6472" text-anchor="middle" >顺序工艺、步与迁移清晰</text>
+<rect x="620" y="66" width="270" height="270" rx="6" fill="none" stroke="#15803d" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.30;0.34" dur="9s" begin="6s" repeatCount="indefinite"/></rect>
+<rect x="30" y="358" width="860" height="72" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="46" y="382" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start" >[Ed4] 变化：IL 指令表被移除；USTRING/UCHAR、PROPERTY、ASSERT、MUTEX/SEMA 新增，平台支持进度不一须实测。</text>
+<text x="46" y="410" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >选型口诀：联锁用 LAD、算法与状态机用 ST、顺序工艺用 SFC；同一工程可混编，但每个 POU 只选一种语言表达。</text>
+</svg>

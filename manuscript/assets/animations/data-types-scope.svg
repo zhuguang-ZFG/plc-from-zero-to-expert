@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">数据类型、作用域与保持性内存动画</title>
+  <desc id="dsc">左栏展示基本/复合类型与 Ed4 字符串编码；右栏展示 VAR_TEMP 每次调用重建、RETAIN 与 PERSISTENT 掉电保持的差异。</desc>
+  <rect width="920" height="450" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >数据类型、作用域与保持性内存动画</text>
+<rect x="30" y="56" width="400" height="370" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+<text x="46" y="82" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="start" >IEC 数据类型族</text>
+<rect x="46" y="102" width="368" height="38" rx="4" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1" />
+<text x="58" y="126" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >布尔 / 位串</text>
+<text x="160" y="126" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >BOOL · BYTE · WORD · DWORD · LWORD</text>
+<rect x="46" y="150" width="368" height="38" rx="4" fill="#dcfce7" stroke="#cbd5e1" stroke-width="1" />
+<text x="58" y="174" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >整数</text>
+<text x="160" y="174" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >SINT/USINT · INT/UINT · DINT/UDINT · LINT</text>
+<rect x="46" y="198" width="368" height="38" rx="4" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+<text x="58" y="222" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >浮点</text>
+<text x="160" y="222" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >REAL (32 位) · LREAL (64 位)</text>
+<rect x="46" y="246" width="368" height="38" rx="4" fill="#dbeafe" stroke="#cbd5e1" stroke-width="1" />
+<text x="58" y="270" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >时间 / 日期</text>
+<text x="160" y="270" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >TIME (1 ms) · LTIME (1 ns) · DATE · DT</text>
+<rect x="46" y="294" width="368" height="38" rx="4" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+<text x="58" y="318" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >字符串</text>
+<text x="160" y="318" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >STRING · WSTRING · USTRING [Ed4 UTF-8]</text>
+<rect x="46" y="342" width="368" height="38" rx="4" fill="#dcfce7" stroke="#cbd5e1" stroke-width="1" />
+<text x="58" y="366" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="start" >复合类型</text>
+<text x="160" y="366" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >ARRAY · STRUCT · ENUM · UNION · UDT</text>
+<rect x="450" y="56" width="440" height="370" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+<text x="466" y="82" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="start" >变量作用域与保持性</text>
+<rect x="466" y="102" width="408" height="50" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
+<text x="478" y="123" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >VAR_TEMP</text>
+<text x="478" y="142" font-size="10" font-weight="400" fill="#5b6472" text-anchor="start" >每次调用重新初始化；禁止放 FB 实例</text>
+<rect x="466" y="162" width="408" height="50" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+<text x="478" y="183" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >VAR / VAR_INPUT / VAR_OUTPUT</text>
+<text x="478" y="202" font-size="10" font-weight="400" fill="#5b6472" text-anchor="start" >POU 局部 / 按值传入 / 调用后写回</text>
+<rect x="466" y="222" width="408" height="50" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+<text x="478" y="243" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >VAR_IN_OUT</text>
+<text x="478" y="262" font-size="10" font-weight="400" fill="#5b6472" text-anchor="start" >按引用传递，无大结构体拷贝</text>
+<rect x="466" y="282" width="408" height="50" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+<text x="478" y="303" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >RETAIN</text>
+<text x="478" y="322" font-size="10" font-weight="400" fill="#5b6472" text-anchor="start" >暖启动 / 掉电保持，需上电范围校验</text>
+<rect x="466" y="342" width="408" height="50" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+<text x="478" y="363" font-size="11" font-weight="700" fill="#1f2937" text-anchor="start" >PERSISTENT</text>
+<text x="478" y="382" font-size="10" font-weight="400" fill="#5b6472" text-anchor="start" >掉电保持且限制写次数，适合配方/计数</text>
+<circle r="4" fill="#15803d"><animateMotion path="M466 126 H478 M466 246 H478 M466 366 H478" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4s" begin="0s" repeatCount="indefinite"/></circle>
+<text x="466" y="412" font-size="10" font-weight="600" fill="#2563eb" text-anchor="start" >AT %I/%Q/%M 只出现在唯一 IO 映射层；业务代码一律符号寻址（第 6 章）。</text>
+</svg>

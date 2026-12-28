@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">概念映射动画：InoProShop / CODESYS ↔ TIA Portal / SCL</title>
+  <desc id="dsc">左侧概念与右侧概念一一对应；语法可迁移，但任务时序、DB 保持性与运动/总线组态需重新设计。</desc>
+  <rect width="920" height="450" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >概念映射动画：InoProShop / CODESYS ↔ TIA Portal / SCL</text>
+<rect x="30" y="58" width="320" height="330" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.6" />
+<rect x="570" y="58" width="320" height="330" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.6" />
+<text x="190" y="84" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >汇川 InoProShop（CODESYS V3）</text>
+<text x="730" y="84" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle" >西门子 TIA Portal V21</text>
+<rect x="44" y="92" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="110" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >Task（周期/优先级）</text>
+<rect x="584" y="92" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="110" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >OB1 + 循环中断 OB</text>
+<line x1="336" y1="105" x2="570" y2="105" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,105 566.6,107.1 566.6,102.9" fill="#94a3b8"/>
+<rect x="44" y="126" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="144" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >PRG / FC / FB</text>
+<rect x="584" y="126" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="144" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >PRG / FC / FB + 背景 DB</text>
+<line x1="336" y1="139" x2="570" y2="139" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,139 566.6,141.1 566.6,136.9" fill="#94a3b8"/>
+<rect x="44" y="160" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="178" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >VAR_GLOBAL (GVL)</text>
+<rect x="584" y="160" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="178" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >全局 DB + PLC 变量表</text>
+<line x1="336" y1="173" x2="570" y2="173" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,173 566.6,175.1 566.6,170.9" fill="#94a3b8"/>
+<rect x="44" y="194" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="212" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >STRUCT / ENUM</text>
+<rect x="584" y="194" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="212" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >UDT / 常量集</text>
+<line x1="336" y1="207" x2="570" y2="207" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,207 566.6,209.1 566.6,204.9" fill="#94a3b8"/>
+<rect x="44" y="228" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="246" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >RETAIN / PERSISTENT</text>
+<rect x="584" y="228" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="246" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >DB 变量 Retain 属性</text>
+<line x1="336" y1="241" x2="570" y2="241" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,241 566.6,243.1 566.6,238.9" fill="#94a3b8"/>
+<rect x="44" y="262" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="280" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >轴对象 + MC_* 库</text>
+<rect x="584" y="262" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="280" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >工艺对象 TO + MC_*</text>
+<line x1="336" y1="275" x2="570" y2="275" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,275 566.6,277.1 566.6,272.9" fill="#94a3b8"/>
+<rect x="44" y="296" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="314" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >EtherCAT (ESI/PDO/DC)</text>
+<rect x="584" y="296" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="314" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >PROFINET (GSD/IRT)</text>
+<line x1="336" y1="309" x2="570" y2="309" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,309 566.6,311.1 566.6,306.9" fill="#94a3b8"/>
+<rect x="44" y="330" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="54" y="348" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >InoTouchPad / IT7000</text>
+<rect x="584" y="330" width="292" height="26" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+<text x="594" y="348" font-size="10" font-weight="500" fill="#1f2937" text-anchor="start" >WinCC (Unified/Basic)</text>
+<line x1="336" y1="343" x2="570" y2="343" stroke="#94a3b8" stroke-width="1.2" />
+<polygon points="570,343 566.6,345.1 566.6,340.9" fill="#94a3b8"/>
+<circle r="4.5" fill="#2563eb"><animateMotion path="M336 105 H570 M336 211 H570 M336 317 H570" dur="4.5s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4.5s" begin="0s" repeatCount="indefinite"/></circle>
+<rect x="30" y="404" width="860" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="46" y="425" font-size="10" font-weight="600" fill="#2563eb" text-anchor="start" >迁移边界：工艺流程/算法可复用；LAD 需核对时基；任务/OB、运动 TO、PROFINET 与 HMI 通常重做（第 19 章）。</text>
+</svg>

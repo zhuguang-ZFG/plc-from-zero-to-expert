@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <title id="ttl">FBD 功能块图信号流动画：AI 原始值 → 工程量 → 滤波 → 报警</title>
+  <desc id="dsc">FBD 按数据流组织连续运算；纯函数可用 EN/ENO 串联，有状态 FB（TON、PID、低通）不得被 EN 门控。</desc>
+  <rect width="920" height="440" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >FBD 功能块图信号流动画：AI 原始值 → 工程量 → 滤波 → 报警</text>
+<rect x="40" y="130" width="140" height="100" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+<text x="110" y="158" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >AI 原始码</text>
+<text x="110" y="186" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >wAI_Channel0</text>
+<text x="110" y="206" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >0..27648</text>
+<rect x="220" y="130" width="140" height="100" rx="6" fill="#eef2ff" stroke="#2563eb" stroke-width="2" />
+<text x="290" y="158" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >F_ScaleAI</text>
+<text x="290" y="186" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >4–20 mA → MPa</text>
+<text x="290" y="206" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >0.0..1.6</text>
+<rect x="400" y="130" width="140" height="100" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+<text x="470" y="158" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >FB_LowPass</text>
+<text x="470" y="186" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >一阶低通</text>
+<text x="470" y="206" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >α = 0.0952</text>
+<rect x="580" y="130" width="140" height="100" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+<text x="650" y="158" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >比较 &gt;= 1.5</text>
+<text x="650" y="186" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >超限判定</text>
+<rect x="760" y="130" width="140" height="100" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+<text x="830" y="158" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xHiAlm</text>
+<text x="830" y="186" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >高报警输出</text>
+<line x1="180" y1="180" x2="198" y2="180" stroke="#475569" stroke-width="2.2" />
+<polygon points="198,180 192.9,183.2 192.9,176.8" fill="#475569"/>
+<line x1="360" y1="180" x2="378" y2="180" stroke="#475569" stroke-width="2.2" />
+<polygon points="378,180 372.9,183.2 372.9,176.8" fill="#475569"/>
+<line x1="540" y1="180" x2="558" y2="180" stroke="#475569" stroke-width="2.2" />
+<polygon points="558,180 552.9,183.2 552.9,176.8" fill="#475569"/>
+<line x1="720" y1="180" x2="738" y2="180" stroke="#475569" stroke-width="2.2" />
+<polygon points="738,180 732.9,183.2 732.9,176.8" fill="#475569"/>
+<circle r="5" fill="#2563eb"><animateMotion path="M180 180 H220 M360 180 H400 M540 180 H580 M720 180 H760" dur="3.6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3.6s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="#15803d"><animateMotion path="M180 180 H220 M360 180 H400 M540 180 H580 M720 180 H760" dur="3.6s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3.6s" begin="1.8s" repeatCount="indefinite"/></circle>
+<rect x="40" y="268" width="860" height="150" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="56" y="292" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >LAD vs FBD（第 8 章）</text>
+<text x="56" y="316" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >LAD：按“条件 → 动作”的横档组织，适合联锁与安全边界，电工可直接对照电气图在线看能流。</text>
+<text x="56" y="340" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >FBD：按“输入 → 处理 → 输出”的信号流组织，适合模拟量换算、PID 与过程链，中间值直观可见。</text>
+<text x="56" y="368" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >[陷阱] EN/ENO 链不要门控有状态 FB：EN=FALSE 时 TON/PID/低通不执行，内部状态冻结，恢复时产生跳变。</text>
+<text x="56" y="396" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >复杂状态机、数组循环、字符串与协议解析改用 ST（第 7.4、8.4 节）。</text>
+</svg>
