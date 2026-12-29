@@ -1,72 +1,50 @@
-# PLC 从入门到精通
+---
+hide:
+  - toc
+---
 
-从哪里开始、何时进阶？按[六阶段项目验收](learning-path.md)逐关交付证据。理解启保停后，进入[故障状态机实验](state-lab.md)，亲手区分确认、复位与重新启动。
-
-按钮松开了，电机为什么还在转？传感器明明亮过，程序为什么说没收到？从这些现场小问题开始，把 PLC 的输入、程序和动作一件件对上。
-
-<div class="bench-intro">
-  <h2>先让一条传送带转起来</h2>
-  <p>不用装软件。拨动两个输入，亲手走完一轮扫描，看清“信号变了”和“程序读到了”之间差在哪。</p>
-  <p><a href="workbench/">打开桌面实验台 →</a></p>
-  <p>已经理解自保持？试试 <a href="pulse-lab/">短脉冲捕手</a>，把漏掉的传感器信号找回来。</p>
+<div class="home-hero">
+  <div class="home-hero-copy">
+    <p class="home-eyebrow">PLC 工程学习手册 · 汇川 / IEC 61131-3</p>
+    <h1>从一个信号，<br>走向整条产线。</h1>
+    <p class="home-lead">PLC 从入门到精通。先看懂按钮怎样让电机转起来，再学会编程、调试与交付，把每一步理解变成可以验证的结果。</p>
+    <div class="home-actions"><a class="home-button" href="workbench/">开始第一个实验 <span aria-hidden="true">↗</span></a><a class="home-text-link" href="learning-path/">查看六阶段路线 <span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="home-signal" aria-label="从输入到验证的学习过程">
+    <span class="signal-kicker">把原理走一遍</span>
+    <ol><li><span class="signal-number">01</span><div><strong>输入信号</strong><span>按钮按下，程序何时看见？</span></div></li><li><span class="signal-number">02</span><div><strong>控制逻辑</strong><span>顺着扫描，推演状态变化</span></div></li><li><span class="signal-number">03</span><div><strong>动作与验证</strong><span>对照命令、反馈与实验记录</span></div></li></ol>
+    <a href="reading-guide/">第一次阅读？从这里开始 →</a>
+  </div>
 </div>
 
-这本书面向初学者与现场工程师，以汇川 InoProShop 与 IEC 61131-3（第 4 版）为主线。全书 6 篇 24 章 + 7 个附录，配参考代码、实验、能力自检与习题。遇到具体问题，可以直接找章节；代码的验证状态与使用条件见对应说明。
+<div class="home-facts" aria-label="全书概览"><span><strong>24</strong> 章循序进阶</span><span><strong>3</strong> 个浏览器实验</span><span><strong>127</strong> 幅原创 SVG 图示</span><span><strong>7</strong> 个附录随时查阅</span></div>
 
-第一次读，可先用[阅读指南](reading-guide.md)选择起点，了解怎样读代码、看图和记录实验。已有项目问题时，可以按下面的章节介绍或页面搜索直接查找。
+## 先动手，把一个问题弄明白
 
-喜欢跟着操作学习？[视频伴学](video-guide.md)按工程编程、模拟量与 PID、运动与通信整理了 B 站和 YouTube 视频，每条配观看顺序、适用条件和看后练习。
+不用安装编程软件。先预测下一步，再操作、观察和解释；三个实验从基础启停逐步走向故障恢复。
 
-**读图提示：** 看不清标注时，点“放大插图”，左右滑动或用方向键查看。“前进半秒”会暂停并向前走一步，“回到开头”方便重看同一个过程。窄屏默认放大，切换大小保留暂停状态。
+<div class="home-labs">
+  <a class="home-lab" href="workbench/"><span class="home-card-label">实验 01 · 扫描与自保持</span><h3>松开按钮，为什么还在转？</h3><p>逐步走完采样、执行和刷新，对照梯形图理解启保停。</p><span class="home-card-action">打开桌面实验台 <span aria-hidden="true">→</span></span></a>
+  <a class="home-lab" href="pulse-lab/"><span class="home-card-label">实验 02 · 采样与边沿</span><h3>传感器亮过，为什么没计数？</h3><p>调整脉宽和采样相位，找出程序错过信号的那一刻。</p><span class="home-card-action">试试短脉冲捕手 <span aria-hidden="true">→</span></span></a>
+  <a class="home-lab" href="state-lab/"><span class="home-card-label">实验 03 · 故障与恢复</span><h3>确认报警后，为什么不能启动？</h3><p>逐拍区分确认、复位与重新启动，导出记录核对结果。</p><span class="home-card-action">推演故障状态机 <span aria-hidden="true">→</span></span></a>
+</div>
 
-## 阅读路线
+## 按自己的起点，走向下一阶段
 
-- [完整目录](00-目录.md)：编写原则、L1–L4 能力分级、全书结构、体例说明与参考资料。
+零基础从第一篇开始；已有项目经验，可以从当前问题进入。配合[六阶段项目验收](learning-path.md)，用交付物判断自己是否掌握。
 
-**第一篇 认知与准备**
-- [第 1 章](ch01.md)：PLC 全景、行业岗位、学习路径与启保停样例。
-- [第 2 章](ch02.md)：继电器逻辑、扫描周期、任务、抖动与脉冲实验。
-- [第 3 章](ch03.md)：CPU、I/O、电源、接地、EMC、选型、电气图与 8 入 8 出实验。
-- [第 4 章](ch04.md)：InoProShop 与 CODESYS 内核、安装与版本匹配、工程结构、编译下载、仿真边界与版本控制。
+<div class="home-paths">
+  <section class="home-path"><span class="path-number">01</span><div><p class="home-card-label">认知与准备 · 第 1–4 章</p><h3>看懂信号与扫描</h3><p>认识 PLC、硬件与工程环境，建立从输入到输出的完整路径。</p><p class="path-links"><a href="ch01/">PLC 全景</a><a href="ch02/">扫描周期</a><a href="ch03/">硬件接线</a><a href="ch04/">工程环境</a></p></div></section>
+  <section class="home-path"><span class="path-number">02</span><div><p class="home-card-label">编程语言基础 · 第 5–9 章</p><h3>写出清楚、可验证的逻辑</h3><p>掌握 ST、LAD、数据类型与功能块，理解调用顺序和实例记忆。</p><p class="path-links"><a href="ch05/">语言体系</a><a href="ch06/">数据类型</a><a href="ch07/">ST</a><a href="ch08/">LAD / FBD</a><a href="ch09/">程序组织</a></p></div></section>
+  <section class="home-path"><span class="path-number">03</span><div><p class="home-card-label">工程方法与核心功能 · 第 10–14 章</p><h3>组织一台设备的控制</h3><p>用状态机管理工序，学习计时、模拟量、运动与通信。</p><p class="path-links"><a href="ch10/">结构化设计</a><a href="ch11/">定时与计数</a><a href="ch12/">模拟量 / PID</a><a href="ch13/">运动基础</a><a href="ch14/">通信</a></p></div></section>
+  <section class="home-path"><span class="path-number">04</span><div><p class="home-card-label">汇川平台实战 · 第 15–19 章</p><h3>把方法用进实际工程</h3><p>从组态、调试到 HMI，结合平台差异完成自己的工程。</p><p class="path-links"><a href="ch15/">InoProShop</a><a href="ch16/">汇川运动</a><a href="ch17/">H5U</a><a href="ch18/">HMI</a><a href="ch19/">西门子对照</a></p></div></section>
+  <section class="home-path"><span class="path-number">05</span><div><p class="home-card-label">系统集成与可靠性 · 第 20–22 章</p><h3>让异常有证据，交付有依据</h3><p>建立安全边界，练习故障诊断、产线集成与版本交付。</p><p class="path-links"><a href="ch20/">功能安全</a><a href="ch21/">故障诊断</a><a href="ch22/">系统集成</a></p></div></section>
+  <section class="home-path"><span class="path-number">06</span><div><p class="home-card-label">精通与进阶 · 第 23–24 章</p><h3>做出可复用、可接手的系统</h3><p>用测试约束变化，以架构、库与工程记录支撑长期维护。</p><p class="path-links"><a href="ch23/">高级编程与测试</a><a href="ch24/">架构与平台化</a><a href="appendix-g/">包装线综合算例</a></p></div></section>
+</div>
 
-**第二篇 编程语言基础**
-- [第 5 章](ch05.md)：IEC 61131-3 第 4 版标准结构、语言体系与 IL 移除、Ed4 新特性、平台差距与语言选型。
-- [第 6 章](ch06.md)：基本类型、字符串编码、数组/结构体/枚举/联合、变量作用域、RETAIN 与 PERSISTENT、AT 地址映射与配方结构体实验。
-- [第 7 章](ch07.md)：ST 表达式与优先级、分支与循环、函数调用与求值顺序、引用/指针/ANY、字符串处理、常见错误与滤波器实验。
-- [第 8 章](ch08.md)：梯形图与功能块图、能流与执行顺序、EN/ENO、LAD 与 ST 互译、传送带联锁双实现。
-- [第 9 章](ch09.md)：FUNCTION/FUNCTION_BLOCK/PROGRAM 内存模型、方法属性、接口继承、设计模式与两种流量计统一读取。
+<div class="home-resource"><div><p class="home-card-label">配合章节，边看边做</p><h2>视频伴学与随手查阅</h2><p>B 站与 YouTube 视频配有适用条件和看后练习；完整目录与附录方便按问题回查。</p></div><div class="home-resource-links"><a href="video-guide/">视频伴学 ↗</a><a href="00-目录/">全书目录 →</a><a href="appendix-e/">实验与图示索引 →</a></div></div>
 
-**第三篇 工程方法与核心功能**
-- [第 10 章](ch10.md)：四层结构、状态机三种写法、初始化/复位/暂停/恢复/异常退出、命名与 20 条评审清单、清洗工位状态机。
-- [第 11 章](ch11.md)：TON/TOF/TP 精确语义、扫描周期误差、边沿检测与首次扫描陷阱、HSC、定时误差与抖动滤波器实验。
-- [第 12 章](ch12.md)：4–20 mA/0–10 V、工程量换算、滤波与断线诊断、位置式/增量式 PID、抗饱和与整定、阶跃响应实验。
-- [第 13 章](ch13.md)：PLCopen 单轴状态机、核心运动功能块、单位换算、回零与限位、跟随误差与单轴往返实验。
-- [第 14 章](ch14.md)：RS-485、Modbus RTU/TCP、EtherCAT、PROFINET、OPC UA、Socket 与通信诊断、温控表读取实验。
-
-**第四篇 汇川平台实战**
-- [第 15 章](ch15.md)：AM600 从零到运行：选型、任务、组态、四层骨架、编译下载、在线调试与双工位装配机。
-- [第 16 章](ch16.md)：EtherCAT 伺服组态、DC 同步、轴参数、电子齿轮/凸轮、插补、张力纠偏、安全停止与飞剪实验。
-- [第 17 章](ch17.md)：H5U + AutoShop 工程结构、指令对照、脉冲/EtherCAT 轴混用、成本优化与程序迁移。
-- [第 18 章](ch18.md)：InoTouchPad / IT7000 画面、变量映射、报警、配方、趋势、权限与审计。
-- [第 19 章](ch19.md)：TIA Portal V21 与 S7-1200 G2/1500 对照、SCL/ST 映射、TO 轴与跨品牌迁移。
-
-**第五篇 系统集成与可靠性**
-- [第 20 章](ch20.md)：ISO 13849-1 / IEC 62061、风险评价与 PL/SIL、安全回路、STO、合规文档与风险评估实验。
-- [第 21 章](ch21.md)：五层诊断信息、看门狗/任务溢出、通信与运动故障树、EMC、根因分析、维护体系与故障注入演练。
-- [第 22 章](ch22.md)：PLC—SCADA—MES—ERP 架构、OPC UA 信息建模、数据库与追溯、IEC 62443、版本交付与 OEE 实验。
-
-**第六篇 精通与进阶**
-- [第 23 章](ch23.md)：接口注入、单元测试、ASSERT、多任务并发与竞态、MUTEX/SEMA、性能优化与 CI 静态检查。
-- [第 24 章](ch24.md)：L0–L4 库分层、配置化、产线演进、技术评审与 ADR、团队建设、职业路线与作品集。
-
-**附录**
-- [附录 A](appendix-a.md)：术语中英对照表（470 余条）
-- [附录 B](appendix-b.md)：ST 指令速查 + 汇川/西门子对照
-- [附录 C](appendix-c.md)：标准与规范清单（IEC/ISO/GB）
-- [附录 D](appendix-d.md)：参考资料：官方手册、社区与开源项目
-- [附录 E](appendix-e.md)：实验清单与接线图索引
-- [附录 F](appendix-f.md)：常见故障代码与处理表
-- [附录 G](appendix-g.md)：进阶工程专题——从一条包装线看控制、数据与验收
+**读图提示：** 看不清标注时，点“放大插图”并左右滑动。用“前进半秒”和“后退半秒”暂停推演；入门图下的“按步骤读图”可直接跳到对应画面。
 
 ## 图谱速查
 
