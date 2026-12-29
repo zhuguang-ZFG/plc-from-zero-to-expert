@@ -67,6 +67,17 @@
       svg.setCurrentTime(svg.getCurrentTime() + 0.5);
       update(svg);
     });
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "fig-back";
+    back.textContent = "后退半秒";
+    back.setAttribute("aria-controls", svg.id);
+    back.addEventListener("click", () => {
+      state.userPaused = true;
+      svg.pauseAnimations();
+      svg.setCurrentTime(Math.max(0, svg.getCurrentTime() - 0.5));
+      update(svg);
+    });
     const zoom = document.createElement("button");
     zoom.type = "button";
     zoom.className = "fig-zoom-toggle";
@@ -83,9 +94,36 @@
     // 窄屏先保证标签可读；切换只改变显示尺寸，不重建 SVG 或重置动画。
     setDetail(window.matchMedia("(max-width: 40em)").matches);
     zoom.addEventListener("click", () => setDetail(!figure.classList.contains("is-detail")));
-    bar.append(hint, zoom, rewind, step, button);
+    bar.append(hint, zoom, rewind, back, step, button);
     figure.insertAdjacentElement("beforebegin", bar);
     state.button = button;
+    const seconds = Number(svg.dataset.stepSeconds);
+    const count = Number(svg.dataset.stepCount);
+    const notes = [...svg.querySelectorAll("[data-step-note]")];
+    if (seconds > 0 && Number.isInteger(count) && count === notes.length) {
+      const guide = document.createElement("details");
+      guide.className = "fig-storyboard";
+      const summary = document.createElement("summary");
+      summary.textContent = "按步骤读图（点击跳转）";
+      const list = document.createElement("ol");
+      notes.forEach((note, index) => {
+        const item = document.createElement("li");
+        const jump = document.createElement("button");
+        jump.type = "button";
+        jump.textContent = note.textContent;
+        jump.setAttribute("aria-controls", svg.id);
+        jump.addEventListener("click", () => {
+          state.userPaused = true;
+          svg.pauseAnimations();
+          svg.setCurrentTime(index * seconds);
+          update(svg);
+        });
+        item.append(jump);
+        list.append(item);
+      });
+      guide.append(summary, list);
+      figure.insertAdjacentElement("afterend", guide);
+    }
   }
 
   function init() {

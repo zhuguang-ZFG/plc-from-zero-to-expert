@@ -51,7 +51,7 @@
 
 ## E.3 图示、接线图与动画索引
 
-> 全站共收录 123 幅原创 SVG 动画插图：本节索引 5 幅详细梯形图（LAD）与 63 幅概念原理动画，另有专题图谱中的 55 幅动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 124 处 SVG 插图引用。
+> 全站共收录 127 幅原创 SVG 动画插图：本节索引 5 幅详细梯形图（LAD）与 67 幅概念原理动画，另有专题图谱中的 55 幅动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 128 处 SVG 插图引用。配套外部视频与观看练习见[视频伴学](video-guide.md)。
 
 ### 专题图谱
 
@@ -106,6 +106,10 @@
 | `assets/animations/double-buffer.svg` | 共享缓冲竞态撕裂 vs 双缓冲快照 | 第 23 章 |
 | `assets/animations/library-layers.svg` | L0–L4 平台化库分层与配置驱动 | 第 24 章 |
 | `assets/animations/start-stop-scan.svg` | 启动沿与停止优先 | [图 1-2](ch01.md) |
+| `assets/animations/scan-lamp.svg` | 按钮到灯：四处数值与扫描阶段分步对照 | [图 2-5](ch02.md) |
+| `assets/animations/ton-restart.svg` | TON：连续等满，中断清零重来 | [图 11-5](ch11.md) |
+| `assets/animations/edge-count.svg` | 本次与上次比较：持续遮挡只计一件 | [图 11-6](ch11.md) |
+| `assets/animations/analog-scale.svg` | 4–20 mA：电流、原始码、比例与工程量 | [图 12-4](ch12.md) |
 | `assets/animations/last-writer.svg` | 输出映像：最后一次写入 | [图 2-3](ch02.md) |
 | `assets/animations/sample-blind.svg` | 采样盲区：同宽脉冲的两种相位 | [图 2-4](ch02.md) |
 | `assets/animations/io-rack.svg` | 扩展机架与通道余量 | [图 3-12](ch03.md) |

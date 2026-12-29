@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" role="img" data-step-seconds="2" data-step-count="5" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">12 mA 为什么换算成 50 ℃？</title>
+  <desc id="dsc">约定：4–20 mA → 原始码 0–27648 → 温度 0–100 ℃，先核对两个端点。。4 mA 是量程下限，对应原始码 0 和温度 0 ℃。；先减去 4 mA：已走 4 mA，占 16 mA 跨度的 25%。；12 − 4 = 8；8 ÷ 16 = 50%，所以温度是 50 ℃。；到达 20 mA，比例为 100%，对应温度 100 ℃。；0 mA 不在正常量程内；先检查回路和模块诊断。</desc>
+<text x="28" y="36" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >12 mA 为什么换算成 50 ℃？</text>
+<text x="28" y="68" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >约定：4–20 mA → 原始码 0–27648 → 温度 0–100 ℃，先核对两个端点。</text>
+<rect x="30.0" y="91" width="168.8" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="114.4" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >1</text>
+<text x="114.4" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >下限</text>
+<rect x="202.8" y="91" width="168.8" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="287.20000000000005" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >2</text>
+<text x="287.20000000000005" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >四分之一</text>
+<rect x="375.6" y="91" width="168.8" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >3</text>
+<text x="460.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >中点</text>
+<rect x="548.4000000000001" y="91" width="168.8" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="632.8000000000001" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >4</text>
+<text x="632.8000000000001" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上限</text>
+<rect x="721.2" y="91" width="168.8" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="805.6" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >5</text>
+<text x="805.6" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >异常</text>
+<rect x="28" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电流 / mA</text>
+<line x1="229" y1="245" x2="245" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="245,245 240.8,247.7 240.8,242.3" fill="var(--k-muted)"/>
+<rect x="250" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始码</text>
+<line x1="451" y1="245" x2="467" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="467,245 462.8,247.7 462.8,242.3" fill="var(--k-muted)"/>
+<rect x="472" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >量程比例</text>
+<line x1="673" y1="245" x2="689" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="689,245 684.8,247.7 684.8,242.3" fill="var(--k-muted)"/>
+<rect x="694" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >温度 / ℃</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="30.0" y="91" width="168.8" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >4</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >0%</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：4 mA 是量程下限，对应原始码 0 和温度 0 ℃。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="202.8" y="91" width="168.8" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >8</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >6912</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >25%</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >25</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：先减去 4 mA：已走 4 mA，占 16 mA 跨度的 25%。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="375.6" y="91" width="168.8" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >12</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >13824</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >50%</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >50</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：12 − 4 = 8；8 ÷ 16 = 50%，所以温度是 50 ℃。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="548.4000000000001" y="91" width="168.8" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >20</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >27648</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >100%</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >100</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：到达 20 mA，比例为 100%，对应温度 100 ℃。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="721.2" y="91" width="168.8" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >诊断</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >不换算</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >无效</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：0 mA 不在正常量程内；先检查回路和模块诊断。</text>
+</g>
+<text x="28" y="418" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >码值映射为教学假设。异常时原始码依模块而异，不能把无效读数当作正常温度。</text>
+<rect x="28" y="441" width="864" height="62" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="480" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >记住：比例 =（当前值 − 下限）÷ 跨度；量程下限不一定是零。</text>
+<text x="28" y="537" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步停留 2 秒；可暂停、回到开头、前进半秒。循环末尾重新演示。</text>
+</svg>

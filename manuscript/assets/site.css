@@ -315,3 +315,27 @@
   .md-typeset .pulse-timeline { min-width: 600px; }
 }
 @media print { .pulse-controls, .pulse-playhead, .pulse-presets, [data-pulse-challenge] { display: none; } }
+
+/* 图内小字可在图外按步骤阅读，按钮同时定位到对应帧。 */
+.md-typeset .fig-storyboard { margin: .6rem 0 1rem; font-size: .75rem; }
+.md-typeset .fig-storyboard button {
+  display: block; width: 100%; min-height: 44px; padding: 8px 10px;
+  color: var(--md-default-fg-color); background: transparent; text-align: left;
+  border: 1px solid transparent; border-radius: 4px; font: inherit; cursor: pointer;
+}
+.md-typeset .fig-storyboard button:hover { background: var(--md-code-bg-color); }
+.md-typeset .fig-storyboard button:focus-visible { outline: 2px solid var(--md-accent-fg-color); }
+.md-typeset .video-card {
+  margin: 1rem 0; padding: 1rem; border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px; background: var(--md-default-bg-color);
+}
+.md-typeset .video-card h3 { margin-top: 0; }
+.md-typeset .video-meta { color: var(--md-default-fg-color--light); font-size: .7rem; }
+.video-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 1rem 0; align-items: center; }
+.video-filters label { display: flex; align-items: center; gap: 8px; }
+.video-filters select {
+  min-height: 44px; padding: 8px; color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--light); border-radius: 4px;
+}
+.video-filters output { font-size: .75rem; }
+@media print { .video-filters { display: none; } .md-typeset .video-card[hidden] { display: block; } }

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "inoproshop", "platform": "B站", "topic": "工程与编程",
+    "title": "汇川PLC软件Inoproshop基础教程", "author": "中国工控",
+    "url": "https://www.bilibili.com/video/BV1ju4y1x7D9/",
+    "chapters": [4, 6, 15], "language": "中文",
+    "watch": "先看第 4 集下载程序（11:32）、第 5 集流水灯（10:41），再看第 9 集变量关联 I/O 与掉电保持（17:28）。",
+    "why": "选集把工程操作、程序运行和点位关联分开，适合对照本书从工程到 I/O 的顺序。",
+    "boundary": "2023 年发布的课程；菜单与固件操作须按自己的软件版本核对。只选上述基础操作集数。",
+    "exercise": "写出流水灯程序由哪个任务调用，再记录一个变量、一个 I/O 地址与对应现场对象。"
+  },
+  {
+    "id": "st", "platform": "B站", "topic": "工程与编程",
+    "title": "第2节：ST程序的创建及调用", "author": "工控孙老师",
+    "url": "https://www.bilibili.com/video/BV18LcFzKE6a/",
+    "chapters": [7, 9, 11, 17], "language": "中文",
+    "watch": "先看本节创建及调用（08:12）；同系列可接着找第 3 节扫描周期、第 17 节沿指令、第 26–27 节定时器。",
+    "why": "把“写了一段 ST”和“程序确实被调用”连起来，适合刚能读懂语句、还不会组织工程的读者。",
+    "boundary": "同为 ST，课程里的编辑器、指令和运动封装也可能与 AM/InoProShop 不同；先辨认截图中的平台。",
+    "exercise": "画出任务 → 程序 → 功能块的调用链；再解释程序未调用与条件为 FALSE 有何不同。"
+  },
+  {
+    "id": "homing", "platform": "B站", "topic": "运动与通信",
+    "title": "汇川InoProShop学习：B8_上位机回原点MC_Homing", "author": "静静聆听宁大人",
+    "url": "https://www.bilibili.com/video/BV1FWzcBPE4q/",
+    "chapters": [13, 16], "language": "中文",
+    "watch": "读完本书回零与限位说明，再看本节的回原点操作；重点对照命令和反馈。",
+    "why": "主题集中在一次回零动作，适合把抽象的轴状态与工程操作对应起来。",
+    "boundary": "作者实操分享；所用 MC_Homing 与本书 PLCopen MC_Home 的命名、回零模式及驱动参数须分别核对。",
+    "exercise": "列出回零前置条件、完成反馈和失败反馈；说明“已使能”为什么不等于“已回零”。"
+  },
+  {
+    "id": "encoder", "platform": "B站", "topic": "运动与通信",
+    "title": "上海了淼GME-58L-EC系列EtherCAT编码器与汇川中型PLC AM403 InoProShop应用教程2", "author": "上海了淼编码器厂家",
+    "url": "https://www.bilibili.com/video/BV1LYLtzbErq/",
+    "chapters": [13, 14, 16], "language": "中文",
+    "watch": "按建工程、配置编码器、读取数据的顺序，对照自己的设备树和过程数据。",
+    "why": "设备厂家给出了具体编码器与控制器的配合场景，便于练习从设备对象追到程序变量。",
+    "boundary": "示例设备为 GME-58L-EC 与 AM403；设备描述文件、数据类型和参数不能直接套到其他编码器。",
+    "exercise": "画出编码器 → EtherCAT 过程数据 → PLC 变量 → 工程单位的四步路径，并标注每一步的单位。"
+  },
+  {
+    "id": "pou", "platform": "YouTube", "topic": "工程与编程",
+    "title": "What Are the Different Types of POUs Available in CODESYS?", "author": "RealPars",
+    "url": "https://www.youtube.com/watch?v=GfQV6rA61ho",
+    "chapters": [9, 23], "language": "英语；字幕以播放器可用选项为准",
+    "watch": "03:32 Program → 04:17 Function → 05:09 Function Block，按三个章节逐段比较。",
+    "why": "视频目录直接按三种 POU 分段，适合对照本书内存模型与功能块实例。",
+    "boundary": "CODESYS 概念讲解；汇川平台的具体库、版本与工程入口以第 15 章及目标软件为准。",
+    "exercise": "给两台电机各建一个功能块实例，预测只启动其中一台时，另一台的内部状态会不会改变。"
+  },
+  {
+    "id": "pid", "platform": "YouTube", "topic": "模拟量与PID",
+    "title": "What Is PID Control? | Understanding PID Control, Part 1", "author": "MATLAB / MathWorks，Brian Douglas",
+    "url": "https://www.youtube.com/watch?v=wkfEZmsQqiA",
+    "chapters": [12], "language": "英语；字幕以播放器可用选项为准",
+    "watch": "全片约 12 分钟；先辨认给定、测量、误差与控制输出，再看 P/I/D。",
+    "why": "MathWorks 的原理解说先建立反馈控制的直觉，适合作为本书公式推导前的预习。",
+    "boundary": "原理与仿真课程；不直接给出本书温控对象的整定参数。",
+    "exercise": "用水箱或温控箱各举一例，写出设定值 SP、过程值 PV、控制输出及其单位。"
+  },
+  {
+    "id": "windup", "platform": "YouTube", "topic": "模拟量与PID",
+    "title": "Anti-windup for PID control | Understanding PID Control, Part 2", "author": "MATLAB / MathWorks，Brian Douglas",
+    "url": "https://www.youtube.com/watch?v=NVLXCwc8HzM",
+    "chapters": [12], "language": "英语；字幕以播放器可用选项为准",
+    "watch": "先看 Part 1，再看本片（约 11 分钟）；把注意力放在限幅前后的输出和积分状态。",
+    "why": "从理想控制器转向执行器饱和，适合解释“输出已经顶住，积分为什么还在增加”。",
+    "boundary": "用于理解抗饱和思路；不同 PLC PID 库的积分状态、限幅与回算接口需要查本机手册。",
+    "exercise": "画出输出限制为 100% 时的期望输出与实际输出，再预测取消大偏差后哪种情况恢复更慢。"
+  },
+  {
+    "id": "modbus", "platform": "YouTube", "topic": "运动与通信",
+    "title": "How does Modbus Communication Protocol Work?", "author": "RealPars",
+    "url": "https://www.youtube.com/watch?v=JBGaInI-TG4",
+    "chapters": [14, 21], "language": "英语；字幕以播放器可用选项为准",
+    "watch": "00:55 消息结构 → 02:11 数据模型 → 03:17 功能码和地址 → 05:51 正常与异常响应。",
+    "why": "公开视频给出了完整分段，便于把帧结构、寄存器与异常响应逐项对应。",
+    "boundary": "视频中的软件和寄存器示例不替代设备寄存器表；RTU 与 TCP 的封装需要分别核对。",
+    "exercise": "为读取一个温度值写出站号、功能码、起始偏移、寄存器数量、数据类型与单位。"
+  }
+]

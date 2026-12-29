@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" role="img" data-step-seconds="2" data-step-count="8" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">一个工件挡了三拍，为什么只计一件？</title>
+  <desc id="dsc">每格是一次调用：先比较本次与上次，再更新记忆；初始记忆设为 0。。初始记忆为 0。这幅图从传感器未遮挡开始。；工件到来：本次是 1、上次是 0，检测到一次上升沿。；工件还挡着：本次和上次都是 1，不再增加件数。；仍然遮挡：高电平持续多拍，也只算刚才那一件。；工件离开：本次变成 0，这是下降沿，不计件。；下一件到来：再次从 0 变成 1，件数才加到 2。；第二件仍在检测点：保持为 1，不重复计件。；第二件离开：记忆更新为 0，为下一次上升沿做准备。</desc>
+<text x="28" y="36" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >一个工件挡了三拍，为什么只计一件？</text>
+<text x="28" y="68" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >每格是一次调用：先比较本次与上次，再更新记忆；初始记忆设为 0。</text>
+<rect x="30.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="82.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >1</text>
+<text x="82.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 1</text>
+<rect x="138.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="190.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >2</text>
+<text x="190.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 2</text>
+<rect x="246.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="298.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >3</text>
+<text x="298.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 3</text>
+<rect x="354.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="406.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >4</text>
+<text x="406.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 4</text>
+<rect x="462.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="514.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >5</text>
+<text x="514.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 5</text>
+<rect x="570.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="622.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >6</text>
+<text x="622.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 6</text>
+<rect x="678.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="730.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >7</text>
+<text x="730.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 7</text>
+<rect x="786.0" y="91" width="104.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="838.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >8</text>
+<text x="838.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用 8</text>
+<rect x="28" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次输入</text>
+<line x1="229" y1="245" x2="245" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="245,245 240.8,247.7 240.8,242.3" fill="var(--k-muted)"/>
+<rect x="250" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上次输入</text>
+<line x1="451" y1="245" x2="467" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="467,245 462.8,247.7 462.8,242.3" fill="var(--k-muted)"/>
+<rect x="472" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 Q</text>
+<line x1="673" y1="245" x2="689" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="689,245 684.8,247.7 684.8,242.3" fill="var(--k-muted)"/>
+<rect x="694" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计件数</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="30.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：初始记忆为 0。这幅图从传感器未遮挡开始。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="138.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：工件到来：本次是 1、上次是 0，检测到一次上升沿。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="246.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：工件还挡着：本次和上次都是 1，不再增加件数。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="354.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：仍然遮挡：高电平持续多拍，也只算刚才那一件。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="462.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：工件离开：本次变成 0，这是下降沿，不计件。</text>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="570.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >2</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 6 步：下一件到来：再次从 0 变成 1，件数才加到 2。</text>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="678.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >2</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 7 步：第二件仍在检测点：保持为 1，不重复计件。</text>
+</g>
+<g opacity="0" data-step="7"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1" calcMode="discrete" dur="16s" repeatCount="indefinite"/>
+<rect x="786.0" y="91" width="104.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >2</text>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 8 步：第二件离开：记忆更新为 0，为下一次上升沿做准备。</text>
+</g>
+<text x="28" y="418" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >上升沿 Q = 本次输入 AND NOT 上次输入；计件后，把本次输入存为下次的记忆。</text>
+<rect x="28" y="441" width="864" height="62" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="480" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >记住：数的是 0 → 1 的那一次变化，不是高电平持续了几拍。</text>
+<text x="28" y="537" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步停留 2 秒；可暂停、回到开头、前进半秒。循环末尾重新演示。</text>
+</svg>

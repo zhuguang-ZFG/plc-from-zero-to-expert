@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" role="img" data-step-seconds="2" data-step-count="9" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">按钮按下了，灯为什么还没亮？</title>
+  <desc id="dsc">只做一件事：把输入 I 复制给输出 Q（Q := I），不加自保持。。按钮松开，灯灭。四个位置的值都是 0。；端子先变成 1；还没采样，程序暂时不知道。；把端子的 1 复制进输入映像，像拍一张快照。；执行 Q := I，输出映像变成 1；灯还没亮。；把输出映像送到输出端子，灯才亮。；按钮已松开，输入映像仍保留上次采样的 1。；下一次采样才读到 0，灯暂时仍亮着。；执行同一条 Q := I，输出映像改成 0。；刷新输出后灯灭，完成一次按下、松开的过程。</desc>
+<text x="28" y="36" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >按钮按下了，灯为什么还没亮？</text>
+<text x="28" y="68" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >只做一件事：把输入 I 复制给输出 Q（Q := I），不加自保持。</text>
+<rect x="30.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="76.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >1</text>
+<text x="76.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >准备</text>
+<rect x="126.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="172.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >2</text>
+<text x="172.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >按按钮</text>
+<rect x="222.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="268.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >3</text>
+<text x="268.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >采样</text>
+<rect x="318.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="364.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >4</text>
+<text x="364.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >运算</text>
+<rect x="414.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >5</text>
+<text x="460.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >刷新</text>
+<rect x="510.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="556.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >6</text>
+<text x="556.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >松按钮</text>
+<rect x="606.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="652.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >7</text>
+<text x="652.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >再采样</text>
+<rect x="702.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="748.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >8</text>
+<text x="748.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >再运算</text>
+<rect x="798.0" y="91" width="92.0" height="54" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="844.0" y="113" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >9</text>
+<text x="844.0" y="136" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >再刷新</text>
+<rect x="28" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >按钮端子</text>
+<line x1="229" y1="245" x2="245" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="245,245 240.8,247.7 240.8,242.3" fill="var(--k-muted)"/>
+<rect x="250" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输入映像 I</text>
+<line x1="451" y1="245" x2="467" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="467,245 462.8,247.7 462.8,242.3" fill="var(--k-muted)"/>
+<rect x="472" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输出映像 Q</text>
+<line x1="673" y1="245" x2="689" y2="245" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="689,245 684.8,247.7 684.8,242.3" fill="var(--k-muted)"/>
+<rect x="694" y="178" width="198" height="126" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="208" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输出端子 / 灯</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="30.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-muted)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：按钮松开，灯灭。四个位置的值都是 0。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="126.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-muted)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：端子先变成 1；还没采样，程序暂时不知道。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="222.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-muted)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：把端子的 1 复制进输入映像，像拍一张快照。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="318.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-muted)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：执行 Q := I，输出映像变成 1；灯还没亮。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="414.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-green)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：把输出映像送到输出端子，灯才亮。</text>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="510.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-green)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 6 步：按钮已松开，输入映像仍保留上次采样的 1。</text>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="606.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-green)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 7 步：下一次采样才读到 0，灯暂时仍亮着。</text>
+</g>
+<g opacity="0" data-step="7"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="702.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-green)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 8 步：执行同一条 Q := I，输出映像改成 0。</text>
+</g>
+<g opacity="0" data-step="8"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="798.0" y="91" width="92.0" height="54" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="127.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="349.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="571.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="793.0" y="264" font-size="38.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<circle cx="869" cy="282" r="9" fill="var(--k-muted)"/>
+<text x="28" y="345" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 9 步：刷新输出后灯灭，完成一次按下、松开的过程。</text>
+</g>
+<text x="28" y="418" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 = 松开 / 灭，1 = 按下 / 亮。适用典型循环扫描；直接 I/O 与总线刷新见正文。</text>
+<rect x="28" y="441" width="864" height="62" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="480" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >记住：先采样，再运算，最后刷新；中间的值可以暂时不一样。</text>
+<text x="28" y="537" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步停留 2 秒；可暂停、回到开头、前进半秒。循环末尾重新演示。</text>
+</svg>

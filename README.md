@@ -8,7 +8,8 @@
 - [短脉冲捕手](manuscript/pulse-lab.md)：调整脉宽、采样周期与相位，对照传感器信号、输入映像和边沿计件。
 - [桌面实验台](manuscript/workbench.md)：在浏览器里分步运行启保停，随时撤销回看，对照梯形图、信号轨迹、输入映像与物理输出，完成自保持、停止优先与脉冲漏检三个任务。
 - [阅读指南](manuscript/reading-guide.md)：按学习起点选路线，分步读代码、看图，并记录可复核的实验结果。
-- 原创动画插图：123 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 118 幅概念、接线、传动及工艺动画，全站共 124 处引用），覆盖全部 24 章、附录 G 与专题图谱，全部 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
+- 原创动画插图：127 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 122 幅概念、接线、传动及工艺动画，全站共 128 处引用），覆盖全部 24 章、附录 G 与专题图谱。按钮到灯、TON、上升沿和模拟量换算支持分步慢放与步骤跳转；全部动画可后退回看。原创图示采用 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
+- [视频伴学](manuscript/video-guide.md)：8 个 B 站 / YouTube 视频入口，按平台与主题筛选，附选段、适用条件、章节对应与看后练习；仅链接原站，不重新分发第三方视频。
 - 专题图谱：[传感器与执行器实物](manuscript/atlas-sensors.md)、[PLC 接线](manuscript/atlas-wiring.md)、[运动控制与传动](manuscript/atlas-drives.md)、[工艺与故障排查](manuscript/atlas-process.md)。实物照片的来源、作者与许可见各图说明。
 - 实验与素材索引：[附录 E](manuscript/appendix-e.md)；参考资料：[附录 D](manuscript/appendix-d.md)。
 - [附录 G：包装线进阶算例](manuscript/appendix-g.md)：用离线记录复算定位误差、断网补传、OEE 与安全停止时间。
@@ -31,7 +32,11 @@ python -m unittest discover -s tests -v
 python -m mkdocs build --strict
 ```
 
+视频目录维护在 `tools/video-catalog.json`；编辑后运行 `python tools/gen_video_guide.py` 更新伴学页面。
+
 可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存两种实验的桌面、手机和深色预览到 `.tmp/`。
+
+运行 `python tests/media_browser.py` 检查视频筛选、无脚本原站链接、键盘步骤跳转、后退与手机深色显示。
 
 静态站点输出到 `site/`，不会提交到仓库。拉取请求会自动运行回归测试和严格构建；推送到 `main` 后，GitHub Actions 会验证、构建并部署 GitHub Pages。
 
