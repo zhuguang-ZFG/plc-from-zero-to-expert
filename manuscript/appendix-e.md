@@ -64,6 +64,7 @@
 | 文件 | 内容 | 引用章节 |
 | --- | --- | --- |
 | `assets/animations/scan-cycle.svg` | 扫描周期：输入映像采样与输出刷新 | 第 2 章 |
+| `assets/animations/task-scheduling.svg` | 多任务周期调度、优先级抢占与 CPU 负载 | 第 2、11 章 |
 | `assets/animations/pnp-npn-input.svg` | PNP/NPN 传感器动作时的输入电流回路 | 第 3 章 |
 | `assets/animations/encoder-ab-phase.svg` | 增量编码器 A/B 正交波形与判向 | 第 3、13 章 |
 | `assets/animations/motor-contactor.svg` | PLC 输出经中间继电器驱动接触器与三相电机 | 第 3、15 章 |
@@ -81,6 +82,7 @@
 | `assets/animations/axis-homing.svg` | 单轴回零、软限位与硬限位减速距离 | 第 13 章 |
 | `assets/animations/modbus-poll.svg` | Modbus RTU 主从轮询、请求/响应帧与 CRC | 第 14 章 |
 | `assets/animations/ethercat-dc.svg` | EtherCAT 菊花链帧转发与 DC 同步 | 第 14、16 章 |
+| `assets/animations/opc-ua-subscription.svg` | OPC UA 轮询对比订阅：采样、队列、死区与发布 | 第 14、22 章 |
 | `assets/animations/cam-flyknife.svg` | 两轴电子凸轮飞剪同步与 CAM 表曲线 | 第 16 章 |
 | `assets/animations/platform-h5u-am.svg` | H5U/AutoShop 与 AM/InoProShop 对照与迁移 | 第 17 章 |
 | `assets/animations/hmi-closed-loop.svg` | HMI 报警与配方闭环、变量映射 | 第 18 章 |

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">OPC UA 订阅与轮询对比动画</title>
+  <desc id="dsc">左侧轮询每个周期都发送 Read 并返回响应；右侧订阅由服务端的 MonitoredItem 按采样间隔采集，经死区与队列筛选后，只在变化或保活时发布给客户端。</desc>
+<rect x="30" y="56" width="410" height="310" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="48" y="84" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >轮询：客户端定时 Read</text>
+<rect x="54" y="110" width="150" height="64" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.8" />
+<text x="129" y="136" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >OPC UA Client</text>
+<text x="129" y="158" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >SCADA / MES</text>
+<rect x="280" y="110" width="146" height="64" rx="5" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.8" />
+<text x="353" y="136" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >OPC UA Server</text>
+<text x="353" y="158" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >温度 22.5 °C</text>
+<line x1="204" y1="128" x2="280" y2="128" stroke="var(--k-blue)" stroke-width="2.2" />
+<polygon points="280,128 274.9,131.2 274.9,124.8" fill="var(--k-blue)"/>
+<line x1="280" y1="158" x2="204" y2="158" stroke="var(--k-green)" stroke-width="2.2" />
+<polygon points="204,158 209.1,154.8 209.1,161.2" fill="var(--k-green)"/>
+<text x="242" y="106" font-size="14.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >Read</text>
+<text x="242" y="182" font-size="14.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >Response</text>
+<circle r="5" fill="var(--k-blue)"><animateMotion path="M204 128 H280" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="5" fill="var(--k-green)"><animateMotion path="M280 158 H204" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+<rect x="54" y="214" width="368" height="52" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="238" y="245" font-size="14.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >每 500 ms 读一次，值不变也传</text>
+<text x="238" y="296" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >高频轮询增加网络与服务器负载</text>
+<rect x="480" y="56" width="410" height="310" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="498" y="84" font-size="14.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >订阅：服务端采样并按需发布</text>
+<rect x="500" y="102" width="360" height="56" rx="5" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.6" />
+<text x="680" y="126" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >OPC UA Server</text>
+<text x="680" y="148" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >MonitoredItem 采样 100 ms</text>
+<rect x="500" y="176" width="360" height="56" rx="5" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.6" />
+<text x="680" y="200" font-size="14.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >MonitoredItem 队列 10 · 死区 0.5%</text>
+<text x="680" y="222" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >队列满时按 discardOldest 丢弃旧值</text>
+<rect x="500" y="250" width="360" height="56" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.6" />
+<text x="680" y="274" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >Client 发布周期 500 ms</text>
+<text x="680" y="296" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >仅变化或 KeepAlive 时收到通知</text>
+<line x1="680" y1="158" x2="680" y2="176" stroke="var(--k-green)" stroke-width="2.2" />
+<polygon points="680,176 676.8,170.9 683.2,170.9" fill="var(--k-green)"/>
+<line x1="680" y1="232" x2="680" y2="250" stroke="var(--k-green)" stroke-width="2.2" />
+<polygon points="680,250 676.8,244.9 683.2,244.9" fill="var(--k-green)"/>
+<circle r="4" fill="var(--k-green)"><animateMotion path="M680 158 V176" dur="1.2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="1.2s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="4" fill="var(--k-green)"><animateMotion path="M680 232 V250" dur="1.2s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="1.2s" begin="0.6s" repeatCount="indefinite"/></circle>
+<text x="680" y="332" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >采样值经死区筛选后进入队列。</text>
+<rect x="30" y="386" width="860" height="90" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1" />
+<text x="48" y="414" font-size="14.0" font-weight="600" fill="var(--k-blue)" text-anchor="start" >Subscription：publishingInterval · keepAliveCount · maxNotificationsPerPublish。</text>
+<text x="48" y="444" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >MonitoredItem：samplingInterval · queueSize · discardOldest · deadband。</text>
+</svg>

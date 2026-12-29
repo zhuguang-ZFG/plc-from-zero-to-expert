@@ -15,11 +15,38 @@
   function update(svg) {
     const state = states.get(svg);
     if (!state || typeof svg.pauseAnimations !== "function") return;
-    if (state.visible && !state.hover && !reduced.matches && !document.hidden) {
+    if (state.visible && !state.hover && !state.userPaused && !document.hidden) {
       svg.unpauseAnimations();
     } else {
       svg.pauseAnimations();
     }
+    if (state.button) {
+      state.button.textContent = state.userPaused ? "继续动画" : "暂停动画";
+      state.button.setAttribute("aria-pressed", String(state.userPaused));
+    }
+  }
+
+  function addToggle(svg, state) {
+    const figure = svg.closest("figure.fig");
+    if (!figure || figure.dataset.motionToggle === "1") return;
+    if (!svg.querySelector("animate, animateMotion, animateTransform")) return;
+    figure.dataset.motionToggle = "1";
+    const caption = figure.nextElementSibling;
+    const anchor = caption && caption.matches("p") && caption.querySelector("em:only-child") ? caption : figure;
+    const bar = document.createElement("div");
+    bar.className = "fig-motion-control";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "fig-motion-toggle";
+    button.setAttribute("aria-pressed", String(state.userPaused));
+    button.textContent = state.userPaused ? "继续动画" : "暂停动画";
+    button.addEventListener("click", () => {
+      state.userPaused = !state.userPaused;
+      update(svg);
+    });
+    bar.append(button);
+    anchor.insertAdjacentElement("afterend", bar);
+    state.button = button;
   }
 
   function init() {
@@ -28,7 +55,7 @@
       if (typeof svg.pauseAnimations !== "function") continue;
       let state = states.get(svg);
       if (!state) {
-        state = { visible: !observer, hover: false };
+        state = { visible: !observer, hover: false, userPaused: reduced.matches, button: null };
         states.set(svg, state);
         svg.addEventListener("pointerenter", () => {
           state.hover = true;
@@ -38,6 +65,7 @@
           state.hover = false;
           update(svg);
         });
+        addToggle(svg, state);
       }
       if (observer) observer.observe(svg);
       update(svg);
@@ -48,7 +76,16 @@
     for (const svg of document.querySelectorAll("figure.fig > svg")) update(svg);
   };
 
-  reduced.addEventListener?.("change", updateAll);
+  function syncReduced() {
+    for (const svg of document.querySelectorAll("figure.fig > svg")) {
+      const state = states.get(svg);
+      if (!state) continue;
+      state.userPaused = reduced.matches;
+      update(svg);
+    }
+  }
+
+  reduced.addEventListener?.("change", syncReduced);
   document.addEventListener("visibilitychange", updateAll);
   if (window.document$?.subscribe) window.document$.subscribe(init);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
