@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P18　摆辊行程暴露供收速差</title>
+  <desc id="dsc">卷料经过可移动摆辊，速差先变成摆位偏移。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P18　摆辊行程暴露供收速差</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >卷料经过可移动摆辊，速差先变成摆位偏移。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<circle cx="164" cy="207" r="48" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="2"></circle>
+<circle cx="164" cy="207" r="13" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"></circle>
+<circle cx="754" cy="207" r="48" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="2"></circle>
+<circle cx="754" cy="207" r="13" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"></circle>
+<line x1="459" y1="140" x2="459" y2="313" stroke="var(--k-border)" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M164 159 H303 L459 300 L614 159 H754" fill="none" stroke="var(--k-blue)" stroke-width="3"><animate attributeName="d" values="M164 159 H303 L459 300 L614 159 H754;M164 159 H303 L459 260 L614 159 H754;M164 159 H303 L459 300 L614 159 H754" dur="6s" calcMode="linear" repeatCount="indefinite"/></path>
+<circle cx="459" cy="271" r="25" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"><animate attributeName="cy" values="271;231;271" dur="6s" calcMode="linear" repeatCount="indefinite"/></circle>
+<text x="164" y="303" font-size="18.0" font-weight="500" fill="var(--k-blue)" text-anchor="middle" >放卷</text>
+<text x="754" y="303" font-size="18.0" font-weight="500" fill="var(--k-blue)" text-anchor="middle" >收卷</text>
+<text x="459" y="349" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="middle" >摆辊：吸收短时供收速差</text>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >持续偏向行程端通常要先检查线速度同步，而不是只提高增益。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >停机并卸除张力后检查机械卡滞；图中未指定张力参数。</text>
+</svg>

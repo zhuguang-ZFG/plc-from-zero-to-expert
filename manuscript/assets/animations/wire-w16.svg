@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W16 屏蔽层单端接地原理</title>
+  <desc id="dsc">屏蔽层一端接地泄放干扰，避免两端接地形成地环流</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W16 屏蔽层单端接地原理</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >屏蔽层一端接地泄放干扰，避免两端接地形成地环流</text>
+<rect x="70" y="170" width="180" height="130" rx="10" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.8" />
+<text x="160.0" y="200" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >现场变送器</text>
+<text x="160.0" y="224" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >信号源</text>
+<rect x="640" y="170" width="200" height="130" rx="10" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.8" />
+<text x="740.0" y="200" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >控制柜/PLC</text>
+<text x="740.0" y="224" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >模拟量输入</text>
+<line x1="250" y1="210" x2="640" y2="210" stroke="var(--k-amber)" stroke-width="2.4" />
+<text x="450" y="200" font-size="17.0" font-weight="400" fill="var(--k-amber)" text-anchor="middle" >信号 +</text>
+<line x1="250" y1="260" x2="640" y2="260" stroke="var(--k-blue)" stroke-width="2.4" />
+<text x="450" y="278" font-size="17.0" font-weight="400" fill="var(--k-blue)" text-anchor="middle" >信号 -</text>
+<rect x="280" y="180" width="330" height="110" rx="16" fill="none" stroke="var(--k-muted)" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="445" y="175" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >屏蔽层</text>
+<line x1="610" y1="290" x2="700" y2="290" stroke="var(--k-muted)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="700" y1="290" x2="700" y2="330" stroke="var(--k-muted)" stroke-width="1.8" />
+<line x1="700" y1="330" x2="700" y2="350" stroke="var(--k-green)" stroke-width="2.2" />
+<line x1="682" y1="350" x2="718" y2="350" stroke="var(--k-green)" stroke-width="2.2" />
+<line x1="689" y1="358" x2="711" y2="358" stroke="var(--k-green)" stroke-width="2.2" />
+<line x1="696" y1="366" x2="704" y2="366" stroke="var(--k-green)" stroke-width="2.2" />
+<text x="724" y="358" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="start" >柜端 PE</text>
+<line x1="280" y1="290" x2="240" y2="290" stroke="var(--k-muted)" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="225" y="294" font-size="17.0" font-weight="600" fill="var(--k-red)" text-anchor="start" >不接地</text>
+<text x="255" y="280" font-size="20.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >×</text>
+<path d="M 350 180 L 610 180 L 610 290 L 700 290 L 700 330" fill="none" stroke="var(--k-amber)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.2"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="2.4s" repeatCount="indefinite"/></path>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >屏蔽层单端接地可把干扰电荷导入地，减少信号耦合。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >两端接地可能形成地环流，反而把干扰引入模拟量回路。</text>
+</svg>

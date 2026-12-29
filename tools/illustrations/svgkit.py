@@ -48,6 +48,8 @@ _MAP = {
 }
 _ATTR = _re.compile(r'\b(fill|stroke)="(#[0-9a-fA-F]{6})"')
 MIN_FONT = 14.0
+ATLAS_WIDTH = 920
+ATLAS_MIN_FONT = 17.0
 _SIZE = _re.compile(r'font-size="([0-9.]+)"')
 
 

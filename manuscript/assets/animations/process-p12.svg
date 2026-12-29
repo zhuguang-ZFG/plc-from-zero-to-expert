@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P12　真空不够时禁止抬料</title>
+  <desc id="dsc">吸头接近料件，但真空度没有达到搬运许可阈值。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P12　真空不够时禁止抬料</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >吸头接近料件，但真空度没有达到搬运许可阈值。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<rect x="89" y="283" width="350" height="33" rx="15" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2" />
+<circle cx="106" cy="299.5" r="9" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<circle cx="264.0" cy="299.5" r="9" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<circle cx="422" cy="299.5" r="9" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<line x1="109" y1="316" x2="109" y2="345" stroke="var(--k-line)" stroke-width="2" />
+<line x1="419" y1="316" x2="419" y2="345" stroke="var(--k-line)" stroke-width="2" />
+<rect x="123" y="251" width="84" height="31" rx="5" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<line x1="117" y1="144" x2="578" y2="144" stroke="var(--k-line)" stroke-width="8" />
+<g><rect x="148" y="144" width="35" height="48" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" /><line x1="165" y1="191" x2="165" y2="219" stroke="var(--k-blue)" stroke-width="4" /><rect x="139" y="219" width="52" height="13" rx="6" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2" /><animateTransform attributeName="transform" type="translate" values="0 0;0 18;0 0;0 0;0 0" calcMode="linear" dur="6s" repeatCount="indefinite"/></g>
+<text x="119" y="122" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="start" >真空搬运轴</text>
+<line x1="512" y1="305" x2="814" y2="305" stroke="var(--k-line)" stroke-width="2" />
+<line x1="512" y1="181" x2="512" y2="305" stroke="var(--k-line)" stroke-width="2" />
+<line x1="512" y1="224" x2="814" y2="224" stroke="var(--k-green)" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M513 286 H547 L629 250 H814" fill="none" stroke="var(--k-red)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="814" y="212" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="end" >许可阈值</text>
+<text x="813" y="278" font-size="18.0" font-weight="500" fill="var(--k-red)" text-anchor="end" >漏气：未达阈值</text>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >抓取输出、真空度趋势、到阈时间同时留证。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >真空度为相对大气压力差的量值；图中不指定阈值。</text>
+</svg>

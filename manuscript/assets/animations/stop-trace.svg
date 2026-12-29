@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">停止过程：转矩切断后仍在运动</title>
+  <desc id="dsc">横轴时间（ms），纵轴为初速百分比。滑行曲线为教学假设，不是实测制动性能。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >停止过程：转矩切断后仍在运动</text>
+<text x="67" y="266" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >0</text>
+<line x1="84" y1="260" x2="865" y2="260" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="225" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >25</text>
+<line x1="84" y1="219" x2="865" y2="219" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="184" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >50</text>
+<line x1="84" y1="178" x2="865" y2="178" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="143" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >75</text>
+<line x1="84" y1="137" x2="865" y2="137" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="102" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >100</text>
+<line x1="84" y1="96" x2="865" y2="96" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="86.0" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="210.19354838709677" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >50</text>
+<text x="334.38709677419354" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >100</text>
+<text x="458.5806451612903" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >150</text>
+<text x="582.7741935483871" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >200</text>
+<text x="706.9677419354839" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >250</text>
+<text x="856.0" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >310</text>
+<line x1="95" y1="70" x2="134" y2="70" stroke="var(--k-blue)" stroke-width="4" />
+<text x="145" y="76" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="start" >剩余速度</text>
+<polyline points="86.00,96.00 110.84,96.00 135.68,96.00 160.52,96.00 185.35,96.00 210.19,96.00 235.03,102.31 259.87,108.62 284.71,114.92 309.55,121.23 334.39,127.54 359.23,133.85 384.06,140.15 408.90,146.46 433.74,152.77 458.58,159.08 483.42,165.38 508.26,171.69 533.10,178.00 557.94,184.31 582.77,190.62 607.61,196.92 632.45,203.23 657.29,209.54 682.13,215.85 706.97,222.15 731.81,228.46 756.65,234.77 781.48,241.08 806.32,247.38 831.16,253.69 856.00,260.00" fill="none" stroke="var(--k-blue)" stroke-width="3.5" />
+<circle cx="86.0" cy="96.0" r="7" fill="var(--k-blue)"><animate attributeName="cx" values="86.0;110.83870967741936;135.67741935483872;160.51612903225805;185.35483870967744;210.19354838709677;235.03225806451613;259.8709677419355;284.7096774193549;309.5483870967742;334.38709677419354;359.2258064516129;384.06451612903226;408.9032258064516;433.741935483871;458.5806451612903;483.4193548387097;508.258064516129;533.0967741935484;557.9354838709678;582.7741935483871;607.6129032258065;632.4516129032259;657.2903225806451;682.1290322580645;706.9677419354839;731.8064516129032;756.6451612903226;781.483870967742;806.3225806451613;831.1612903225806;856.0" calcMode="linear" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="96.0;96.0;96.0;96.0;96.0;96.0;102.30769230769229;108.61538461538461;114.9230769230769;121.23076923076923;127.53846153846152;133.84615384615387;140.15384615384613;146.46153846153848;152.76923076923077;159.07692307692307;165.3846153846154;171.69230769230768;178.0;184.30769230769232;190.6153846153846;196.92307692307693;203.23076923076923;209.53846153846155;215.84615384615384;222.15384615384616;228.46153846153845;234.76923076923077;241.07692307692307;247.3846153846154;253.69230769230768;260.0" calcMode="linear" dur="10s" repeatCount="indefinite"/></circle>
+<line x1="210.19354838709677" y1="96" x2="210.19354838709677" y2="260" stroke="var(--k-amber)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="222.19354838709677" y="233" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="start" >无转矩</text>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >横轴时间（ms），纵轴为初速百分比。滑行曲线为教学假设，不是实测制动性能。</text>
+</svg>

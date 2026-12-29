@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P06　双泵轮换与液位回差</title>
+  <desc id="dsc">同一对液位阈值，分配给轮换工作的两台泵。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P06　双泵轮换与液位回差</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >同一对液位阈值，分配给轮换工作的两台泵。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<rect x="101" y="120" width="171" height="198" rx="10" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2" />
+<rect x="104" y="232" width="165" height="83" fill="var(--k-blue-bg)"><animate attributeName="y" values="232;193;157;209;232" dur="6s" calcMode="linear" repeatCount="indefinite"/><animate attributeName="height" values="83;122;158;106;83" dur="6s" calcMode="linear" repeatCount="indefinite"/></rect>
+<line x1="110" y1="172" x2="265" y2="172" stroke="var(--k-amber)" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="110" y1="270" x2="265" y2="270" stroke="var(--k-green)" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="284" y="176" font-size="18.0" font-weight="500" fill="var(--k-amber)" text-anchor="start" >启动液位</text>
+<text x="284" y="275" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="start" >停止液位</text>
+<path d="M272 305 H434 V155 H770 V224 H845" fill="none" stroke="var(--k-blue)" stroke-width="7" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M434 245 H770" fill="none" stroke="var(--k-line)" stroke-width="7" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="607" cy="155" r="25" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="2"></circle>
+<circle cx="607" cy="155" r="16" fill="var(--k-green)" stroke="var(--k-green)" stroke-width="2"><animate attributeName="opacity" values="0.25;1;0.25;0.25" dur="8s" calcMode="discrete" repeatCount="indefinite"/></circle>
+<text x="607" y="204" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >泵 A</text>
+<circle cx="607" cy="245" r="25" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="2"></circle>
+<circle cx="607" cy="245" r="16" fill="var(--k-green)" stroke="var(--k-green)" stroke-width="2"><animate attributeName="opacity" values="0.25;0.25;0.25;1" dur="8s" calcMode="discrete" repeatCount="indefinite"/></circle>
+<text x="607" y="294" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >泵 B</text>
+<line x1="803" y1="224" x2="847" y2="224" stroke="var(--k-blue)" stroke-width="2" />
+<polygon points="847,224 839.4,228.8 839.4,219.2" fill="var(--k-blue)"/>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >液位回差抑制频繁切换；故障时记录实际运行泵与反馈。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >图中灯表示不同批次的运行记录，不模拟泵电气控制。</text>
+</svg>

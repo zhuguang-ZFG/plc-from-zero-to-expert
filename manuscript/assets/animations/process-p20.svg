@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P20　恢复前重新识别在制品</title>
+  <desc id="dsc">输送机保持静止，只沿离线记录核对两件物料的位置。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P20　恢复前重新识别在制品</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >输送机保持静止，只沿离线记录核对两件物料的位置。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<rect x="83" y="244" width="748" height="33" rx="15" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2" />
+<circle cx="100" cy="260.5" r="9" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<circle cx="457.0" cy="260.5" r="9" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<circle cx="814" cy="260.5" r="9" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<line x1="103" y1="277" x2="103" y2="306" stroke="var(--k-line)" stroke-width="2" />
+<line x1="811" y1="277" x2="811" y2="306" stroke="var(--k-line)" stroke-width="2" />
+<rect x="221" y="149" width="26" height="12" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<line x1="234" y1="161" x2="234" y2="243" stroke="var(--k-amber)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="234" y="136" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >扫描位</text>
+<rect x="462" y="149" width="26" height="12" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<line x1="475" y1="161" x2="475" y2="243" stroke="var(--k-amber)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="475" y="136" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >工位</text>
+<rect x="700" y="149" width="26" height="12" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<line x1="713" y1="161" x2="713" y2="243" stroke="var(--k-amber)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="713" y="136" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >出口</text>
+<g><rect x="448" y="201" width="50" height="42" rx="4" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" /><line x1="473" y1="201" x2="473" y2="218" stroke="var(--k-amber)" stroke-width="2" /><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 0;0 0;0 0" calcMode="linear" dur="6s" repeatCount="indefinite"/></g>
+<g><rect x="681" y="201" width="50" height="42" rx="4" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" /><line x1="706" y1="201" x2="706" y2="218" stroke="var(--k-amber)" stroke-width="2" /><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 0;0 0;0 0" calcMode="linear" dur="6s" repeatCount="indefinite"/></g>
+<path d="M125 312 H803" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="6s" begin="0s" repeatCount="indefinite"/></path>
+<text x="456" y="352" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="middle" >核对在制品位置；输送带保持静止</text>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >复位只恢复就绪；工件身份和位置明确后另行许可启动。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >若状态不能重建，隔离并按批准的处置流程处理，不自动重放。</text>
+</svg>

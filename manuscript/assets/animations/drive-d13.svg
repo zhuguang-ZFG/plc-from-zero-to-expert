@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D13　日内瓦机构：连续输入、间歇输出</title>
+  <desc id="dsc">四槽外日内瓦轮每转一圈间歇转 90°；锁止弧在其余时间保持工位。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D13　日内瓦机构：连续输入、间歇输出</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >四槽外日内瓦轮每转一圈间歇转 90°；锁止弧在其余时间保持工位。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<g transform="rotate(0 652 270)">
+<circle cx="652" cy="270" r="108" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="3"></circle>
+<circle cx="652" cy="270" r="29" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<g transform="rotate(0 652 270)">
+<path d="M620 270 H548" fill="none" stroke="var(--k-line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M614 270 H551" fill="none" stroke="var(--k-panel)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="rotate(90 652 270)">
+<path d="M620 270 H548" fill="none" stroke="var(--k-line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M614 270 H551" fill="none" stroke="var(--k-panel)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="rotate(180 652 270)">
+<path d="M620 270 H548" fill="none" stroke="var(--k-line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M614 270 H551" fill="none" stroke="var(--k-panel)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="rotate(270 652 270)">
+<path d="M620 270 H548" fill="none" stroke="var(--k-line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M614 270 H551" fill="none" stroke="var(--k-panel)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="652" cy="270" r="13" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2.5"></circle>
+<animateTransform attributeName="transform" type="rotate" values="0 652 270;0 652 270;90 652 270;90 652 270;180 652 270;180 652 270;270 652 270;270 652 270;360 652 270" keyTimes="0;0.18;0.25;0.43;0.5;0.68;0.75;0.93;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+</g>
+<circle cx="512" cy="270" r="63" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3"></circle>
+<circle cx="512" cy="270" r="10" fill="var(--k-line)" stroke="var(--k-line)" stroke-width="1"></circle>
+<g transform="rotate(0 512 270)">
+<path d="M512 270 L612 270" fill="none" stroke="var(--k-red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="612" cy="270" r="13" fill="var(--k-red)" stroke="var(--k-red)" stroke-width="1"></circle>
+<animateTransform attributeName="transform" type="rotate" values="0 512 270;360 512 270" dur="8s" repeatCount="indefinite"/></g>
+<text x="512" y="364" font-size="18.0" font-weight="650" fill="var(--k-amber)" text-anchor="middle" >驱动盘 + 销</text>
+<text x="652" y="404" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >四槽日内瓦轮</text>
+<text x="456" y="151" font-size="17.0" font-weight="650" fill="var(--k-red)" text-anchor="middle" >每圈进入一次径向槽</text>
+<line x1="550" y1="432" x2="744" y2="432" stroke="var(--k-blue)" stroke-width="2.5" />
+<polygon points="744,432 736.4,436.8 736.4,427.2" fill="var(--k-blue)"/>
+<text x="648" y="460" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >间歇分度 90°</text>
+</svg>

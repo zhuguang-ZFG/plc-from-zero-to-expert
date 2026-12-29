@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W12 NPN 传感器到 PLC 输入的接线原理</title>
+  <desc id="dsc">NPN 输出在导通时下拉到 0V，PLC 源型输入检测到低电平</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W12 NPN 传感器到 PLC 输入的接线原理</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >NPN 输出在导通时下拉到 0V，PLC 源型输入检测到低电平</text>
+<rect x="60" y="150" width="210" height="170" rx="10" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.8" />
+<text x="165.0" y="180" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >NPN 传感器</text>
+<text x="165.0" y="204" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >三线</text>
+<rect x="244" y="174" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="270" y="196" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >BN</text>
+<rect x="244" y="224" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="270" y="246" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >BK</text>
+<rect x="244" y="274" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="270" y="296" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >BU</text>
+<rect x="560" y="140" width="260" height="210" rx="10" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.8" />
+<text x="690.0" y="170" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >PLC DI（源型）</text>
+<text x="690.0" y="194" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >公共端接 +24V</text>
+<rect x="534" y="174" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="560" y="196" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >L+</text>
+<rect x="534" y="224" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="560" y="246" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >I2</text>
+<rect x="534" y="304" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="560" y="326" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >M</text>
+<line x1="40" y1="100" x2="860" y2="100" stroke="var(--k-red)" stroke-width="3" />
+<text x="30" y="106" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="end" >+24V</text>
+<line x1="40" y1="390" x2="860" y2="390" stroke="var(--k-blue)" stroke-width="3" />
+<text x="30" y="396" font-size="17.0" font-weight="700" fill="var(--k-blue)" text-anchor="end" >0V</text>
+<line x1="270" y1="190" x2="420" y2="190" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="420" y1="190" x2="420" y2="100" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="270" y1="240" x2="534" y2="240" stroke="var(--k-amber)" stroke-width="2.8" />
+<text x="410" y="230" font-size="17.0" font-weight="400" fill="var(--k-amber)" text-anchor="middle" >信号 BK</text>
+<line x1="270" y1="290" x2="420" y2="290" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="420" y1="290" x2="420" y2="390" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="534" y1="190" x2="534" y2="100" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="534" y1="320" x2="534" y2="390" stroke="var(--k-blue)" stroke-width="2.2" />
+<circle cx="420" cy="100" r="4" fill="var(--k-red)"/>
+<circle cx="534" cy="100" r="4" fill="var(--k-red)"/>
+<circle cx="420" cy="390" r="4" fill="var(--k-blue)"/>
+<circle cx="534" cy="390" r="4" fill="var(--k-blue)"/>
+<path d="M 534 100 L 534 190 L 534 240 L 270 240 L 270 290 L 420 290 L 420 390" fill="none" stroke="var(--k-amber)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="2.8s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-amber)" opacity="0.95"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 534 100 L 534 190 L 534 240 L 270 240 L 270 290 L 420 290 L 420 390"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="2.8s" repeatCount="indefinite"/></circle>
+<text x="430" y="150" font-size="17.0" font-weight="700" fill="var(--k-green)" text-anchor="middle">导通：I2 被下拉到 0V<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></text>
+<text x="430" y="150" font-size="17.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle">断开：I2 无下拉通路<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></text>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >NPN 导通时将输入点拉到 0V，电流从 PLC 输入流出到传感器。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >PLC 公共端接 +24V 为源型输入，匹配 NPN。</text>
+</svg>

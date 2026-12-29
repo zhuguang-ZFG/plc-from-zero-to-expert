@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">输送带光电堵料检测</title>
+  <desc id="dsc">先看光束何时被挡住，再看定时到达与故障锁存的先后。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输送带光电堵料检测</text>
+<rect x="58" y="209" width="804" height="46" rx="23" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="4" />
+<rect x="390" y="67" width="64" height="30" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="422" y="89" font-size="16.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >光电</text>
+<circle cx="82" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="138" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="194" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="250" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="306" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="362" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="418" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="474" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="530" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="586" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="642" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="698" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="754" cy="232" r="14" fill="var(--k-border)"></circle>
+<circle cx="810" cy="232" r="14" fill="var(--k-border)"></circle>
+<line x1="422" y1="97" x2="422" y2="209" stroke="var(--k-red)" stroke-width="4" stroke-dasharray="6 5"/>
+<rect x="90" y="120" width="140" height="88" rx="4" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3"><animate attributeName="x" values="90;282;352;352;352;352;352" calcMode="linear" dur="12s" repeatCount="indefinite"/></rect>
+<g opacity="1"><animate attributeName="opacity" values="1;0;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<text x="698" y="156" font-size="22.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >接近检测点</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;1;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<text x="698" y="156" font-size="22.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >遮挡开始</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<text x="698" y="156" font-size="22.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >连续遮挡 1 s</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;1;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<text x="698" y="156" font-size="22.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >满 2 s：锁存</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<text x="698" y="156" font-size="22.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >停机待处理</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<text x="698" y="156" font-size="22.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >故障未复位</text>
+</g>
+<text x="460" y="286" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >教学慢放 · 每格代表 1 s · 循环回放不是设备重启</text>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >先看光束何时被挡住，再看定时到达与故障锁存的先后。</text>
+</svg>

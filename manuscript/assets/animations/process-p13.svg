@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P13　压装：力与位置一起看</title>
+  <desc id="dsc">一条故障曲线过早离开合格窗。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P13　压装：力与位置一起看</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >一条故障曲线过早离开合格窗。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<rect x="88" y="117" width="220" height="24" rx="5" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2" />
+<line x1="108" y1="141" x2="108" y2="305" stroke="var(--k-line)" stroke-width="6" />
+<line x1="289" y1="141" x2="289" y2="305" stroke="var(--k-line)" stroke-width="6" />
+<rect x="141" y="285" width="112" height="20" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<rect x="170" y="253" width="54" height="31" rx="5" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<g><rect x="177" y="145" width="42" height="64" rx="6" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="2" /><animateTransform attributeName="transform" type="translate" values="0 0;0 43;0 43;0 0" calcMode="linear" dur="6s" repeatCount="indefinite"/></g>
+<text x="198" y="344" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >压头与工件</text>
+<line x1="476" y1="310" x2="835" y2="310" stroke="var(--k-line)" stroke-width="2" />
+<line x1="476" y1="310" x2="476" y2="133" stroke="var(--k-line)" stroke-width="2" />
+<path d="M508 294 L580 277 L671 250 L790 181 L790 215 L671 272 L580 296 Z" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M508 294 L549 275 L580 246 L609 186 L642 154" fill="none" stroke="var(--k-red)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="648" y="140" font-size="18.0" font-weight="500" fill="var(--k-red)" text-anchor="start" >卡滞：力提前上升</text>
+<text x="815" y="250" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="end" >合格窗</text>
+<text x="811" y="345" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="end" >位移 →</text>
+<text x="455" y="140" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="end" >力</text>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >峰值合格不代表过程合格；提前上升可能是歪斜或卡滞。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >压机必须有独立防护；用离线力—位移记录判读。</text>
+</svg>

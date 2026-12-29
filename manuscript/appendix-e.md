@@ -51,7 +51,16 @@
 
 ## E.3 图示、接线图与动画索引
 
-> 本节共收录 34 幅原创 SVG 动画插图：5 幅详细梯形图（LAD）与 29 幅概念原理动画；`lad-timer-counter.svg` 在第 8、11 章共用，全书合计 35 处插图引用。
+> 全站共收录 123 幅原创 SVG 动画插图：本节索引 5 幅详细梯形图（LAD）与 63 幅概念原理动画，另有专题图谱中的 55 幅动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 124 处 SVG 插图引用。
+
+### 专题图谱
+
+| 图谱 | 内容 |
+| --- | --- |
+| [传感器与执行器实物](atlas-sensors.md) | 20 幅实物照片，来源、作者、许可和处理方式见各图说明 |
+| [PLC 接线 W01–W20](atlas-wiring.md) | 20 幅原创动画，覆盖数字量、模拟量、屏蔽接地与总线 |
+| [运动控制与传动 D01–D15](atlas-drives.md) | 15 幅原创动画，覆盖变频器、伺服与机械传动 |
+| [工艺与故障排查 P01–P20](atlas-process.md) | 20 幅原创动画，按动作、反馈与时序复核故障证据 |
 
 ### 详细梯形图（LAD）原创动画（SVG，CC BY-SA 4.0，见仓库 `LICENSE`）
 
@@ -96,6 +105,40 @@
 | `assets/animations/data-pipeline.svg` | PLC→OPC UA→SCADA/MES→数据库→OEE 数据管道 | 第 22 章 |
 | `assets/animations/double-buffer.svg` | 共享缓冲竞态撕裂 vs 双缓冲快照 | 第 23 章 |
 | `assets/animations/library-layers.svg` | L0–L4 平台化库分层与配置驱动 | 第 24 章 |
+| `assets/animations/start-stop-scan.svg` | 启动沿与停止优先 | [图 1-2](ch01.md) |
+| `assets/animations/last-writer.svg` | 输出映像：最后一次写入 | [图 2-3](ch02.md) |
+| `assets/animations/sample-blind.svg` | 采样盲区：同宽脉冲的两种相位 | [图 2-4](ch02.md) |
+| `assets/animations/io-rack.svg` | 扩展机架与通道余量 | [图 3-12](ch03.md) |
+| `assets/animations/library-rebuild.svg` | 换一台电脑，库还能解析吗？ | [图 4-2](ch04.md) |
+| `assets/animations/pump-deadtime.svg` | 三泵轮换：先断后合 | [图 5-2](ch05.md) |
+| `assets/animations/byte-mask.svg` | 从一个字节提取第 2 位 | [图 6-2](ch06.md) |
+| `assets/animations/filter-step.svg` | 同一阶跃，两种滤波响应 | [图 7-2](ch07.md) |
+| `assets/animations/jam-sensor.svg` | 输送带光电堵料检测 | [图 8-5](ch08.md) |
+| `assets/animations/flow-dispatch.svg` | 同一个接口，两种流量来源 | [图 9-2](ch09.md) |
+| `assets/animations/reset-not-start.svg` | 复位不等于启动 | [图 10-2](ch10.md) |
+| `assets/animations/pwm-duty.svg` | PWM：周期不变，改变高电平宽度 | [图 11-4](ch11.md) |
+| `assets/animations/limit-windup.svg` | 执行器限幅与积分累积 | [图 12-2](ch12.md) |
+| `assets/animations/pid-overshoot.svg` | 阶跃响应：超调量分母选什么？ | [图 12-3](ch12.md) |
+| `assets/animations/axis-lag.svg` | 同一时刻读出跟随误差 | [图 13-2](ch13.md) |
+| `assets/animations/gear-ratio.svg` | 电子齿轮：同起点的 2∶1 跟随 | [图 13-3](ch13.md) |
+| `assets/animations/stream-buffer.svg` | 一次接收不等于一条消息 | [图 14-4](ch14.md) |
+| `assets/animations/trace-trigger.svg` | Trace：为什么要留预触发数据？ | [图 15-2](ch15.md) |
+| `assets/animations/xy-path.svg` | 同一起点和终点，两种刀路 | [图 16-2](ch16.md) |
+| `assets/animations/roll-radius.svg` | 卷径变大，转速为什么要降低？ | [图 16-3](ch16.md) |
+| `assets/animations/pulse-dir.svg` | 脉冲与方向：数边沿，再看方向 | [图 17-2](ch17.md) |
+| `assets/animations/alarm-ack.svg` | 报警确认与复位不是一回事 | [图 18-2](ch18.md) |
+| `assets/animations/pn-name.svg` | 设备上线：先核对身份，再查模块 | [图 19-2](ch19.md) |
+| `assets/animations/safety-evidence.svg` | 从触发到危险消失：验收看哪一刻？ | [图 20-2](ch20.md) |
+| `assets/animations/cycle-overrun.svg` | 平均值掩盖了哪一次超期？ | [图 21-2](ch21.md) |
+| `assets/animations/brake-feedback.svg` | 运动诊断：先查抱闸反馈 | [图 21-3](ch21.md) |
+| `assets/animations/batch-lineage.svg` | 从单件码反查配方版本 | [图 22-2](ch22.md) |
+| `assets/animations/mutex-handoff.svg` | 互斥访问：读者何时能看到新值？ | [图 23-2](ch23.md) |
+| `assets/animations/port-replay.svg` | 跨平台回放：相同输入，不同输出 | [图 24-2](ch24.md) |
+| `assets/animations/offset-fit.svg` | 速度与位置偏差：第三点检验 | [图 G-1](appendix-g.md) |
+| `assets/animations/event-ack.svg` | 补传时，最大序号不等于连续进度 | [图 G-2](appendix-g.md) |
+| `assets/animations/queue-drain.svg` | 上行恢复后，积压还要多久消化？ | [图 G-3](appendix-g.md) |
+| `assets/animations/oee-offset.svg` | 两本停机账，为什么 OEE 没变？ | [图 G-4](appendix-g.md) |
+| `assets/animations/stop-trace.svg` | 停止过程：转矩切断后仍在运动 | [图 G-5](appendix-g.md) |
 
 ### 照片与第三方素材（许可与署名见第 3 章“图片来源与许可”）
 

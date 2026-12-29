@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W09 电源反接保护二极管原理</title>
+  <desc id="dsc">正确极性时导通；反接时二极管阻断，保护后级电路</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W09 电源反接保护二极管原理</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >正确极性时导通；反接时二极管阻断，保护后级电路</text>
+<rect x="70" y="170" width="170" height="130" rx="10" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="1.8" />
+<text x="155.0" y="200" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >DC 输入</text>
+<text x="155.0" y="224" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >可能误接</text>
+<rect x="214" y="184" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="240" y="206" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >+</text>
+<rect x="214" y="254" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="240" y="276" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >-</text>
+<line x1="240" y1="200" x2="360" y2="200" stroke="var(--k-red)" stroke-width="2.6" />
+<line x1="360" y1="188" x2="360" y2="212" stroke="var(--k-blue)" stroke-width="2.4" />
+<polygon points="360,200 385,188 385,212" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="1.8"/>
+<text x="372" y="170" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >反接保护</text>
+<line x1="385" y1="200" x2="520" y2="200" stroke="var(--k-red)" stroke-width="2.6" />
+<rect x="520" y="170" width="200" height="120" rx="10" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.8" />
+<text x="620.0" y="200" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >后级控制电路</text>
+<text x="620.0" y="224" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >PLC/模块</text>
+<line x1="720" y1="240" x2="760" y2="240" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="760" y1="240" x2="760" y2="320" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="760" y1="320" x2="240" y2="320" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="240" y1="270" x2="240" y2="320" stroke="var(--k-blue)" stroke-width="2.4" />
+<circle cx="760" cy="320" r="4" fill="var(--k-blue)"/>
+<path d="M 240 200 L 360 200 L 385 200 L 520 200 L 720 240 L 760 240 L 760 320 L 240 320 L 240 270" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="2.8s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-green)" opacity="0.95"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 240 200 L 360 200 L 385 200 L 520 200 L 720 240 L 760 240 L 760 320 L 240 320 L 240 270"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="2.8s" repeatCount="indefinite"/></circle>
+<text x="420" y="120" font-size="17.0" font-weight="700" fill="var(--k-green)" text-anchor="middle">极性正确：允许供电<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="5s" repeatCount="indefinite"/></text>
+<text x="420" y="120" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="middle">反接：二极管阻断<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="5s" repeatCount="indefinite"/></text>
+<text x="150" y="150" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" opacity="0">+ / - 接反<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="5s" repeatCount="indefinite"/></text>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >串联保护二极管在反接时阻断电流，避免后级电路被反向电压损坏。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >该方式会带来正向压降；选型时需考虑电流与发热。</text>
+</svg>

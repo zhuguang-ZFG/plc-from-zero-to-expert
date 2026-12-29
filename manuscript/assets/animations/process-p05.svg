@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P05　CIP 供回液闭环</title>
+  <desc id="dsc">供液与回液分别采样；液槽与设备构成回路。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P05　CIP 供回液闭环</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >供液与回液分别采样；液槽与设备构成回路。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<rect x="100" y="169" width="146" height="104" rx="10" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2" />
+<rect x="103" y="237" width="140" height="33" fill="var(--k-blue-bg)"><animate attributeName="y" values="237;235;235;237" dur="6s" calcMode="linear" repeatCount="indefinite"/><animate attributeName="height" values="33;35;35;33" dur="6s" calcMode="linear" repeatCount="indefinite"/></rect>
+<rect x="655" y="144" width="155" height="151" rx="10" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2" />
+<rect x="658" y="255" width="149" height="37" fill="var(--k-blue-bg)"><animate attributeName="y" values="255;247;244;255" dur="6s" calcMode="linear" repeatCount="indefinite"/><animate attributeName="height" values="37;45;48;37" dur="6s" calcMode="linear" repeatCount="indefinite"/></rect>
+<text x="173" y="149" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >清洗液槽</text>
+<text x="733" y="126" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >待清洗设备</text>
+<path d="M246 242 H344 V175 H655" fill="none" stroke="var(--k-blue)" stroke-width="7" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M246 242 H344 V175 H655" fill="none" stroke="var(--k-panel)" stroke-width="2.5" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M733 295 V325 H170 V273" fill="none" stroke="var(--k-green)" stroke-width="7" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M733 295 V325 H170 V273" fill="none" stroke="var(--k-panel)" stroke-width="2.5" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
+<circle cx="344" cy="242" r="21" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"></circle>
+<path d="M334 250 L350 232 V250 Z" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="502" y="158" font-size="18.0" font-weight="500" fill="var(--k-blue)" text-anchor="middle" >供液：流量反馈</text>
+<text x="500" y="354" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="middle" >回液：电导率与温度</text>
+<line x1="449" y1="175" x2="492" y2="175" stroke="var(--k-blue)" stroke-width="2" />
+<polygon points="492,175 484.4,179.8 484.4,170.2" fill="var(--k-blue)"/>
+<line x1="493" y1="325" x2="450" y2="325" stroke="var(--k-green)" stroke-width="2" />
+<polygon points="450,325 457.6,320.2 457.6,329.8" fill="var(--k-green)"/>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >切换段落时用回液指标确认置换，不只看计时器。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >化学品、温度与安全互锁由经过验证的现场规程确定。</text>
+</svg>

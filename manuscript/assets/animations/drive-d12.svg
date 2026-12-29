@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D12　曲柄滑块：旋转输入变往复直线</title>
+  <desc id="dsc">曲柄半径 40 mm，滑块行程约 80 mm；连杆长度改变侧向速度和端点停留。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D12　曲柄滑块：旋转输入变往复直线</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >曲柄半径 40 mm，滑块行程约 80 mm；连杆长度改变侧向速度和端点停留。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<line x1="330" y1="326" x2="600" y2="326" stroke="var(--k-border)" stroke-width="13" />
+<line x1="330" y1="339" x2="600" y2="339" stroke="var(--k-line)" stroke-width="2" />
+<circle cx="282" cy="269" r="74" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="3"></circle>
+<circle cx="282" cy="269" r="40" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3"></circle>
+<circle cx="282" cy="269" r="8" fill="var(--k-line)" stroke="var(--k-line)" stroke-width="1"></circle>
+<text x="480" y="415" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >0°</text>
+<text x="550" y="415" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >90°</text>
+<text x="620" y="415" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >180°</text>
+<text x="690" y="415" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >270°</text>
+<text x="760" y="415" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >360°</text>
+<line x1="322" y1="269" x2="480" y2="269" stroke="var(--k-blue)" stroke-width="12" stroke-linecap="round"><animate attributeName="x1" values="322;282;242;282;322" dur="5s" repeatCount="indefinite"/><animate attributeName="y1" values="269;309;269;229;269" dur="5s" repeatCount="indefinite"/><animate attributeName="x2" values="480;434.852870434284;400;434.852870434284;480" dur="5s" repeatCount="indefinite"/></line>
+<circle cx="322" cy="269" r="11" fill="var(--k-red)"><animate attributeName="cx" values="322;282;242;282;322" dur="5s" repeatCount="indefinite"/><animate attributeName="cy" values="269;309;269;229;269" dur="5s" repeatCount="indefinite"/></circle>
+<g transform="translate(0 0)">
+<rect x="434" y="237" width="98" height="64" rx="8" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2.5" />
+<text x="483" y="276" font-size="19.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >滑块</text>
+<animateTransform attributeName="transform" type="translate" values="0;-45.147129565716;-80;-45.147129565716;0" dur="5s" repeatCount="indefinite"/></g>
+<text x="226" y="390" font-size="17.0" font-weight="650" fill="var(--k-amber)" text-anchor="middle" >曲柄</text>
+<text x="349" y="192" font-size="17.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >连杆</text>
+<line x1="571" y1="462" x2="738" y2="462" stroke="var(--k-green)" stroke-width="2.8" />
+<polygon points="738,462 730.4,466.8 730.4,457.2" fill="var(--k-green)"/>
+<text x="654" y="450" font-size="17.0" font-weight="650" fill="var(--k-green)" text-anchor="middle" >直线往复</text>
+</svg>

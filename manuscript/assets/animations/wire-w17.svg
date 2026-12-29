@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W17 24V 控制回路电源分段与故障隔离</title>
+  <desc id="dsc">公共电源经分段保护后分别供给 I/O 与执行器</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W17 24V 控制回路电源分段与故障隔离</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >公共电源经分段保护后分别供给 I/O 与执行器</text>
+<rect x="60" y="140" width="170" height="130" rx="10" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="1.8" />
+<text x="145.0" y="170" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >24V 电源</text>
+<text x="145.0" y="194" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >主输出</text>
+<line x1="280" y1="130" x2="860" y2="130" stroke="var(--k-red)" stroke-width="3" />
+<text x="270" y="136" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="end" >+24V</text>
+<line x1="280" y1="370" x2="860" y2="370" stroke="var(--k-blue)" stroke-width="3" />
+<text x="270" y="376" font-size="17.0" font-weight="700" fill="var(--k-blue)" text-anchor="end" >0V</text>
+<line x1="230" y1="180" x2="280" y2="180" stroke="var(--k-red)" stroke-width="2.6" />
+<line x1="280" y1="180" x2="280" y2="130" stroke="var(--k-red)" stroke-width="2.6" />
+<line x1="230" y1="230" x2="280" y2="230" stroke="var(--k-blue)" stroke-width="2.6" />
+<line x1="280" y1="230" x2="280" y2="370" stroke="var(--k-blue)" stroke-width="2.6" />
+<rect x="340" y="146" width="40" height="28" rx="4" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.6" />
+<line x1="340" y1="160" x2="380" y2="160" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="360" y="140" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >FU1</text>
+<line x1="340" y1="160" x2="340" y2="130" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="380" y1="160" x2="430" y2="160" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="430" y1="160" x2="430" y2="130" stroke="var(--k-red)" stroke-width="2.2" />
+<rect x="430" y="200" width="150" height="100" rx="10" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.8" />
+<text x="505.0" y="230" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >I/O/CPU 段</text>
+<line x1="505" y1="160" x2="505" y2="200" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="505" y1="300" x2="505" y2="370" stroke="var(--k-blue)" stroke-width="2.2" />
+<rect x="620" y="146" width="40" height="28" rx="4" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.6" />
+<line x1="620" y1="160" x2="660" y2="160" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="640" y="140" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >FU2</text>
+<line x1="620" y1="160" x2="620" y2="130" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="660" y1="160" x2="700" y2="160" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="700" y1="160" x2="700" y2="130" stroke="var(--k-red)" stroke-width="2.2" />
+<rect x="700" y="200" width="150" height="100" rx="10" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.8" />
+<text x="775.0" y="230" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >阀/电机段</text>
+<line x1="775" y1="160" x2="775" y2="200" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="775" y1="300" x2="775" y2="370" stroke="var(--k-blue)" stroke-width="2.2" />
+<circle cx="280" cy="130" r="4" fill="var(--k-red)"/>
+<circle cx="430" cy="130" r="4" fill="var(--k-red)"/>
+<circle cx="700" cy="130" r="4" fill="var(--k-red)"/>
+<circle cx="505" cy="370" r="4" fill="var(--k-blue)"/>
+<circle cx="775" cy="370" r="4" fill="var(--k-blue)"/>
+<path d="M 280 130 L 430 130 L 430 160 L 505 160 L 505 200 L 505 300 L 505 370 L 280 370 L 280 230" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="3s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-green)" opacity="0.95"><animateMotion dur="3s" repeatCount="indefinite" path="M 280 130 L 430 130 L 430 160 L 505 160 L 505 200 L 505 300 L 505 370 L 280 370 L 280 230"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="3s" repeatCount="indefinite"/></circle>
+<path d="M 700 130 L 700 160 L 775 160 L 775 200 L 775 300 L 775 370" fill="none" stroke="var(--k-amber)" stroke-width="3" stroke-dasharray="8 10" opacity="0.45"><animate attributeName="opacity" values="0.45;0.45;0;0;0.45" keyTimes="0;0.48;0.5;0.98;1" dur="5s" repeatCount="indefinite"/></path>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >每段电源独立保护：执行段短路时，优先保住控制/CPU 段。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >分段标识应与端子号和电气图一致，便于断电排查。</text>
+</svg>

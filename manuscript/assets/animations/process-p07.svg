@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P07　混合水阀的反馈延迟</title>
+  <desc id="dsc">冷热两支路混合后才在下游测温。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P07　混合水阀的反馈延迟</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >冷热两支路混合后才在下游测温。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<path d="M84 144 H329 V206 H468" fill="none" stroke="var(--k-red)" stroke-width="7" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M84 144 H329 V206 H468" fill="none" stroke="var(--k-panel)" stroke-width="2.5" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M84 265 H329 V206" fill="none" stroke="var(--k-blue)" stroke-width="7" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M84 265 H329 V206" fill="none" stroke="var(--k-panel)" stroke-width="2.5" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
+<circle cx="342" cy="206" r="22" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2"></circle>
+<path d="M330 195 L352 217 M330 217 L352 195" fill="none" stroke="var(--k-line)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="83" y="126" font-size="18.0" font-weight="500" fill="var(--k-red)" text-anchor="start" >热源</text>
+<text x="83" y="301" font-size="18.0" font-weight="500" fill="var(--k-blue)" text-anchor="start" >冷源</text>
+<text x="334" y="242" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >混合阀</text>
+<rect x="475" y="177" width="136" height="60" rx="5" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2" />
+<text x="543.0" y="213.0" font-size="18.0" font-weight="650" fill="var(--k-ink)" text-anchor="middle" >温度探头</text>
+<path d="M611 206 H835" fill="none" stroke="var(--k-green)" stroke-width="7" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M611 206 H835" fill="none" stroke="var(--k-panel)" stroke-width="2.5" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M544 239 V314 H344 V236" fill="none" stroke="var(--k-muted)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="379" y1="314" x2="345" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="345,314 352.6,309.2 352.6,318.8" fill="var(--k-muted)"/>
+<text x="635" y="325" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="middle" >反馈回路：阀位改变后温度滞后</text>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >阀位变了但测温未变，不等于阀坏；先核对流量和传输滞后。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >阀位到温度的方向与死区须用经批准的测试记录验证。</text>
+</svg>

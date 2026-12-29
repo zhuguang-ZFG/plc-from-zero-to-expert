@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">卷径变大，转速为什么要降低？</title>
+  <desc id="dsc">无打滑、线速度相同时，v = ωR。图中对比两个不同卷径的稳态。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卷径变大，转速为什么要降低？</text>
+<circle cx="230" cy="181" r="45" fill="var(--k-blue-bg)"></circle>
+<circle cx="230" cy="181" r="16" fill="var(--k-blue)"></circle>
+<line x1="111" y1="136" x2="349" y2="136" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="349,136 343.1,139.8 343.1,132.2" fill="var(--k-blue)"/>
+<text x="230" y="119" font-size="18.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >相同线速度 v</text>
+<g><animateTransform attributeName="transform" type="rotate" from="0 230 181" to="360 230 181" dur="3s" repeatCount="indefinite"/>
+<line x1="230" y1="181" x2="275" y2="181" stroke="var(--k-blue)" stroke-width="6" />
+<circle cx="275" cy="181" r="7" fill="var(--k-blue)"></circle>
+</g>
+<text x="230" y="293" font-size="18.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >半径 R · 角速度 ω</text>
+<circle cx="680" cy="181" r="90" fill="var(--k-green-bg)"></circle>
+<circle cx="680" cy="181" r="16" fill="var(--k-green)"></circle>
+<line x1="516" y1="91" x2="844" y2="91" stroke="var(--k-green)" stroke-width="4" />
+<polygon points="844,91 838.1,94.8 838.1,87.2" fill="var(--k-green)"/>
+<text x="680" y="74" font-size="18.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >相同线速度 v</text>
+<g><animateTransform attributeName="transform" type="rotate" from="0 680 181" to="360 680 181" dur="6s" repeatCount="indefinite"/>
+<line x1="680" y1="181" x2="770" y2="181" stroke="var(--k-green)" stroke-width="6" />
+<circle cx="770" cy="181" r="7" fill="var(--k-green)"></circle>
+</g>
+<text x="680" y="293" font-size="18.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >半径 2R · 角速度 ω/2</text>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >无打滑、线速度相同时，v = ωR。图中对比两个不同卷径的稳态。</text>
+</svg>

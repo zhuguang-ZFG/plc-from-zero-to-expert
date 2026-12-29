@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D09　齿轮减速器：齿数比与转矩</title>
+  <desc id="dsc">外啮合 18/54 齿示例：输出转速降为三分之一、理想转矩增为三倍，效率另计。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D09　齿轮减速器：齿数比与转矩</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >外啮合 18/54 齿示例：输出转速降为三分之一、理想转矩增为三倍，效率另计。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<path d="M322 218 A52 52 0 1 1 321 218 M530 114 A156 156 0 1 1 529 114" fill="none" stroke="var(--k-border)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="rotate(0 322 270)">
+<polygon points="322.0,227.0 326.5,218.2 331.0,218.8 333.1,228.5 336.7,229.6 344.0,222.9 348.0,225.0 346.7,234.8 349.6,237.1 358.8,233.2 361.8,236.6 357.2,245.3 359.2,248.5 369.1,248.0 370.9,252.2 363.5,258.9 364.3,262.5 373.8,265.5 374.0,270.0 364.8,273.7 364.3,277.5 372.2,283.5 370.9,287.8 361.0,288.2 359.2,291.5 364.6,299.8 361.8,303.4 352.4,300.4 349.6,302.9 351.8,312.6 348.0,315.0 340.2,309.0 336.7,310.4 335.5,320.2 331.0,321.2 325.7,312.8 322.0,313.0 317.5,321.8 313.0,321.2 310.9,311.5 307.3,310.4 300.0,317.1 296.0,315.0 297.3,305.2 294.4,302.9 285.2,306.8 282.2,303.4 286.8,294.7 284.8,291.5 274.9,292.0 273.1,287.8 280.5,281.1 279.7,277.5 270.2,274.5 270.0,270.0 279.2,266.3 279.7,262.5 271.8,256.5 273.1,252.2 283.0,251.8 284.8,248.5 279.4,240.2 282.2,236.6 291.6,239.6 294.4,237.1 292.2,227.4 296.0,225.0 303.8,231.0 307.3,229.6 308.5,219.8 313.0,218.8 318.3,227.2" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.5"/>
+<circle cx="322" cy="270" r="23.650000000000002" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="2.5"></circle>
+<circle cx="322" cy="270" r="6" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1"></circle>
+<path d="M322 270 L341.35 270" fill="none" stroke="var(--k-blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<animateTransform attributeName="transform" type="rotate" values="0 322 270;360 322 270" dur="3s" repeatCount="indefinite"/></g>
+<g transform="rotate(0 530 270)">
+<polygon points="530.0,125.0 534.5,114.1 539.1,114.3 542.6,125.6 546.8,126.0 552.6,115.6 557.1,116.4 559.3,128.0 563.4,128.9 570.4,119.3 574.7,120.6 575.6,132.4 579.6,133.7 587.6,125.0 591.8,126.8 591.3,138.6 595.1,140.4 604.0,132.7 608.0,134.9 606.1,146.6 609.7,148.9 619.5,142.2 623.2,144.9 619.9,156.3 623.2,158.9 633.7,153.5 637.1,156.5 632.5,167.5 635.5,170.5 646.5,166.3 649.5,169.7 643.7,180.1 646.3,183.4 657.8,180.5 660.3,184.3 653.4,193.9 655.6,197.5 667.3,196.0 669.4,200.0 661.4,208.7 663.1,212.6 675.0,212.4 676.6,216.6 667.6,224.4 668.9,228.4 680.7,229.6 681.8,234.0 672.0,240.7 672.8,244.8 684.4,247.4 684.9,251.9 674.4,257.4 674.8,261.6 685.9,265.5 686.0,270.0 674.9,274.2 674.8,278.4 685.4,283.6 684.9,288.1 673.5,291.0 672.8,295.2 682.8,301.5 681.8,306.0 670.1,307.5 668.9,311.6 678.1,319.1 676.6,323.4 664.8,323.5 663.1,327.4 671.4,335.9 669.4,340.0 657.6,338.8 655.6,342.5 662.8,351.9 660.3,355.7 648.8,353.2 646.3,356.6 652.4,366.8 649.5,370.3 638.3,366.4 635.5,369.5 640.3,380.3 637.1,383.5 626.4,378.3 623.2,381.1 626.8,392.4 623.2,395.1 613.2,388.8 609.7,391.1 611.9,402.8 608.0,405.1 598.8,397.6 595.1,399.6 595.9,411.4 591.8,413.2 583.5,404.8 579.6,406.3 579.1,418.1 574.7,419.4 567.5,410.1 563.4,411.1 561.5,422.8 557.1,423.6 551.0,413.5 546.8,414.0 543.6,425.4 539.1,425.7 534.2,414.9 530.0,415.0 525.5,425.9 520.9,425.7 517.4,414.4 513.2,414.0 507.4,424.4 502.9,423.6 500.7,412.0 496.6,411.1 489.6,420.7 485.3,419.4 484.4,407.6 480.4,406.3 472.4,415.0 468.2,413.2 468.7,401.4 464.9,399.6 456.0,407.3 452.0,405.1 453.9,393.4 450.3,391.1 440.5,397.8 436.8,395.1 440.1,383.7 436.8,381.1 426.3,386.5 422.9,383.5 427.5,372.5 424.5,369.5 413.5,373.7 410.5,370.3 416.3,359.9 413.7,356.6 402.2,359.5 399.7,355.7 406.6,346.1 404.4,342.5 392.7,344.0 390.6,340.0 398.6,331.3 396.9,327.4 385.0,327.6 383.4,323.4 392.4,315.6 391.1,311.6 379.3,310.4 378.2,306.0 388.0,299.3 387.2,295.2 375.6,292.6 375.1,288.1 385.6,282.6 385.2,278.4 374.1,274.5 374.0,270.0 385.1,265.8 385.2,261.6 374.6,256.4 375.1,251.9 386.5,249.0 387.2,244.8 377.2,238.5 378.2,234.0 389.9,232.5 391.1,228.4 381.9,220.9 383.4,216.6 395.2,216.5 396.9,212.6 388.6,204.1 390.6,200.0 402.4,201.2 404.4,197.5 397.2,188.1 399.7,184.3 411.2,186.8 413.7,183.4 407.6,173.2 410.5,169.7 421.7,173.6 424.5,170.5 419.7,159.7 422.9,156.5 433.6,161.7 436.8,158.9 433.2,147.6 436.8,144.9 446.8,151.2 450.3,148.9 448.1,137.2 452.0,134.9 461.2,142.4 464.9,140.4 464.1,128.6 468.2,126.8 476.5,135.2 480.4,133.7 480.9,121.9 485.3,120.6 492.5,129.9 496.6,128.9 498.5,117.2 502.9,116.4 509.0,126.5 513.2,126.0 516.4,114.6 520.9,114.3 525.8,125.1" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2.5"/>
+<circle cx="530" cy="270" r="79.75" fill="var(--k-panel)" stroke="var(--k-green)" stroke-width="2.5"></circle>
+<circle cx="530" cy="270" r="6" fill="var(--k-green)" stroke="var(--k-green)" stroke-width="1"></circle>
+<path d="M530 270 L595.25 270" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<animateTransform attributeName="transform" type="rotate" values="0 530 270;-360 530 270" dur="9s" repeatCount="indefinite"/></g>
+<line x1="316" y1="270" x2="241" y2="270" stroke="var(--k-blue)" stroke-width="7" />
+<line x1="536" y1="270" x2="611" y2="270" stroke="var(--k-green)" stroke-width="7" />
+<text x="322" y="458" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >输入齿轮 18 齿</text>
+<text x="530" y="458" font-size="18.0" font-weight="650" fill="var(--k-green)" text-anchor="middle" >输出齿轮 54 齿</text>
+<text x="469" y="139" font-size="18.0" font-weight="650" fill="var(--k-red)" text-anchor="middle" >外啮合：转向相反</text>
+<text x="470" y="486" font-size="17.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >i = z出 / z入 = 3；轴承、齿面与油温决定实际损耗</text>
+</svg>

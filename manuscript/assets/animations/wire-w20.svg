@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W20 控制电源失电后的安全释放路径</title>
+  <desc id="dsc">失电使线圈回路断开，执行元件返回安全状态（原理示意）</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W20 控制电源失电后的安全释放路径</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >失电使线圈回路断开，执行元件返回安全状态（原理示意）</text>
+<line x1="80" y1="110" x2="840" y2="110" stroke="var(--k-red)" stroke-width="3" />
+<text x="70" y="116" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="end" >+24V</text>
+<line x1="80" y1="370" x2="840" y2="370" stroke="var(--k-blue)" stroke-width="3" />
+<text x="70" y="376" font-size="17.0" font-weight="700" fill="var(--k-blue)" text-anchor="end" >0V</text>
+<line x1="150" y1="110" x2="150" y2="180" stroke="var(--k-red)" stroke-width="2.4" />
+<rect x="166" y="162" width="48" height="36" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.8" />
+<text x="190" y="156" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >QF</text>
+<line x1="180" y1="190" x2="200" y2="170" stroke="var(--k-bus)" stroke-width="2.4" />
+<circle cx="180" cy="190" r="2.5" fill="var(--k-bus)"/>
+<circle cx="200" cy="170" r="2.5" fill="var(--k-bus)"/>
+<line x1="214" y1="180" x2="300" y2="180" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="312" y1="180" x2="330" y2="180" stroke="var(--k-bus)" stroke-width="2.2" />
+<line x1="350" y1="180" x2="368" y2="180" stroke="var(--k-bus)" stroke-width="2.2" />
+<circle cx="330" cy="180" r="2.5" fill="var(--k-bus)"/>
+<circle cx="350" cy="180" r="2.5" fill="var(--k-bus)"/>
+<line x1="330" y1="180" x2="350" y2="180" stroke="var(--k-bus)" stroke-width="2.2" />
+<line x1="340" y1="180" x2="340" y2="162" stroke="var(--k-bus)" stroke-width="1.8" />
+<line x1="332" y1="162" x2="348" y2="162" stroke="var(--k-bus)" stroke-width="1.8" />
+<text x="340" y="204" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >急停触点</text>
+<line x1="368" y1="180" x2="520" y2="180" stroke="var(--k-red)" stroke-width="2.4" />
+<rect x="544" y="162" width="52" height="36" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.8" />
+<text x="570" y="186" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >KM1</text>
+<rect x="544" y="162" width="52" height="36" rx="6" fill="none" stroke="var(--k-green)" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></rect>
+<line x1="596" y1="180" x2="680" y2="180" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="680" y1="180" x2="680" y2="370" stroke="var(--k-blue)" stroke-width="2.4" />
+<rect x="700" y="170" width="150" height="120" rx="10" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.8" />
+<text x="775.0" y="200" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >执行元件</text>
+<text x="775.0" y="224" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >失电释放</text>
+<line x1="680" y1="230" x2="700" y2="230" stroke="var(--k-blue)" stroke-width="2.0" />
+<path d="M 150 110 L 150 180 L 166 180 L 214 180 L 312 180 L 368 180 L 544 180 L 596 180 L 680 180 L 680 370 L 150 370 L 150 110" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="3s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-green)" opacity="0.95"><animateMotion dur="3s" repeatCount="indefinite" path="M 150 110 L 150 180 L 166 180 L 214 180 L 312 180 L 368 180 L 544 180 L 596 180 L 680 180 L 680 370 L 150 370 L 150 110"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="3s" repeatCount="indefinite"/></circle>
+<text x="430" y="130" font-size="17.0" font-weight="700" fill="var(--k-green)" text-anchor="middle">供电正常：允许受控得电<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="6s" repeatCount="indefinite"/></text>
+<text x="430" y="130" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="middle">断电/急停：回路断开并释放<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="6s" repeatCount="indefinite"/></text>
+<line x1="328" y1="180" x2="352" y2="166" stroke="var(--k-red)" stroke-width="3"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="6s" repeatCount="indefinite"/></line>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >急停触点断开或电源失电后，控制线圈失电，执行元件回到释放状态。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >本图仅表达断电释放原理，不包含具体安全等级/冗余回路设计。</text>
+</svg>

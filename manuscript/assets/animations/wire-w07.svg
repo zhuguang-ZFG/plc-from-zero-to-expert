@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W07 直流线圈续流二极管原理</title>
+  <desc id="dsc">线圈断电时续流二极管提供泄放路径，抑制反向尖峰</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W07 直流线圈续流二极管原理</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >线圈断电时续流二极管提供泄放路径，抑制反向尖峰</text>
+<line x1="80" y1="120" x2="840" y2="120" stroke="var(--k-red)" stroke-width="3" />
+<text x="70" y="126" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="end" >+24V</text>
+<line x1="80" y1="360" x2="840" y2="360" stroke="var(--k-blue)" stroke-width="3" />
+<text x="70" y="366" font-size="17.0" font-weight="700" fill="var(--k-blue)" text-anchor="end" >0V</text>
+<line x1="160" y1="120" x2="160" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="190" y1="200" x2="210" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="230" y1="200" x2="250" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<circle cx="210" cy="200" r="3" fill="var(--k-bus)"/>
+<circle cx="230" cy="200" r="3" fill="var(--k-bus)"/>
+<line x1="210" y1="200" x2="230" y2="200" stroke="var(--k-green)" stroke-width="2.6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<line x1="210" y1="200" x2="228" y2="186" stroke="var(--k-red)" stroke-width="2.6"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<text x="220" y="182" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Q1 输出</text>
+<line x1="250" y1="200" x2="420" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<rect x="444" y="182" width="52" height="36" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.8" />
+<text x="470" y="206" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >YV</text>
+<rect x="444" y="182" width="52" height="36" rx="6" fill="none" stroke="var(--k-green)" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></rect>
+<line x1="496" y1="200" x2="560" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="560" y1="200" x2="560" y2="360" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="420" y1="200" x2="420" y2="280" stroke="var(--k-red)" stroke-width="1.8" />
+<line x1="420" y1="280" x2="360" y2="280" stroke="var(--k-muted)" stroke-width="1.8" />
+<line x1="360" y1="268" x2="360" y2="292" stroke="var(--k-red)" stroke-width="2.2" />
+<polygon points="360,280 378,268 378,292" fill="var(--k-panel)" stroke="var(--k-red)" stroke-width="1.6"/>
+<line x1="378" y1="280" x2="560" y2="280" stroke="var(--k-muted)" stroke-width="1.8" />
+<line x1="560" y1="280" x2="560" y2="200" stroke="var(--k-muted)" stroke-width="1.8" />
+<text x="390" y="310" font-size="17.0" font-weight="600" fill="var(--k-red)" text-anchor="start" >续流二极管</text>
+<circle cx="420" cy="200" r="4" fill="var(--k-red)"/>
+<circle cx="560" cy="200" r="4" fill="var(--k-blue)"/>
+<circle cx="560" cy="360" r="4" fill="var(--k-blue)"/>
+<path d="M 160 120 L 160 200 L 190 200 L 250 200 L 420 200 L 444 200 L 496 200 L 560 200 L 560 360 L 160 360 L 160 120" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="2.8s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-green)" opacity="0.95"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 160 120 L 160 200 L 190 200 L 250 200 L 420 200 L 444 200 L 496 200 L 560 200 L 560 360 L 160 360 L 160 120"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="2.8s" repeatCount="indefinite"/></circle>
+<path d="M 420 200 L 420 280 L 378 280 L 360 280 L 420 280 L 560 280 L 560 200 L 496 200 L 444 200 Z" fill="none" stroke="var(--k-amber)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0"><animate attributeName="opacity" values="0;0;0.8;0.8;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></path>
+<text x="300" y="140" font-size="17.0" font-weight="700" fill="var(--k-green)" text-anchor="middle">导通：电流驱动线圈<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></text>
+<text x="300" y="140" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle">关断：二极管续流泄放<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></text>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >线圈关断时电感试图维持电流，续流二极管给电流提供闭合路径。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >二极管方向必须正确：导通方向不应把电源短路。</text>
+</svg>

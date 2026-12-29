@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D10　滚珠丝杠：导程把转速换成直线速度</title>
+  <desc id="dsc">导程 5 mm/rev、丝杠 1200 rpm 示例：滑台线速度 100 mm/s（忽略弹性与间隙）。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D10　滚珠丝杠：导程把转速换成直线速度</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >导程 5 mm/rev、丝杠 1200 rpm 示例：滑台线速度 100 mm/s（忽略弹性与间隙）。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<circle cx="119" cy="256" r="48" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="3"></circle>
+<g transform="rotate(0 119 256)"><rect x="109" y="214" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(60 119 256)"><rect x="109" y="214" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(120 119 256)"><rect x="109" y="214" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(180 119 256)"><rect x="109" y="214" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(240 119 256)"><rect x="109" y="214" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(300 119 256)"><rect x="109" y="214" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(0 119 256)">
+<circle cx="119" cy="256" r="20.16" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.5"></circle>
+<path d="M119 256 L134.36 256" fill="none" stroke="var(--k-blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="119" cy="256" r="5" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1"></circle>
+<animateTransform attributeName="transform" type="rotate" values="0 119 256;360 119 256" dur="3.1s" repeatCount="indefinite"/>
+</g>
+<path d="M167 256 H198" fill="none" stroke="var(--k-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="119" y="333" font-size="18.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >伺服电机</text>
+<line x1="198" y1="256" x2="260" y2="256" stroke="var(--k-line)" stroke-width="9" />
+<line x1="213" y1="238" x2="213" y2="274" stroke="var(--k-amber)" stroke-width="3" />
+<line x1="245" y1="238" x2="245" y2="274" stroke="var(--k-amber)" stroke-width="3" />
+<text x="229" y="222" font-size="17.0" font-weight="500" fill="var(--k-amber)" text-anchor="middle" >联轴器</text>
+<line x1="268" y1="256" x2="833" y2="256" stroke="var(--k-line)" stroke-width="7" />
+<line x1="268" y1="256" x2="833" y2="256" stroke="var(--k-blue)" stroke-width="1.6" />
+<path d="M291 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M322 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M353 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M384 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M415 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M446 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M477 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M508 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M539 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M570 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M601 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M632 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M663 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M694 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M725 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M756 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M787 244 q15 12 0 24" fill="none" stroke="var(--k-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="273" y1="324" x2="832" y2="324" stroke="var(--k-border)" stroke-width="13" />
+<line x1="273" y1="339" x2="832" y2="339" stroke="var(--k-line)" stroke-width="2" />
+<g transform="translate(370 0)">
+<rect x="0" y="219" width="115" height="72" rx="8" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2.5" />
+<text x="57" y="251" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >滚珠螺母</text>
+<line x1="21" y1="291" x2="21" y2="324" stroke="var(--k-green)" stroke-width="3" />
+<line x1="94" y1="291" x2="94" y2="324" stroke="var(--k-green)" stroke-width="3" />
+<animateTransform attributeName="transform" type="translate" values="370 0; 670 0" dur="5s" repeatCount="indefinite"/></g>
+<text x="551" y="179" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >丝杠旋转</text>
+<line x1="358" y1="374" x2="777" y2="374" stroke="var(--k-green)" stroke-width="3" />
+<polygon points="777,374 769.4,378.8 769.4,369.2" fill="var(--k-green)"/>
+<text x="566" y="363" font-size="17.0" font-weight="650" fill="var(--k-green)" text-anchor="middle" >螺母带滑台直线移动</text>
+<rect x="231" y="410" width="543" height="62" rx="9" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<text x="502.5" y="443.0" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >v = lead × n</text>
+<text x="502.5" y="472.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >5 mm/rev × 1200 rev/min = 6000 mm/min</text>
+</svg>

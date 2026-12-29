@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">从一个字节提取第 2 位</title>
+  <desc id="dsc">示例字节 16#2C；位号从右往左数，地址映射另查平台手册。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >从一个字节提取第 2 位</text>
+<text x="25" y="143" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >十六进制</text>
+<text x="25" y="198" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >高四位</text>
+<text x="25" y="253" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >低四位</text>
+<text x="269.5" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输入字节</text>
+<rect x="185.0" y="112" width="169.0" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="269.5" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >2C</text>
+<rect x="185.0" y="167" width="169.0" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="269.5" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >0010</text>
+<rect x="185.0" y="222" width="169.0" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="269.5" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >1100</text>
+<text x="448.5" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >掩码</text>
+<rect x="364.0" y="112" width="169.0" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="448.5" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >04</text>
+<rect x="364.0" y="167" width="169.0" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="448.5" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >0000</text>
+<rect x="364.0" y="222" width="169.0" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="448.5" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >0100</text>
+<line x1="348.0" y1="85" x2="370.0" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="370.0,85 364.1,88.8 364.1,81.2" fill="var(--k-muted)"/>
+<text x="627.5" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >按位 AND</text>
+<rect x="543.0" y="112" width="169.0" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="627.5" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >04</text>
+<rect x="543.0" y="167" width="169.0" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="627.5" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >0000</text>
+<rect x="543.0" y="222" width="169.0" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="627.5" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >0100</text>
+<line x1="527.0" y1="85" x2="549.0" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="549.0,85 543.1,88.8 543.1,81.2" fill="var(--k-muted)"/>
+<text x="806.5" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >非零判定</text>
+<rect x="722.0" y="112" width="169.0" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="806.5" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >04 ≠ 00</text>
+<rect x="722.0" y="167" width="169.0" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="806.5" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >第 2 位</text>
+<rect x="722.0" y="222" width="169.0" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="806.5" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >TRUE</text>
+<line x1="706.0" y1="85" x2="728.0" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="728.0,85 722.1,88.8 722.1,81.2" fill="var(--k-muted)"/>
+<rect x="180" y="64" width="179.0" height="215" rx="8" fill="none" stroke="var(--k-blue)" stroke-width="3"><animate attributeName="x" values="180.0;359.0;538.0;717.0" calcMode="discrete" dur="10s" repeatCount="indefinite"/></rect>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >示例字节 16#2C；位号从右往左数，地址映射另查平台手册。</text>
+</svg>

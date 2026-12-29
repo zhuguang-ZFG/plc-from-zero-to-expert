@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P04　称重关阀后的落差</title>
+  <desc id="dsc">观察关阀之后，尚在空中的物料如何改变读数。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P04　称重关阀后的落差</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >观察关阀之后，尚在空中的物料如何改变读数。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<path d="M138 121 H306 L265 184 H176 Z" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="211" y="184" width="25" height="22" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<path d="M223 207 V253" fill="none" stroke="var(--k-amber)" stroke-width="4" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="1s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M160 238 V286 H284 V238" fill="none" stroke="var(--k-line)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="142" y="291" width="161" height="15" rx="5" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="2" />
+<rect x="159" y="315" width="128" height="35" rx="5" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2" />
+<text x="223.0" y="338.5" font-size="18.0" font-weight="650" fill="var(--k-ink)" text-anchor="middle" >称重传感器</text>
+<text x="223" y="110" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >加料斗</text>
+<text x="690" y="131" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >重量随时间变化</text>
+<line x1="456" y1="306" x2="837" y2="306" stroke="var(--k-line)" stroke-width="2" />
+<line x1="457" y1="154" x2="457" y2="306" stroke="var(--k-line)" stroke-width="2" />
+<line x1="457" y1="197" x2="834" y2="197" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="5 5"/>
+<path d="M457 306 L560 237 L650 190 L704 177 L750 185 H831" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="820" y="173" font-size="18.0" font-weight="500" fill="var(--k-green)" text-anchor="end" >稳定读数</text>
+<text x="654" y="259" font-size="18.0" font-weight="500" fill="var(--k-amber)" text-anchor="middle" >关阀后仍有在途物料</text>
+<circle cx="457" cy="306" r="5" fill="var(--k-green)" stroke="var(--k-green)" stroke-width="2"><animateMotion path="M0 0 L103 -69 L193 -116 L247 -129 L293 -121 H374" dur="6s" repeatCount="indefinite"/></circle>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >实时值用于切换快慢加料；合格判定使用稳定读数。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >设定提前量前，用多批次记录确认落差及离散程度。</text>
+</svg>

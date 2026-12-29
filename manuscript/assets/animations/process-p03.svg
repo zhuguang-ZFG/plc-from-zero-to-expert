@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P03　分度盘先定位再作业</title>
+  <desc id="dsc">同一工件按进料、装配、检测、出料四站流转。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P03　分度盘先定位再作业</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >同一工件按进料、装配、检测、出料四站流转。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<circle cx="438" cy="226" r="111" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="2"></circle>
+<circle cx="438" cy="226" r="16" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"></circle>
+<circle cx="438" cy="147" r="19" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="2"></circle>
+<text x="438" y="109" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >进料</text>
+<circle cx="518" cy="226" r="19" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="2"></circle>
+<text x="677" y="232" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >装配</text>
+<circle cx="438" cy="305" r="19" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="2"></circle>
+<text x="438" y="361" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >检测</text>
+<circle cx="358" cy="226" r="19" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="2"></circle>
+<text x="197" y="232" font-size="18.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >出料</text>
+<circle cx="438" cy="147" r="12" fill="var(--k-green)"><animateTransform attributeName="transform" type="rotate" values="0 438 226;0 438 226;90 438 226;90 438 226;180 438 226;180 438 226;270 438 226;270 438 226;360 438 226" dur="8s" repeatCount="indefinite"/></circle>
+<text x="78" y="318" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >分度到位后才启动工位</text>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >静止定位确认是工位动作的前提；到位丢失时禁止新动作。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >盘面标识只表示流转顺序，不给出机械安全距离或速度。</text>
+</svg>

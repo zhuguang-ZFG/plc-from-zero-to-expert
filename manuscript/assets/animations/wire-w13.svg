@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W13 继电器输出驱动直流负载原理</title>
+  <desc id="dsc">继电器触点闭合时外部电源经负载回路，断开时回路隔离</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W13 继电器输出驱动直流负载原理</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >继电器触点闭合时外部电源经负载回路，断开时回路隔离</text>
+<rect x="70" y="150" width="240" height="180" rx="10" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.8" />
+<text x="190.0" y="180" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >PLC 继电器输出</text>
+<text x="190.0" y="204" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >COM / Q0</text>
+<rect x="284" y="184" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="310" y="206" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >COM</text>
+<rect x="284" y="264" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="310" y="286" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >Q0</text>
+<rect x="560" y="170" width="180" height="120" rx="10" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.8" />
+<text x="650.0" y="200" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >直流负载</text>
+<text x="650.0" y="224" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >指示灯/阀</text>
+<rect x="534" y="184" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="560" y="206" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >+</text>
+<rect x="534" y="244" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="560" y="266" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >-</text>
+<line x1="40" y1="100" x2="860" y2="100" stroke="var(--k-red)" stroke-width="3" />
+<text x="30" y="106" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="end" >+24V 外部</text>
+<line x1="40" y1="380" x2="860" y2="380" stroke="var(--k-blue)" stroke-width="3" />
+<text x="30" y="386" font-size="17.0" font-weight="700" fill="var(--k-blue)" text-anchor="end" >0V 外部</text>
+<line x1="310" y1="200" x2="430" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="430" y1="200" x2="430" y2="100" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="310" y1="280" x2="360" y2="280" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="370" y1="280" x2="390" y2="280" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="410" y1="280" x2="430" y2="280" stroke="var(--k-bus)" stroke-width="2.4" />
+<circle cx="390" cy="280" r="3" fill="var(--k-bus)"/>
+<circle cx="410" cy="280" r="3" fill="var(--k-bus)"/>
+<line x1="390" y1="280" x2="410" y2="280" stroke="var(--k-green)" stroke-width="2.6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<line x1="390" y1="280" x2="408" y2="266" stroke="var(--k-red)" stroke-width="2.6"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<text x="400" y="262" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Q0 触点</text>
+<line x1="430" y1="280" x2="534" y2="200" stroke="var(--k-green)" stroke-width="2.6" />
+<line x1="534" y1="260" x2="534" y2="380" stroke="var(--k-blue)" stroke-width="2.4" />
+<circle cx="430" cy="100" r="4" fill="var(--k-red)"/>
+<circle cx="534" cy="380" r="4" fill="var(--k-blue)"/>
+<path d="M 430 100 L 430 200 L 310 200 L 310 280 L 370 280 L 430 280 L 534 200 L 560 200 L 560 260 L 534 260 L 534 380" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="3s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-green)" opacity="0.95"><animateMotion dur="3s" repeatCount="indefinite" path="M 430 100 L 430 200 L 310 200 L 310 280 L 370 280 L 430 280 L 534 200 L 560 200 L 560 260 L 534 260 L 534 380"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="3s" repeatCount="indefinite"/></circle>
+<text x="400" y="140" font-size="17.0" font-weight="700" fill="var(--k-green)" text-anchor="middle">Q0 闭合：负载得电<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></text>
+<text x="400" y="140" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="middle">Q0 断开：负载失电<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></text>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >继电器触点作为隔离开关，负载使用外部电源。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >感性负载要加抑制器件，避免触点电弧损伤。</text>
+</svg>

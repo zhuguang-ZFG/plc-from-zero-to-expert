@@ -4,8 +4,11 @@
 
 - 在线阅读：<https://zhuguang-zfg.github.io/plc-from-zero-to-expert/>
 - 目录与写作约定：[`manuscript/00-目录.md`](manuscript/00-目录.md)
-- 全书内容：6 篇 24 章 + 7 个附录（约 36 万字），每章含可运行参考代码、实验、小结、能力自检与习题。
-- 原创动画插图：34 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 29 幅概念原理动画，全书共 35 处引用），覆盖全部 24 章，全部 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
+- 全书内容：6 篇 24 章 + 7 个附录（约 36 万字），每章含参考代码、实验、小结、能力自检与习题；代码验证状态见对应说明。
+- [桌面实验台](manuscript/workbench.md)：在浏览器里分步运行启保停，对照梯形图、信号轨迹、输入映像与物理输出，完成自保持、停止优先与脉冲漏检三个任务。
+- [阅读指南](manuscript/reading-guide.md)：按学习起点选路线，分步读代码、看图，并记录可复核的实验结果。
+- 原创动画插图：123 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 118 幅概念、接线、传动及工艺动画，全站共 124 处引用），覆盖全部 24 章、附录 G 与专题图谱，全部 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
+- 专题图谱：[传感器与执行器实物](manuscript/atlas-sensors.md)、[PLC 接线](manuscript/atlas-wiring.md)、[运动控制与传动](manuscript/atlas-drives.md)、[工艺与故障排查](manuscript/atlas-process.md)。实物照片的来源、作者与许可见各图说明。
 - 实验与素材索引：[附录 E](manuscript/appendix-e.md)；参考资料：[附录 D](manuscript/appendix-d.md)。
 - [附录 G：包装线进阶算例](manuscript/appendix-g.md)：用离线记录复算定位误差、断网补传、OEE 与安全停止时间。
 
@@ -22,10 +25,14 @@ python -m mkdocs serve
 ## 构建
 
 ```bash
+node --test tests/workbench.test.cjs
+python -m unittest discover -s tests -v
 python -m mkdocs build --strict
 ```
 
-静态站点输出到 `site/`，不会提交到仓库。推送到 `main` 后，GitHub Actions 会构建并部署 GitHub Pages。
+可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存桌面、手机和深色预览到 `.tmp/`。
+
+静态站点输出到 `site/`，不会提交到仓库。拉取请求会自动运行回归测试和严格构建；推送到 `main` 后，GitHub Actions 会验证、构建并部署 GitHub Pages。
 
 ## 许可与第三方素材
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D07　点到点定位：加速、匀速、减速</title>
+  <desc id="dsc">120 mm 示例行程：限速 200 mm/s、加减速度 1000 mm/s²，梯形速度剖面用时约 0.8 s。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D07　点到点定位：加速、匀速、减速</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >120 mm 示例行程：限速 200 mm/s、加减速度 1000 mm/s²，梯形速度剖面用时约 0.8 s。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<line x1="82" y1="216" x2="842" y2="216" stroke="var(--k-border)" stroke-width="16" />
+<line x1="82" y1="234" x2="842" y2="234" stroke="var(--k-line)" stroke-width="2" />
+<line x1="100" y1="188" x2="100" y2="253" stroke="var(--k-green)" stroke-width="3" />
+<text x="100" y="278" font-size="17.0" font-weight="650" fill="var(--k-green)" text-anchor="middle" >0 mm</text>
+<line x1="824" y1="188" x2="824" y2="253" stroke="var(--k-red)" stroke-width="3" />
+<text x="824" y="278" font-size="17.0" font-weight="650" fill="var(--k-red)" text-anchor="middle" >120 mm</text>
+<g transform="translate(101 0)">
+<rect x="0" y="173" width="73" height="56" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.4" />
+<text x="36" y="208" font-size="18.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >台</text>
+<animateTransform attributeName="transform" type="translate" values="101 0; 824 0" dur="4s" repeatCount="indefinite"/></g>
+<line x1="126" y1="430" x2="837" y2="430" stroke="var(--k-line)" stroke-width="2" />
+<line x1="126" y1="321" x2="126" y2="430" stroke="var(--k-line)" stroke-width="2" />
+<line x1="126" y1="321" x2="837" y2="321" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="92" y="325" font-size="18.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >v</text>
+<text x="837" y="460" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >t</text>
+<path d="M126 430 L304 321 H659 L837 430" fill="none" stroke="var(--k-blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="200" y="419" font-size="17.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >a</text>
+<text x="478" y="419" font-size="17.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >vmax</text>
+<text x="759" y="419" font-size="17.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >−a</text>
+<line x1="304" y1="321" x2="304" y2="430" stroke="var(--k-border)" stroke-width="1.4" />
+<line x1="659" y1="321" x2="659" y2="430" stroke="var(--k-border)" stroke-width="1.4" />
+<text x="479" y="484" font-size="17.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >梯形剖面示例：0.2 s 加速 + 0.4 s 匀速 + 0.2 s 减速</text>
+</svg>

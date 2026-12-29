@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">阶跃响应：超调量分母选什么？</title>
+  <desc id="dsc">横轴为采样序号；给定在第 0 拍已切到 60，反馈初值为 20。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >阶跃响应：超调量分母选什么？</text>
+<text x="67" y="266" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >0</text>
+<line x1="84" y1="260" x2="865" y2="260" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="225" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >20</text>
+<line x1="84" y1="219" x2="865" y2="219" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="184" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >40</text>
+<line x1="84" y1="178" x2="865" y2="178" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="143" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >60</text>
+<line x1="84" y1="137" x2="865" y2="137" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="102" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >80</text>
+<line x1="84" y1="96" x2="865" y2="96" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="86.0" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="182.25" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >1</text>
+<text x="278.5" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >2</text>
+<text x="374.75" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >3</text>
+<text x="471.0" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >4</text>
+<text x="567.25" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >5</text>
+<text x="663.5" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >6</text>
+<text x="759.75" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >7</text>
+<text x="856.0" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >8</text>
+<line x1="95" y1="70" x2="134" y2="70" stroke="var(--k-blue)" stroke-width="4" />
+<text x="145" y="76" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="start" >给定 SP</text>
+<polyline points="86.00,137.00 182.25,137.00 278.50,137.00 374.75,137.00 471.00,137.00 567.25,137.00 663.50,137.00 759.75,137.00 856.00,137.00" fill="none" stroke="var(--k-blue)" stroke-width="3.5" />
+<circle cx="86.0" cy="137.0" r="7" fill="var(--k-blue)"><animate attributeName="cx" values="86.0;182.25;278.5;374.75;471.0;567.25;663.5;759.75;856.0" calcMode="linear" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="137.0;137.0;137.0;137.0;137.0;137.0;137.0;137.0;137.0" calcMode="linear" dur="10s" repeatCount="indefinite"/></circle>
+<line x1="369" y1="70" x2="408" y2="70" stroke="var(--k-green)" stroke-width="4" stroke-dasharray="10 6"/>
+<text x="419" y="76" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="start" >反馈 PV</text>
+<polyline points="86.00,219.00 182.25,204.65 278.50,171.85 374.75,143.15 471.00,128.80 567.25,132.90 663.50,139.05 759.75,137.00 856.00,137.00" fill="none" stroke="var(--k-green)" stroke-width="3.5" stroke-dasharray="10 6"/>
+<circle cx="86.0" cy="219.0" r="7" fill="var(--k-green)"><animate attributeName="cx" values="86.0;182.25;278.5;374.75;471.0;567.25;663.5;759.75;856.0" calcMode="linear" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="219.0;204.65;171.85;143.15;128.8;132.9;139.05;137.0;137.0" calcMode="linear" dur="10s" repeatCount="indefinite"/></circle>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >横轴为采样序号；给定在第 0 拍已切到 60，反馈初值为 20。</text>
+</svg>

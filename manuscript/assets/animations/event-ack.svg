@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">补传时，最大序号不等于连续进度</title>
+  <desc id="dsc">先前已确认 A40。B1 属于新会话，不能与 A 的序号直接比较。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >补传时，最大序号不等于连续进度</text>
+<text x="25" y="143" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >收到事件</text>
+<text x="25" y="198" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >累计新增件数</text>
+<text x="25" y="253" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >连续确认</text>
+<text x="251.6" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >首次</text>
+<rect x="185.0" y="112" width="133.2" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="251.6" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >A41</text>
+<rect x="185.0" y="167" width="133.2" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="251.6" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >1</text>
+<rect x="185.0" y="222" width="133.2" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="251.6" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >A41</text>
+<text x="394.79999999999995" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >乱序</text>
+<rect x="328.2" y="112" width="133.2" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="394.79999999999995" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >A43</text>
+<rect x="328.2" y="167" width="133.2" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="394.79999999999995" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >2</text>
+<rect x="328.2" y="222" width="133.2" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="394.79999999999995" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >A41</text>
+<line x1="312.2" y1="85" x2="334.2" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="334.2,85 328.3,88.8 328.3,81.2" fill="var(--k-muted)"/>
+<text x="538.0" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >重复</text>
+<rect x="471.4" y="112" width="133.2" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="538.0" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >A43</text>
+<rect x="471.4" y="167" width="133.2" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="538.0" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >2</text>
+<rect x="471.4" y="222" width="133.2" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="538.0" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >A41</text>
+<line x1="455.4" y1="85" x2="477.4" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="477.4,85 471.5,88.8 471.5,81.2" fill="var(--k-muted)"/>
+<text x="681.1999999999999" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >补齐</text>
+<rect x="614.5999999999999" y="112" width="133.2" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="681.1999999999999" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >A42</text>
+<rect x="614.5999999999999" y="167" width="133.2" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="681.1999999999999" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >3</text>
+<rect x="614.5999999999999" y="222" width="133.2" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="681.1999999999999" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >A43</text>
+<line x1="598.5999999999999" y1="85" x2="620.5999999999999" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="620.5999999999999,85 614.7,88.8 614.7,81.2" fill="var(--k-muted)"/>
+<text x="824.4" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >重启</text>
+<rect x="757.8" y="112" width="133.2" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="824.4" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >B1</text>
+<rect x="757.8" y="167" width="133.2" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="824.4" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >4</text>
+<rect x="757.8" y="222" width="133.2" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="824.4" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >B1</text>
+<line x1="741.8" y1="85" x2="763.8" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="763.8,85 757.9,88.8 757.9,81.2" fill="var(--k-muted)"/>
+<rect x="180" y="64" width="143.2" height="215" rx="8" fill="none" stroke="var(--k-blue)" stroke-width="3"><animate attributeName="x" values="180.0;323.2;466.4;609.5999999999999;752.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></rect>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >先前已确认 A40。B1 属于新会话，不能与 A 的序号直接比较。</text>
+</svg>

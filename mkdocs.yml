@@ -8,6 +8,8 @@ site_dir: site
 
 nav:
   - 首页: index.md
+  - 桌面实验台: workbench.md
+  - 阅读指南: reading-guide.md
   - 目录: 00-目录.md
   - 第一篇 认知与准备:
       - 第 1 章：PLC 全景: ch01.md
@@ -39,6 +41,11 @@ nav:
   - 第六篇 精通与进阶:
       - 第 23 章：高级编程: ch23.md
       - 第 24 章：架构、平台化与职业路线: ch24.md
+  - 图谱:
+      - 传感器与执行器实物: atlas-sensors.md
+      - PLC 接线原理: atlas-wiring.md
+      - 运动控制与传动: atlas-drives.md
+      - 工艺与故障排查: atlas-process.md
   - 附录:
       - 附录 A：术语中英对照表: appendix-a.md
       - 附录 B：ST 指令速查与平台对照: appendix-b.md
@@ -94,3 +101,4 @@ extra_css:
 extra_javascript:
   - assets/mermaid-init.js
   - assets/motion.js
+  - assets/workbench.js

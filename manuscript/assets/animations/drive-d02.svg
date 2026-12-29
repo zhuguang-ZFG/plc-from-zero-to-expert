@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D02　减速制动：再生能量去向</title>
+  <desc id="dsc">电机回馈能量先进入直流母线；制动斩波器将过剩能量送入电阻耗散。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D02　减速制动：再生能量去向</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >电机回馈能量先进入直流母线；制动斩波器将过剩能量送入电阻耗散。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<circle cx="137" cy="252" r="53" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="3"></circle>
+<g transform="rotate(0 137 252)"><rect x="127" y="205" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(60 137 252)"><rect x="127" y="205" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(120 137 252)"><rect x="127" y="205" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(180 137 252)"><rect x="127" y="205" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(240 137 252)"><rect x="127" y="205" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(300 137 252)"><rect x="127" y="205" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(0 137 252)">
+<circle cx="137" cy="252" r="22.259999999999998" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.5"></circle>
+<path d="M137 252 L153.96 252" fill="none" stroke="var(--k-blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="137" cy="252" r="5" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1"></circle>
+<animateTransform attributeName="transform" type="rotate" values="0 137 252;-360 137 252" dur="5.4s" repeatCount="indefinite"/>
+</g>
+<path d="M190 252 H221" fill="none" stroke="var(--k-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="137" y="334" font-size="18.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >惯性负载</text>
+<rect x="242" y="183" width="132" height="133" rx="9" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2" />
+<text x="308.0" y="251.5" font-size="20.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >PWM 逆变器</text>
+<text x="308.0" y="280.5" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >电机侧</text>
+<line x1="194" y1="250" x2="237" y2="250" stroke="var(--k-red)" stroke-width="2.5" />
+<polygon points="237,250 229.4,254.8 229.4,245.2" fill="var(--k-red)"/>
+<rect x="426" y="160" width="150" height="184" rx="9" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="2" />
+<text x="501.0" y="254.0" font-size="20.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >直流母线</text>
+<text x="501.0" y="283.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >Vdc 上升</text>
+<line x1="374" y1="220" x2="426" y2="220" stroke="var(--k-red)" stroke-width="3" />
+<line x1="374" y1="284" x2="426" y2="284" stroke="var(--k-blue)" stroke-width="3" />
+<line x1="454" y1="204" x2="548" y2="204" stroke="var(--k-red)" stroke-width="3" />
+<line x1="454" y1="301" x2="548" y2="301" stroke="var(--k-blue)" stroke-width="3" />
+<line x1="482" y1="218" x2="482" y2="286" stroke="var(--k-amber)" stroke-width="4" />
+<rect x="468" y="240" width="28" height="27" rx="4" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="482" y="236" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >Qbr</text>
+<rect x="641" y="188" width="166" height="128" rx="9" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="724.0" y="254.0" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >制动电阻</text>
+<text x="724.0" y="283.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >Rbr：热耗散</text>
+<path d="M667 239 l12 -18 12 36 12 -36 12 36 12 -36 12 18" fill="none" stroke="var(--k-amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="548" y1="204" x2="641" y2="204" stroke="var(--k-red)" stroke-width="2.5" />
+<line x1="548" y1="301" x2="641" y2="301" stroke="var(--k-blue)" stroke-width="2.5" />
+<text x="722" y="355" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >斩波器只在母线过压阈值附近导通</text>
+<path d="M195 250 H240 M376 220 H424 M577 204 H639" fill="none" stroke="var(--k-red)" stroke-width="4" stroke-dasharray="10 13"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="1.5s" repeatCount="indefinite"/></path>
+<text x="472" y="397" font-size="17.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >示例：Vdc 到 420 V 时斩波；阈值须按驱动器手册设定</text>
+<text x="460" y="440" font-size="18.0" font-weight="650" fill="var(--k-ink)" text-anchor="middle" >非回馈型制动电阻不把能量送回电网</text>
+</svg>

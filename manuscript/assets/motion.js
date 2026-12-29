@@ -24,6 +24,7 @@
     if (state.button) {
       state.button.textContent = state.userPaused ? "继续动画" : "暂停动画";
       state.button.classList.toggle("is-paused", state.userPaused);
+      state.button.setAttribute("aria-pressed", String(state.userPaused));
     }
   }
 
@@ -44,6 +45,28 @@
       state.userPaused = !state.userPaused;
       update(svg);
     });
+    button.setAttribute("aria-pressed", String(state.userPaused));
+    const rewind = document.createElement("button");
+    rewind.type = "button";
+    rewind.className = "fig-rewind";
+    rewind.textContent = "回到开头";
+    rewind.setAttribute("aria-controls", svg.id);
+    rewind.addEventListener("click", () => {
+      svg.setCurrentTime(0);
+      state.userPaused = true;
+      update(svg);
+    });
+    const step = document.createElement("button");
+    step.type = "button";
+    step.className = "fig-step";
+    step.textContent = "前进半秒";
+    step.setAttribute("aria-controls", svg.id);
+    step.addEventListener("click", () => {
+      state.userPaused = true;
+      svg.pauseAnimations();
+      svg.setCurrentTime(svg.getCurrentTime() + 0.5);
+      update(svg);
+    });
     const zoom = document.createElement("button");
     zoom.type = "button";
     zoom.className = "fig-zoom-toggle";
@@ -54,12 +77,13 @@
       figure.classList.toggle("is-detail", detail);
       figure.tabIndex = detail ? 0 : -1;
       zoom.textContent = detail ? "查看全图" : "放大插图";
+      zoom.setAttribute("aria-pressed", String(detail));
       hint.hidden = !detail;
     }
     // 窄屏先保证标签可读；切换只改变显示尺寸，不重建 SVG 或重置动画。
     setDetail(window.matchMedia("(max-width: 40em)").matches);
     zoom.addEventListener("click", () => setDetail(!figure.classList.contains("is-detail")));
-    bar.append(hint, zoom, button);
+    bar.append(hint, zoom, rewind, step, button);
     figure.insertAdjacentElement("beforebegin", bar);
     state.button = button;
   }

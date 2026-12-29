@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="448" viewBox="0 0 920 448" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">P19　转矩关闭后仍有余动</title>
+  <desc id="dsc">游标对齐停止需求、驱动转矩关闭和危险运动消失。</desc>
+<text x="32" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >P19　转矩关闭后仍有余动</text>
+<text x="32" y="69" font-size="18.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >游标对齐停止需求、驱动转矩关闭和危险运动消失。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1" />
+<text x="266.0" y="126" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >运行</text>
+<line x1="200.0" y1="135" x2="200.0" y2="303" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="398.0" y="126" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >需求</text>
+<line x1="332.0" y1="135" x2="332.0" y2="303" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="530.0" y="126" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >转矩关闭</text>
+<line x1="464.0" y1="135" x2="464.0" y2="303" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="662.0" y="126" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >余动</text>
+<line x1="596.0" y1="135" x2="596.0" y2="303" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="794.0" y="126" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >静止</text>
+<line x1="728.0" y1="135" x2="728.0" y2="303" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="186" y="175" font-size="18.0" font-weight="500" fill="var(--k-amber)" text-anchor="end" >停车需求</text>
+<path d="M200 178 V178 h132.0 V158 h132.0 V158 h132.0 V158 h132.0 V158 h132.0" fill="none" stroke="var(--k-amber)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="186" y="229" font-size="18.0" font-weight="500" fill="var(--k-blue)" text-anchor="end" >可产生转矩</text>
+<path d="M200 212 V212 h132.0 V212 h132.0 V232 h132.0 V232 h132.0 V232 h132.0" fill="none" stroke="var(--k-blue)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="186" y="283" font-size="18.0" font-weight="500" fill="var(--k-red)" text-anchor="end" >运动存在</text>
+<path d="M200 266 V266 h132.0 V266 h132.0 V266 h132.0 V266 h132.0 V286 h132.0" fill="none" stroke="var(--k-red)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<line x1="200" y1="134" x2="200" y2="303" stroke="var(--k-muted)" stroke-width="1"><animate attributeName="x1" values="200;860" dur="6s" calcMode="linear" repeatCount="indefinite"/><animate attributeName="x2" values="200;860" dur="6s" calcMode="linear" repeatCount="indefinite"/></line>
+<text x="525" y="344" font-size="18.0" font-weight="500" fill="var(--k-red)" text-anchor="middle" >独立量测运动消失时间，不由 STO 状态推算。</text>
+<line x1="32" y1="378" x2="888" y2="378" stroke="var(--k-border)" stroke-width="1" />
+<text x="32" y="408" font-size="18.0" font-weight="650" fill="var(--k-blue)" text-anchor="start" >从需求到危险消失的实测时间，才是停止验证的证据之一。</text>
+<text x="32" y="433" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >STO 不是电气隔离，也不保证立刻静止；见第 20 章。</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W19 继电器线圈浪涌抑制与触点保护</title>
+  <desc id="dsc">线圈并联抑制器，减少触点断开时的电弧与干扰</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W19 继电器线圈浪涌抑制与触点保护</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >线圈并联抑制器，减少触点断开时的电弧与干扰</text>
+<rect x="80" y="150" width="200" height="170" rx="10" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.8" />
+<text x="180.0" y="180" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >控制触点</text>
+<text x="180.0" y="204" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >开关/PLC输出</text>
+<rect x="254" y="184" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="280" y="206" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >COM</text>
+<rect x="254" y="264" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="280" y="286" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >NO</text>
+<line x1="280" y1="200" x2="380" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="380" y1="200" x2="380" y2="140" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="380" y1="140" x2="760" y2="140" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="280" y1="280" x2="360" y2="280" stroke="var(--k-red)" stroke-width="2.2" />
+<line x1="370" y1="280" x2="390" y2="280" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="410" y1="280" x2="430" y2="280" stroke="var(--k-bus)" stroke-width="2.4" />
+<circle cx="390" cy="280" r="3" fill="var(--k-bus)"/>
+<circle cx="410" cy="280" r="3" fill="var(--k-bus)"/>
+<line x1="390" y1="280" x2="410" y2="280" stroke="var(--k-green)" stroke-width="2.6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<line x1="390" y1="280" x2="408" y2="266" stroke="var(--k-red)" stroke-width="2.6"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<text x="400" y="262" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >控制触点</text>
+<line x1="430" y1="280" x2="560" y2="280" stroke="var(--k-red)" stroke-width="2.4" />
+<rect x="584" y="262" width="52" height="36" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.8" />
+<text x="610" y="286" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >KA</text>
+<rect x="584" y="262" width="52" height="36" rx="6" fill="none" stroke="var(--k-green)" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></rect>
+<line x1="636" y1="280" x2="760" y2="280" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="760" y1="280" x2="760" y2="140" stroke="var(--k-blue)" stroke-width="0" />
+<line x1="760" y1="280" x2="760" y2="340" stroke="var(--k-blue)" stroke-width="2.2" />
+<line x1="760" y1="340" x2="520" y2="340" stroke="var(--k-blue)" stroke-width="2.2" />
+<line x1="520" y1="340" x2="520" y2="380" stroke="var(--k-blue)" stroke-width="2.2" />
+<line x1="520" y1="380" x2="520" y2="400" stroke="var(--k-green)" stroke-width="2.2" />
+<line x1="502" y1="400" x2="538" y2="400" stroke="var(--k-green)" stroke-width="2.2" />
+<line x1="509" y1="408" x2="531" y2="408" stroke="var(--k-green)" stroke-width="2.2" />
+<line x1="516" y1="416" x2="524" y2="416" stroke="var(--k-green)" stroke-width="2.2" />
+<text x="544" y="408" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="start" >0V 参考</text>
+<line x1="560" y1="280" x2="560" y2="230" stroke="var(--k-muted)" stroke-width="1.8" />
+<rect x="548" y="206" width="24" height="24" rx="2" fill="var(--k-panel)" stroke="var(--k-amber)" stroke-width="1.4" />
+<text x="590" y="224" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="start" >抑制器</text>
+<line x1="572" y1="218" x2="660" y2="218" stroke="var(--k-muted)" stroke-width="1.8" />
+<line x1="660" y1="218" x2="660" y2="280" stroke="var(--k-muted)" stroke-width="1.8" />
+<path d="M 380 140 L 760 140 L 760 280 L 636 280 L 584 280 L 430 280 L 370 280 L 280 280 L 280 200 L 380 200 L 380 140" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="3.2s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-green)" opacity="0.95"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 380 140 L 760 140 L 760 280 L 636 280 L 584 280 L 430 280 L 370 280 L 280 280 L 280 200 L 380 200 L 380 140"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="3.2s" repeatCount="indefinite"/></circle>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >线圈是感性负载，断开时会产生浪涌；抑制器把能量限制在局部回路。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >抑制器件类型要与直流/交流、电压等级匹配。</text>
+</svg>

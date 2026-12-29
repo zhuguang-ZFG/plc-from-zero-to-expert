@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W18 端子排跨接与回路隔离</title>
+  <desc id="dsc">跨接条用于同电位分配，隔离片/断开点用于检修隔离</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W18 端子排跨接与回路隔离</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >跨接条用于同电位分配，隔离片/断开点用于检修隔离</text>
+<rect x="90" y="130" width="740" height="220" rx="10" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.8" />
+<text x="460.0" y="160" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >端子排 X1（原理示意）</text>
+<text x="460.0" y="184" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >同电位/隔离点</text>
+<rect x="112" y="200" width="56" height="90" rx="6" fill="var(--k-panel)" stroke="var(--k-red)" stroke-width="1.6" />
+<text x="140" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:1</text>
+<text x="140" y="250" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >+24V</text>
+<line x1="140" y1="200" x2="140" y2="160" stroke="var(--k-red)" stroke-width="2" />
+<line x1="140" y1="290" x2="140" y2="320" stroke="var(--k-red)" stroke-width="2" />
+<rect x="194" y="200" width="56" height="90" rx="6" fill="var(--k-panel)" stroke="var(--k-red)" stroke-width="1.6" />
+<text x="222" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:2</text>
+<text x="222" y="250" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >+24V</text>
+<line x1="222" y1="200" x2="222" y2="160" stroke="var(--k-red)" stroke-width="2" />
+<line x1="222" y1="290" x2="222" y2="320" stroke="var(--k-red)" stroke-width="2" />
+<rect x="276" y="200" width="56" height="90" rx="6" fill="var(--k-panel)" stroke="var(--k-red)" stroke-width="1.6" />
+<text x="304" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:3</text>
+<text x="304" y="250" font-size="17.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >+24V</text>
+<line x1="304" y1="200" x2="304" y2="160" stroke="var(--k-red)" stroke-width="2" />
+<line x1="304" y1="290" x2="304" y2="320" stroke="var(--k-red)" stroke-width="2" />
+<rect x="358" y="200" width="56" height="90" rx="6" fill="var(--k-panel)" stroke="var(--k-amber)" stroke-width="1.6" />
+<text x="386" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:4</text>
+<text x="386" y="250" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >隔离</text>
+<line x1="386" y1="200" x2="386" y2="160" stroke="var(--k-amber)" stroke-width="2" />
+<line x1="386" y1="290" x2="386" y2="320" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="440" y="200" width="56" height="90" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-green)" stroke-width="1.6" />
+<text x="468" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:5</text>
+<text x="468" y="250" font-size="17.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >负载A</text>
+<line x1="468" y1="200" x2="468" y2="160" stroke="var(--k-green)" stroke-width="2" />
+<line x1="468" y1="290" x2="468" y2="320" stroke="var(--k-green)" stroke-width="2" />
+<rect x="522" y="200" width="56" height="90" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-green)" stroke-width="1.6" />
+<text x="550" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:6</text>
+<text x="550" y="250" font-size="17.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >负载B</text>
+<line x1="550" y1="200" x2="550" y2="160" stroke="var(--k-green)" stroke-width="2" />
+<line x1="550" y1="290" x2="550" y2="320" stroke="var(--k-green)" stroke-width="2" />
+<rect x="604" y="200" width="56" height="90" rx="6" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="1.6" />
+<text x="632" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:7</text>
+<text x="632" y="250" font-size="17.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0V</text>
+<line x1="632" y1="200" x2="632" y2="160" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="632" y1="290" x2="632" y2="320" stroke="var(--k-blue)" stroke-width="2" />
+<rect x="686" y="200" width="56" height="90" rx="6" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="1.6" />
+<text x="714" y="188" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >X1:8</text>
+<text x="714" y="250" font-size="17.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0V</text>
+<line x1="714" y1="200" x2="714" y2="160" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="714" y1="290" x2="714" y2="320" stroke="var(--k-blue)" stroke-width="2" />
+<rect x="112" y="296" width="164" height="12" rx="3" fill="var(--k-red)" stroke="var(--k-red)" stroke-width="0" />
+<text x="194" y="326" font-size="17.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >跨接条（同电位）</text>
+<text x="386" y="326" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >可断开隔离点</text>
+<line x1="386" y1="160" x2="386" y2="320" stroke="var(--k-amber)" stroke-width="2" stroke-dasharray="5 4"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite"/></line>
+<rect x="604" y="296" width="82" height="12" rx="3" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="0" />
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >跨接条只用于明确的同电位端子，不可跨接不同电位。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >隔离点/断开端子用于检修时安全断开支路，避免误带电。</text>
+</svg>

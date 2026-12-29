@@ -1,6 +1,6 @@
 # 原创 SVG 插图生成器
 
-`manuscript/assets/animations/` 与 `manuscript/assets/lad/` 下的 34 幅原创 SVG 由本目录脚本生成或迁移。SVG 是提交到仓库的成品；修改插图时，应修改生成器后重新生成，而不是直接改 SVG。
+`manuscript/assets/animations/` 与 `manuscript/assets/lad/` 下的 123 幅原创 SVG 由本目录脚本生成或迁移。SVG 是提交到仓库的成品；修改插图时，应修改生成器后重新生成，而不是直接改 SVG。
 
 ## 文件
 
@@ -10,6 +10,10 @@
 | `gen_anim.py` | 第 9–23 章概念动画（`pou-memory`、`wash-state-machine`、`timer-jitter`、`pid-loop`、`axis-homing`、`modbus-poll`、`cam-flyknife`、`safety-loop`、`data-pipeline`、`double-buffer`） |
 | `gen_anim2.py` | 第 1、4–8、14、17–19、21、24 章概念动画（含 FBD、EtherCAT DC） |
 | `gen_anim3.py` | `task-scheduling`、`opc-ua-subscription` |
+| `gen_anim4.py` | 24 章与附录 G 的 34 幅读图动画（波形、设备、曲线、逐步对照） |
+| `gen_wiring.py` | 接线图谱 W01–W20：20 幅接线原理动画 |
+| `gen_drives.py` | 传动图谱 D01–D15：15 幅运动控制与传动动画 |
+| `gen_process.py` | 工艺图谱 P01–P20：20 幅动作与故障排查动画 |
 | `gen_lad.py` | 5 幅详细梯形图（`assets/lad/*.svg`） |
 | `migrate_legacy.py` | 5 幅无独立生成器的旧图（`analog-4-20ma-loop`、`encoder-ab-phase`、`motor-contactor`、`pnp-npn-input`、`scan-cycle`）的主题色迁移；幂等，可重复运行 |
 
@@ -21,6 +25,10 @@
 python tools/illustrations/gen_anim.py
 python tools/illustrations/gen_anim2.py
 python tools/illustrations/gen_anim3.py
+python tools/illustrations/gen_anim4.py
+python tools/illustrations/gen_wiring.py
+python tools/illustrations/gen_drives.py
+python tools/illustrations/gen_process.py
 python tools/illustrations/gen_lad.py
 python tools/illustrations/migrate_legacy.py
 python -m mkdocs build --strict

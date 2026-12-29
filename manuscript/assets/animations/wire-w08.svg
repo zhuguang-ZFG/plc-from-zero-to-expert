@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">W08 继电器触点抑制原理（RC 吸收示意）</title>
+  <desc id="dsc">RC 吸收器跨在线圈两端，降低触点分断时的电压尖峰</desc>
+<rect x="0" y="0" width="920" height="520" rx="0" fill="var(--k-panel)" stroke="none" stroke-width="0" />
+<text x="460" y="34" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >W08 继电器触点抑制原理（RC 吸收示意）</text>
+<text x="460" y="58" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >RC 吸收器跨在线圈两端，降低触点分断时的电压尖峰</text>
+<rect x="80" y="170" width="180" height="120" rx="10" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="1.8" />
+<text x="170.0" y="200" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >控制电源</text>
+<text x="170.0" y="224" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >低压回路示意</text>
+<rect x="234" y="184" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="260" y="206" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >L</text>
+<rect x="234" y="244" width="52" height="32" rx="6" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="1.5" />
+<text x="260" y="266" font-size="17.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >N</text>
+<line x1="260" y1="200" x2="360" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="370" y1="200" x2="390" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="410" y1="200" x2="430" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<circle cx="390" cy="200" r="3" fill="var(--k-bus)"/>
+<circle cx="410" cy="200" r="3" fill="var(--k-bus)"/>
+<line x1="390" y1="200" x2="410" y2="200" stroke="var(--k-green)" stroke-width="2.6"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<line x1="390" y1="200" x2="408" y2="186" stroke="var(--k-red)" stroke-width="2.6"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></line>
+<text x="400" y="182" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >K1 触点</text>
+<line x1="430" y1="200" x2="560" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<rect x="584" y="182" width="52" height="36" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.8" />
+<text x="610" y="206" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >KM</text>
+<rect x="584" y="182" width="52" height="36" rx="6" fill="none" stroke="var(--k-green)" stroke-width="2.5" opacity="0"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.5;0.98;1" dur="4.8s" repeatCount="indefinite"/></rect>
+<line x1="636" y1="200" x2="700" y2="200" stroke="var(--k-red)" stroke-width="2.4" />
+<line x1="700" y1="200" x2="700" y2="260" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="700" y1="260" x2="260" y2="260" stroke="var(--k-blue)" stroke-width="2.4" />
+<line x1="560" y1="200" x2="560" y2="300" stroke="var(--k-muted)" stroke-width="1.8" />
+<rect x="545" y="300" width="30" height="24" rx="2" fill="var(--k-panel)" stroke="var(--k-amber)" stroke-width="1.4" />
+<text x="600" y="318" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >R</text>
+<line x1="548" y1="340" x2="572" y2="340" stroke="var(--k-amber)" stroke-width="2" />
+<line x1="548" y1="348" x2="572" y2="348" stroke="var(--k-amber)" stroke-width="2" />
+<text x="600" y="352" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >C</text>
+<line x1="560" y1="348" x2="560" y2="390" stroke="var(--k-muted)" stroke-width="1.8" />
+<line x1="560" y1="390" x2="700" y2="390" stroke="var(--k-muted)" stroke-width="1.8" />
+<line x1="700" y1="390" x2="700" y2="260" stroke="var(--k-muted)" stroke-width="1.8" />
+<text x="500" y="402" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="start" >RC 吸收器跨接线圈</text>
+<path d="M 260 200 L 360 200 L 430 200 L 560 200 L 584 200 L 636 200 L 700 200 L 700 260 L 260 260" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 10" opacity="0.35"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="3s" repeatCount="indefinite"/></path>
+<circle r="5" fill="var(--k-green)" opacity="0.95"><animateMotion dur="3s" repeatCount="indefinite" path="M 260 200 L 360 200 L 430 200 L 560 200 L 584 200 L 636 200 L 700 200 L 700 260 L 260 260"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.85;1" dur="3s" repeatCount="indefinite"/></circle>
+<rect x="40" y="430" width="840" height="74" rx="8" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="54" y="454" font-size="17.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >读图结论</text>
+<text x="54" y="478" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >交流线圈关断时，RC 吸收器为高频尖峰提供旁路，减轻触点电弧。</text>
+<text x="54" y="500" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >RC 参数需按负载与手册选型；不得随意短接保护元件。</text>
+</svg>

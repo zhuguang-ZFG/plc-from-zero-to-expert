@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D08　皮带减速：节圆直径决定速比</title>
+  <desc id="dsc">开口皮带无滑动示例：主动轮 50 mm、从动轮 100 mm，输出转速为输入的一半。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D08　皮带减速：节圆直径决定速比</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >开口皮带无滑动示例：主动轮 50 mm、从动轮 100 mm，输出转速为输入的一半。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<path d="M241.9 215.1 L671.7 180.2 A70 70 0 1 1 660.3 319.8 L236.1 284.9 A35 35 0 1 1 241.9 215.1" fill="none" stroke="var(--k-border)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M241.9 215.1 L671.7 180.2 A70 70 0 1 1 660.3 319.8 L236.1 284.9 A35 35 0 1 1 241.9 215.1" fill="none" stroke="var(--k-blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 15"/>
+<path d="M241.9 215.1 L671.7 180.2 A70 70 0 1 1 660.3 319.8 L236.1 284.9 A35 35 0 1 1 241.9 215.1" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="10 15"><animate attributeName="stroke-dashoffset" from="50" to="0" dur="2s" repeatCount="indefinite"/></path>
+<circle cx="239" cy="250" r="35" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3"></circle>
+<circle cx="666" cy="250" r="70" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="3"></circle>
+<circle cx="239" cy="250" r="7" fill="var(--k-line)" stroke="var(--k-line)" stroke-width="1"></circle>
+<circle cx="666" cy="250" r="7" fill="var(--k-line)" stroke="var(--k-line)" stroke-width="1"></circle>
+<g transform="rotate(0 239 250)">
+<path d="M239 250 L266 250" fill="none" stroke="var(--k-red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<animateTransform attributeName="transform" type="rotate" values="0 239 250;360 239 250" dur="2s" repeatCount="indefinite"/></g>
+<g transform="rotate(0 666 250)">
+<path d="M666 250 L728 250" fill="none" stroke="var(--k-red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<animateTransform attributeName="transform" type="rotate" values="0 666 250;360 666 250" dur="4s" repeatCount="indefinite"/></g>
+<text x="239" y="350" font-size="18.0" font-weight="650" fill="var(--k-amber)" text-anchor="middle" >主动 D = 50 mm</text>
+<text x="666" y="350" font-size="18.0" font-weight="650" fill="var(--k-green)" text-anchor="middle" >从动 D = 100 mm</text>
+<line x1="249" y1="128" x2="646" y2="128" stroke="var(--k-blue)" stroke-width="2.5" />
+<polygon points="646,128 638.4,132.8 638.4,123.2" fill="var(--k-blue)"/>
+<text x="453" y="117" font-size="17.0" font-weight="500" fill="var(--k-blue)" text-anchor="middle" >同向开口带</text>
+<rect x="180" y="397" width="560" height="67" rx="9" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<text x="460.0" y="432.5" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >n出 / n入 = D入 / D出 = 0.5</text>
+<text x="460.0" y="461.5" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >1500 rpm → 750 rpm（理想无滑动）</text>
+</svg>

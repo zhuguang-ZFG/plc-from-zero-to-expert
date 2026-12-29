@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">速度与位置偏差：第三点检验</title>
+  <desc id="dsc">横轴为送料速度（mm/s），纵轴为偏差（mm）。动点用于对读，不代表加速过程。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >速度与位置偏差：第三点检验</text>
+<text x="67" y="266" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >0</text>
+<line x1="84" y1="260" x2="865" y2="260" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="225" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >0.8</text>
+<line x1="84" y1="219" x2="865" y2="219" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="184" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >1.6</text>
+<line x1="84" y1="178" x2="865" y2="178" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="143" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >2.4</text>
+<line x1="84" y1="137" x2="865" y2="137" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="67" y="102" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="end" >3.2</text>
+<line x1="84" y1="96" x2="865" y2="96" stroke="var(--k-border)" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="86.0" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="342.6666666666667" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >200</text>
+<text x="599.3333333333334" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >400</text>
+<text x="856.0" y="286" font-size="16.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >600</text>
+<line x1="95" y1="70" x2="134" y2="70" stroke="var(--k-blue)" stroke-width="4" />
+<text x="145" y="76" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="start" >预测偏差（含截距）</text>
+<polyline points="86.00,239.50 342.67,198.50 599.33,157.50 856.00,116.50" fill="none" stroke="var(--k-blue)" stroke-width="3.5" />
+<circle cx="86.0" cy="239.5" r="7" fill="var(--k-blue)"><animate attributeName="cx" values="86.0;342.6666666666667;599.3333333333334;856.0" calcMode="linear" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="239.5;198.5;157.5;116.5" calcMode="linear" dur="10s" repeatCount="indefinite"/></circle>
+<circle cx="433" cy="70" r="6" fill="var(--k-amber)"></circle>
+<text x="452" y="76" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="start" >实测偏差</text>
+<circle cx="342.6666666666667" cy="198.5" r="5" fill="var(--k-amber)"></circle>
+<circle cx="599.3333333333334" cy="157.5" r="5" fill="var(--k-amber)"></circle>
+<circle cx="856.0" cy="121.625" r="5" fill="var(--k-amber)"></circle>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >横轴为送料速度（mm/s），纵轴为偏差（mm）。动点用于对读，不代表加速过程。</text>
+</svg>

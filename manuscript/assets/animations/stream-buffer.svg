@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">一次接收不等于一条消息</title>
+  <desc id="dsc">符号 ↵ 代表换行字节。只取出完整消息，保留尾部等待下一次接收。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >一次接收不等于一条消息</text>
+<text x="25" y="143" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >收到的字节</text>
+<text x="25" y="198" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >交给应用</text>
+<text x="25" y="253" font-size="17.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >缓冲区剩余</text>
+<text x="299.3333333333333" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接收 1</text>
+<rect x="185.0" y="112" width="228.66666666666666" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="299.3333333333333" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >A</text>
+<rect x="185.0" y="167" width="228.66666666666666" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="299.3333333333333" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >无</text>
+<rect x="185.0" y="222" width="228.66666666666666" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="299.3333333333333" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >A</text>
+<text x="538.0" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接收 2</text>
+<rect x="423.66666666666663" y="112" width="228.66666666666666" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="538.0" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >B↵C↵D</text>
+<rect x="423.66666666666663" y="167" width="228.66666666666666" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="538.0" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >AB、C</text>
+<rect x="423.66666666666663" y="222" width="228.66666666666666" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="538.0" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >D</text>
+<line x1="407.66666666666663" y1="85" x2="429.66666666666663" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="429.66666666666663,85 423.8,88.8 423.8,81.2" fill="var(--k-muted)"/>
+<text x="776.6666666666666" y="91" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接收 3</text>
+<rect x="662.3333333333333" y="112" width="228.66666666666666" height="46" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="776.6666666666666" y="142" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >E↵</text>
+<rect x="662.3333333333333" y="167" width="228.66666666666666" height="46" rx="6" fill="var(--k-green-bg)" stroke="none" stroke-width="1.2" />
+<text x="776.6666666666666" y="197" font-size="17.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >DE</text>
+<rect x="662.3333333333333" y="222" width="228.66666666666666" height="46" rx="6" fill="var(--k-amber-bg)" stroke="none" stroke-width="1.2" />
+<text x="776.6666666666666" y="252" font-size="17.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >空</text>
+<line x1="646.3333333333333" y1="85" x2="668.3333333333333" y2="85" stroke="var(--k-muted)" stroke-width="2" />
+<polygon points="668.3333333333333,85 662.4,88.8 662.4,81.2" fill="var(--k-muted)"/>
+<rect x="180" y="64" width="238.66666666666666" height="215" rx="8" fill="none" stroke="var(--k-blue)" stroke-width="3"><animate attributeName="x" values="180.0;418.66666666666663;657.3333333333333" calcMode="discrete" dur="10s" repeatCount="indefinite"/></rect>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >符号 ↵ 代表换行字节。只取出完整消息，保留尾部等待下一次接收。</text>
+</svg>

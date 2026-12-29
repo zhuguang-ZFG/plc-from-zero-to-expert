@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="358" viewBox="0 0 920 358" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">同一起点和终点，两种刀路</title>
+  <desc id="dsc">轨迹示意，非速度规划。动点走完后回到起点重放。</desc>
+<rect x="12" y="12" width="7" height="28" rx="3" fill="var(--k-blue)" stroke="none" stroke-width="1.2" />
+<text x="34" y="35" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >同一起点和终点，两种刀路</text>
+<text x="220" y="85" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >先 X 后 Y</text>
+<line x1="85" y1="247" x2="389" y2="247" stroke="var(--k-line)" stroke-width="2" />
+<polygon points="389,247 383.1,250.8 383.1,243.2" fill="var(--k-line)"/>
+<line x1="85" y1="247" x2="85" y2="98" stroke="var(--k-line)" stroke-width="2" />
+<polygon points="85,98 88.8,103.9 81.2,103.9" fill="var(--k-line)"/>
+<text x="400" y="254" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >X</text>
+<text x="65" y="108" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Y</text>
+<text x="85" y="275" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >起点</text>
+<text x="355" y="102" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >终点</text>
+<line x1="85" y1="247" x2="355" y2="247" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="355" y1="247" x2="355" y2="117" stroke="var(--k-blue)" stroke-width="4" />
+<circle cx="85" cy="247" r="9" fill="var(--k-blue)"><animate attributeName="cx" values="85;355;355" calcMode="linear" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="247;247;117" calcMode="linear" dur="10s" repeatCount="indefinite"/></circle>
+<text x="670" y="85" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >XY 直线插补</text>
+<line x1="535" y1="247" x2="839" y2="247" stroke="var(--k-line)" stroke-width="2" />
+<polygon points="839,247 833.1,250.8 833.1,243.2" fill="var(--k-line)"/>
+<line x1="535" y1="247" x2="535" y2="98" stroke="var(--k-line)" stroke-width="2" />
+<polygon points="535,98 538.8,103.9 531.2,103.9" fill="var(--k-line)"/>
+<text x="850" y="254" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >X</text>
+<text x="515" y="108" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Y</text>
+<text x="535" y="275" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >起点</text>
+<text x="805" y="102" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >终点</text>
+<line x1="535" y1="247" x2="670" y2="182" stroke="var(--k-green)" stroke-width="4" />
+<line x1="670" y1="182" x2="805" y2="117" stroke="var(--k-green)" stroke-width="4" />
+<circle cx="535" cy="247" r="9" fill="var(--k-green)"><animate attributeName="cx" values="535;670;805" calcMode="linear" dur="10s" repeatCount="indefinite"/><animate attributeName="cy" values="247;182;117" calcMode="linear" dur="10s" repeatCount="indefinite"/></circle>
+<rect x="12" y="307" width="896" height="43" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="460" y="335" font-size="17.0" font-weight="600" fill="var(--k-blue)" text-anchor="middle" >轨迹示意，非速度规划。动点走完后回到起点重放。</text>
+</svg>

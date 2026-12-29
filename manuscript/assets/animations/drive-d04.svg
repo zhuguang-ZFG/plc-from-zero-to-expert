@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D04　伺服闭环：命令、驱动与编码器反馈</title>
+  <desc id="dsc">位置、速度、电流环逐级调节；编码器实测位置回送控制器，而非用命令代替反馈。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D04　伺服闭环：命令、驱动与编码器反馈</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >位置、速度、电流环逐级调节；编码器实测位置回送控制器，而非用命令代替反馈。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<rect x="34" y="160" width="134" height="86" rx="9" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<text x="101.0" y="205.0" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >运动控制器</text>
+<text x="101.0" y="234.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >x* / profile</text>
+<rect x="211" y="124" width="154" height="78" rx="9" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2" />
+<text x="288.0" y="165.0" font-size="20.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >位置环</text>
+<text x="288.0" y="194.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >e = x* − x</text>
+<rect x="211" y="226" width="154" height="78" rx="9" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="288.0" y="267.0" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >速度环</text>
+<text x="288.0" y="296.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >v* − v</text>
+<rect x="211" y="328" width="154" height="78" rx="9" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="2" />
+<text x="288.0" y="369.0" font-size="20.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >电流环</text>
+<text x="288.0" y="398.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >iq* − iq</text>
+<line x1="168" y1="201" x2="207" y2="164" stroke="var(--k-blue)" stroke-width="2.5" />
+<polygon points="207,164 204.8,172.7 198.2,165.7" fill="var(--k-blue)"/>
+<line x1="288" y1="203" x2="288" y2="222" stroke="var(--k-green)" stroke-width="2.5" />
+<polygon points="288,222 283.2,214.4 292.8,214.4" fill="var(--k-green)"/>
+<line x1="288" y1="305" x2="288" y2="324" stroke="var(--k-amber)" stroke-width="2.5" />
+<polygon points="288,324 283.2,316.4 292.8,316.4" fill="var(--k-amber)"/>
+<rect x="412" y="234" width="136" height="108" rx="9" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="2" />
+<text x="480.0" y="290.0" font-size="20.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >PWM 逆变器</text>
+<text x="480.0" y="319.0" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >U/V/W</text>
+<line x1="365" y1="367" x2="409" y2="310" stroke="var(--k-red)" stroke-width="2.5" />
+<polygon points="409,310 408.2,319.0 400.5,313.1" fill="var(--k-red)"/>
+<circle cx="653" cy="276" r="57" fill="var(--k-panel)" stroke="var(--k-line)" stroke-width="3"></circle>
+<g transform="rotate(0 653 276)"><rect x="643" y="225" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(60 653 276)"><rect x="643" y="225" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(120 653 276)"><rect x="643" y="225" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(180 653 276)"><rect x="643" y="225" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(240 653 276)"><rect x="643" y="225" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(300 653 276)"><rect x="643" y="225" width="20" height="14" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.5" /></g>
+<g transform="rotate(0 653 276)">
+<circle cx="653" cy="276" r="23.939999999999998" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.5"></circle>
+<path d="M653 276 L671.24 276" fill="none" stroke="var(--k-blue)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="653" cy="276" r="5" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1"></circle>
+<animateTransform attributeName="transform" type="rotate" values="0 653 276;360 653 276" dur="3.3s" repeatCount="indefinite"/>
+</g>
+<path d="M710 276 H741" fill="none" stroke="var(--k-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="653" y="362" font-size="18.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >PMSM</text>
+<line x1="548" y1="270" x2="595" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<circle cx="759" cy="276" r="27" fill="var(--k-panel)" stroke="var(--k-blue)" stroke-width="2.4"></circle>
+<line x1="775.0" y1="276.0" x2="782.0" y2="276.0" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="770.3137084989847" y1="287.31370849898474" x2="775.2634559672906" y2="292.2634559672906" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="759.0" y1="292.0" x2="759.0" y2="299.0" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="747.6862915010153" y1="287.31370849898474" x2="742.7365440327094" y2="292.2634559672906" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="743.0" y1="276.0" x2="736.0" y2="276.0" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="747.6862915010153" y1="264.68629150101526" x2="742.7365440327094" y2="259.7365440327094" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="759.0" y1="260.0" x2="759.0" y2="253.0" stroke="var(--k-blue)" stroke-width="2" />
+<line x1="770.3137084989847" y1="264.68629150101526" x2="775.2634559672906" y2="259.7365440327094" stroke="var(--k-blue)" stroke-width="2" />
+<text x="759" y="322" font-size="17.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >编码器</text>
+<line x1="759" y1="249" x2="759" y2="142" stroke="var(--k-blue)" stroke-width="2.5" />
+<line x1="759" y1="142" x2="378" y2="142" stroke="var(--k-blue)" stroke-width="2.5" />
+<line x1="378" y1="142" x2="365" y2="142" stroke="var(--k-blue)" stroke-width="2.5" />
+<polygon points="365,142 372.6,137.2 372.6,146.8" fill="var(--k-blue)"/>
+<text x="565" y="126" font-size="17.0" font-weight="500" fill="var(--k-blue)" text-anchor="middle" >x / v / 位置状态反馈</text>
+<circle cx="748" cy="142" r="6" fill="var(--k-blue)"><animate attributeName="cx" values="748;385;748" dur="3s" repeatCount="indefinite"/></circle>
+<text x="494" y="400" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >故障诊断分开看：跟随误差、速度偏差、电流限幅</text>
+</svg>

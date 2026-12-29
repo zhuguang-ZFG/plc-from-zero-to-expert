@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="520" viewBox="0 0 920 520" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">D06　回零找原点：快速搜索再低速捕获</title>
+  <desc id="dsc">滑台先快速找开关边沿，再反向低速接近并锁存基准；回零偏置定义机器坐标。</desc>
+<text x="32" y="39" font-size="27.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >D06　回零找原点：快速搜索再低速捕获</text>
+<text x="32" y="68" font-size="17.0" font-weight="450" fill="var(--k-muted)" text-anchor="start" >滑台先快速找开关边沿，再反向低速接近并锁存基准；回零偏置定义机器坐标。</text>
+<line x1="32" y1="86" x2="888" y2="86" stroke="var(--k-border)" stroke-width="1.4" />
+<line x1="71" y1="288" x2="850" y2="288" stroke="var(--k-line)" stroke-width="7" />
+<line x1="71" y1="298" x2="850" y2="298" stroke="var(--k-border)" stroke-width="2" />
+<line x1="130" y1="174" x2="130" y2="293" stroke="var(--k-red)" stroke-width="3" />
+<text x="130" y="159" font-size="17.0" font-weight="650" fill="var(--k-red)" text-anchor="middle" >硬限位</text>
+<line x1="408" y1="174" x2="408" y2="293" stroke="var(--k-green)" stroke-width="3" />
+<text x="408" y="159" font-size="17.0" font-weight="650" fill="var(--k-green)" text-anchor="middle" >原点开关</text>
+<line x1="808" y1="174" x2="808" y2="293" stroke="var(--k-red)" stroke-width="3" />
+<text x="808" y="159" font-size="17.0" font-weight="650" fill="var(--k-red)" text-anchor="middle" >硬限位</text>
+<text x="408" y="326" font-size="17.0" font-weight="500" fill="var(--k-blue)" text-anchor="middle" >Z 相精定位</text>
+<g transform="translate(620 0)">
+<rect x="0" y="196" width="92" height="73" rx="8" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.5" />
+<text x="46" y="240" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >滑台</text>
+<animateTransform attributeName="transform" type="translate" values="620 0; 355 0; 362 0; 362 0; 362 0" keyTimes="0;0.55;0.75;0.9;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.2 0 0.8 1;0.2 0 0.8 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></g>
+<line x1="731" y1="357" x2="460" y2="357" stroke="var(--k-blue)" stroke-width="3" />
+<polygon points="460,357 467.6,352.2 467.6,361.8" fill="var(--k-blue)"/>
+<text x="600" y="349" font-size="17.0" font-weight="650" fill="var(--k-blue)" text-anchor="middle" >① 快速搜索</text>
+<line x1="460" y1="383" x2="408" y2="383" stroke="var(--k-green)" stroke-width="2.5" />
+<polygon points="408,383 415.6,378.2 415.6,387.8" fill="var(--k-green)"/>
+<text x="432" y="413" font-size="17.0" font-weight="650" fill="var(--k-green)" text-anchor="middle" >② 低速回找并锁存</text>
+<circle cx="408" cy="249" r="7" fill="var(--k-green)"><animate attributeName="r" values="7;12;7;7" keyTimes="0;0.15;0.3;1" dur="2s" begin="4.4s" repeatCount="indefinite"/></circle>
+<rect x="549" y="420" width="296" height="57" rx="9" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="697.0" y="450.5" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >例：搜索 100 mm/s，捕获 5 mm/s</text>
+<text x="697.0" y="479.5" font-size="17.0" font-weight="500" fill="var(--k-muted)" text-anchor="middle" >速度按机械余量与开关重复精度选定</text>
+</svg>
