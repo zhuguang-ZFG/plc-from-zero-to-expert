@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="780" viewBox="0 0 920 780" role="img" data-step-seconds="2" data-step-count="4" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">串联看“都满足”，并联看“至少一个满足”</title>
+  <desc id="dsc">图中值是程序变量；能流只用于解释逻辑，不代表现场电流。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >串联看“都满足”，并联看“至少一个满足”</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >图中值是程序变量；能流只用于解释逻辑，不代表现场电流。</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/4  A=0，B=0</text>
+<text x="40" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >串联：Yand = A AND B</text>
+<line x1="50" y1="211" x2="50" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="211" x2="865" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="245" x2="217" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="217" y1="228" x2="217" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="243" y1="228" x2="243" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="230" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<text x="230" y="287" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="243" y1="245" x2="457" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<line x1="457" y1="228" x2="457" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="483" y1="228" x2="483" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="470" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<text x="470" y="287" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="483" y1="245" x2="782" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<path d="M788 228 Q774 245 788 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M812 228 Q826 245 812 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="800" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yand</text>
+<text x="800" y="287" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="818" y1="245" x2="865" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<text x="40" y="353" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >并联：Yor = A OR B</text>
+<line x1="50" y1="372" x2="50" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="372" x2="865" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="410" x2="150" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="150" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="297" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="393" x2="297" y2="427" stroke="var(--k-line)" stroke-width="3" />
+<line x1="323" y1="393" x2="323" y2="427" stroke="var(--k-line)" stroke-width="3" />
+<text x="310" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<text x="310" y="452" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="323" y1="410" x2="650" y2="410" stroke="var(--k-line)" stroke-width="3" />
+<line x1="150" y1="530" x2="297" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="513" x2="297" y2="547" stroke="var(--k-line)" stroke-width="3" />
+<line x1="323" y1="513" x2="323" y2="547" stroke="var(--k-line)" stroke-width="3" />
+<text x="310" y="500" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<text x="310" y="572" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="323" y1="530" x2="650" y2="530" stroke="var(--k-line)" stroke-width="3" />
+<line x1="650" y1="410" x2="650" y2="530" stroke="var(--k-line)" stroke-width="3" />
+<line x1="650" y1="410" x2="782" y2="410" stroke="var(--k-line)" stroke-width="3" />
+<path d="M788 393 Q774 410 788 427" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M812 393 Q826 410 812 427" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="800" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yor</text>
+<text x="800" y="452" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="818" y1="410" x2="865" y2="410" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="638" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="串联要求两个条件都成立，Yand=0；并联只要一条支路成立，Yor=0。">
+<text x="44" y="665" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >串联要求两个条件都成立，Yand=0；并联只要一条支路成立，Yor=0。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/4  A=1，B=0</text>
+<text x="40" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >串联：Yand = A AND B</text>
+<line x1="50" y1="211" x2="50" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="211" x2="865" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="245" x2="217" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="217" y1="228" x2="217" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<line x1="243" y1="228" x2="243" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<text x="230" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<line x1="217" y1="245" x2="243" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="230" y="287" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="243" y1="245" x2="457" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="457" y1="228" x2="457" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="483" y1="228" x2="483" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="470" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<text x="470" y="287" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="483" y1="245" x2="782" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<path d="M788 228 Q774 245 788 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M812 228 Q826 245 812 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="800" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yand</text>
+<text x="800" y="287" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="818" y1="245" x2="865" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<text x="40" y="353" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >并联：Yor = A OR B</text>
+<line x1="50" y1="372" x2="50" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="372" x2="865" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="410" x2="150" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="150" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="297" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="393" x2="297" y2="427" stroke="var(--k-green)" stroke-width="3" />
+<line x1="323" y1="393" x2="323" y2="427" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<line x1="297" y1="410" x2="323" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="452" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="323" y1="410" x2="650" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="530" x2="297" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="513" x2="297" y2="547" stroke="var(--k-line)" stroke-width="3" />
+<line x1="323" y1="513" x2="323" y2="547" stroke="var(--k-line)" stroke-width="3" />
+<text x="310" y="500" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<text x="310" y="572" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="323" y1="530" x2="650" y2="530" stroke="var(--k-line)" stroke-width="3" />
+<line x1="650" y1="410" x2="650" y2="530" stroke="var(--k-line)" stroke-width="3" />
+<line x1="650" y1="410" x2="782" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<path d="M788 393 Q774 410 788 427" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M812 393 Q826 410 812 427" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="800" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yor</text>
+<text x="800" y="452" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="818" y1="410" x2="865" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="638" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="串联要求两个条件都成立，Yand=0；并联只要一条支路成立，Yor=1。">
+<text x="44" y="665" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >串联要求两个条件都成立，Yand=0；并联只要一条支路成立，Yor=1。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/4  A=0，B=1</text>
+<text x="40" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >串联：Yand = A AND B</text>
+<line x1="50" y1="211" x2="50" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="211" x2="865" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="245" x2="217" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="217" y1="228" x2="217" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="243" y1="228" x2="243" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="230" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<text x="230" y="287" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="243" y1="245" x2="457" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<line x1="457" y1="228" x2="457" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="483" y1="228" x2="483" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="470" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<text x="470" y="287" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="483" y1="245" x2="782" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<path d="M788 228 Q774 245 788 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M812 228 Q826 245 812 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="800" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yand</text>
+<text x="800" y="287" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="818" y1="245" x2="865" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<text x="40" y="353" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >并联：Yor = A OR B</text>
+<line x1="50" y1="372" x2="50" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="372" x2="865" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="410" x2="150" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="150" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="297" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="393" x2="297" y2="427" stroke="var(--k-line)" stroke-width="3" />
+<line x1="323" y1="393" x2="323" y2="427" stroke="var(--k-line)" stroke-width="3" />
+<text x="310" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<text x="310" y="452" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="323" y1="410" x2="650" y2="410" stroke="var(--k-line)" stroke-width="3" />
+<line x1="150" y1="530" x2="297" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="513" x2="297" y2="547" stroke="var(--k-green)" stroke-width="3" />
+<line x1="323" y1="513" x2="323" y2="547" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="500" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<line x1="297" y1="530" x2="323" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="572" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="323" y1="530" x2="650" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="650" y1="410" x2="650" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="650" y1="410" x2="782" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<path d="M788 393 Q774 410 788 427" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M812 393 Q826 410 812 427" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="800" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yor</text>
+<text x="800" y="452" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="818" y1="410" x2="865" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="638" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="串联要求两个条件都成立，Yand=0；并联只要一条支路成立，Yor=1。">
+<text x="44" y="665" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >串联要求两个条件都成立，Yand=0；并联只要一条支路成立，Yor=1。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/4  A=1，B=1</text>
+<text x="40" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >串联：Yand = A AND B</text>
+<line x1="50" y1="211" x2="50" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="211" x2="865" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="245" x2="217" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="217" y1="228" x2="217" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<line x1="243" y1="228" x2="243" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<text x="230" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<line x1="217" y1="245" x2="243" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="230" y="287" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="243" y1="245" x2="457" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="457" y1="228" x2="457" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<line x1="483" y1="228" x2="483" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<text x="470" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<line x1="457" y1="245" x2="483" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="470" y="287" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="483" y1="245" x2="782" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<path d="M788 228 Q774 245 788 262" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M812 228 Q826 245 812 262" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="800" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yand</text>
+<text x="800" y="287" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="818" y1="245" x2="865" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="40" y="353" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >并联：Yor = A OR B</text>
+<line x1="50" y1="372" x2="50" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="865" y1="372" x2="865" y2="575" stroke="var(--k-line)" stroke-width="3" />
+<line x1="50" y1="410" x2="150" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="150" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="410" x2="297" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="393" x2="297" y2="427" stroke="var(--k-green)" stroke-width="3" />
+<line x1="323" y1="393" x2="323" y2="427" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A</text>
+<line x1="297" y1="410" x2="323" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="452" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="323" y1="410" x2="650" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<line x1="150" y1="530" x2="297" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="297" y1="513" x2="297" y2="547" stroke="var(--k-green)" stroke-width="3" />
+<line x1="323" y1="513" x2="323" y2="547" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="500" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B</text>
+<line x1="297" y1="530" x2="323" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<text x="310" y="572" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="323" y1="530" x2="650" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="650" y1="410" x2="650" y2="530" stroke="var(--k-green)" stroke-width="3" />
+<line x1="650" y1="410" x2="782" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<path d="M788 393 Q774 410 788 427" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M812 393 Q826 410 812 427" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="800" y="380" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Yor</text>
+<text x="800" y="452" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="818" y1="410" x2="865" y2="410" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="638" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="串联要求两个条件都成立，Yand=1；并联只要一条支路成立，Yor=1。">
+<text x="44" y="665" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >串联要求两个条件都成立，Yand=1；并联只要一条支路成立，Yor=1。</text>
+</g>
+</g>
+</svg>

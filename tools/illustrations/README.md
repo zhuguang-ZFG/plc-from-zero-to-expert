@@ -1,6 +1,6 @@
 # 原创 SVG 插图生成器
 
-`manuscript/assets/animations/` 与 `manuscript/assets/lad/` 下的 133 幅原创 SVG 由本目录脚本生成或迁移。SVG 是提交到仓库的成品；修改插图时，应修改生成器后重新生成，而不是直接改 SVG。
+`manuscript/assets/animations/` 与 `manuscript/assets/lad/` 下的 141 幅原创 SVG 由本目录脚本生成或迁移。SVG 是提交到仓库的成品；修改插图时，应修改生成器后重新生成，而不是直接改 SVG。
 
 ## 文件
 
@@ -16,7 +16,9 @@
 | `gen_wiring.py` | 接线图谱 W01–W20：20 幅接线原理动画 |
 | `gen_drives.py` | 传动图谱 D01–D15：15 幅运动控制与传动动画 |
 | `gen_process.py` | 工艺图谱 P01–P20：20 幅动作与故障排查动画 |
-| `gen_lad.py` | 5 幅详细梯形图（`assets/lad/*.svg`） |
+| `gen_lad.py` | 5 幅既有详细梯形图的兼容入口；委托 basics 与 cases 生成器 |
+| `gen_ladder_basics.py` | 3 幅新入门图（实物与逻辑触点、串并联、普通线圈与 RS）与重绘的启保停、传送带；启保停数据来自 `tools/ladder_reference.py` |
+| `gen_ladder_cases.py` | 5 幅新案例图（计件、互锁、顺序、双线圈、跳过调用）及重绘的三种定时器、边沿、模式报警图；数据来自 tools/ladder_cases.py |
 | `migrate_legacy.py` | 5 幅无独立生成器的旧图（`analog-4-20ma-loop`、`encoder-ab-phase`、`motor-contactor`、`pnp-npn-input`、`scan-cycle`）的主题色迁移；幂等，可重复运行 |
 
 ## 重新生成
@@ -34,6 +36,8 @@ python tools/illustrations/gen_wiring.py
 python tools/illustrations/gen_drives.py
 python tools/illustrations/gen_process.py
 python tools/illustrations/gen_lad.py
+python tools/illustrations/gen_ladder_basics.py
+python tools/illustrations/gen_ladder_cases.py
 python tools/illustrations/migrate_legacy.py
 python -m mkdocs build --strict
 ```

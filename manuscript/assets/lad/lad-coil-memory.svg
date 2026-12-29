@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="700" viewBox="0 0 920 700" role="img" data-step-seconds="2" data-step-count="5" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">普通线圈每拍重写；锁存需要明确复位</title>
+  <desc id="dsc">用同一组输入对照普通线圈和标准 RS 功能块；二者都必须每周期执行。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >普通线圈每拍重写；锁存需要明确复位</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >用同一组输入对照普通线圈和标准 RS 功能块；二者都必须每周期执行。</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/5  初始</text>
+<text x="40" y="190" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >普通线圈：Y = 条件</text>
+<line x1="60" y1="245" x2="227" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="227" y1="228" x2="227" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="253" y1="228" x2="253" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="240" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >条件</text>
+<text x="240" y="287" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="253" y1="245" x2="752" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<path d="M758 228 Q744 245 758 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M782 228 Q796 245 782 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="770" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Y</text>
+<text x="770" y="287" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="788" y1="245" x2="860" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<text x="40" y="344" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >RS 锁存：Q1 = NOT 复位 AND (条件 OR 旧 Q1)</text>
+<rect x="380" y="380" width="230" height="132" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="495" y="412" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >RS（复位优先）</text>
+<text x="55" y="454" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件 = 0</text>
+<line x1="195" y1="448" x2="380" y2="448" stroke="var(--k-line)" stroke-width="3" />
+<text x="392" y="454" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >SET</text>
+<text x="55" y="490" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >复位 = 0</text>
+<line x1="195" y1="484" x2="380" y2="484" stroke="var(--k-line)" stroke-width="3" />
+<text x="392" y="490" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >RESET1</text>
+<text x="590" y="448" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q1</text>
+<line x1="610" y1="442" x2="745" y2="442" stroke="var(--k-line)" stroke-width="3" />
+<text x="770" y="451" font-size="30.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件=0，复位=0：普通线圈写 0；复位优先 RS 的 Q1=0。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件=0，复位=0：普通线圈写 0；复位优先 RS 的 Q1=0。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/5  置位一拍</text>
+<text x="40" y="190" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >普通线圈：Y = 条件</text>
+<line x1="60" y1="245" x2="227" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="227" y1="228" x2="227" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<line x1="253" y1="228" x2="253" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<text x="240" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >条件</text>
+<line x1="227" y1="245" x2="253" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="240" y="287" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="253" y1="245" x2="752" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<path d="M758 228 Q744 245 758 262" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M782 228 Q796 245 782 262" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="770" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Y</text>
+<text x="770" y="287" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="788" y1="245" x2="860" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="40" y="344" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >RS 锁存：Q1 = NOT 复位 AND (条件 OR 旧 Q1)</text>
+<rect x="380" y="380" width="230" height="132" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="495" y="412" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >RS（复位优先）</text>
+<text x="55" y="454" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件 = 1</text>
+<line x1="195" y1="448" x2="380" y2="448" stroke="var(--k-green)" stroke-width="3" />
+<text x="392" y="454" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >SET</text>
+<text x="55" y="490" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >复位 = 0</text>
+<line x1="195" y1="484" x2="380" y2="484" stroke="var(--k-line)" stroke-width="3" />
+<text x="392" y="490" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >RESET1</text>
+<text x="590" y="448" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q1</text>
+<line x1="610" y1="442" x2="745" y2="442" stroke="var(--k-green)" stroke-width="3" />
+<text x="770" y="451" font-size="30.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件=1，复位=0：普通线圈写 1；复位优先 RS 的 Q1=1。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件=1，复位=0：普通线圈写 1；复位优先 RS 的 Q1=1。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/5  条件松开</text>
+<text x="40" y="190" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >普通线圈：Y = 条件</text>
+<line x1="60" y1="245" x2="227" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="227" y1="228" x2="227" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="253" y1="228" x2="253" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="240" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >条件</text>
+<text x="240" y="287" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="253" y1="245" x2="752" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<path d="M758 228 Q744 245 758 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M782 228 Q796 245 782 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="770" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Y</text>
+<text x="770" y="287" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="788" y1="245" x2="860" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<text x="40" y="344" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >RS 锁存：Q1 = NOT 复位 AND (条件 OR 旧 Q1)</text>
+<rect x="380" y="380" width="230" height="132" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="495" y="412" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >RS（复位优先）</text>
+<text x="55" y="454" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件 = 0</text>
+<line x1="195" y1="448" x2="380" y2="448" stroke="var(--k-line)" stroke-width="3" />
+<text x="392" y="454" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >SET</text>
+<text x="55" y="490" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >复位 = 0</text>
+<line x1="195" y1="484" x2="380" y2="484" stroke="var(--k-line)" stroke-width="3" />
+<text x="392" y="490" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >RESET1</text>
+<text x="590" y="448" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q1</text>
+<line x1="610" y1="442" x2="745" y2="442" stroke="var(--k-green)" stroke-width="3" />
+<text x="770" y="451" font-size="30.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件=0，复位=0：普通线圈写 0；复位优先 RS 的 Q1=1。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件=0，复位=0：普通线圈写 0；复位优先 RS 的 Q1=1。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/5  同时置复位</text>
+<text x="40" y="190" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >普通线圈：Y = 条件</text>
+<line x1="60" y1="245" x2="227" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="227" y1="228" x2="227" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<line x1="253" y1="228" x2="253" y2="262" stroke="var(--k-green)" stroke-width="3" />
+<text x="240" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >条件</text>
+<line x1="227" y1="245" x2="253" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="240" y="287" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="253" y1="245" x2="752" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<path d="M758 228 Q744 245 758 262" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M782 228 Q796 245 782 262" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="770" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Y</text>
+<text x="770" y="287" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="788" y1="245" x2="860" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<text x="40" y="344" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >RS 锁存：Q1 = NOT 复位 AND (条件 OR 旧 Q1)</text>
+<rect x="380" y="380" width="230" height="132" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="495" y="412" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >RS（复位优先）</text>
+<text x="55" y="454" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件 = 1</text>
+<line x1="195" y1="448" x2="380" y2="448" stroke="var(--k-green)" stroke-width="3" />
+<text x="392" y="454" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >SET</text>
+<text x="55" y="490" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >复位 = 1</text>
+<line x1="195" y1="484" x2="380" y2="484" stroke="var(--k-green)" stroke-width="3" />
+<text x="392" y="490" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >RESET1</text>
+<text x="590" y="448" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q1</text>
+<line x1="610" y1="442" x2="745" y2="442" stroke="var(--k-line)" stroke-width="3" />
+<text x="770" y="451" font-size="30.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件=1，复位=1：普通线圈写 1；复位优先 RS 的 Q1=0。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件=1，复位=1：普通线圈写 1；复位优先 RS 的 Q1=0。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/5  全部松开</text>
+<text x="40" y="190" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >普通线圈：Y = 条件</text>
+<line x1="60" y1="245" x2="227" y2="245" stroke="var(--k-green)" stroke-width="3" />
+<line x1="227" y1="228" x2="227" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<line x1="253" y1="228" x2="253" y2="262" stroke="var(--k-line)" stroke-width="3" />
+<text x="240" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >条件</text>
+<text x="240" y="287" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="253" y1="245" x2="752" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<path d="M758 228 Q744 245 758 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M782 228 Q796 245 782 262" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="770" y="215" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >Y</text>
+<text x="770" y="287" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="788" y1="245" x2="860" y2="245" stroke="var(--k-line)" stroke-width="3" />
+<text x="40" y="344" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >RS 锁存：Q1 = NOT 复位 AND (条件 OR 旧 Q1)</text>
+<rect x="380" y="380" width="230" height="132" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="495" y="412" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >RS（复位优先）</text>
+<text x="55" y="454" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件 = 0</text>
+<line x1="195" y1="448" x2="380" y2="448" stroke="var(--k-line)" stroke-width="3" />
+<text x="392" y="454" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >SET</text>
+<text x="55" y="490" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >复位 = 0</text>
+<line x1="195" y1="484" x2="380" y2="484" stroke="var(--k-line)" stroke-width="3" />
+<text x="392" y="490" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >RESET1</text>
+<text x="590" y="448" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q1</text>
+<line x1="610" y1="442" x2="745" y2="442" stroke="var(--k-line)" stroke-width="3" />
+<text x="770" y="451" font-size="30.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件=0，复位=0：普通线圈写 0；复位优先 RS 的 Q1=0。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件=0，复位=0：普通线圈写 0；复位优先 RS 的 Q1=0。</text>
+</g>
+</g>
+<text x="28" y="680" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >S/R 线圈也能保持，但优先级必须另行设计；RS 的“复位优先”由其逻辑定义。</text>
+</svg>

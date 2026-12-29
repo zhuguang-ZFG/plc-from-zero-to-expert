@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="730" viewBox="0 0 920 730" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1150" viewBox="0 0 920 1150" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
 <style>
   figure.fig svg {
     --k-ink:var(--md-default-fg-color);
@@ -25,121 +25,100 @@
     --k-red:#fca5a5; --k-red-bg:#7f1d1d;
   }
 </style>
-  <title id="ttl">顶层联锁梯形图：模式互锁、安全前置、报警汇总与输出驱动</title>
-  <desc id="dsc">对应第 15 章 PRG_Main：L4 调度层只做模式与安全前置、报警汇总与单一输出驱动，设备工艺封装在 L2/L3 功能块内。</desc>
-<line x1="66" y1="82" x2="66" y2="670" stroke="var(--k-bus)" stroke-width="3.5" />
-<line x1="854" y1="82" x2="854" y2="670" stroke="var(--k-bus)" stroke-width="3.5" />
-<rect x="66" y="54" width="788" height="28" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="0" />
-<text x="76" y="73" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >Network 1  模式互锁：手动/自动互斥，避免同时激活</text>
-<line x1="66" y1="120" x2="124" y2="120" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="120" x2="156" y2="120" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="102" x2="124" y2="138" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="156" y1="102" x2="156" y2="138" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="140" y="96" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xAutoSel</text>
-<text x="140" y="150" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >旋钮打到自动</text>
-<line x1="156" y1="120" x2="264" y2="120" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="120" x2="296" y2="120" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="102" x2="264" y2="138" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="296" y1="102" x2="296" y2="138" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="259" y1="141" x2="301" y2="99" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="280" y="96" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xManualSel</text>
-<text x="280" y="150" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >非手动(常闭)</text>
-<line x1="296" y1="120" x2="746" y2="120" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M 747 104 Q 736 120 747 136" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<path d="M 773 104 Q 784 120 773 136" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<text x="760" y="124" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >S</text>
-<text x="760" y="96" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >g_xAutoMode</text>
-<text x="760" y="150" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >自动模式</text>
-<line x1="784" y1="120" x2="854" y2="120" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="66" y1="200" x2="124" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="200" x2="156" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="182" x2="124" y2="218" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="156" y1="182" x2="156" y2="218" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="140" y="176" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xManualSel</text>
-<text x="140" y="230" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >旋钮打到手动</text>
-<line x1="156" y1="200" x2="264" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="200" x2="296" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="182" x2="264" y2="218" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="296" y1="182" x2="296" y2="218" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="259" y1="221" x2="301" y2="179" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="280" y="176" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xAutoSel</text>
-<text x="280" y="230" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >非自动(常闭)</text>
-<line x1="296" y1="200" x2="746" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M 747 184 Q 736 200 747 216" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<path d="M 773 184 Q 784 200 773 216" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<text x="760" y="204" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >S</text>
-<text x="760" y="176" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >g_xManualMode</text>
-<text x="760" y="230" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >手动模式</text>
-<line x1="784" y1="200" x2="854" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
-<rect x="66" y="250" width="788" height="28" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="0" />
-<text x="76" y="269" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >Network 2  安全前置：急停与安全继电器反馈均正常才允许使能</text>
-<line x1="66" y1="316" x2="124" y2="316" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="316" x2="156" y2="316" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="298" x2="124" y2="334" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="156" y1="298" x2="156" y2="334" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="140" y="292" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xDI_EStopNC</text>
-<text x="140" y="346" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >急停未按下</text>
-<line x1="156" y1="316" x2="264" y2="316" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="316" x2="296" y2="316" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="298" x2="264" y2="334" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="296" y1="298" x2="296" y2="334" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="280" y="292" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xDI_SafetyRelayOk</text>
-<text x="280" y="346" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >安全继电器反馈</text>
-<line x1="296" y1="316" x2="746" y2="316" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M 747 300 Q 736 316 747 332" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<path d="M 773 300 Q 784 316 773 332" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<text x="760" y="292" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xSafeToRun</text>
-<text x="760" y="346" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >送往 L2/L3</text>
-<line x1="784" y1="316" x2="854" y2="316" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M66 316 H124 M156 316 H264 M296 316 H746" fill="none" stroke="var(--k-green)" stroke-width="2.6" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></path>
-<rect x="66" y="370" width="788" height="28" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="0" />
-<text x="76" y="389" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >Network 3  报警汇总：按位汇入报警字（HMI 按同一张码表显示）</text>
-<line x1="66" y1="436" x2="124" y2="436" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="436" x2="156" y2="436" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="418" x2="124" y2="454" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="156" y1="418" x2="156" y2="454" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="140" y="412" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >fbStationA.xFault</text>
-<text x="140" y="466" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >A 工位故障</text>
-<line x1="156" y1="436" x2="746" y2="436" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M 747 420 Q 736 436 747 452" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<path d="M 773 420 Q 784 436 773 452" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<text x="760" y="440" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >S</text>
-<text x="760" y="412" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >g_wAlarmWord.0</text>
-<text x="760" y="466" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >置位 bit0</text>
-<line x1="784" y1="436" x2="854" y2="436" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="66" y1="516" x2="124" y2="516" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="516" x2="156" y2="516" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="498" x2="124" y2="534" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="156" y1="498" x2="156" y2="534" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="140" y="492" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >fbStationB.xFault</text>
-<text x="140" y="546" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >B 工位故障</text>
-<line x1="156" y1="516" x2="746" y2="516" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M 747 500 Q 736 516 747 532" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<path d="M 773 500 Q 784 516 773 532" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<text x="760" y="520" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >S</text>
-<text x="760" y="492" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >g_wAlarmWord.1</text>
-<text x="760" y="546" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >置位 bit1</text>
-<line x1="784" y1="516" x2="854" y2="516" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M66 436 H124 M156 436 H746" fill="none" stroke="var(--k-red)" stroke-width="2.4" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3s" begin="0.5s" repeatCount="indefinite"/></path>
-<rect x="66" y="570" width="788" height="28" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="0" />
-<text x="76" y="589" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >Network 4  总使能输出（单一写入，安全与报警联动）</text>
-<line x1="66" y1="636" x2="124" y2="636" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="636" x2="156" y2="636" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="124" y1="618" x2="124" y2="654" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="156" y1="618" x2="156" y2="654" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="140" y="612" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xSafeToRun</text>
-<text x="140" y="666" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >安全前置</text>
-<line x1="156" y1="636" x2="264" y2="636" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="636" x2="296" y2="636" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="264" y1="618" x2="264" y2="654" stroke="var(--k-bus)" stroke-width="2.4" />
-<line x1="296" y1="618" x2="296" y2="654" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="280" y="612" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xNoActiveAlarm</text>
-<text x="280" y="666" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >无停机级报警</text>
-<line x1="296" y1="636" x2="746" y2="636" stroke="var(--k-bus)" stroke-width="2.4" />
-<path d="M 747 620 Q 736 636 747 652" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<path d="M 773 620 Q 784 636 773 652" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
-<text x="760" y="612" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xDO_MainContactor</text>
-<text x="760" y="666" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >主接触器</text>
-<line x1="784" y1="636" x2="854" y2="636" stroke="var(--k-bus)" stroke-width="2.4" />
-<text x="70" y="708" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="start" >安全边界：急停与安全回路直接切断 STO/动力接触器；本梯形图仅做状态显示与协同停机，不得作为安全功能（第 20 章）。</text>
+  <title id="ttl">顶层模式与报警：当前状态用普通线圈</title>
+  <desc id="dsc">选择开关跟随当前输入；报警位跟随已由设备块处理的 xFault，不在汇总层再锁存。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >顶层模式与报警：当前状态用普通线圈</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >选择开关跟随当前输入；报警位跟随已由设备块处理的 xFault，不在汇总层再锁存。</text>
+<line x1="48" y1="197" x2="48" y2="243" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="197" x2="872" y2="243" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="220" x2="137" y2="220" stroke="var(--k-line)" stroke-width="3" />
+<line x1="137" y1="203" x2="137" y2="237" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="203" x2="163" y2="237" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="190" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAutoSel</text>
+<line x1="163" y1="220" x2="332" y2="220" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="203" x2="332" y2="237" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="203" x2="358" y2="237" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="190" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xManualSel</text>
+<line x1="327" y1="240" x2="363" y2="200" stroke="var(--k-line)" stroke-width="2.5" />
+<line x1="358" y1="220" x2="792" y2="220" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 203 Q786 220 800 237" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 203 Q838 220 824 237" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="190" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAutoMode</text>
+<line x1="832" y1="220" x2="872" y2="220" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="337" x2="48" y2="383" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="337" x2="872" y2="383" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="360" x2="137" y2="360" stroke="var(--k-line)" stroke-width="3" />
+<line x1="137" y1="343" x2="137" y2="377" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="343" x2="163" y2="377" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xManualSel</text>
+<line x1="163" y1="360" x2="332" y2="360" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="343" x2="332" y2="377" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="343" x2="358" y2="377" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAutoSel</text>
+<line x1="327" y1="380" x2="363" y2="340" stroke="var(--k-line)" stroke-width="2.5" />
+<line x1="358" y1="360" x2="792" y2="360" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 343 Q786 360 800 377" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 343 Q838 360 824 377" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xManualMode</text>
+<line x1="832" y1="360" x2="872" y2="360" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="477" x2="48" y2="523" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="477" x2="872" y2="523" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="500" x2="137" y2="500" stroke="var(--k-line)" stroke-width="3" />
+<line x1="137" y1="483" x2="137" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="483" x2="163" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="470" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xEStopNC</text>
+<line x1="163" y1="500" x2="332" y2="500" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="483" x2="332" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="483" x2="358" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="470" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRelayOk</text>
+<line x1="358" y1="500" x2="527" y2="500" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="483" x2="527" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="483" x2="553" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="470" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xModeValid</text>
+<line x1="553" y1="500" x2="792" y2="500" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 483 Q786 500 800 517" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 483 Q838 500 824 517" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="470" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xSafeToRun</text>
+<line x1="832" y1="500" x2="872" y2="500" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="617" x2="48" y2="663" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="617" x2="872" y2="663" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="640" x2="137" y2="640" stroke="var(--k-line)" stroke-width="3" />
+<line x1="137" y1="623" x2="137" y2="657" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="623" x2="163" y2="657" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="610" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >stationA.Fault</text>
+<line x1="163" y1="640" x2="792" y2="640" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 623 Q786 640 800 657" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 623 Q838 640 824 657" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="610" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >AlarmWord.0</text>
+<line x1="832" y1="640" x2="872" y2="640" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="757" x2="48" y2="803" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="757" x2="872" y2="803" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="780" x2="137" y2="780" stroke="var(--k-line)" stroke-width="3" />
+<line x1="137" y1="763" x2="137" y2="797" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="763" x2="163" y2="797" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="750" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >stationB.Fault</text>
+<line x1="163" y1="780" x2="792" y2="780" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 763 Q786 780 800 797" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 763 Q838 780 824 797" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="750" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >AlarmWord.1</text>
+<line x1="832" y1="780" x2="872" y2="780" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="897" x2="48" y2="943" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="897" x2="872" y2="943" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="920" x2="137" y2="920" stroke="var(--k-line)" stroke-width="3" />
+<line x1="137" y1="903" x2="137" y2="937" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="903" x2="163" y2="937" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="890" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xSafeToRun</text>
+<line x1="163" y1="920" x2="332" y2="920" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="903" x2="332" y2="937" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="903" x2="358" y2="937" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="890" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xNoAlarm</text>
+<line x1="358" y1="920" x2="792" y2="920" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 903 Q786 920 800 937" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 903 Q838 920 824 937" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="890" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xMainOut</text>
+<line x1="832" y1="920" x2="872" y2="920" stroke="var(--k-line)" stroke-width="3" />
+<text x="48" y="106" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >AutoSel / ManualSel：00→00，10→10，01→01，11→00。</text>
+<text x="48" y="1025" font-size="19.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >图中短名对应第 15 章 g_xAutoMode / g_xManualMode / g_wAlarmWord。</text>
+<text x="48" y="1062" font-size="19.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >每个模式位和报警位每轮写入；报警历史另设记录，不能靠漏掉复位的 S 线圈保存。</text>
+<text x="48" y="1102" font-size="19.0" font-weight="600" fill="var(--k-red)" text-anchor="start" >安全功能由合格安全回路实现；普通 PLC 在这里读取反馈、显示状态并协调停机。</text>
 </svg>

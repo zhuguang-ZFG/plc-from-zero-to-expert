@@ -9,7 +9,7 @@
 - [桌面实验台](manuscript/workbench.md)：在浏览器里分步运行启保停，随时撤销回看，对照梯形图、信号轨迹、输入映像与物理输出，完成自保持、停止优先与脉冲漏检三个任务。
 - [阅读指南](manuscript/reading-guide.md)：按学习起点选路线，分步读代码、看图，并记录可复核的实验结果。
 - [逐步例题与排错](manuscript/worked-examples.md)：四组采样、计时、换算与恢复题，附逐步解析、变化题和自动复核的离线代码。
-- 原创动画插图：133 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 128 幅概念、接线、传动及工艺动画，全站共 134 处引用），覆盖全部 24 章、附录 G 与专题图谱。按钮到灯、TON、上升沿和模拟量换算支持分步慢放与步骤跳转；全部动画可后退回看。原创图示采用 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
+- 原创 SVG 插图：141 幅（含 13 幅梯形图及入门逻辑图与 128 幅概念、接线、传动及工艺图，全站共 145 处引用），覆盖全部 24 章、附录 G 与专题图谱。第 8 章新增按钮与程序触点、串并联、普通线圈与 RS 锁存对照；启保停支持 13 步采样、执行、刷新慢放。分步动画可跳转与前后回看。原创图示采用 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
 - [视频伴学](manuscript/video-guide.md)：8 个 B 站 / YouTube 视频入口，按平台与主题筛选，附选段、适用条件、章节对应与看后练习；仅链接原站，不重新分发第三方视频。
 - [从实物到动作](manuscript/atlas-hardware.md)：新增 8 张实物照片与 6 幅分步动画，涵盖接触器、气缸、光路、编码器、定位和故障恢复；每组附看图题。照片支持保留说明与署名的大图查看和细节放大，分步动画支持上一步、下一步与当前步骤说明。
 - 专题图谱：[传感器与执行器实物](manuscript/atlas-sensors.md)、[PLC 接线](manuscript/atlas-wiring.md)、[运动控制与传动](manuscript/atlas-drives.md)、[工艺与故障排查](manuscript/atlas-process.md)。实物照片的来源、作者与许可见各图说明。
@@ -32,7 +32,7 @@ python -m mkdocs serve
 ## 构建
 
 ```bash
-node --test tests/workbench.test.cjs tests/pulse-lab.test.cjs tests/state-lab.test.cjs tests/book-examples.test.cjs
+node --test tests/workbench.test.cjs tests/pulse-lab.test.cjs tests/state-lab.test.cjs tests/book-examples.test.cjs tests/ladder-teaching.test.cjs
 python -m unittest discover -s tests -v
 python -m mkdocs build --strict
 python tools/check_site.py
@@ -44,6 +44,8 @@ python tools/check_site.py
 
 第 12 章 PID 实验的三个 ST 源文件与完整数据位于 `manuscript/assets/examples/pid/`。修改源文件或离线模型后运行 `python tools/gen_pid_lab.py`，同步正文代码、参考表和 6003 行 CSV；如需重绘曲线，安装可选依赖 matplotlib 后加 `--plot`。`python tools/pid_reference.py` 与 `python tools/filter_reference.py` 分别复算 PID 和周期噪声滤波实验。离线模型不替代目标 IDE 编译和实机验证。
 
+第 8 章梯形图入门插图由 `python tools/illustrations/gen_ladder_basics.py` 生成；启保停画面数据逐帧与桌面实验台模型比较。传送带源码在 `manuscript/assets/examples/ladder/FB_Conveyor.st`，修改后运行 `python tools/gen_ladder_guide.py` 同步正文。构建后运行 `python tests/ladder_browser.py` 检查全部分步画面、文字边界、源码下载和手机深浅色布局。
+
 可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存两种实验的桌面、手机和深色预览到 `.tmp/`。故障状态机使用 `python tests/state_browser.py`，检查故障恢复、键盘操作、CSV 导出、手机深色布局和无脚本说明。
 
 运行 `python tests/media_browser.py` 检查视频筛选、无脚本原站链接、键盘步骤跳转、后退与手机深色显示。
@@ -53,6 +55,8 @@ python tools/check_site.py
 静态站点输出到 `site/`，不会提交到仓库。拉取请求会自动运行回归测试和严格构建；推送到 `main` 后，GitHub Actions 会验证、构建并部署 GitHub Pages。
 
 本轮问题修复、验证结果与目标 PLC 验证边界见 [教材验证记录](QUALITY.md)。
+
+新增[梯形图进阶与排错](manuscript/ladder-cases.md)：定时计数、互锁、顺序控制与排错，含八幅配图、静态表与练习答案。图由 python tools/illustrations/gen_ladder_cases.py 生成，离线模型位于 tools/ladder_cases.py。
 
 后续改进以梯形图教学与配套插图为重点，具体顺序和验收要求见 [改进计划](ROADMAP.md)。
 

@@ -51,7 +51,7 @@
 
 ## E.3 图示、接线图与动画索引
 
-> 全站共收录 133 幅原创 SVG 动画插图：本节索引 5 幅详细梯形图（LAD）与 67 幅概念原理动画，另有专题图谱中的 55 幅动画，以及[实物与动作图集](atlas-hardware.md)中的 6 幅分步动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 134 处 SVG 插图引用。配套外部视频与观看练习见[视频伴学](video-guide.md)。
+> 全站共收录 141 幅原创 SVG 插图：本节索引 13 幅梯形图及入门逻辑图与 67 幅概念原理动画，另有专题图谱中的 55 幅动画，以及[实物与动作图集](atlas-hardware.md)中的 6 幅分步动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 145 处 SVG 插图引用。配套外部视频与观看练习见[视频伴学](video-guide.md)。
 
 ### 专题图谱
 
@@ -63,14 +63,17 @@
 | [运动控制与传动 D01–D15](atlas-drives.md) | 15 幅原创动画，覆盖变频器、伺服与机械传动 |
 | [工艺与故障排查 P01–P20](atlas-process.md) | 20 幅原创动画，按动作、反馈与时序复核故障证据 |
 
-### 详细梯形图（LAD）原创动画（SVG，CC BY-SA 4.0，见仓库 `LICENSE`）
+### 梯形图（LAD）与入门逻辑图（SVG，CC BY-SA 4.0，见仓库 `LICENSE`）
 
 | 文件 | 内容 | 相关章节 |
 | --- | --- | --- |
-| `assets/lad/lad-start-stop.svg` | 启保停 LAD：母线、常开/常闭触点、并联自保持、单一输出线圈与等价 ST | 第 8 章 |
-| `assets/lad/lad-conveyor.svg` | 传送带联锁完整四网络 LAD：故障锁存、TON 堵料、运行状态与输出驱动 | 第 8 章 |
-| `assets/lad/lad-timer-counter.svg` | TON/TOF/CTU 功能块框、引脚与 TON 时序带动画 | 第 8、11 章 |
-| `assets/lad/lad-edge.svg` | P/N 边沿触点、R_TRIG/F_TRIG 梯形图与单周期脉冲时序 | 第 11 章 |
+| `assets/lad/lad-input-contact.svg` | 常闭实物按钮与程序触点：松开、按下和断线三种输入情况 | 第 8 章 |
+| `assets/lad/lad-series-parallel.svg` | 四组输入下串联 AND 与并联 OR 的逐步对照 | 第 8 章 |
+| `assets/lad/lad-coil-memory.svg` | 普通线圈与复位优先 RS 锁存的五步输入序列 | 第 8 章 |
+| `assets/lad/lad-start-stop.svg` | 启保停 13 步慢放：输入端子、输入映像、内部状态与物理输出 | 第 8 章 |
+| `assets/lad/lad-conveyor.svg` | N10～N60 传送带逻辑结构图：首拍同步、TON、复位接受、故障保持、运行保持与输出 | 第 8 章 |
+| `assets/lad/lad-timer-counter.svg` | TON/TOF/TP 同输入逐调用对比 | 第 8、11 章 |
+| `assets/lad/lad-edge.svg` | 电平直接输入 R_TRIG/F_TRIG 的逐调用对比 | 第 11 章 |
 | `assets/lad/lad-alarm-mode.svg` | 顶层联锁 LAD：模式互锁、安全前置、报警汇总与总使能输出 | 第 15 章 |
 
 ### 原创概念动画（SVG，CC BY-SA 4.0，见仓库 `LICENSE`）
@@ -165,3 +168,15 @@
 | 其余章节 | 以文本框图、时序表与状态迁移表表达，原始源码见各章 `.md` |
 
 > 站点 CSS 与 Mermaid 初始化脚本位于 `manuscript/assets/site.css` 与 `manuscript/assets/mermaid-init.js`；第三方素材不得脱离其许可与署名单独再分发。
+
+### 梯形图进阶案例补充
+
+[案例与答案](ladder-cases.md)复用定时、边沿、模式图，并新增以下五幅原创图：
+
+| 文件 | 教学目标 |
+| --- | --- |
+| assets/lad/lad-count.svg | CTU 独立复位引脚、保持电平与清零优先 |
+| assets/lad/lad-interlock.svg | 同时请求、停止与许可的完整结果 |
+| assets/lad/lad-sequence.svg | 旧状态、单次迁移、提交与故障复位 |
+| assets/lad/lad-double-coil.svg | 覆盖、网络顺序与并联单线圈修正 |
+| assets/lad/lad-gated-timer.svg | 跳过调用与 IN=0 调用的差异 |

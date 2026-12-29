@@ -1,0 +1,138 @@
+"""Build first; check ch08 guided ladders, source downloads and mobile layout."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def run():
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT / 'site')))
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{server.server_port}'
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome', headless=True)
+            page = browser.new_page(viewport={'width': 1440, 'height': 1050}, reduced_motion='reduce')
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.goto(base + '/ch08/', wait_until='networkidle')
+            page.evaluate('document.fonts.ready')
+            guided = page.locator('figure.fig').filter(has=page.locator('svg[data-step-count]'))
+            expect(guided).to_have_count(5)
+            shots = ROOT / '.tmp'
+            shots.mkdir(exist_ok=True)
+            for figure in guided.all():
+                svg = figure.locator('svg')
+                controls = figure.locator('xpath=preceding-sibling::*[1]')
+                guide = figure.locator('xpath=following-sibling::*[1]')
+                guide.locator('summary').click()
+                count = int(svg.get_attribute('data-step-count'))
+                expect(guide.get_by_role('button')).to_have_count(count)
+                for index in range(count):
+                    guide.get_by_role('button').nth(index).click()
+                    expect(controls.locator('.fig-current-step')).to_contain_text(f'第 {index + 1} / {count} 步')
+                    frame = svg.locator(f'g[data-step="{index}"]')
+                    page.wait_for_function('e => getComputedStyle(e).opacity === "1"', arg=frame.element_handle())
+                    expect(guide.get_by_role('button').nth(index)).to_have_attribute('aria-current', 'step')
+                guide.get_by_role('button').first.click()
+                expect(controls.get_by_role('button', name='上一步', exact=True)).to_be_disabled()
+                controls.get_by_role('button', name='下一步', exact=True).click()
+                expect(controls.locator('.fig-current-step')).to_contain_text(f'第 2 / {count} 步')
+                controls.get_by_role('button', name='上一步', exact=True).click()
+                expect(controls.locator('.fig-current-step')).to_contain_text(f'第 1 / {count} 步')
+                # Every frame, including hidden ones, must stay inside its SVG canvas.
+                outside = svg.evaluate('''s => [...s.querySelectorAll('text')].filter(t => {
+                    const b=t.getBBox(), v=s.viewBox.baseVal;
+                    return b.x < -1 || b.y < -1 || b.x+b.width > v.width+1 || b.y+b.height > v.height+1;
+                }).map(t => t.textContent)''')
+                assert not outside, outside
+                title = svg.locator('title').text_content()
+                for prefix, filename, selected in [('实物', 'lad-input-contact', 1), ('串联', 'lad-series-parallel', 2),
+                                                   ('启保停', 'lad-start-stop', 3), ('普通线圈', 'lad-coil-memory', 2)]:
+                    if title.startswith(prefix):
+                        guide.get_by_role('button').nth(selected).click()
+                        page.wait_for_timeout(50)
+                        figure.screenshot(path=str(shots / (filename + '-desktop.png')),
+                                          style='.md-header, .md-top { visibility: hidden !important; }')
+            conveyor = page.locator('figure.fig').filter(has=page.locator('svg title', has_text='传送带 LAD'))
+            expect(conveyor).to_have_count(1)
+            outside = conveyor.locator('svg').evaluate('''s => [...s.querySelectorAll('text')].filter(t => {
+                const b=t.getBBox(), v=s.viewBox.baseVal;
+                return b.x<0 || b.x+b.width>v.width || b.y<0 || b.y+b.height>v.height;
+            }).map(t=>t.textContent)''')
+            assert not outside, outside
+            conveyor.screenshot(path=str(shots / 'lad-conveyor-desktop.png'),
+                                style='.md-header, .md-top { visibility: hidden !important; }')
+            download = page.locator('a[href="../assets/examples/ladder/FB_Conveyor.st"]')
+            expect(download).to_have_count(1)
+            response = page.request.get(base + '/assets/examples/ladder/FB_Conveyor.st')
+            assert response.ok and 'xResetAccepted' in response.text()
+            for scheme in ('default', 'slate'):
+                page.evaluate('(scheme) => document.body.dataset.mdColorScheme=scheme', scheme)
+                for width in (320, 390, 768, 1280):
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (scheme, width)
+            page.set_viewport_size({'width': 390, 'height': 844})
+            target = guided.filter(has=page.locator('metadata[id$="scan-frames"]'))
+            target.locator('xpath=preceding-sibling::*[1]').get_by_role('button', name='放大插图').click()
+            assert target.evaluate('f => f.scrollWidth > f.clientWidth')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            target.screenshot(path=str(shots / 'lad-start-stop-mobile-dark.png'))
+            fallback = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
+            static = fallback.new_page()
+            static.goto(base + '/ch08/')
+            expect(static.locator('svg[data-step-count]')).to_have_count(5)
+            expect(static.locator('a[href="../assets/examples/ladder/FB_Conveyor.st"]')).to_be_visible()
+            assert static.locator('svg[data-step-count="13"] [data-step="0"]').evaluate('e => getComputedStyle(e).opacity === "1"')
+            fallback.close()
+            page.set_viewport_size({'width': 1440, 'height': 1050})
+            page.goto(base + '/ladder-cases/', wait_until='networkidle')
+            page.evaluate('document.fonts.ready')
+            figures = page.locator('figure.fig')
+            expect(figures).to_have_count(8)
+            for number, figure in enumerate(figures.all()):
+                svg = figure.locator('svg')
+                count = svg.get_attribute('data-step-count')
+                if count:
+                    guide = figure.locator('xpath=following-sibling::*[1]')
+                    guide.locator('summary').click()
+                    for index in range(int(count)):
+                        guide.get_by_role('button').nth(index).click()
+                        frame = svg.locator(f'g[data-step="{index}"]')
+                        page.wait_for_function('e => getComputedStyle(e).opacity === "1"', arg=frame.element_handle())
+                        expect(guide.get_by_role('button').nth(index)).to_have_attribute('aria-current', 'step')
+                    guide.get_by_role('button').nth(int(count)//2).click()
+                outside = svg.evaluate('''s => [...s.querySelectorAll('text')].filter(t => {
+                    const b=t.getBBox(), v=s.viewBox.baseVal;
+                    return b.x < -1 || b.y < -1 || b.x+b.width > v.width+1 || b.y+b.height > v.height+1;
+                }).map(t => t.textContent)''')
+                assert not outside, (number, outside)
+                figure.screenshot(path=str(shots / f'lad-case-{number}-desktop.png'),
+                                  style='.md-header, .md-top { visibility: hidden !important; }')
+            for scheme in ('default', 'slate'):
+                page.evaluate('(scheme) => document.body.dataset.mdColorScheme=scheme', scheme)
+                for width in (320, 390, 768, 1280):
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (scheme, width)
+            static = browser.new_context(java_script_enabled=False).new_page()
+            static.goto(base + '/ladder-cases/')
+            expect(static.locator('svg[data-step-count]')).to_have_count(7)
+            expect(static.get_by_role('heading', name='7. 接回整机与验收', exact=False)).to_be_visible()
+            static.context.close()
+            assert not errors, errors
+            browser.close()
+            print('Ladder browser checks passed: ch08 and eight case figures, every frame, bounds, downloads, themes, mobile zoom and no-JS.')
+    finally:
+        server.shutdown()
+
+
+if __name__ == '__main__':
+    run()

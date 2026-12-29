@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="700" viewBox="0 0 920 700" role="img" data-step-seconds="2" data-step-count="3" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">实物常闭按钮，为什么程序里可以用常开触点？</title>
+  <desc id="dsc">教学接线：24 V 经 S0 常闭触点送入 DI；输入变量命名为 xStopOk。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >实物常闭按钮，为什么程序里可以用常开触点？</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学接线：24 V 经 S0 常闭触点送入 DI；输入变量命名为 xStopOk。</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/3  停止按钮松开</text>
+<text x="40" y="180" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >① 电气侧：判断端子有没有电压</text>
+<text x="45" y="251" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >+24 V</text>
+<line x1="120" y1="244" x2="235" y2="244" stroke="var(--k-green)" stroke-width="3" />
+<text x="285" y="208" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0（常闭实物触点）</text>
+<line x1="235" y1="244" x2="325" y2="244" stroke="var(--k-green)" stroke-width="3" />
+<line x1="325" y1="244" x2="570" y2="244" stroke="var(--k-green)" stroke-width="3" />
+<rect x="570" y="215" width="282" height="62" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="711" y="254" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >DI → xStopOk = 1</text>
+<text x="40" y="310" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 V 公共参考按模块手册连接；图中省略输入电路内部结构。</text>
+<text x="40" y="355" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >② 程序侧：同一个变量，两个相反的问题</text>
+<line x1="80" y1="430" x2="217" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<line x1="217" y1="413" x2="217" y2="447" stroke="var(--k-green)" stroke-width="3" />
+<line x1="243" y1="413" x2="243" y2="447" stroke="var(--k-green)" stroke-width="3" />
+<text x="230" y="400" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk</text>
+<line x1="217" y1="430" x2="243" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<text x="230" y="472" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="243" y1="430" x2="380" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<text x="230" y="520" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk 是 1 吗？</text>
+<line x1="520" y1="430" x2="657" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<line x1="657" y1="413" x2="657" y2="447" stroke="var(--k-line)" stroke-width="3" />
+<line x1="683" y1="413" x2="683" y2="447" stroke="var(--k-line)" stroke-width="3" />
+<text x="670" y="400" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk</text>
+<line x1="652" y1="450" x2="688" y2="410" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="670" y="472" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="683" y1="430" x2="820" y2="430" stroke="var(--k-line)" stroke-width="3" />
+<text x="670" y="520" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk 是 0 吗？</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="S0 的常闭实物触点接通，DI=1；程序 [ ] 检查 1，通过；[/] 检查 0，不通过。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >S0 的常闭实物触点接通，DI=1；程序 [ ] 检查 1，通过；[/] 检查 0，不通过。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/3  停止按钮按下</text>
+<text x="40" y="180" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >① 电气侧：判断端子有没有电压</text>
+<text x="45" y="251" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >+24 V</text>
+<line x1="120" y1="244" x2="235" y2="244" stroke="var(--k-line)" stroke-width="3" />
+<text x="285" y="208" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0（常闭实物触点）</text>
+<line x1="235" y1="244" x2="325" y2="216" stroke="var(--k-line)" stroke-width="3" />
+<line x1="325" y1="244" x2="570" y2="244" stroke="var(--k-line)" stroke-width="3" />
+<rect x="570" y="215" width="282" height="62" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="711" y="254" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >DI → xStopOk = 0</text>
+<text x="40" y="310" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 V 公共参考按模块手册连接；图中省略输入电路内部结构。</text>
+<text x="40" y="355" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >② 程序侧：同一个变量，两个相反的问题</text>
+<line x1="80" y1="430" x2="217" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<line x1="217" y1="413" x2="217" y2="447" stroke="var(--k-line)" stroke-width="3" />
+<line x1="243" y1="413" x2="243" y2="447" stroke="var(--k-line)" stroke-width="3" />
+<text x="230" y="400" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk</text>
+<text x="230" y="472" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="243" y1="430" x2="380" y2="430" stroke="var(--k-line)" stroke-width="3" />
+<text x="230" y="520" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk 是 1 吗？</text>
+<line x1="520" y1="430" x2="657" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<line x1="657" y1="413" x2="657" y2="447" stroke="var(--k-green)" stroke-width="3" />
+<line x1="683" y1="413" x2="683" y2="447" stroke="var(--k-green)" stroke-width="3" />
+<text x="670" y="400" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk</text>
+<line x1="652" y1="450" x2="688" y2="410" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="657" y1="430" x2="683" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<text x="670" y="472" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="683" y1="430" x2="820" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<text x="670" y="520" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk 是 0 吗？</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="按下后实物触点断开，DI=0；变量 xStopOk=0，所以常闭逻辑触点条件成立。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >按下后实物触点断开，DI=0；变量 xStopOk=0，所以常闭逻辑触点条件成立。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/3  导线断开</text>
+<text x="40" y="180" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >① 电气侧：判断端子有没有电压</text>
+<text x="45" y="251" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >+24 V</text>
+<line x1="120" y1="244" x2="235" y2="244" stroke="var(--k-green)" stroke-width="3" />
+<text x="285" y="208" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0（常闭实物触点）</text>
+<line x1="235" y1="244" x2="325" y2="244" stroke="var(--k-green)" stroke-width="3" />
+<line x1="325" y1="244" x2="430" y2="244" stroke="var(--k-line)" stroke-width="3" />
+<line x1="465" y1="244" x2="570" y2="244" stroke="var(--k-line)" stroke-width="3" />
+<text x="447" y="251" font-size="32.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >×</text>
+<rect x="570" y="215" width="282" height="62" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="711" y="254" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >DI → xStopOk = 0</text>
+<text x="40" y="310" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 V 公共参考按模块手册连接；图中省略输入电路内部结构。</text>
+<text x="40" y="355" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >② 程序侧：同一个变量，两个相反的问题</text>
+<line x1="80" y1="430" x2="217" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<line x1="217" y1="413" x2="217" y2="447" stroke="var(--k-line)" stroke-width="3" />
+<line x1="243" y1="413" x2="243" y2="447" stroke="var(--k-line)" stroke-width="3" />
+<text x="230" y="400" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk</text>
+<text x="230" y="472" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="243" y1="430" x2="380" y2="430" stroke="var(--k-line)" stroke-width="3" />
+<text x="230" y="520" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk 是 1 吗？</text>
+<line x1="520" y1="430" x2="657" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<line x1="657" y1="413" x2="657" y2="447" stroke="var(--k-green)" stroke-width="3" />
+<line x1="683" y1="413" x2="683" y2="447" stroke="var(--k-green)" stroke-width="3" />
+<text x="670" y="400" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk</text>
+<line x1="652" y1="450" x2="688" y2="410" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="657" y1="430" x2="683" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<text x="670" y="472" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="683" y1="430" x2="820" y2="430" stroke="var(--k-green)" stroke-width="3" />
+<text x="670" y="520" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOk 是 0 吗？</text>
+<rect x="28" y="553" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="按钮虽然松开，断线也会让本例 DI=0；仅凭这个输入不能区分按下与断线。">
+<text x="44" y="580" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >按钮虽然松开，断线也会让本例 DI=0；仅凭这个输入不能区分按下与断线。</text>
+</g>
+</g>
+<text x="28" y="680" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本图不构成急停回路；程序触点表示布尔判断，不会改变现场按钮的机械结构。</text>
+</svg>

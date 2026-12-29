@@ -1,0 +1,427 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="740" viewBox="0 0 920 740" role="img" data-step-seconds="2" data-step-count="9" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">CTU 计件：连续遮挡不连加，复位优先</title>
+  <desc id="dsc">CU 直接读取 xPhotoBlocked；CTU 内部检测上升沿。PV = 2，初始 CU=0、CV=0。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CTU 计件：连续遮挡不连加，复位优先</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >CU 直接读取 xPhotoBlocked；CTU 内部检测上升沿。PV = 2，初始 CU=0、CV=0。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;第 1 次调用&quot;, &quot;level&quot;: false, &quot;reset&quot;: false, &quot;edge&quot;: false, &quot;cv&quot;: 0, &quot;q&quot;: false}, {&quot;label&quot;: &quot;第 2 次调用&quot;, &quot;level&quot;: true, &quot;reset&quot;: false, &quot;edge&quot;: true, &quot;cv&quot;: 1, &quot;q&quot;: false}, {&quot;label&quot;: &quot;第 3 次调用&quot;, &quot;level&quot;: true, &quot;reset&quot;: false, &quot;edge&quot;: false, &quot;cv&quot;: 1, &quot;q&quot;: false}, {&quot;label&quot;: &quot;第 4 次调用&quot;, &quot;level&quot;: false, &quot;reset&quot;: false, &quot;edge&quot;: false, &quot;cv&quot;: 1, &quot;q&quot;: false}, {&quot;label&quot;: &quot;第 5 次调用&quot;, &quot;level&quot;: true, &quot;reset&quot;: false, &quot;edge&quot;: true, &quot;cv&quot;: 2, &quot;q&quot;: true}, {&quot;label&quot;: &quot;第 6 次调用&quot;, &quot;level&quot;: true, &quot;reset&quot;: true, &quot;edge&quot;: false, &quot;cv&quot;: 0, &quot;q&quot;: false}, {&quot;label&quot;: &quot;第 7 次调用&quot;, &quot;level&quot;: true, &quot;reset&quot;: false, &quot;edge&quot;: false, &quot;cv&quot;: 0, &quot;q&quot;: false}, {&quot;label&quot;: &quot;第 8 次调用&quot;, &quot;level&quot;: false, &quot;reset&quot;: false, &quot;edge&quot;: false, &quot;cv&quot;: 0, &quot;q&quot;: false}, {&quot;label&quot;: &quot;第 9 次调用&quot;, &quot;level&quot;: true, &quot;reset&quot;: false, &quot;edge&quot;: true, &quot;cv&quot;: 1, &quot;q&quot;: false}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/9  第 1 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 0</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/9  第 2 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<line x1="167" y1="270" x2="193" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 1</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/9  第 3 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<line x1="167" y1="270" x2="193" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 1</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/9  第 4 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 1</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/9  第 5 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<line x1="167" y1="270" x2="193" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 2</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >2</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >6/9  第 6 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<line x1="167" y1="270" x2="193" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-green)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<line x1="167" y1="390" x2="193" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 0</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >7/9  第 7 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<line x1="167" y1="270" x2="193" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 0</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="7"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >8/9  第 8 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 0</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+<g opacity="0" data-step="8"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >9/9  第 9 次调用</text>
+<rect x="355" y="196" width="230" height="242" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="470" y="228" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CTU ctuBoxes</text>
+<line x1="48" y1="270" x2="167" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="253" x2="167" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="193" y1="253" x2="193" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPhotoBlocked</text>
+<line x1="167" y1="270" x2="193" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="180" y="312" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="193" y1="270" x2="355" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="368" y="276" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >CU</text>
+<line x1="48" y1="390" x2="167" y2="390" stroke="var(--k-green)" stroke-width="3" />
+<line x1="167" y1="373" x2="167" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<line x1="193" y1="373" x2="193" y2="407" stroke="var(--k-line)" stroke-width="3" />
+<text x="180" y="360" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReset</text>
+<text x="180" y="432" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="193" y1="390" x2="355" y2="390" stroke="var(--k-line)" stroke-width="3" />
+<text x="368" y="396" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >R</text>
+<text x="368" y="416" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >PV := 2</text>
+<text x="570" y="276" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="570" y="371" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >CV</text>
+<line x1="585" y1="270" x2="792" y2="270" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 253 Q786 270 800 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 253 Q838 270 824 287" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBatchFull</text>
+<text x="812" y="312" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="690" y="371" font-size="25.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CV = 1</text>
+<rect x="48" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="163.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮 CU 上升沿</text>
+<text x="163.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="345" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >累计 CV</text>
+<text x="460.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="642" y="482" width="230" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="757.0" y="509" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >达到 PV：Q</text>
+<text x="757.0" y="545" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="600" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必须先观察到 0，再观察到 1。">
+<text x="44" y="627" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >R=1 时清零优先；即使 CU 同时上升也不计入。复位后 CU 一直保持 1 不会再加，必</text>
+<text x="44" y="655" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >须先观察到 0，再观察到 1。</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,518 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="740" viewBox="0 0 920 740" role="img" data-step-seconds="2" data-step-count="6" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">方向请求互斥：同时请求，两个输出都为 0</title>
+  <desc id="dsc">只解释组合逻辑；不含接触器反馈、减速等待、切换死区与硬件互锁。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >方向请求互斥：同时请求，两个输出都为 0</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >只解释组合逻辑；不含接触器反馈、减速等待、切换死区与硬件互锁。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;正请求=0，反请求=0，许可=1，停止=0&quot;, &quot;fwd&quot;: 0, &quot;rev&quot;: 0, &quot;permit&quot;: 1, &quot;stop&quot;: 0, &quot;forward&quot;: false, &quot;reverse&quot;: false}, {&quot;label&quot;: &quot;正请求=1，反请求=0，许可=1，停止=0&quot;, &quot;fwd&quot;: 1, &quot;rev&quot;: 0, &quot;permit&quot;: 1, &quot;stop&quot;: 0, &quot;forward&quot;: true, &quot;reverse&quot;: false}, {&quot;label&quot;: &quot;正请求=1，反请求=1，许可=1，停止=0&quot;, &quot;fwd&quot;: 1, &quot;rev&quot;: 1, &quot;permit&quot;: 1, &quot;stop&quot;: 0, &quot;forward&quot;: false, &quot;reverse&quot;: false}, {&quot;label&quot;: &quot;正请求=0，反请求=1，许可=1，停止=0&quot;, &quot;fwd&quot;: 0, &quot;rev&quot;: 1, &quot;permit&quot;: 1, &quot;stop&quot;: 0, &quot;forward&quot;: false, &quot;reverse&quot;: true}, {&quot;label&quot;: &quot;正请求=0，反请求=1，许可=1，停止=1&quot;, &quot;fwd&quot;: 0, &quot;rev&quot;: 1, &quot;permit&quot;: 1, &quot;stop&quot;: 1, &quot;forward&quot;: false, &quot;reverse&quot;: false}, {&quot;label&quot;: &quot;正请求=1，反请求=0，许可=0，停止=0&quot;, &quot;fwd&quot;: 1, &quot;rev&quot;: 0, &quot;permit&quot;: 0, &quot;stop&quot;: 0, &quot;forward&quot;: false, &quot;reverse&quot;: false}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/6  正请求=0，反请求=0，许可=1，停止=0</text>
+<text x="48" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >N10：允许 = 许可 AND NOT 停止</text>
+<line x1="48" y1="237" x2="48" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="237" x2="872" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="260" x2="137" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="243" x2="137" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="243" x2="163" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPermit</text>
+<line x1="137" y1="260" x2="163" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="260" x2="332" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="243" x2="332" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="243" x2="358" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="327" y1="280" x2="363" y2="240" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="332" y1="260" x2="358" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="358" y1="260" x2="792" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 243 Q786 260 800 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 243 Q838 260 824 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="812" y="302" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="260" x2="872" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="392" x2="48" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="392" x2="872" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="415" x2="137" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="398" x2="137" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="398" x2="163" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="415" x2="163" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="415" x2="332" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="398" x2="332" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="398" x2="358" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<text x="345" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="415" x2="527" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="398" x2="527" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="398" x2="553" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="522" y1="435" x2="558" y2="395" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="553" y1="415" x2="792" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 398 Q786 415 800 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 398 Q838 415 824 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xForward</text>
+<text x="812" y="457" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="415" x2="872" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="532" x2="48" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="532" x2="872" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="555" x2="137" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="538" x2="137" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="538" x2="163" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="555" x2="163" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="555" x2="332" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="538" x2="332" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="538" x2="358" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<text x="345" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="555" x2="527" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="538" x2="527" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="538" x2="553" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="522" y1="575" x2="558" y2="535" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="553" y1="555" x2="792" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 538 Q786 555 800 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 538 Q838 555 824 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReverse</text>
+<text x="812" y="597" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="555" x2="872" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="631" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络。每个输出只在一处写入。">
+<text x="44" y="658" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络</text>
+<text x="44" y="686" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。每个输出只在一处写入。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/6  正请求=1，反请求=0，许可=1，停止=0</text>
+<text x="48" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >N10：允许 = 许可 AND NOT 停止</text>
+<line x1="48" y1="237" x2="48" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="237" x2="872" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="260" x2="137" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="243" x2="137" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="243" x2="163" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPermit</text>
+<line x1="137" y1="260" x2="163" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="260" x2="332" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="243" x2="332" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="243" x2="358" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="327" y1="280" x2="363" y2="240" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="332" y1="260" x2="358" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="358" y1="260" x2="792" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 243 Q786 260 800 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 243 Q838 260 824 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="812" y="302" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="260" x2="872" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="392" x2="48" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="392" x2="872" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="415" x2="137" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="398" x2="137" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="398" x2="163" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="415" x2="163" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="415" x2="332" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="398" x2="332" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="398" x2="358" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="332" y1="415" x2="358" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="415" x2="527" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="398" x2="527" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="398" x2="553" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="522" y1="435" x2="558" y2="395" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="527" y1="415" x2="553" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="553" y1="415" x2="792" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 398 Q786 415 800 432" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 398 Q838 415 824 432" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xForward</text>
+<text x="812" y="457" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="415" x2="872" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="532" x2="48" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="532" x2="872" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="555" x2="137" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="538" x2="137" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="538" x2="163" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="555" x2="163" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="555" x2="332" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="538" x2="332" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="538" x2="358" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<text x="345" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="555" x2="527" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="538" x2="527" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="538" x2="553" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="522" y1="575" x2="558" y2="535" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="553" y1="555" x2="792" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 538 Q786 555 800 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 538 Q838 555 824 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReverse</text>
+<text x="812" y="597" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="555" x2="872" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="631" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络。每个输出只在一处写入。">
+<text x="44" y="658" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络</text>
+<text x="44" y="686" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。每个输出只在一处写入。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/6  正请求=1，反请求=1，许可=1，停止=0</text>
+<text x="48" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >N10：允许 = 许可 AND NOT 停止</text>
+<line x1="48" y1="237" x2="48" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="237" x2="872" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="260" x2="137" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="243" x2="137" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="243" x2="163" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPermit</text>
+<line x1="137" y1="260" x2="163" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="260" x2="332" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="243" x2="332" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="243" x2="358" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="327" y1="280" x2="363" y2="240" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="332" y1="260" x2="358" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="358" y1="260" x2="792" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 243 Q786 260 800 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 243 Q838 260 824 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="812" y="302" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="260" x2="872" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="392" x2="48" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="392" x2="872" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="415" x2="137" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="398" x2="137" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="398" x2="163" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="415" x2="163" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="415" x2="332" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="398" x2="332" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="398" x2="358" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="332" y1="415" x2="358" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="415" x2="527" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="398" x2="527" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="398" x2="553" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="522" y1="435" x2="558" y2="395" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="553" y1="415" x2="792" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 398 Q786 415 800 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 398 Q838 415 824 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xForward</text>
+<text x="812" y="457" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="415" x2="872" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="532" x2="48" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="532" x2="872" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="555" x2="137" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="538" x2="137" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="538" x2="163" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="555" x2="163" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="555" x2="332" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="538" x2="332" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="538" x2="358" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="332" y1="555" x2="358" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="555" x2="527" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="538" x2="527" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="538" x2="553" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="522" y1="575" x2="558" y2="535" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="553" y1="555" x2="792" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 538 Q786 555 800 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 538 Q838 555 824 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReverse</text>
+<text x="812" y="597" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="555" x2="872" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="631" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络。每个输出只在一处写入。">
+<text x="44" y="658" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络</text>
+<text x="44" y="686" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。每个输出只在一处写入。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/6  正请求=0，反请求=1，许可=1，停止=0</text>
+<text x="48" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >N10：允许 = 许可 AND NOT 停止</text>
+<line x1="48" y1="237" x2="48" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="237" x2="872" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="260" x2="137" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="243" x2="137" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="243" x2="163" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPermit</text>
+<line x1="137" y1="260" x2="163" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="260" x2="332" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="243" x2="332" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="243" x2="358" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="327" y1="280" x2="363" y2="240" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="332" y1="260" x2="358" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="358" y1="260" x2="792" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 243 Q786 260 800 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 243 Q838 260 824 277" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="812" y="302" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="260" x2="872" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="392" x2="48" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="392" x2="872" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="415" x2="137" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="398" x2="137" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="398" x2="163" y2="432" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="415" x2="163" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="415" x2="332" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="398" x2="332" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="398" x2="358" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<text x="345" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="415" x2="527" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="398" x2="527" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="398" x2="553" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="522" y1="435" x2="558" y2="395" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="553" y1="415" x2="792" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 398 Q786 415 800 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 398 Q838 415 824 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xForward</text>
+<text x="812" y="457" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="415" x2="872" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="532" x2="48" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="532" x2="872" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="555" x2="137" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="538" x2="137" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="538" x2="163" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<line x1="137" y1="555" x2="163" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="555" x2="332" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="538" x2="332" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="538" x2="358" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="332" y1="555" x2="358" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="555" x2="527" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="538" x2="527" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="538" x2="553" y2="572" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="522" y1="575" x2="558" y2="535" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="527" y1="555" x2="553" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="553" y1="555" x2="792" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 538 Q786 555 800 572" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 538 Q838 555 824 572" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReverse</text>
+<text x="812" y="597" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="555" x2="872" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="631" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络。每个输出只在一处写入。">
+<text x="44" y="658" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络</text>
+<text x="44" y="686" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。每个输出只在一处写入。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/6  正请求=0，反请求=1，许可=1，停止=1</text>
+<text x="48" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >N10：允许 = 许可 AND NOT 停止</text>
+<line x1="48" y1="237" x2="48" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="237" x2="872" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="260" x2="137" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="243" x2="137" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="243" x2="163" y2="277" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPermit</text>
+<line x1="137" y1="260" x2="163" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="260" x2="332" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="243" x2="332" y2="277" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="243" x2="358" y2="277" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="327" y1="280" x2="363" y2="240" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="345" y="302" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="358" y1="260" x2="792" y2="260" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 243 Q786 260 800 277" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 243 Q838 260 824 277" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="812" y="302" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="260" x2="872" y2="260" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="392" x2="48" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="392" x2="872" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="415" x2="137" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="398" x2="137" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="398" x2="163" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="150" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="415" x2="332" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="398" x2="332" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="398" x2="358" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<text x="345" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="415" x2="527" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="398" x2="527" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="398" x2="553" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="522" y1="435" x2="558" y2="395" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="553" y1="415" x2="792" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 398 Q786 415 800 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 398 Q838 415 824 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xForward</text>
+<text x="812" y="457" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="415" x2="872" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="532" x2="48" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="532" x2="872" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="555" x2="137" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="538" x2="137" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="538" x2="163" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="150" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="555" x2="332" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="538" x2="332" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="538" x2="358" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<text x="345" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="555" x2="527" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="538" x2="527" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="538" x2="553" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="522" y1="575" x2="558" y2="535" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="597" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="553" y1="555" x2="792" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 538 Q786 555 800 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 538 Q838 555 824 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReverse</text>
+<text x="812" y="597" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="555" x2="872" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="631" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络。每个输出只在一处写入。">
+<text x="44" y="658" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络</text>
+<text x="44" y="686" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。每个输出只在一处写入。</text>
+</g>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >6/6  正请求=1，反请求=0，许可=0，停止=0</text>
+<text x="48" y="192" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >N10：允许 = 许可 AND NOT 停止</text>
+<line x1="48" y1="237" x2="48" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="237" x2="872" y2="283" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="260" x2="137" y2="260" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="243" x2="137" y2="277" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="243" x2="163" y2="277" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPermit</text>
+<text x="150" y="302" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="260" x2="332" y2="260" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="243" x2="332" y2="277" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="243" x2="358" y2="277" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="327" y1="280" x2="363" y2="240" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="345" y="302" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="358" y1="260" x2="792" y2="260" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 243 Q786 260 800 277" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 243 Q838 260 824 277" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="230" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="812" y="302" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="260" x2="872" y2="260" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="392" x2="48" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="392" x2="872" y2="438" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="415" x2="137" y2="415" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="398" x2="137" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="398" x2="163" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="150" y="457" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="415" x2="332" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="398" x2="332" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="398" x2="358" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<text x="345" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="415" x2="527" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="398" x2="527" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="398" x2="553" y2="432" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<line x1="522" y1="435" x2="558" y2="395" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="457" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="553" y1="415" x2="792" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 398 Q786 415 800 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 398 Q838 415 824 432" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="385" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xForward</text>
+<text x="812" y="457" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="415" x2="872" y2="415" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="532" x2="48" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="532" x2="872" y2="578" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="555" x2="137" y2="555" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="538" x2="137" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="538" x2="163" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xAllowed</text>
+<text x="150" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="555" x2="332" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="538" x2="332" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="538" x2="358" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRevReq</text>
+<text x="345" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="555" x2="527" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="538" x2="527" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="538" x2="553" y2="572" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xFwdReq</text>
+<line x1="522" y1="575" x2="558" y2="535" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="540" y="597" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="553" y1="555" x2="792" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 538 Q786 555 800 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 538 Q838 555 824 572" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="525" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReverse</text>
+<text x="812" y="597" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="555" x2="872" y2="555" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="631" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络。每个输出只在一处写入。">
+<text x="44" y="658" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >两边都检查对方请求为 0，冲突时两个普通线圈都写 0；不依赖先执行哪一条方向网络</text>
+<text x="44" y="686" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。每个输出只在一处写入。</text>
+</g>
+</g>
+</svg>

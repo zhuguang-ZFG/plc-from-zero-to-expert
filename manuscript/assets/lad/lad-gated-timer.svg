@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" role="img" data-step-seconds="2" data-step-count="5" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">跳过调用，不等于用 IN=0 调用</title>
+  <desc id="dsc">PT=1000 ms；错误侧模拟按墙钟计时、跳过调用保留内部状态的 TON。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >跳过调用，不等于用 IN=0 调用</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >PT=1000 ms；错误侧模拟按墙钟计时、跳过调用保留内部状态的 TON。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;t = 0 ms / IN = 1&quot;, &quot;now&quot;: 0, &quot;level&quot;: true, &quot;ton&quot;: false, &quot;ton_et&quot;: 0, &quot;tof&quot;: true, &quot;tof_et&quot;: 0, &quot;tp&quot;: true, &quot;bad_et&quot;: 0, &quot;bad_q&quot;: false}, {&quot;label&quot;: &quot;t = 500 ms / IN = 1&quot;, &quot;now&quot;: 500, &quot;level&quot;: true, &quot;ton&quot;: false, &quot;ton_et&quot;: 500, &quot;tof&quot;: true, &quot;tof_et&quot;: 0, &quot;tp&quot;: true, &quot;bad_et&quot;: 500, &quot;bad_q&quot;: false}, {&quot;label&quot;: &quot;t = 1000 ms / IN = 0&quot;, &quot;now&quot;: 1000, &quot;level&quot;: false, &quot;ton&quot;: false, &quot;ton_et&quot;: 0, &quot;tof&quot;: true, &quot;tof_et&quot;: 0, &quot;tp&quot;: false, &quot;bad_et&quot;: 500, &quot;bad_q&quot;: false}, {&quot;label&quot;: &quot;t = 1500 ms / IN = 0&quot;, &quot;now&quot;: 1500, &quot;level&quot;: false, &quot;ton&quot;: false, &quot;ton_et&quot;: 0, &quot;tof&quot;: true, &quot;tof_et&quot;: 500, &quot;tp&quot;: false, &quot;bad_et&quot;: 500, &quot;bad_q&quot;: false}, {&quot;label&quot;: &quot;t = 2000 ms / IN = 1&quot;, &quot;now&quot;: 2000, &quot;level&quot;: true, &quot;ton&quot;: false, &quot;ton_et&quot;: 0, &quot;tof&quot;: true, &quot;tof_et&quot;: 0, &quot;tp&quot;: true, &quot;bad_et&quot;: 1000, &quot;bad_q&quot;: true}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/5  t = 0 ms / IN = 1</text>
+<text x="48" y="197" font-size="23.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误：xIn=0 时整块不执行</text>
+<text x="48" y="241" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >IF xIn THEN ton(IN := TRUE, PT := T#1S);</text>
+<text x="48" y="275" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >END_IF;</text>
+<text x="48" y="420" font-size="23.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >修正：每轮调用，把条件传给 IN</text>
+<text x="48" y="464" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >ton(IN := xIn, PT := T#1S);</text>
+<rect x="48" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >错误侧 ET / Q</text>
+<text x="238.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >正确侧 ET / Q</text>
+<text x="238.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="492" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 xIn</text>
+<text x="682.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="492" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 t / ms</text>
+<text x="682.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO 行为看目标实现；本图不是暂停计时器的实现方案。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO </text>
+<text x="44" y="678" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >行为看目标实现；本图不是暂停计时器的实现方案。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/5  t = 500 ms / IN = 1</text>
+<text x="48" y="197" font-size="23.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误：xIn=0 时整块不执行</text>
+<text x="48" y="241" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >IF xIn THEN ton(IN := TRUE, PT := T#1S);</text>
+<text x="48" y="275" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >END_IF;</text>
+<text x="48" y="420" font-size="23.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >修正：每轮调用，把条件传给 IN</text>
+<text x="48" y="464" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >ton(IN := xIn, PT := T#1S);</text>
+<rect x="48" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >错误侧 ET / Q</text>
+<text x="238.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >500 / 0</text>
+<rect x="48" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >正确侧 ET / Q</text>
+<text x="238.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >500 / 0</text>
+<rect x="492" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 xIn</text>
+<text x="682.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="492" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 t / ms</text>
+<text x="682.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >500</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO 行为看目标实现；本图不是暂停计时器的实现方案。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO </text>
+<text x="44" y="678" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >行为看目标实现；本图不是暂停计时器的实现方案。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/5  t = 1000 ms / IN = 0</text>
+<text x="48" y="197" font-size="23.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误：xIn=0 时整块不执行</text>
+<text x="48" y="241" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >IF xIn THEN ton(IN := TRUE, PT := T#1S);</text>
+<text x="48" y="275" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >END_IF;</text>
+<text x="48" y="420" font-size="23.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >修正：每轮调用，把条件传给 IN</text>
+<text x="48" y="464" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >ton(IN := xIn, PT := T#1S);</text>
+<rect x="48" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >错误侧 ET / Q</text>
+<text x="238.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >500 / 0</text>
+<rect x="48" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >正确侧 ET / Q</text>
+<text x="238.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="492" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 xIn</text>
+<text x="682.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="492" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 t / ms</text>
+<text x="682.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1000</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO 行为看目标实现；本图不是暂停计时器的实现方案。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO </text>
+<text x="44" y="678" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >行为看目标实现；本图不是暂停计时器的实现方案。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/5  t = 1500 ms / IN = 0</text>
+<text x="48" y="197" font-size="23.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误：xIn=0 时整块不执行</text>
+<text x="48" y="241" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >IF xIn THEN ton(IN := TRUE, PT := T#1S);</text>
+<text x="48" y="275" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >END_IF;</text>
+<text x="48" y="420" font-size="23.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >修正：每轮调用，把条件传给 IN</text>
+<text x="48" y="464" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >ton(IN := xIn, PT := T#1S);</text>
+<rect x="48" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >错误侧 ET / Q</text>
+<text x="238.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >500 / 0</text>
+<rect x="48" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >正确侧 ET / Q</text>
+<text x="238.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="492" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 xIn</text>
+<text x="682.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="492" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 t / ms</text>
+<text x="682.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1500</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO 行为看目标实现；本图不是暂停计时器的实现方案。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO </text>
+<text x="44" y="678" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >行为看目标实现；本图不是暂停计时器的实现方案。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/5  t = 2000 ms / IN = 1</text>
+<text x="48" y="197" font-size="23.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误：xIn=0 时整块不执行</text>
+<text x="48" y="241" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >IF xIn THEN ton(IN := TRUE, PT := T#1S);</text>
+<text x="48" y="275" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >END_IF;</text>
+<text x="48" y="420" font-size="23.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >修正：每轮调用，把条件传给 IN</text>
+<text x="48" y="464" font-size="23.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >ton(IN := xIn, PT := T#1S);</text>
+<rect x="48" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >错误侧 ET / Q</text>
+<text x="238.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1000 / 1</text>
+<rect x="48" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="238.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >正确侧 ET / Q</text>
+<text x="238.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="492" y="298" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="325" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 xIn</text>
+<text x="682.0" y="361" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="492" y="495" width="380" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="682.0" y="522" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本次 t / ms</text>
+<text x="682.0" y="558" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >2000</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO 行为看目标实现；本图不是暂停计时器的实现方案。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >错误侧没有收到 IN=0，可能保留上次起点；再次执行就可能直接到时。实际 EN/ENO </text>
+<text x="44" y="678" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >行为看目标实现；本图不是暂停计时器的实现方案。</text>
+</g>
+</g>
+</svg>

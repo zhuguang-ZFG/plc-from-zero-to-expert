@@ -1,0 +1,610 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="820" viewBox="0 0 920 820" role="img" data-step-seconds="2" data-step-count="11" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">顺序控制：读旧状态，算下一步，只写一次</title>
+  <desc id="dsc">气缸仿真：等待 → 伸出 → 缩回 → 完成；停止回等待，失许可进故障。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >顺序控制：读旧状态，算下一步，只写一次</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >气缸仿真：等待 → 伸出 → 缩回 → 完成；停止回等待，失许可进故障。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;旧状态 0 → 本轮写入 0&quot;, &quot;old&quot;: 0, &quot;state&quot;: 0, &quot;inputs&quot;: {&quot;home&quot;: true}, &quot;extend&quot;: false, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 0 → 本轮写入 10&quot;, &quot;old&quot;: 0, &quot;state&quot;: 10, &quot;inputs&quot;: {&quot;home&quot;: true, &quot;start&quot;: true}, &quot;extend&quot;: true, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 10 → 本轮写入 10&quot;, &quot;old&quot;: 10, &quot;state&quot;: 10, &quot;inputs&quot;: {}, &quot;extend&quot;: true, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 10 → 本轮写入 20&quot;, &quot;old&quot;: 10, &quot;state&quot;: 20, &quot;inputs&quot;: {&quot;end&quot;: true}, &quot;extend&quot;: false, &quot;retract&quot;: true}, {&quot;label&quot;: &quot;旧状态 20 → 本轮写入 20&quot;, &quot;old&quot;: 20, &quot;state&quot;: 20, &quot;inputs&quot;: {}, &quot;extend&quot;: false, &quot;retract&quot;: true}, {&quot;label&quot;: &quot;旧状态 20 → 本轮写入 30&quot;, &quot;old&quot;: 20, &quot;state&quot;: 30, &quot;inputs&quot;: {&quot;home&quot;: true}, &quot;extend&quot;: false, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 30 → 本轮写入 0&quot;, &quot;old&quot;: 30, &quot;state&quot;: 0, &quot;inputs&quot;: {&quot;home&quot;: true}, &quot;extend&quot;: false, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 0 → 本轮写入 10&quot;, &quot;old&quot;: 0, &quot;state&quot;: 10, &quot;inputs&quot;: {&quot;home&quot;: true, &quot;start&quot;: true}, &quot;extend&quot;: true, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 10 → 本轮写入 90&quot;, &quot;old&quot;: 10, &quot;state&quot;: 90, &quot;inputs&quot;: {&quot;permit&quot;: false}, &quot;extend&quot;: false, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 90 → 本轮写入 0&quot;, &quot;old&quot;: 90, &quot;state&quot;: 0, &quot;inputs&quot;: {&quot;home&quot;: true, &quot;reset&quot;: true, &quot;start&quot;: true}, &quot;extend&quot;: false, &quot;retract&quot;: false}, {&quot;label&quot;: &quot;旧状态 0 → 本轮写入 0&quot;, &quot;old&quot;: 0, &quot;state&quot;: 0, &quot;inputs&quot;: {&quot;home&quot;: true}, &quot;extend&quot;: false, &quot;retract&quot;: false}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/11  旧状态 0 → 本轮写入 0</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >home=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 0 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 0 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/11  旧状态 0 → 本轮写入 10</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >home=1 / start=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<line x1="137" y1="440" x2="163" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 0 选择一条迁移，再统一提交状态 10（伸出）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 0 选择一条迁移，再统一提交状态 10（伸出）。故障复位与启动同拍</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/11  旧状态 10 → 本轮写入 10</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入均为 0，许可为 1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<line x1="137" y1="440" x2="163" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 10 选择一条迁移，再统一提交状态 10（伸出）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 10 选择一条迁移，再统一提交状态 10（伸出）。故障复位与启动同</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >拍时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/11  旧状态 10 → 本轮写入 20</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >end=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<line x1="137" y1="565" x2="163" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 10 选择一条迁移，再统一提交状态 20（缩回）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 10 选择一条迁移，再统一提交状态 20（缩回）。故障复位与启动同</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >拍时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/11  旧状态 20 → 本轮写入 20</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入均为 0，许可为 1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<line x1="137" y1="565" x2="163" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 20 选择一条迁移，再统一提交状态 20（缩回）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 20 选择一条迁移，再统一提交状态 20（缩回）。故障复位与启动同</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >拍时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >6/11  旧状态 20 → 本轮写入 30</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >home=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 20 选择一条迁移，再统一提交状态 30（完成）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 20 选择一条迁移，再统一提交状态 30（完成）。故障复位与启动同</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >拍时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >7/11  旧状态 30 → 本轮写入 0</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >home=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 30 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 30 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="7"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >8/11  旧状态 0 → 本轮写入 10</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >home=1 / start=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<line x1="137" y1="440" x2="163" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 0 选择一条迁移，再统一提交状态 10（伸出）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 0 选择一条迁移，再统一提交状态 10（伸出）。故障复位与启动同拍</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="8"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >9/11  旧状态 10 → 本轮写入 90</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >permit=0</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 10 选择一条迁移，再统一提交状态 90（故障）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 10 选择一条迁移，再统一提交状态 90（故障）。故障复位与启动同</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >拍时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="9"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;1;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >10/11  旧状态 90 → 本轮写入 0</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >home=1 / reset=1 / start=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 90 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 90 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >时，只回等待，不直接伸出。</text>
+</g>
+</g>
+<g opacity="0" data-step="10"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;1" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >11/11  旧状态 0 → 本轮写入 0</text>
+<rect x="38" y="190" width="158" height="86" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="117" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >0  等待</text>
+<text x="117" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >本轮有效</text>
+<rect x="214" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >10  伸出</text>
+<text x="293" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="390" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="469" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20  缩回</text>
+<text x="469" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="566" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="645" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >30  完成</text>
+<text x="645" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<rect x="742" y="190" width="158" height="86" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="821" y="223" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >90  故障</text>
+<text x="821" y="256" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >未激活</text>
+<text x="48" y="324" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >home=1</text>
+<text x="48" y="364" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >未列出输入为 0；许可默认 1。start/reset 是已处理的单次事件。</text>
+<line x1="48" y1="417" x2="48" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="417" x2="872" y2="463" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="440" x2="137" y2="440" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="423" x2="137" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="423" x2="163" y2="457" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="150" y="482" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="440" x2="792" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 423 Q786 440 800 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 423 Q838 440 824 457" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="482" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="440" x2="872" y2="440" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="542" x2="48" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="542" x2="872" y2="588" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="565" x2="137" y2="565" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="548" x2="137" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="548" x2="163" y2="582" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="150" y="607" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="565" x2="792" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 548 Q786 565 800 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 548 Q838 565 824 582" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="535" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="607" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="565" x2="872" y2="565" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="本次只由旧状态 0 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍时，只回等待，不直接伸出。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >本次只由旧状态 0 选择一条迁移，再统一提交状态 0（等待）。故障复位与启动同拍</text>
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >时，只回等待，不直接伸出。</text>
+</g>
+</g>
+</svg>
