@@ -32,8 +32,6 @@
     if (!figure || figure.dataset.motionToggle === "1") return;
     if (!svg.querySelector("animate, animateMotion, animateTransform")) return;
     figure.dataset.motionToggle = "1";
-    const caption = figure.nextElementSibling;
-    const anchor = caption && caption.matches("p") && caption.querySelector("em:only-child") ? caption : figure;
     if (!svg.id) svg.id = `fig-animation-${++nextId}`;
     const bar = document.createElement("div");
     bar.className = "fig-motion-control";
@@ -46,8 +44,23 @@
       state.userPaused = !state.userPaused;
       update(svg);
     });
-    bar.append(button);
-    anchor.insertAdjacentElement("afterend", bar);
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "fig-zoom-toggle";
+    zoom.setAttribute("aria-controls", svg.id);
+    const hint = document.createElement("span");
+    hint.textContent = "可左右滚动";
+    function setDetail(detail) {
+      figure.classList.toggle("is-detail", detail);
+      figure.tabIndex = detail ? 0 : -1;
+      zoom.textContent = detail ? "查看全图" : "放大插图";
+      hint.hidden = !detail;
+    }
+    // 窄屏先保证标签可读；切换只改变显示尺寸，不重建 SVG 或重置动画。
+    setDetail(window.matchMedia("(max-width: 40em)").matches);
+    zoom.addEventListener("click", () => setDetail(!figure.classList.contains("is-detail")));
+    bar.append(hint, zoom, button);
+    figure.insertAdjacentElement("beforebegin", bar);
     state.button = button;
   }
 

@@ -83,6 +83,7 @@
 - 在线阅读：<https://zhuguang-zfg.github.io/plc-from-zero-to-expert/>
 - 完整目录与体例：[00-目录.md](00-目录.md)
 - 实验清单与图示索引：[附录 E](appendix-e.md)
+- 包装线进阶专题：[附录 G 延伸阅读](appendix-g.md#further-reading)（从站同步、OPC UA PubSub、保护装置定位与安全功能评估）
 - 勘误与建议：通过仓库 Issues 提交；涉及安全与标准条款的勘误请附标准版本与页码/条款号。
 
 > 引用原则：标准条款以 IEC/ISO/GB 原文为准；厂商行为以对应版本手册为准；社区经验仅作线索，必须回到手册或实测验证。所有示例程序在投入设备前须结合现场风险评估、官方手册与实测结果复核。

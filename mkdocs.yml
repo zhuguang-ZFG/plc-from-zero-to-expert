@@ -46,6 +46,7 @@ nav:
       - 附录 D：参考资料: appendix-d.md
       - 附录 E：实验清单与接线图索引: appendix-e.md
       - 附录 F：常见故障代码与处理表: appendix-f.md
+      - 附录 G：包装线控制、数据与验收: appendix-g.md
 
 theme:
   name: material

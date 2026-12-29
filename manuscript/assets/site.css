@@ -60,11 +60,20 @@
 .md-typeset figure.fig > svg {
   display: block;
   width: 100%;
-  /* 窄屏不能把 14px 的 SVG 标签缩到 7px：保持最小宽度，由 figure 内横向滚动兜底 */
-  min-width: 660px;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
+}
+
+@media screen {
+  /* 画布宽 920，保持原图比例，避免单独增大字号导致标签互相覆盖。 */
+  .md-typeset figure.fig.is-detail > svg {
+    min-width: max(920px, 125%);
+  }
+  .md-typeset figure.fig:focus-visible {
+    outline: 2px solid var(--md-accent-fg-color);
+    outline-offset: 2px;
+  }
 }
 
 .md-typeset figure.fig + p > em:only-child {
@@ -77,13 +86,24 @@
   text-align: center;
 }
 
-/* 动画图的暂停/继续控制（WCAG 2.2.2），位于图注下方 */
+/* 在图前操作，缩放时按钮位置不随图高变化。 */
 .md-typeset .fig-motion-control {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
-  margin: -1.4em 0 1.5em;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1.6em 0 0.4em;
 }
-.md-typeset .fig-motion-toggle {
+.md-typeset .fig-motion-control + figure.fig {
+  margin-top: 0;
+}
+.md-typeset .fig-motion-control span {
+  margin-right: auto;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .fig-motion-control button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -101,10 +121,10 @@
 .md-typeset .fig-motion-toggle.is-paused {
   background: color-mix(in srgb, var(--md-default-fg-color) 14%, var(--md-default-bg-color));
 }
-.md-typeset .fig-motion-toggle:hover {
+.md-typeset .fig-motion-control button:hover {
   background: color-mix(in srgb, var(--md-default-fg-color) 10%, var(--md-default-bg-color));
 }
-.md-typeset .fig-motion-toggle:focus-visible {
+.md-typeset .fig-motion-control button:focus-visible {
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: 2px;
 }

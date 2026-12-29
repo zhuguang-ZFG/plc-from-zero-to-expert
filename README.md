@@ -4,9 +4,10 @@
 
 - 在线阅读：<https://zhuguang-zfg.github.io/plc-from-zero-to-expert/>
 - 目录与写作约定：[`manuscript/00-目录.md`](manuscript/00-目录.md)
-- 全书内容：6 篇 24 章 + 6 个附录（约 36 万字），每章含可运行参考代码、实验、小结、能力自检与习题。
+- 全书内容：6 篇 24 章 + 7 个附录（约 36 万字），每章含可运行参考代码、实验、小结、能力自检与习题。
 - 原创动画插图：34 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 29 幅概念原理动画，全书共 35 处引用），覆盖全部 24 章，全部 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
 - 实验与素材索引：[附录 E](manuscript/appendix-e.md)；参考资料：[附录 D](manuscript/appendix-d.md)。
+- [附录 G：包装线进阶算例](manuscript/appendix-g.md)：用离线记录复算定位误差、断网补传、OEE 与安全停止时间。
 
 ## 本地预览
 
