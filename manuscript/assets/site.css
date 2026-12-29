@@ -58,6 +58,8 @@
 .md-typeset figure.fig > svg {
   display: block;
   width: 100%;
+  /* 窄屏不能把 14px 的 SVG 标签缩到 7px：保持最小宽度，由 figure 内横向滚动兜底 */
+  min-width: 660px;
   max-width: 100%;
   height: auto;
   margin: 0 auto;
