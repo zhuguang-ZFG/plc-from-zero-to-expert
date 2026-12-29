@@ -1,29 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
   <title id="ttl">单轴回零、软限位与硬限位示意动画</title>
   <desc id="dsc">滑台先慢速靠近原点开关建立零点；软限位比硬限位内缩至少一个减速距离 v²/(2a)，硬限位与安全回路独立于普通程序。</desc>
-  <rect width="920" height="420" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >单轴回零、软限位与硬限位示意动画</text>
-<rect x="60" y="136" width="800" height="34" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
-<line x1="120" y1="120" x2="120" y2="190" stroke="#b91c1c" stroke-width="2.5" />
-<text x="120" y="110" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle" >左硬限位</text>
-<line x1="190" y1="120" x2="190" y2="190" stroke="#b45309" stroke-width="2.5" />
-<text x="190" y="110" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle" >左软限位</text>
-<line x1="460" y1="120" x2="460" y2="190" stroke="#15803d" stroke-width="2.5" />
-<text x="460" y="110" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle" >原点开关 / Z 相</text>
-<line x1="730" y1="120" x2="730" y2="190" stroke="#b45309" stroke-width="2.5" />
-<text x="730" y="110" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle" >右软限位</text>
-<line x1="800" y1="120" x2="800" y2="190" stroke="#b91c1c" stroke-width="2.5" />
-<text x="800" y="110" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle" >右硬限位</text>
-<text x="155" y="218" font-size="10" font-weight="600" fill="#b45309" text-anchor="middle" >减速距离 ≥ v²/(2a) + 余量</text>
-<line x1="190" y1="196" x2="460" y2="196" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 4"/>
-<line x1="190" y1="190" x2="190" y2="202" stroke="#b45309" stroke-width="1.4" />
-<line x1="460" y1="190" x2="460" y2="202" stroke="#b45309" stroke-width="1.4" />
-<g><rect x="640" y="112" width="86" height="82" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/><text x="683" y="158" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle">滑台</text><animateTransform attributeName="transform" type="translate" values="0 0; -180 0; -180 0" keyTimes="0;0.6;1" dur="6s" repeatCount="indefinite"/></g>
-<circle cx="460" cy="136" r="5" fill="#15803d"><animate attributeName="r" values="5;9;5" keyTimes="0;0.12;0.3" dur="3s" begin="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.4;1" keyTimes="0;0.12;0.3" dur="3s" begin="3s" repeatCount="indefinite"/></circle>
-<text x="460" y="274" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle" >回零完成：eState → Standstill，xHomed = TRUE，位置 = 0.0 mm</text>
-<rect x="60" y="300" width="800" height="96" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
-<text x="76" y="322" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >回零与限位规则（第 13 章 13.5）</text>
-<text x="76" y="344" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >① 未回零的轴禁止自动运行；先慢速靠近原点，再低速精定位（原点开关 + 编码器 Z 相）。</text>
-<text x="76" y="366" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >② 软限位内缩至少一个减速距离；硬限位开关与急停/STO 属于独立安全层，不可被程序屏蔽。</text>
-<text x="76" y="388" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >③ 单位换算链：counts/mm = 编码器分辨率 × 减速比 / 丝杠导程；点动 10 mm 实测校验。</text>
+<rect x="60" y="136" width="800" height="34" rx="4" fill="var(--k-border)" stroke="var(--k-blue-soft)" stroke-width="1.5" />
+<line x1="120" y1="120" x2="120" y2="190" stroke="var(--k-red)" stroke-width="2.5" />
+<text x="120" y="110" font-size="14.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >左硬限位</text>
+<line x1="190" y1="120" x2="190" y2="190" stroke="var(--k-amber)" stroke-width="2.5" />
+<text x="190" y="110" font-size="14.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >左软限位</text>
+<line x1="460" y1="120" x2="460" y2="190" stroke="var(--k-green)" stroke-width="2.5" />
+<text x="460" y="110" font-size="14.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >原点开关 / Z 相</text>
+<line x1="730" y1="120" x2="730" y2="190" stroke="var(--k-amber)" stroke-width="2.5" />
+<text x="730" y="110" font-size="14.0" font-weight="700" fill="var(--k-amber)" text-anchor="middle" >右软限位</text>
+<line x1="800" y1="120" x2="800" y2="190" stroke="var(--k-red)" stroke-width="2.5" />
+<text x="800" y="110" font-size="14.0" font-weight="700" fill="var(--k-red)" text-anchor="middle" >右硬限位</text>
+<text x="155" y="218" font-size="14.0" font-weight="600" fill="var(--k-amber)" text-anchor="middle" >减速距离 ≥ v²/(2a) + 余量</text>
+<line x1="190" y1="196" x2="460" y2="196" stroke="var(--k-amber)" stroke-width="1.4" stroke-dasharray="4 4"/>
+<line x1="190" y1="190" x2="190" y2="202" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="460" y1="190" x2="460" y2="202" stroke="var(--k-amber)" stroke-width="1.4" />
+<g><rect x="640" y="112" width="86" height="82" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.4"/><text x="683" y="158" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle">滑台</text><animateTransform attributeName="transform" type="translate" calcMode="spline" values="0 0; -180 0; -180 0" keyTimes="0;0.6;1" keySplines="0.4 0 0.2 1;0 0 1 1" dur="6s" repeatCount="indefinite"/></g>
+<circle cx="460" cy="136" r="5" fill="var(--k-green)"><animate attributeName="r" values="5;9;5" keyTimes="0;0.12;0.3" dur="3s" begin="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.4;1" keyTimes="0;0.12;0.3" dur="3s" begin="3s" repeatCount="indefinite"/></circle>
+<text x="460" y="274" font-size="14.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >回零完成：eState → Standstill，xHomed = TRUE，位置 = 0.0 mm</text>
+<rect x="60" y="300" width="800" height="96" rx="5" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1" />
+<text x="76" y="322" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >回零与限位规则（第 13 章 13.5）</text>
+<text x="76" y="344" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >① 未回零的轴禁止自动运行；先慢速靠近原点，再低速精定位（原点开关 + 编码器 Z 相）。</text>
+<text x="76" y="366" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >② 软限位内缩至少一个减速距离；硬限位开关与急停/STO 属于独立安全层，不可被程序屏蔽。</text>
+<text x="76" y="388" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >③ 单位换算链：counts/mm = 编码器分辨率 × 减速比 / 丝杠导程；点动 10 mm 实测校验。</text>
 </svg>

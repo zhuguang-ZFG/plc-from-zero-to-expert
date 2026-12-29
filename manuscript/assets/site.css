@@ -39,3 +39,36 @@
   max-width: 100%;
   height: auto;
 }
+
+/* ---- 原创插图（构建时内联为 <figure class="fig">，后跟斜体图注段落） ---- */
+.md-typeset figure.fig {
+  /* material 给 figure 的 width:fit-content 依赖 <img> 的固有尺寸；内联 SVG 没有固有尺寸，
+     必须显式撑满内容列，否则整个 figure 塌缩成只剩内边距的 18 px */
+  width: 100%;
+  margin: 1.6em auto 0.4em;
+  padding: 0.75em 0.5em;
+  /* 面板与边框由页面底色 + 正文色混合派生，浅/深两套主题下都与页面底色可辨 */
+  background: color-mix(in srgb, var(--md-typeset-color) 6%, var(--md-default-bg-color));
+  border: 1px solid color-mix(in srgb, var(--md-default-fg-color) 55%, var(--md-default-bg-color));
+  border-radius: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.md-typeset figure.fig > svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.md-typeset figure.fig + p > em:only-child {
+  display: block;
+  margin: 0 auto 2em;
+  font-style: normal;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+  text-align: center;
+}

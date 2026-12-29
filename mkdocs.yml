@@ -84,9 +84,13 @@ markdown_extensions:
           class: mermaid-source
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+hooks:
+  - hooks.py
+
 extra_css:
   - assets/site.css
 
 extra_javascript:
   - https://unpkg.com/mermaid@11.17.2/dist/mermaid.min.js
   - assets/mermaid-init.js
+  - assets/motion.js

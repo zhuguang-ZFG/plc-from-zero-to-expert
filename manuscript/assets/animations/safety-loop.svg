@@ -1,52 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
   <title id="ttl">双通道急停安全回路动画：安全继电器 + EDM 反馈 + 伺服 STO</title>
   <desc id="dsc">正常时双通道闭合、安全接触器吸合、STO 未激活；急停按下后两路常闭同时断开，安全继电器切断动力并监控 EDM 反馈，复位不自动重启。</desc>
-  <rect width="920" height="460" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >双通道急停安全回路动画：安全继电器 + EDM 反馈 + 伺服 STO</text>
-<rect x="30" y="60" width="860" height="160" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
-<text x="48" y="84" font-size="11.5" font-weight="700" fill="#15803d" text-anchor="start" >正常运行（6 s 周期中的前 3 s）</text>
+<rect x="30" y="60" width="860" height="160" rx="6" fill="var(--k-green-bg)" stroke="var(--k-green-soft)" stroke-width="1.5" />
+<text x="48" y="84" font-size="14.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >正常运行（6 s 周期中的前 3 s）</text>
 <g opacity="1"><animate attributeName="opacity" values="1;1;0.12;0.12;1" keyTimes="0;0.45;0.5;0.95;1" dur="6s" repeatCount="indefinite"/>
-<rect x="60" y="114" width="130" height="64" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="2" />
-<text x="125" y="140" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >急停 S20</text>
-<text x="125" y="162" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >2 路常闭</text>
-<line x1="190" y1="146" x2="260" y2="146" stroke="#15803d" stroke-width="2.4" />
-<polygon points="260,146 254.1,149.8 254.1,142.2" fill="#15803d"/>
-<rect x="260" y="108" width="160" height="76" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="2" />
-<text x="340" y="138" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >安全继电器</text>
-<text x="340" y="162" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >双通道交叉监控</text>
-<line x1="420" y1="146" x2="490" y2="146" stroke="#15803d" stroke-width="2.4" />
-<polygon points="490,146 484.1,149.8 484.1,142.2" fill="#15803d"/>
-<rect x="490" y="108" width="160" height="76" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="2" />
-<text x="570" y="138" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >KM1/KM2</text>
-<text x="570" y="162" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >强制导向接触器</text>
-<line x1="650" y1="146" x2="720" y2="146" stroke="#15803d" stroke-width="2.4" />
-<polygon points="720,146 714.1,149.8 714.1,142.2" fill="#15803d"/>
-<rect x="720" y="108" width="140" height="76" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="2" />
-<text x="790" y="138" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >电机 / 伺服</text>
-<text x="790" y="162" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >动力接通（STO=0）</text>
-<circle r="4.5" fill="#15803d"><animateMotion path="M190 146 H260 M420 146 H490 M650 146 H720" dur="1.5s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="1.5s" begin="0s" repeatCount="indefinite"/></circle>
+<rect x="60" y="114" width="130" height="64" rx="5" fill="var(--k-bg)" stroke="var(--k-green)" stroke-width="2" />
+<line x1="190" y1="146" x2="260" y2="146" stroke="var(--k-green)" stroke-width="2.4" />
+<polygon points="260,146 254.1,149.8 254.1,142.2" fill="var(--k-green)"/>
+<rect x="260" y="108" width="160" height="76" rx="5" fill="var(--k-bg)" stroke="var(--k-green)" stroke-width="2" />
+<line x1="420" y1="146" x2="490" y2="146" stroke="var(--k-green)" stroke-width="2.4" />
+<polygon points="490,146 484.1,149.8 484.1,142.2" fill="var(--k-green)"/>
+<rect x="490" y="108" width="160" height="76" rx="5" fill="var(--k-bg)" stroke="var(--k-green)" stroke-width="2" />
+<line x1="650" y1="146" x2="720" y2="146" stroke="var(--k-green)" stroke-width="2.4" />
+<polygon points="720,146 714.1,149.8 714.1,142.2" fill="var(--k-green)"/>
+<rect x="720" y="108" width="140" height="76" rx="5" fill="var(--k-bg)" stroke="var(--k-green)" stroke-width="2" />
+<circle r="4.5" fill="var(--k-green)"><animateMotion path="M190 146 H260 M420 146 H490 M650 146 H720" dur="1.5s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="1.5s" begin="0s" repeatCount="indefinite"/></circle>
 </g>
-<rect x="30" y="240" width="860" height="160" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
-<text x="48" y="264" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="start" >急停触发（6 s 周期中的后 3 s）：双通道断开 → 动力/STO 切断</text>
+<text x="125" y="141" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >急停 S20</text>
+<text x="125" y="163" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >2 路常闭</text>
+<text x="340" y="139" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >安全继电器</text>
+<text x="340" y="161" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >双通道交叉监控</text>
+<text x="570" y="139" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >KM1/KM2</text>
+<text x="570" y="161" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >强制导向接触器</text>
+<text x="790" y="139" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >电机 / 伺服</text>
+<text x="790" y="161" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >动力接通（STO=0）</text>
+<rect x="30" y="240" width="860" height="160" rx="6" fill="var(--k-red-bg)" stroke="var(--k-red-soft)" stroke-width="1.5" />
+<text x="48" y="264" font-size="14.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >急停触发（6 s 周期中的后 3 s）：双通道断开 → 动力/STO 切断</text>
 <g opacity="0.12"><animate attributeName="opacity" values="0.12;0.12;1;1;0.12" keyTimes="0;0.45;0.5;0.95;1" dur="6s" repeatCount="indefinite"/>
-<rect x="60" y="294" width="130" height="64" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
-<text x="125" y="320" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >急停 S20</text>
-<text x="125" y="342" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle" >CH1 / CH2 断开</text>
-<line x1="190" y1="326" x2="260" y2="326" stroke="#b91c1c" stroke-width="2.4" />
-<polygon points="260,326 254.1,329.8 254.1,322.2" fill="#b91c1c"/>
-<rect x="260" y="288" width="160" height="76" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
-<text x="340" y="318" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >安全继电器</text>
-<text x="340" y="342" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle" >检测不一致并锁定</text>
-<line x1="420" y1="326" x2="490" y2="326" stroke="#b91c1c" stroke-width="2.4" />
-<polygon points="490,326 484.1,329.8 484.1,322.2" fill="#b91c1c"/>
-<rect x="490" y="288" width="160" height="76" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
-<text x="570" y="318" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >KM1/KM2 断开</text>
-<text x="570" y="342" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle" >+ STO 激活</text>
-<line x1="650" y1="326" x2="720" y2="326" stroke="#b91c1c" stroke-width="2.4" />
-<polygon points="720,326 714.1,329.8 714.1,322.2" fill="#b91c1c"/>
-<rect x="720" y="288" width="140" height="76" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
-<text x="790" y="318" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >安全停机</text>
-<text x="790" y="342" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle" >无危险转矩</text>
+<rect x="60" y="294" width="130" height="64" rx="5" fill="var(--k-bg)" stroke="var(--k-red)" stroke-width="2" />
+<line x1="190" y1="326" x2="260" y2="326" stroke="var(--k-red)" stroke-width="2.4" />
+<polygon points="260,326 254.1,329.8 254.1,322.2" fill="var(--k-red)"/>
+<rect x="260" y="288" width="160" height="76" rx="5" fill="var(--k-bg)" stroke="var(--k-red)" stroke-width="2" />
+<line x1="420" y1="326" x2="490" y2="326" stroke="var(--k-red)" stroke-width="2.4" />
+<polygon points="490,326 484.1,329.8 484.1,322.2" fill="var(--k-red)"/>
+<rect x="490" y="288" width="160" height="76" rx="5" fill="var(--k-bg)" stroke="var(--k-red)" stroke-width="2" />
+<line x1="650" y1="326" x2="720" y2="326" stroke="var(--k-red)" stroke-width="2.4" />
+<polygon points="720,326 714.1,329.8 714.1,322.2" fill="var(--k-red)"/>
+<rect x="720" y="288" width="140" height="76" rx="5" fill="var(--k-bg)" stroke="var(--k-red)" stroke-width="2" />
 </g>
-<text x="48" y="434" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >EDM 反馈：接触器常闭辅助触点回检确认触点确实断开后才允许复位；解除急停后须人工按复位 + 启动，绝不自动重启（ISO 13850 / ISO 13849-1，第 20 章）。</text>
+<text x="125" y="321" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >急停 S20</text>
+<text x="125" y="343" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >CH1 / CH2 断开</text>
+<text x="340" y="319" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >安全继电器</text>
+<text x="340" y="341" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >检测不一致并锁定</text>
+<text x="570" y="319" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >KM1/KM2 断开</text>
+<text x="570" y="341" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >+ STO 激活</text>
+<text x="790" y="319" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >安全停机</text>
+<text x="790" y="341" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >无危险转矩</text>
+<text x="48" y="424" font-size="14.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >EDM 反馈：接触器常闭辅助触点回检确认触点确实断开后才允许复位；</text>
+<text x="48" y="448" font-size="14.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >解除急停后须人工按复位 + 启动，不得自动重启（ISO 13850 / ISO 13849-1，第 20 章）。</text>
 </svg>

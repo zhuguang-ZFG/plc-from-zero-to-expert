@@ -1,30 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="468" viewBox="0 0 920 468" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
   <title id="ttl">L1–L4 能力分级与三阶段学习路线动画</title>
   <desc id="dsc">能力以可观察行为分级，不是职称；光点沿 L1→L4 阶梯上升，对应第 1 章的岗位、章节与实验环境。</desc>
-  <rect width="920" height="440" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >L1–L4 能力分级与三阶段学习路线动画</text>
-<rect x="60" y="250" width="190" height="104" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-<text x="74" y="274" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" >L1 入门</text>
-<text x="74" y="297" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >读懂电气图 / 加点位 / 编译</text>
-<text x="74" y="314" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >下载 / 描述扫描周期</text>
-<text x="74" y="338" font-size="9.5" font-weight="600" fill="#5b6472" text-anchor="start" >第 1–9 章 · 助理电气、调试员</text>
-<rect x="270" y="190" width="190" height="104" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
-<text x="284" y="214" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" >L2 进阶</text>
-<text x="284" y="237" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >独立单机：选型 / ST+LAD</text>
-<text x="284" y="254" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" > / HMI / 通信 / 调试交付</text>
-<text x="284" y="278" font-size="9.5" font-weight="600" fill="#5b6472" text-anchor="start" >第 10–18 章 · PLC、电气工程师</text>
-<rect x="480" y="130" width="190" height="104" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
-<text x="494" y="154" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" >L3 精通</text>
-<text x="494" y="177" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >多轴产线架构 / 疑难故障 / </text>
-<text x="494" y="194" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >安全合规 / 评审他人程序</text>
-<text x="494" y="218" font-size="9.5" font-weight="600" fill="#5b6472" text-anchor="start" >第 19–22 章 · 高级工程师、集成</text>
-<rect x="690" y="70" width="190" height="104" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
-<text x="704" y="94" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start" >L4 专家</text>
-<text x="704" y="117" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >制定规范 / 平台化库 / 跨品</text>
-<text x="704" y="134" font-size="10" font-weight="400" fill="#1f2937" text-anchor="start" >牌迁移 / 技术路线</text>
-<text x="704" y="158" font-size="9.5" font-weight="600" fill="#5b6472" text-anchor="start" >第 23–24 章 · 技术专家、架构师</text>
-<circle r="6" fill="#2563eb"><animateMotion path="M155 250 L365 190 L575 130 L785 70" dur="6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="6s" begin="0s" repeatCount="indefinite"/></circle>
-<rect x="60" y="370" width="820" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
-<text x="74" y="394" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start" >三阶段学习路线：① 软件环境 + 启保停仿真 → ② 完整单机（I/O、状态机、HMI、通信、调试） → ③ 安全、诊断、产线集成与平台化</text>
-<text x="74" y="420" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >实验环境三档：A 纯软件（仿真/软 PLC） · B 24 V 实验台（I/O、模拟量、HMI） · C 运动与安全实验台（伺服、急停、STO）</text>
+<rect x="60" y="250" width="190" height="128" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<text x="72" y="272" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L1 入门</text>
+<text x="72" y="296" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >读懂电气图 / 加点位</text>
+<text x="72" y="320" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >编译下载 / 描述扫描周期</text>
+<text x="72" y="344" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >第 1–9 章</text>
+<text x="72" y="368" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >助理电气、调试员</text>
+<rect x="270" y="190" width="190" height="128" rx="6" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2" />
+<text x="282" y="212" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L2 进阶</text>
+<text x="282" y="236" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >独立单机：选型 / ST+LAD</text>
+<text x="282" y="260" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >HMI / 通信 / 调试交付</text>
+<text x="282" y="284" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >第 10–18 章</text>
+<text x="282" y="308" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >PLC、电气工程师</text>
+<rect x="480" y="130" width="190" height="128" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="492" y="152" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L3 精通</text>
+<text x="492" y="176" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >多轴产线架构 / 疑难故障</text>
+<text x="492" y="200" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >安全合规 / 评审他人程序</text>
+<text x="492" y="224" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >第 19–22 章</text>
+<text x="492" y="248" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >高级工程师、集成</text>
+<rect x="690" y="70" width="190" height="128" rx="6" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="2" />
+<text x="702" y="92" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L4 专家</text>
+<text x="702" y="116" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >制定规范 / 平台化库</text>
+<text x="702" y="140" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >跨品牌迁移 / 技术路线</text>
+<text x="702" y="164" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >第 23–24 章</text>
+<text x="702" y="188" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="start" >技术专家、架构师</text>
+<circle r="6" fill="var(--k-blue)"><animateMotion path="M155 250 L365 190 L575 130 L785 70" dur="6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="6s" begin="0s" repeatCount="indefinite"/></circle>
+<rect x="30" y="394" width="860" height="62" rx="5" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1" />
+<text x="44" y="418" font-size="14.0" font-weight="600" fill="var(--k-blue)" text-anchor="start" >三阶段学习路线：① 软件环境 + 启保停仿真 → ② 完整单机（I/O、状态机、HMI、通信、调试） → ③ 安全、诊断、产线集成与平台化</text>
+<text x="44" y="444" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >实验环境三档：A 纯软件（仿真/软 PLC） · B 24 V 实验台（I/O、模拟量、HMI） · C 运动与安全实验台（伺服、急停、STO）</text>
 </svg>

@@ -1,44 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
   <title id="ttl">两轴电子凸轮飞剪同步动画（主轴送料 + 从轴切刀）</title>
   <desc id="dsc">主轴连续匀速送料，从轴按 CAM 表完成“等待 → 同步追料 → 切削 → 回程 → 等待”；同步段内切刀与材料速度一致，形成平整切口。</desc>
-  <rect width="920" height="480" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >两轴电子凸轮飞剪同步动画（主轴送料 + 从轴切刀）</text>
-<rect x="60" y="70" width="800" height="62" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5" />
-<text x="72" y="92" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="start" >连续送料带（主轴驱动）</text>
+<rect x="60" y="70" width="800" height="62" rx="4" fill="var(--k-amber-bg)" stroke="var(--k-amber-soft)" stroke-width="1.5" />
+<text x="72" y="92" font-size="14.0" font-weight="600" fill="var(--k-amber)" text-anchor="start" >连续送料带（主轴驱动）</text>
 <g>
-<line x1="60" y1="100" x2="60" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="115" y1="100" x2="115" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="170" y1="100" x2="170" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="225" y1="100" x2="225" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="280" y1="100" x2="280" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="335" y1="100" x2="335" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="390" y1="100" x2="390" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="445" y1="100" x2="445" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="500" y1="100" x2="500" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="555" y1="100" x2="555" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="610" y1="100" x2="610" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="665" y1="100" x2="665" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="720" y1="100" x2="720" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="775" y1="100" x2="775" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="830" y1="100" x2="830" y2="132" stroke="#b45309" stroke-width="1.4" />
-<line x1="885" y1="100" x2="885" y2="132" stroke="#b45309" stroke-width="1.4" />
+<line x1="60" y1="100" x2="60" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="115" y1="100" x2="115" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="170" y1="100" x2="170" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="225" y1="100" x2="225" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="280" y1="100" x2="280" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="335" y1="100" x2="335" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="390" y1="100" x2="390" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="445" y1="100" x2="445" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="500" y1="100" x2="500" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="555" y1="100" x2="555" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="610" y1="100" x2="610" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="665" y1="100" x2="665" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="720" y1="100" x2="720" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="775" y1="100" x2="775" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="830" y1="100" x2="830" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
+<line x1="885" y1="100" x2="885" y2="132" stroke="var(--k-amber)" stroke-width="1.4" />
 <animateTransform attributeName="transform" type="translate" from="0 0" to="-55 0" dur="2s" repeatCount="indefinite"/>
 </g>
-<g><rect x="420" y="60" width="46" height="52" rx="4" fill="#b91c1c"/><polygon points="443,126 430,112 456,112" fill="#b91c1c"/><text x="443" y="90" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">切刀</text><animateTransform attributeName="transform" type="translate" values="0 -26;0 -26;0 22;0 -26;0 -26" keyTimes="0;0.35;0.55;0.75;1" dur="4s" repeatCount="indefinite"/></g>
-<rect x="60" y="164" width="800" height="220" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
-<text x="72" y="186" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >CAM 表：主轴角 0～360° → 从轴位移（同步段 120°～300°）</text>
-<line x1="110" y1="350" x2="820" y2="350" stroke="#475569" stroke-width="1.6" />
-<line x1="110" y1="210" x2="110" y2="350" stroke="#475569" stroke-width="1.6" />
-<text x="465" y="372" font-size="10.5" font-weight="600" fill="#5b6472" text-anchor="middle" >主轴角 [°]</text>
-<text x="92" y="282" font-size="10.5" font-weight="600" fill="#5b6472" text-anchor="middle" transform="rotate(-90 92 282)">从轴位移</text>
-<polyline points="110,336 338,336 400,300 470,250 560,225 680,225 730,280 780,336 810,336" fill="none" stroke="#2563eb" stroke-width="3"/>
-<rect x="338" y="210" width="342" height="140" rx="3" fill="#dcfce7" stroke="#86efac" stroke-width="1" opacity="0.45"/>
-<text x="509" y="228" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle" >同步追料 / 切削窗口（速度匹配）</text>
-<circle r="6" fill="#b91c1c"><animateMotion path="M110 336 L338 336 L400 300 L470 250 L560 225 L680 225 L730 280 L780 336 L810 336" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4s" begin="0s" repeatCount="indefinite"/></circle>
-<text x="110" y="392" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >0°</text>
-<text x="338" y="392" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >120°</text>
-<text x="680" y="392" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >300°</text>
-<text x="810" y="392" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >360°</text>
-<text x="72" y="444" font-size="10.5" font-weight="600" fill="#1f2937" text-anchor="start" >关键条件：DC 同步已启用、CAM 表首尾位置与速度连续、触发相位准确、加速度在机械允许范围内。</text>
-<text x="72" y="466" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >急停/STO 由安全回路直接触发；普通 MC_Stop 不能作为安全功能（第 16 章 16.8、16.9）。</text>
+<g><rect x="420" y="60" width="46" height="52" rx="4" fill="var(--k-red)"/><polygon points="443,126 430,112 456,112" fill="var(--k-red)"/><text x="443" y="90" font-size="14.0" font-weight="700" fill="var(--k-bg)" text-anchor="middle">切刀</text><animateTransform attributeName="transform" type="translate" calcMode="spline" values="0 -26;0 -26;0 22;0 -26;0 -26" keyTimes="0;0.35;0.55;0.75;1" keySplines="0 0 1 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1" dur="4s" repeatCount="indefinite"/></g>
+<rect x="60" y="164" width="800" height="220" rx="5" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1" />
+<text x="72" y="186" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >CAM 表：主轴角 0～360° → 从轴位移（同步段 120°～300°）</text>
+<line x1="110" y1="350" x2="820" y2="350" stroke="var(--k-line)" stroke-width="1.6" />
+<line x1="110" y1="210" x2="110" y2="350" stroke="var(--k-line)" stroke-width="1.6" />
+<text x="465" y="372" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" >主轴角 [°]</text>
+<text x="92" y="282" font-size="14.0" font-weight="600" fill="var(--k-muted)" text-anchor="middle" transform="rotate(-90 92 282)">从轴位移</text>
+<polyline points="110,336 338,336 400,300 470,250 560,225 680,225 730,280 780,336 810,336" fill="none" stroke="var(--k-blue)" stroke-width="3"/>
+<rect x="338" y="210" width="342" height="140" rx="3" fill="var(--k-green-bg)" stroke="var(--k-green-soft)" stroke-width="1" opacity="0.45"/>
+<text x="509" y="228" font-size="14.0" font-weight="600" fill="var(--k-green)" text-anchor="middle" >同步追料 / 切削窗口（速度匹配）</text>
+<circle r="6" fill="var(--k-red)"><animateMotion path="M110 336 L338 336 L400 300 L470 250 L560 225 L680 225 L730 280 L780 336 L810 336" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="4s" begin="0s" repeatCount="indefinite"/></circle>
+<text x="110" y="392" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >0°</text>
+<text x="338" y="392" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >120°</text>
+<text x="680" y="392" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >300°</text>
+<text x="810" y="392" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >360°</text>
+<text x="72" y="444" font-size="14.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >同步条件：DC 已启用、CAM 表首尾位置与速度连续、触发相位准确、加速度在机械允许范围内。</text>
+<text x="72" y="466" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="start" >急停/STO 由安全回路直接触发；普通 MC_Stop 不能作为安全功能（第 16 章 16.8、16.9）。</text>
 </svg>

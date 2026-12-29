@@ -1,86 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
   <title id="ttl">梯形图基本结构：启保停 + 单一输出驱动（含能流动画）</title>
   <desc id="dsc">两条 IEC 梯形图网络：左/右母线、常开常闭触点、并联自保持支路、普通线圈；绿色虚线表示能流沿路径移动，从上到下逐网络执行。</desc>
-  <rect width="920" height="600" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >梯形图基本结构：启保停 + 单一输出驱动（含能流动画）</text>
-<line x1="70" y1="86" x2="70" y2="420" stroke="#1e293b" stroke-width="3.5" />
-<line x1="850" y1="86" x2="850" y2="420" stroke="#1e293b" stroke-width="3.5" />
-<rect x="70" y="56" width="780" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
-<text x="78" y="74" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 1  运行状态自保持（单一写入 xRun）</text>
-<line x1="70" y1="130" x2="124" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<line x1="124" y1="130" x2="156" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<line x1="124" y1="112" x2="124" y2="148" stroke="#1e293b" stroke-width="2.4" />
-<line x1="156" y1="112" x2="156" y2="148" stroke="#1e293b" stroke-width="2.4" />
-<text x="140" y="106" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xStart</text>
-<line x1="156" y1="130" x2="264" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<line x1="264" y1="130" x2="296" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<line x1="264" y1="112" x2="264" y2="148" stroke="#1e293b" stroke-width="2.4" />
-<line x1="296" y1="112" x2="296" y2="148" stroke="#1e293b" stroke-width="2.4" />
-<line x1="259" y1="151" x2="301" y2="109" stroke="#1e293b" stroke-width="2.4" />
-<text x="280" y="106" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xStop</text>
-<line x1="296" y1="130" x2="404" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<line x1="404" y1="130" x2="436" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<line x1="404" y1="112" x2="404" y2="148" stroke="#1e293b" stroke-width="2.4" />
-<line x1="436" y1="112" x2="436" y2="148" stroke="#1e293b" stroke-width="2.4" />
-<text x="420" y="106" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
-<line x1="436" y1="130" x2="746" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<path d="M 747 114 Q 736 130 747 146" fill="none" stroke="#1e293b" stroke-width="2.4"/>
-<path d="M 773 114 Q 784 130 773 146" fill="none" stroke="#1e293b" stroke-width="2.4"/>
-<text x="760" y="106" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xRun</text>
-<line x1="784" y1="130" x2="850" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<line x1="110" y1="130" x2="110" y2="200" stroke="#1e293b" stroke-width="2.4" />
-<line x1="110" y1="200" x2="124" y2="200" stroke="#1e293b" stroke-width="2.4" />
-<line x1="124" y1="200" x2="156" y2="200" stroke="#1e293b" stroke-width="2.4" />
-<line x1="124" y1="182" x2="124" y2="218" stroke="#1e293b" stroke-width="2.4" />
-<line x1="156" y1="182" x2="156" y2="218" stroke="#1e293b" stroke-width="2.4" />
-<text x="140" y="176" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xRun</text>
-<text x="140" y="230" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >自保持触点（常开）</text>
-<line x1="156" y1="200" x2="230" y2="200" stroke="#1e293b" stroke-width="2.4" />
-<line x1="230" y1="200" x2="230" y2="130" stroke="#1e293b" stroke-width="2.4" />
-<circle cx="110" cy="130" r="3.5" fill="#1e293b"/>
-<circle cx="230" cy="130" r="3.5" fill="#1e293b"/>
-<path d="M70 130 H124 M156 130 H264 M296 130 H404 M436 130 H746" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.2s" begin="0s" repeatCount="indefinite"/></path>
-<path d="M110 130 V200 H124 M156 200 H230 V130" fill="none" stroke="#15803d" stroke-width="2.4" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.2s" begin="0.4s" repeatCount="indefinite"/></path>
-<text x="70" y="252" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >触点串联 = AND；并联 = OR；常闭触点在变量为 FALSE 时导通。</text>
-<text x="70" y="268" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >急停/故障必须复位 xRun，不能只在输出前串一个常闭触点。</text>
-<rect x="70" y="282" width="780" height="26" rx="3" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1" />
-<text x="78" y="300" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="start" >Network 2  输出驱动（单一写入物理线圈）</text>
-<line x1="70" y1="356" x2="124" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<line x1="124" y1="356" x2="156" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<line x1="124" y1="338" x2="124" y2="374" stroke="#1e293b" stroke-width="2.4" />
-<line x1="156" y1="338" x2="156" y2="374" stroke="#1e293b" stroke-width="2.4" />
-<text x="140" y="332" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xRun</text>
-<text x="140" y="386" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >运行状态</text>
-<line x1="156" y1="356" x2="264" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<line x1="264" y1="356" x2="296" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<line x1="264" y1="338" x2="264" y2="374" stroke="#1e293b" stroke-width="2.4" />
-<line x1="296" y1="338" x2="296" y2="374" stroke="#1e293b" stroke-width="2.4" />
-<line x1="259" y1="377" x2="301" y2="335" stroke="#1e293b" stroke-width="2.4" />
-<text x="280" y="332" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xFault</text>
-<text x="280" y="386" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >故障锁存（常闭）</text>
-<line x1="296" y1="356" x2="404" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<line x1="404" y1="356" x2="436" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<line x1="404" y1="338" x2="404" y2="374" stroke="#1e293b" stroke-width="2.4" />
-<line x1="436" y1="338" x2="436" y2="374" stroke="#1e293b" stroke-width="2.4" />
-<text x="420" y="332" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xEStopNC</text>
-<text x="420" y="386" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >急停未按下</text>
-<line x1="436" y1="356" x2="746" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<path d="M 747 340 Q 736 356 747 372" fill="none" stroke="#1e293b" stroke-width="2.4"/>
-<path d="M 773 340 Q 784 356 773 372" fill="none" stroke="#1e293b" stroke-width="2.4"/>
-<text x="760" y="332" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle" >xContactor</text>
-<text x="760" y="386" font-size="10" font-weight="400" fill="#5b6472" text-anchor="middle" >物理输出 %QX0.3</text>
-<line x1="784" y1="356" x2="850" y2="356" stroke="#1e293b" stroke-width="2.4" />
-<path d="M70 356 H124 M156 356 H264 M296 356 H404 M436 356 H746" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.2s" begin="0s" repeatCount="indefinite"/></path>
-<rect x="70" y="442" width="380" height="136" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
-<text x="80" y="462" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >执行规则（IEC 61131-3 / CODESYS LAD）</text>
-<text x="80" y="482" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >① 能流是布尔逻辑状态，沿左母线→右母线求值；</text>
-<text x="80" y="500" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >② 网络按编号从上到下依次执行，后写覆盖先写；</text>
-<text x="80" y="518" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >③ 普通线圈每周期重写（含 FALSE），置位/复位保持；</text>
-<text x="80" y="536" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >④ 严禁双线圈：同一变量全程序只在一个网络赋值。</text>
-<rect x="470" y="442" width="380" height="136" rx="5" fill="#eef2ff" stroke="#cbd5e1" stroke-width="1" />
-<text x="480" y="462" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="start" >等价 ST（第 8 章 8.2.1）</text>
-<text x="480" y="482" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >IF NOT xEStopNC OR xFault THEN xRun := FALSE;</text>
-<text x="480" y="500" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >ELSIF xStop THEN xRun := FALSE;</text>
-<text x="480" y="518" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >ELSIF xStart THEN xRun := TRUE; END_IF;</text>
-<text x="480" y="536" font-size="10.5" font-weight="400" fill="#1f2937" text-anchor="start" >xContactor := xRun AND NOT xFault AND xEStopNC;</text>
+<line x1="70" y1="86" x2="70" y2="420" stroke="var(--k-bus)" stroke-width="3.5" />
+<line x1="850" y1="86" x2="850" y2="420" stroke="var(--k-bus)" stroke-width="3.5" />
+<rect x="70" y="56" width="780" height="28" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="0" />
+<text x="80" y="75" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >Network 1  运行状态自保持（单一写入 xRun）</text>
+<line x1="70" y1="130" x2="124" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="124" y1="130" x2="156" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="124" y1="112" x2="124" y2="148" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="156" y1="112" x2="156" y2="148" stroke="var(--k-bus)" stroke-width="2.4" />
+<text x="140" y="106" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xStart</text>
+<line x1="156" y1="130" x2="264" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="264" y1="130" x2="296" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="264" y1="112" x2="264" y2="148" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="296" y1="112" x2="296" y2="148" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="259" y1="151" x2="301" y2="109" stroke="var(--k-bus)" stroke-width="2.4" />
+<text x="280" y="106" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="296" y1="130" x2="404" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="404" y1="130" x2="436" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="404" y1="112" x2="404" y2="148" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="436" y1="112" x2="436" y2="148" stroke="var(--k-bus)" stroke-width="2.4" />
+<text x="420" y="106" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xEStopNC</text>
+<line x1="436" y1="130" x2="746" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<path d="M 747 114 Q 736 130 747 146" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
+<path d="M 773 114 Q 784 130 773 146" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
+<text x="760" y="106" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xRun</text>
+<line x1="784" y1="130" x2="850" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="110" y1="130" x2="110" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="110" y1="200" x2="124" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="124" y1="200" x2="156" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="124" y1="182" x2="124" y2="218" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="156" y1="182" x2="156" y2="218" stroke="var(--k-bus)" stroke-width="2.4" />
+<text x="140" y="176" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xRun</text>
+<text x="140" y="230" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >自保持触点（常开）</text>
+<line x1="156" y1="200" x2="230" y2="200" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="230" y1="200" x2="230" y2="130" stroke="var(--k-bus)" stroke-width="2.4" />
+<circle cx="110" cy="130" r="3.5" fill="var(--k-bus)"/>
+<circle cx="230" cy="130" r="3.5" fill="var(--k-bus)"/>
+<path d="M70 130 H124 M156 130 H264 M296 130 H404 M436 130 H746" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.2s" begin="0s" repeatCount="indefinite"/></path>
+<path d="M110 130 V200 H124 M156 200 H230 V130" fill="none" stroke="var(--k-green)" stroke-width="2.4" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.2s" begin="0.4s" repeatCount="indefinite"/></path>
+<text x="70" y="252" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >触点串联 = AND；并联 = OR；常闭触点在变量为 FALSE 时导通。</text>
+<text x="70" y="276" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >急停/故障必须复位 xRun，不能只在输出前串一个常闭触点。</text>
+<rect x="70" y="286" width="780" height="28" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="0" />
+<text x="80" y="305" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >Network 2  输出驱动（单一写入物理线圈）</text>
+<line x1="70" y1="356" x2="124" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="124" y1="356" x2="156" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="124" y1="338" x2="124" y2="374" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="156" y1="338" x2="156" y2="374" stroke="var(--k-bus)" stroke-width="2.4" />
+<text x="140" y="332" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xRun</text>
+<text x="140" y="386" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >运行状态</text>
+<line x1="156" y1="356" x2="264" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="264" y1="356" x2="296" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="264" y1="338" x2="264" y2="374" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="296" y1="338" x2="296" y2="374" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="259" y1="377" x2="301" y2="335" stroke="var(--k-bus)" stroke-width="2.4" />
+<text x="280" y="332" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xFault</text>
+<text x="280" y="386" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >故障锁存（常闭）</text>
+<line x1="296" y1="356" x2="404" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="404" y1="356" x2="436" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="404" y1="338" x2="404" y2="374" stroke="var(--k-bus)" stroke-width="2.4" />
+<line x1="436" y1="338" x2="436" y2="374" stroke="var(--k-bus)" stroke-width="2.4" />
+<text x="420" y="332" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xEStopNC</text>
+<text x="420" y="386" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >急停未按下</text>
+<line x1="436" y1="356" x2="746" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<path d="M 747 340 Q 736 356 747 372" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
+<path d="M 773 340 Q 784 356 773 372" fill="none" stroke="var(--k-bus)" stroke-width="2.4"/>
+<text x="760" y="332" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >xContactor</text>
+<text x="760" y="386" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >物理输出 %QX0.3</text>
+<line x1="784" y1="356" x2="850" y2="356" stroke="var(--k-bus)" stroke-width="2.4" />
+<path d="M70 356 H124 M156 356 H264 M296 356 H404 M436 356 H746" fill="none" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" opacity="0.92"><animate attributeName="stroke-dashoffset" from="48" to="0" dur="3.2s" begin="0s" repeatCount="indefinite"/></path>
+<rect x="70" y="442" width="380" height="136" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1" />
+<text x="82" y="462" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >执行规则（IEC 61131-3 / CODESYS LAD）</text>
+<text x="82" y="488" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >① 能流是布尔逻辑状态，沿左母线→右母线求值；</text>
+<text x="82" y="512" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >② 网络按编号从上到下依次执行，后写覆盖先写；</text>
+<text x="82" y="536" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >③ 普通线圈每周期重写（含 FALSE），置位/复位保持；</text>
+<text x="82" y="560" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >④ 同一变量只在一个网络赋值，避免双线圈。</text>
+<rect x="470" y="442" width="380" height="136" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-border)" stroke-width="1" />
+<text x="482" y="462" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >等价 ST（第 8 章 8.2.1）</text>
+<text x="482" y="488" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >IF NOT xEStopNC OR xFault THEN xRun := FALSE;</text>
+<text x="482" y="512" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >ELSIF xStop THEN xRun := FALSE;</text>
+<text x="482" y="536" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >ELSIF xStart THEN xRun := TRUE; END_IF;</text>
+<text x="482" y="560" font-size="14.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >xContactor := xRun AND NOT xFault AND xEStopNC;</text>
 </svg>

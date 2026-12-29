@@ -1,43 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="ttl dsc" font-family="system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
   <title id="ttl">多任务并发动画：无保护共享（撕裂）vs 双缓冲快照</title>
   <desc id="dsc">左栏两个任务同时读写同一结构体，可能读到“半新半旧”的撕裂数据；右栏写任务写非活动槽后切换索引，读任务始终获得一致快照。</desc>
-  <rect width="920" height="440" fill="#ffffff"/>
-<text x="24" y="28" font-size="16" font-weight="700" fill="#1f2937" text-anchor="start" >多任务并发动画：无保护共享（撕裂）vs 双缓冲快照</text>
-<rect x="24" y="52" width="420" height="360" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4" />
-<rect x="476" y="52" width="420" height="360" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4" />
-<text x="44" y="80" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="start" >无保护共享：竞态 / 撕裂</text>
-<text x="496" y="80" font-size="13" font-weight="700" fill="#15803d" text-anchor="start" >双缓冲快照：一致读取</text>
-<rect x="44" y="112" width="150" height="56" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-<text x="119" y="138" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >1 ms 写任务</text>
-<text x="119" y="158" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >udiSeq++ ; rValue =</text>
-<rect x="270" y="112" width="150" height="56" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="2" />
-<text x="345" y="138" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >20 ms 读任务</text>
-<text x="345" y="158" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >读取同一 stData</text>
-<rect x="140" y="214" width="180" height="62" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
-<text x="230" y="240" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >stShared（单份）</text>
-<text x="230" y="262" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle" >udiSeq=42  rValue=41.0</text>
-<line x1="119" y1="168" x2="200" y2="214" stroke="#2563eb" stroke-width="2" />
-<polygon points="200,214 193.0,214.3 196.7,207.8" fill="#2563eb"/>
-<line x1="345" y1="168" x2="260" y2="214" stroke="#b45309" stroke-width="2" />
-<polygon points="260,214 263.4,207.9 267.0,214.5" fill="#b45309"/>
-<text x="44" y="320" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >读到不同周期的高低字 → 不一致</text>
-<text x="44" y="346" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >同时 ++ 会丢失更新；避免在锁内做长操作</text>
-<text x="44" y="380" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="start" >风险：竞态、撕裂、优先级反转、死锁</text>
-<rect x="496" y="112" width="150" height="56" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
-<text x="571" y="138" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >1 ms 写任务</text>
-<text x="571" y="158" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >写 1 − iActive 槽</text>
-<rect x="722" y="112" width="150" height="56" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="2" />
-<text x="797" y="138" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >20 ms 读任务</text>
-<text x="797" y="158" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >只读 iActive 快照</text>
-<rect x="520" y="214" width="130" height="62" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
-<text x="585" y="240" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >Buf[0]</text>
-<text x="585" y="262" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >Seq=41  V=41.0</text>
-<rect x="690" y="214" width="130" height="62" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-<text x="755" y="240" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle" >Buf[1]</text>
-<text x="755" y="262" font-size="9.5" font-weight="400" fill="#5b6472" text-anchor="middle" >Seq=42  V=42.0</text>
-<rect x="520" y="214" width="130" height="62" rx="5" fill="none" stroke="#15803d" stroke-width="3.5"><animate attributeName="opacity" values="1;1;0.1;0.1;1" keyTimes="0;0.45;0.5;0.95;1" dur="4s" repeatCount="indefinite"/></rect>
-<rect x="690" y="214" width="130" height="62" rx="5" fill="none" stroke="#2563eb" stroke-width="3.5"><animate attributeName="opacity" values="0.1;0.1;1;1;0.1" keyTimes="0;0.45;0.5;0.95;1" dur="4s" repeatCount="indefinite"/></rect>
-<text x="496" y="320" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="start" >写完整槽后切换单个索引 → 读侧始终拿到一致快照</text>
-<text x="496" y="346" font-size="10.5" font-weight="400" fill="#5b6472" text-anchor="start" >若必须共享临界区：MUTEX 等待设超时、固定加锁顺序</text>
-<text x="496" y="380" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="start" >首选无锁设计；Ed4 MUTEX/SEMA 支持依平台实测（第 23 章）</text>
+<rect x="24" y="52" width="420" height="360" rx="6" fill="var(--k-red-bg)" stroke="var(--k-red-soft)" stroke-width="1.4" />
+<rect x="476" y="52" width="420" height="360" rx="6" fill="var(--k-green-bg)" stroke="var(--k-green-soft)" stroke-width="1.4" />
+<text x="44" y="80" font-size="14.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >无保护共享：竞态 / 撕裂</text>
+<text x="496" y="80" font-size="14.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >双缓冲快照：一致读取</text>
+<rect x="44" y="112" width="150" height="56" rx="5" fill="var(--k-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<text x="119" y="134" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >1 ms 写任务</text>
+<text x="119" y="158" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >udiSeq++ ; rValue =</text>
+<rect x="270" y="112" width="150" height="56" rx="5" fill="var(--k-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="345" y="134" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20 ms 读任务</text>
+<text x="345" y="158" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >读取同一 stData</text>
+<rect x="140" y="214" width="180" height="62" rx="5" fill="var(--k-bg)" stroke="var(--k-red)" stroke-width="2" />
+<text x="230" y="240" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >stShared（单份）</text>
+<text x="230" y="262" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="middle" >udiSeq=42  rValue=41.0</text>
+<line x1="119" y1="168" x2="200" y2="214" stroke="var(--k-blue)" stroke-width="2" />
+<polygon points="200,214 193.0,214.3 196.7,207.8" fill="var(--k-blue)"/>
+<line x1="345" y1="168" x2="260" y2="214" stroke="var(--k-amber)" stroke-width="2" />
+<polygon points="260,214 263.4,207.9 267.0,214.5" fill="var(--k-amber)"/>
+<text x="44" y="320" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="start" >读到不同周期的高低字 → 不一致</text>
+<text x="44" y="346" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >同时 ++ 会丢失更新；避免在锁内做长操作</text>
+<text x="44" y="380" font-size="14.0" font-weight="600" fill="var(--k-red)" text-anchor="start" >风险：竞态、撕裂、优先级反转、死锁</text>
+<rect x="496" y="112" width="150" height="56" rx="5" fill="var(--k-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<text x="571" y="134" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >1 ms 写任务</text>
+<text x="571" y="158" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >写 1 − iActive 槽</text>
+<rect x="722" y="112" width="150" height="56" rx="5" fill="var(--k-bg)" stroke="var(--k-green)" stroke-width="2" />
+<text x="797" y="134" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >20 ms 读任务</text>
+<text x="797" y="158" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >只读 iActive 快照</text>
+<rect x="520" y="214" width="130" height="62" rx="5" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="2" />
+<text x="585" y="240" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >Buf[0]</text>
+<text x="585" y="262" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >Seq=41  V=41.0</text>
+<rect x="690" y="214" width="130" height="62" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<text x="755" y="240" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >Buf[1]</text>
+<text x="755" y="262" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >Seq=42  V=42.0</text>
+<rect x="520" y="214" width="130" height="62" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3.5"><animate attributeName="opacity" values="1;1;0.1;0.1;1" keyTimes="0;0.45;0.5;0.95;1" dur="4s" repeatCount="indefinite"/></rect>
+<rect x="690" y="214" width="130" height="62" rx="5" fill="none" stroke="var(--k-blue)" stroke-width="3.5"><animate attributeName="opacity" values="0.1;0.1;1;1;0.1" keyTimes="0;0.45;0.5;0.95;1" dur="4s" repeatCount="indefinite"/></rect>
+<text x="496" y="320" font-size="14.0" font-weight="600" fill="var(--k-green)" text-anchor="start" >写完整槽后切换单个索引 → 读侧始终拿到一致快照</text>
+<text x="496" y="346" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >若必须共享临界区：MUTEX 等待设超时、固定加锁顺序</text>
+<text x="496" y="380" font-size="14.0" font-weight="600" fill="var(--k-blue)" text-anchor="start" >优先使用无锁设计；Ed4 MUTEX/SEMA 需按平台验证（第 23 章）</text>
 </svg>
