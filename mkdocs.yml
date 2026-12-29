@@ -91,6 +91,5 @@ extra_css:
   - assets/site.css
 
 extra_javascript:
-  - https://unpkg.com/mermaid@11.17.2/dist/mermaid.min.js
   - assets/mermaid-init.js
   - assets/motion.js

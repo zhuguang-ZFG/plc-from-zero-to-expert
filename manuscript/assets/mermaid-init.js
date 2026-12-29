@@ -1,14 +1,38 @@
 (() => {
+  const MERMAID_URL = "https://unpkg.com/mermaid@11.17.2/dist/mermaid.min.js";
   let nextId = 0;
   let queue = Promise.resolve();
   let lastScheme = null;
   let watchingTheme = false;
+  let mermaidPromise = null;
 
   const currentScheme = () => document.body?.dataset.mdColorScheme || "default";
 
+  function loadMermaid() {
+    if (window.mermaid) return Promise.resolve(window.mermaid);
+    if (!mermaidPromise) {
+      mermaidPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = MERMAID_URL;
+        script.async = true;
+        script.onload = () => window.mermaid ? resolve(window.mermaid) : reject(new Error("Mermaid did not initialize"));
+        script.onerror = () => reject(new Error("Mermaid failed to load"));
+        document.head.appendChild(script);
+      });
+    }
+    return mermaidPromise;
+  }
+
   async function renderDiagrams() {
-    const mermaid = window.mermaid;
-    if (!mermaid) return;
+    const blocks = Array.from(document.querySelectorAll(".mermaid-source, .mermaid-diagram"));
+    if (!blocks.length) return;
+    let mermaid;
+    try {
+      mermaid = await loadMermaid();
+    } catch (error) {
+      console.error(error);
+      return;
+    }
 
     mermaid.initialize({
       startOnLoad: false,
@@ -16,7 +40,6 @@
       theme: currentScheme() === "slate" ? "dark" : "default",
     });
 
-    const blocks = Array.from(document.querySelectorAll(".mermaid-source, .mermaid-diagram"));
     for (const block of blocks) {
       const rendered = block.classList.contains("mermaid-diagram");
       const source = rendered ? block.dataset.mermaidSource : block.textContent.trim();
