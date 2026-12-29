@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from pulse_browser import check_pulse
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +27,7 @@ def run():
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base + "/", wait_until="domcontentloaded")
-            entry = page.locator(".bench-intro a")
+            entry = page.locator('.bench-intro a[href="workbench/"]')
             assert entry.get_attribute("href") == "workbench/"
             entry.click()
             lab = page.locator("[data-plc-lab]")
@@ -133,6 +134,7 @@ def run():
             expect(controls.locator(".fig-motion-toggle")).to_have_attribute("aria-pressed", "false")
             chapter.emulate_media(reduced_motion="reduce")
             expect(controls.locator(".fig-motion-toggle")).to_have_attribute("aria-pressed", "true")
+            check_pulse(browser, base, "--screenshots" in sys.argv, errors)
             assert not errors, errors
             context = browser.new_context(java_script_enabled=False)
             fallback = context.new_page()

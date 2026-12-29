@@ -5,6 +5,7 @@
 - 在线阅读：<https://zhuguang-zfg.github.io/plc-from-zero-to-expert/>
 - 目录与写作约定：[`manuscript/00-目录.md`](manuscript/00-目录.md)
 - 全书内容：6 篇 24 章 + 7 个附录（约 36 万字），每章含参考代码、实验、小结、能力自检与习题；代码验证状态见对应说明。
+- [短脉冲捕手](manuscript/pulse-lab.md)：调整脉宽、采样周期与相位，对照传感器信号、输入映像和边沿计件。
 - [桌面实验台](manuscript/workbench.md)：在浏览器里分步运行启保停，对照梯形图、信号轨迹、输入映像与物理输出，完成自保持、停止优先与脉冲漏检三个任务。
 - [阅读指南](manuscript/reading-guide.md)：按学习起点选路线，分步读代码、看图，并记录可复核的实验结果。
 - 原创动画插图：123 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 118 幅概念、接线、传动及工艺动画，全站共 124 处引用），覆盖全部 24 章、附录 G 与专题图谱，全部 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
@@ -25,12 +26,12 @@ python -m mkdocs serve
 ## 构建
 
 ```bash
-node --test tests/workbench.test.cjs
+node --test tests/workbench.test.cjs tests/pulse-lab.test.cjs
 python -m unittest discover -s tests -v
 python -m mkdocs build --strict
 ```
 
-可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存桌面、手机和深色预览到 `.tmp/`。
+可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存两种实验的桌面、手机和深色预览到 `.tmp/`。
 
 静态站点输出到 `site/`，不会提交到仓库。拉取请求会自动运行回归测试和严格构建；推送到 `main` 后，GitHub Actions 会验证、构建并部署 GitHub Pages。
 

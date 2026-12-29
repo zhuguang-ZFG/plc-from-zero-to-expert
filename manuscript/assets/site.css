@@ -282,3 +282,36 @@
   .md-typeset .lab-inspector { display: block; }
   .md-typeset .lab-inspector > :not(summary) { display: block; }
 }
+
+/* 短脉冲实验：同一时基里的包裹、端子信号与采样点。 */
+.md-typeset .pulse-lab h2 { font-size: 1rem; margin-top: 24px; }
+.md-typeset .pulse-scene, .md-typeset .pulse-timeline { display: block; width: 100%; }
+.pulse-beam { stroke: var(--success); stroke-width: 3; stroke-dasharray: 6 6; }
+.pulse-lab[data-signal="true"] .pulse-beam { stroke: var(--warning); }
+.pulse-parcel rect { fill: color-mix(in srgb, var(--warning) 16%, var(--md-default-bg-color)); stroke: var(--warning); stroke-width: 2; }
+.pulse-parcel path { fill: none; stroke: var(--warning); stroke-width: 2; }
+.pulse-playhead { margin: 16px 0; }
+.pulse-playhead > label, .pulse-controls label { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: .75rem; }
+.pulse-playhead output, .pulse-controls output { margin-left: auto; font-family: monospace; font-variant-numeric: tabular-nums; }
+.pulse-lab input[type="range"] { display: block; width: 100%; min-height: 44px; cursor: pointer; accent-color: var(--accent); }
+.pulse-lab input:disabled, .pulse-lab select:disabled { opacity: .5; cursor: default; }
+.pulse-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+.pulse-controls label { align-content: start; }
+.pulse-controls input { flex-basis: 100%; }
+.pulse-controls select { width: 100%; min-height: 44px; padding: 8px; background: var(--surface); color: var(--fg); border: 1px solid var(--lab-line); border-radius: 8px; font: inherit; }
+.pulse-controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.pulse-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.pulse-sample { fill: var(--md-default-bg-color); stroke: var(--accent); stroke-width: 2; }
+.pulse-sample.is-hit { fill: var(--accent); }
+.pulse-cursor { stroke: var(--warning); stroke-width: 2; stroke-dasharray: 4 4; fill: none; }
+.pulse-registers { grid-template-columns: repeat(3, 1fr); margin: 16px 0; }
+.md-typeset .pulse-lab .lab-feedback { min-height: 4em; }
+.md-typeset .pulse-table { width: 100%; border-collapse: collapse; font-size: .7rem; }
+.md-typeset .pulse-table th, .md-typeset .pulse-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--lab-line); white-space: nowrap; }
+[data-pulse-result]:not(:empty) { border-left: 3px solid var(--accent); padding-left: 12px; }
+@media (max-width: 40em) {
+  .pulse-controls { grid-template-columns: 1fr; gap: 12px; }
+  .pulse-registers { grid-template-columns: 1fr; }
+  .md-typeset .pulse-timeline { min-width: 600px; }
+}
+@media print { .pulse-controls, .pulse-playhead, .pulse-presets, [data-pulse-challenge] { display: none; } }
