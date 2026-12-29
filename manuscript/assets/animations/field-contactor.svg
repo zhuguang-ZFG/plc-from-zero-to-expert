@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" data-step-seconds="2" data-step-count="6" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">接触器：命令、吸合与反馈不是同一件事</title>
+  <desc id="dsc">用简化机械示意区分 PLC 输出、主触点与辅助触点。；命令为 0，线圈未吸合，主触点和辅助反馈均未动作。；命令先变 1；机构尚未动作，不能立即判断吸合失败。；等待机构动作后，主触点闭合，辅助触点给出反馈。；撤销命令后，机构释放和反馈恢复仍可能需要时间。；机构释放，主触点断开，辅助反馈回到 0。；另看反例：新命令后反馈持续未到，超过约定等待时间。</desc>
+<text x="28" y="37" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >接触器：命令、吸合与反馈不是同一件事</text>
+<text x="28" y="70" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >用简化机械示意区分 PLC 输出、主触点与辅助触点。</text>
+<rect x="30.0" y="90" width="140.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="100.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >待机</text>
+<rect x="174.0" y="90" width="140.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="244.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >发命令</text>
+<rect x="318.0" y="90" width="140.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="388.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >已吸合</text>
+<rect x="462.0" y="90" width="140.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="532.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >撤命令</text>
+<rect x="606.0" y="90" width="140.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="676.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >已释放</text>
+<rect x="750.0" y="90" width="140.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="820.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >故障例</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="30.0" y="90" width="140.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="58" y="240" width="118" height="70" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="117" y="270" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PLC 输出</text>
+<text x="117" y="296" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="240" y="227" width="154" height="98" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="317" y="252" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电磁线圈</text>
+<path d="M260 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M280 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M300 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M320 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M340 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M360 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<line x1="178" y1="275" x2="232" y2="275" stroke="var(--k-muted)" stroke-width="3" />
+<polygon points="232,275 226.1,278.8 226.1,271.2" fill="var(--k-muted)"/>
+<line x1="255" y1="197" x2="300" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="350" y1="197" x2="395" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="300" y1="197" x2="350" y2="172" stroke="var(--k-muted)" stroke-width="5" />
+<line x1="320" y1="225" x2="320" y2="210" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="318" y="160" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >主触点：断开</text>
+<circle cx="535" cy="199" r="30" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="535" y="207" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >M</text>
+<line x1="395" y1="197" x2="503" y2="197" stroke="var(--k-muted)" stroke-width="3" />
+<rect x="458" y="264" width="154" height="65" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="535" y="291" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >辅助触点反馈</text>
+<text x="535" y="317" font-size="23.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="58" y="384" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >示意：主回路、线圈与辅助触点是不同对象。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >线圈运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >触点示意状态</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >断开</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >辅助触点 / 故障</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >0 / 无</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：命令为 0，线圈未吸合，主触点和辅助反馈均未动作。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="174.0" y="90" width="140.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="58" y="240" width="118" height="70" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="117" y="270" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PLC 输出</text>
+<text x="117" y="296" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="240" y="227" width="154" height="98" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="317" y="252" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电磁线圈</text>
+<path d="M260 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M280 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M300 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M320 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M340 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M360 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<line x1="178" y1="275" x2="232" y2="275" stroke="var(--k-blue)" stroke-width="3" />
+<polygon points="232,275 226.1,278.8 226.1,271.2" fill="var(--k-blue)"/>
+<line x1="255" y1="197" x2="300" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="350" y1="197" x2="395" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="300" y1="197" x2="350" y2="172" stroke="var(--k-muted)" stroke-width="5" />
+<line x1="320" y1="225" x2="320" y2="210" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="318" y="160" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >主触点：断开</text>
+<circle cx="535" cy="199" r="30" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="535" y="207" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >M</text>
+<line x1="395" y1="197" x2="503" y2="197" stroke="var(--k-muted)" stroke-width="3" />
+<rect x="458" y="264" width="154" height="65" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="535" y="291" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >辅助触点反馈</text>
+<text x="535" y="317" font-size="23.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="58" y="384" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >示意：主回路、线圈与辅助触点是不同对象。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >线圈运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >触点示意状态</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >断开</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >辅助触点 / 故障</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >0 / 无</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：命令先变 1；机构尚未动作，不能立即判断吸合失败。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="318.0" y="90" width="140.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="58" y="240" width="118" height="70" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="117" y="270" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PLC 输出</text>
+<text x="117" y="296" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="240" y="227" width="154" height="98" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="317" y="252" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电磁线圈</text>
+<path d="M260 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M280 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M300 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M320 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M340 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M360 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<line x1="178" y1="275" x2="232" y2="275" stroke="var(--k-blue)" stroke-width="3" />
+<polygon points="232,275 226.1,278.8 226.1,271.2" fill="var(--k-blue)"/>
+<line x1="255" y1="197" x2="300" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="350" y1="197" x2="395" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="300" y1="197" x2="350" y2="197" stroke="var(--k-green)" stroke-width="5" />
+<line x1="320" y1="225" x2="320" y2="210" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="318" y="160" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >主触点：闭合</text>
+<circle cx="535" cy="199" r="30" fill="var(--k-green-bg)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="535" y="207" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >M</text>
+<line x1="395" y1="197" x2="503" y2="197" stroke="var(--k-green)" stroke-width="3" />
+<rect x="458" y="264" width="154" height="65" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="535" y="291" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >辅助触点反馈</text>
+<text x="535" y="317" font-size="23.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="58" y="384" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >示意：主回路、线圈与辅助触点是不同对象。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >线圈运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >触点示意状态</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >闭合</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >辅助触点 / 故障</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >1 / 无</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：等待机构动作后，主触点闭合，辅助触点给出反馈。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="462.0" y="90" width="140.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="58" y="240" width="118" height="70" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="117" y="270" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PLC 输出</text>
+<text x="117" y="296" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="240" y="227" width="154" height="98" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="317" y="252" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电磁线圈</text>
+<path d="M260 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M280 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M300 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M320 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M340 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M360 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<line x1="178" y1="275" x2="232" y2="275" stroke="var(--k-muted)" stroke-width="3" />
+<polygon points="232,275 226.1,278.8 226.1,271.2" fill="var(--k-muted)"/>
+<line x1="255" y1="197" x2="300" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="350" y1="197" x2="395" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="300" y1="197" x2="350" y2="197" stroke="var(--k-green)" stroke-width="5" />
+<line x1="320" y1="225" x2="320" y2="210" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="318" y="160" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >主触点：闭合</text>
+<circle cx="535" cy="199" r="30" fill="var(--k-green-bg)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="535" y="207" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >M</text>
+<line x1="395" y1="197" x2="503" y2="197" stroke="var(--k-green)" stroke-width="3" />
+<rect x="458" y="264" width="154" height="65" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="535" y="291" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >辅助触点反馈</text>
+<text x="535" y="317" font-size="23.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >1</text>
+<text x="58" y="384" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >示意：主回路、线圈与辅助触点是不同对象。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >线圈运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >触点示意状态</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >闭合</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >辅助触点 / 故障</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >1 / 无</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：撤销命令后，机构释放和反馈恢复仍可能需要时间。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="606.0" y="90" width="140.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="58" y="240" width="118" height="70" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="117" y="270" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PLC 输出</text>
+<text x="117" y="296" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="240" y="227" width="154" height="98" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="317" y="252" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电磁线圈</text>
+<path d="M260 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M280 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M300 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M320 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M340 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M360 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<line x1="178" y1="275" x2="232" y2="275" stroke="var(--k-muted)" stroke-width="3" />
+<polygon points="232,275 226.1,278.8 226.1,271.2" fill="var(--k-muted)"/>
+<line x1="255" y1="197" x2="300" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="350" y1="197" x2="395" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="300" y1="197" x2="350" y2="172" stroke="var(--k-muted)" stroke-width="5" />
+<line x1="320" y1="225" x2="320" y2="210" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="318" y="160" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >主触点：断开</text>
+<circle cx="535" cy="199" r="30" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="535" y="207" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >M</text>
+<line x1="395" y1="197" x2="503" y2="197" stroke="var(--k-muted)" stroke-width="3" />
+<rect x="458" y="264" width="154" height="65" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="535" y="291" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >辅助触点反馈</text>
+<text x="535" y="317" font-size="23.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="58" y="384" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >示意：主回路、线圈与辅助触点是不同对象。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >线圈运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >触点示意状态</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >断开</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >辅助触点 / 故障</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >0 / 无</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：机构释放，主触点断开，辅助反馈回到 0。</text>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="750.0" y="90" width="140.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="58" y="240" width="118" height="70" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<text x="117" y="270" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PLC 输出</text>
+<text x="117" y="296" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="240" y="227" width="154" height="98" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.2" />
+<text x="317" y="252" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电磁线圈</text>
+<path d="M260 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M280 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M300 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M320 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M340 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<path d="M360 310q-10 -40 10 -40q20 0 10 40" fill="none" stroke="var(--k-amber)" stroke-width="3"/>
+<line x1="178" y1="275" x2="232" y2="275" stroke="var(--k-blue)" stroke-width="3" />
+<polygon points="232,275 226.1,278.8 226.1,271.2" fill="var(--k-blue)"/>
+<line x1="255" y1="197" x2="300" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="350" y1="197" x2="395" y2="197" stroke="var(--k-line)" stroke-width="2" />
+<line x1="300" y1="197" x2="350" y2="172" stroke="var(--k-muted)" stroke-width="5" />
+<line x1="320" y1="225" x2="320" y2="210" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="318" y="160" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >主触点：断开</text>
+<circle cx="535" cy="199" r="30" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="535" y="207" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >M</text>
+<line x1="395" y1="197" x2="503" y2="197" stroke="var(--k-muted)" stroke-width="3" />
+<rect x="458" y="264" width="154" height="65" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="535" y="291" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >辅助触点反馈</text>
+<text x="535" y="317" font-size="23.0" font-weight="700" fill="var(--k-muted)" text-anchor="middle" >0</text>
+<text x="58" y="384" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >示意：主回路、线圈与辅助触点是不同对象。</text>
+<rect x="58" y="337" width="354" height="38" rx="6" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="1.2" />
+<text x="72" y="363" font-size="19.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >反馈未到：等待超时，记录故障</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >线圈运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >触点示意状态</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >断开</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >辅助触点 / 故障</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >0 / 超时</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 6 步：另看反例：新命令后反馈持续未到，超过约定等待时间。</text>
+</g>
+<rect x="28" y="499" width="864" height="53" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="42" y="532" font-size="19.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >辅助触点只证明其检测状态；不能单凭它断言电机正在转。</text>
+<text x="28" y="582" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步 2 秒，不代表实际动作耗时。图外可选步骤、暂停和回看。</text>
+</svg>

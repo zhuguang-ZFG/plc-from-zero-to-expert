@@ -13,6 +13,18 @@
       }, { rootMargin: "80px" })
     : null;
 
+  function currentTime(svg, state) {
+    return state.userPaused && state.seekTime != null ? state.seekTime : svg.getCurrentTime();
+  }
+
+  function seekTo(svg, state, time) {
+    state.userPaused = true;
+    state.seekTime = Math.max(0, time);
+    svg.pauseAnimations();
+    svg.setCurrentTime(state.seekTime);
+    update(svg);
+  }
+
   function update(svg) {
     const state = states.get(svg);
     if (!state || typeof svg.pauseAnimations !== "function") return;
@@ -20,6 +32,16 @@
       svg.unpauseAnimations();
     } else {
       svg.pauseAnimations();
+    }
+    clearTimeout(state.stepTimer);
+    if (state.syncStep) {
+      state.syncStep();
+      if (!svg.animationsPaused() && svg.isConnected) {
+        const remaining = state.stepSeconds - svg.getCurrentTime() % state.stepSeconds;
+        state.stepTimer = setTimeout(() => {
+          if (svg.isConnected) update(svg);
+        }, remaining * 1000 + 20);
+      }
     }
     if (state.button) {
       state.button.textContent = state.userPaused ? "继续动画" : "暂停动画";
@@ -43,6 +65,7 @@
     button.textContent = state.userPaused ? "继续动画" : "暂停动画";
     button.addEventListener("click", () => {
       state.userPaused = !state.userPaused;
+      state.seekTime = null;
       update(svg);
     });
     button.setAttribute("aria-pressed", String(state.userPaused));
@@ -52,9 +75,7 @@
     rewind.textContent = "回到开头";
     rewind.setAttribute("aria-controls", svg.id);
     rewind.addEventListener("click", () => {
-      svg.setCurrentTime(0);
-      state.userPaused = true;
-      update(svg);
+      seekTo(svg, state, 0);
     });
     const step = document.createElement("button");
     step.type = "button";
@@ -62,10 +83,7 @@
     step.textContent = "前进半秒";
     step.setAttribute("aria-controls", svg.id);
     step.addEventListener("click", () => {
-      state.userPaused = true;
-      svg.pauseAnimations();
-      svg.setCurrentTime(svg.getCurrentTime() + 0.5);
-      update(svg);
+      seekTo(svg, state, currentTime(svg, state) + 0.5);
     });
     const back = document.createElement("button");
     back.type = "button";
@@ -73,10 +91,7 @@
     back.textContent = "后退半秒";
     back.setAttribute("aria-controls", svg.id);
     back.addEventListener("click", () => {
-      state.userPaused = true;
-      svg.pauseAnimations();
-      svg.setCurrentTime(Math.max(0, svg.getCurrentTime() - 0.5));
-      update(svg);
+      seekTo(svg, state, currentTime(svg, state) - 0.5);
     });
     const zoom = document.createElement("button");
     zoom.type = "button";
@@ -100,29 +115,58 @@
     const seconds = Number(svg.dataset.stepSeconds);
     const count = Number(svg.dataset.stepCount);
     const notes = [...svg.querySelectorAll("[data-step-note]")];
-    if (seconds > 0 && Number.isInteger(count) && count === notes.length) {
+    if (seconds > 0 && Number.isInteger(count) && count > 0 && count === notes.length) {
       const guide = document.createElement("details");
       guide.className = "fig-storyboard";
       const summary = document.createElement("summary");
       summary.textContent = "按步骤读图（点击跳转）";
       const list = document.createElement("ol");
+      const current = document.createElement("p");
+      current.className = "fig-current-step";
+      current.id = `${svg.id}-step`;
+      const jumps = [];
+      const wholeSteps = [];
+      // Keep explicit seeks authoritative while paused: a newly inserted SVG may
+      // report its previous SMIL time until Chrome completes a rendering update.
+      const stepIndex = () => Math.floor(currentTime(svg, state) / seconds) % count;
+      function seek(index) {
+        seekTo(svg, state, Math.max(0, Math.min(count - 1, index)) * seconds);
+      }
+      for (const [label, delta] of [["上一步", -1], ["下一步", 1]]) {
+        const control = document.createElement("button");
+        control.type = "button";
+        control.className = delta < 0 ? "fig-previous-scene" : "fig-next-scene";
+        control.textContent = label;
+        control.setAttribute("aria-controls", svg.id);
+        control.setAttribute("aria-describedby", current.id);
+        control.addEventListener("click", () => seek(stepIndex() + delta));
+        wholeSteps.push(control);
+      }
+      bar.append(...wholeSteps, current);
       notes.forEach((note, index) => {
         const item = document.createElement("li");
         const jump = document.createElement("button");
         jump.type = "button";
         jump.textContent = note.textContent;
         jump.setAttribute("aria-controls", svg.id);
-        jump.addEventListener("click", () => {
-          state.userPaused = true;
-          svg.pauseAnimations();
-          svg.setCurrentTime(index * seconds);
-          update(svg);
-        });
+        jump.addEventListener("click", () => seek(index));
+        jumps.push(jump);
         item.append(jump);
         list.append(item);
       });
       guide.append(summary, list);
       figure.insertAdjacentElement("afterend", guide);
+      state.stepSeconds = seconds;
+      state.syncStep = () => {
+        const index = stepIndex();
+        current.textContent = `第 ${index + 1} / ${count} 步：${notes[index].textContent}`;
+        jumps.forEach((jump, i) => {
+          if (i === index) jump.setAttribute("aria-current", "step");
+          else jump.removeAttribute("aria-current");
+        });
+        wholeSteps[0].disabled = index === 0;
+        wholeSteps[1].disabled = index === count - 1;
+      };
     }
   }
 
@@ -158,6 +202,7 @@
       const state = states.get(svg);
       if (!state) continue;
       state.userPaused = reduced.matches;
+      state.seekTime = null;
       update(svg);
     }
   }

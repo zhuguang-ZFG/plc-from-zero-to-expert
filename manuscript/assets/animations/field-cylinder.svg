@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" data-step-seconds="2" data-step-count="7" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">气缸：有伸出命令，还要等到位信号</title>
+  <desc id="dsc">双作用气缸简化示意；阀型与动作策略须按实际气路核对。；活塞杆缩回，原位信号为 1，伸出到位为 0。；发出伸出命令，此时位置尚未改变。；气缸移动中，两个到位信号都可能是 0。；伸出到位信号变 1，顺序程序才允许进入下一步。；本例采用撤销命令后回程的阀路；中途仍需等待。；原位反馈恢复为 1，完成一轮伸出、缩回。；另看反例：发出命令却停在中途，等待超时而非到位。</desc>
+<text x="28" y="37" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >气缸：有伸出命令，还要等到位信号</text>
+<text x="28" y="70" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >双作用气缸简化示意；阀型与动作策略须按实际气路核对。</text>
+<rect x="30.0" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="89.71428571428572" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原位</text>
+<rect x="153.42857142857144" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="213.14285714285717" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >发命令</text>
+<rect x="276.8571428571429" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="336.5714285714286" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >移动中</text>
+<rect x="400.2857142857143" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >到位</text>
+<rect x="523.7142857142858" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="583.4285714285714" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >回程例</text>
+<rect x="647.1428571428571" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="706.8571428571428" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >回原位</text>
+<rect x="770.5714285714286" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="830.2857142857142" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >异常例</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="30.0" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="86" y="225" width="304" height="100" rx="6" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<line x1="110" y1="338" x2="110" y2="365" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="365" y1="338" x2="365" y2="365" stroke="var(--k-amber)" stroke-width="4" />
+<text x="110" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 A</text>
+<text x="365" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 B</text>
+<rect x="152" y="265" width="288" height="20" rx="0" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2" />
+<rect x="142" y="234" width="14" height="82" rx="0" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" />
+<rect x="440" y="241" width="18" height="68" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="104" y="202" width="40" height="16" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<rect x="338" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="124" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >原位开关</text>
+<text x="358" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >伸出到位开关</text>
+<text x="86" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >杆移动 ≠ 已到位；以对应传感器和超时判断。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >伸出命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >原位 / 伸出到位</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >1 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >顺序状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >原位</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：活塞杆缩回，原位信号为 1，伸出到位为 0。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="153.42857142857144" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="86" y="225" width="304" height="100" rx="6" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<line x1="110" y1="338" x2="110" y2="365" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="365" y1="338" x2="365" y2="365" stroke="var(--k-amber)" stroke-width="4" />
+<text x="110" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 A</text>
+<text x="365" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 B</text>
+<rect x="152" y="265" width="288" height="20" rx="0" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2" />
+<rect x="142" y="234" width="14" height="82" rx="0" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" />
+<rect x="440" y="241" width="18" height="68" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="104" y="202" width="40" height="16" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<rect x="338" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="124" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >原位开关</text>
+<text x="358" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >伸出到位开关</text>
+<text x="86" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >杆移动 ≠ 已到位；以对应传感器和超时判断。</text>
+<line x1="446" y1="343" x2="582" y2="343" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="582,343 576.1,346.8 576.1,339.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >伸出命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >原位 / 伸出到位</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >1 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >顺序状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >原位</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：发出伸出命令，此时位置尚未改变。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="276.8571428571429" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="86" y="225" width="304" height="100" rx="6" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<line x1="110" y1="338" x2="110" y2="365" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="365" y1="338" x2="365" y2="365" stroke="var(--k-amber)" stroke-width="4" />
+<text x="110" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 A</text>
+<text x="365" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 B</text>
+<rect x="247.0" y="265" width="268.0" height="20" rx="0" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2" />
+<rect x="237.0" y="234" width="14" height="82" rx="0" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" />
+<rect x="515.0" y="241" width="18" height="68" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="104" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<rect x="338" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="124" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >原位开关</text>
+<text x="358" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >伸出到位开关</text>
+<text x="86" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >杆移动 ≠ 已到位；以对应传感器和超时判断。</text>
+<line x1="446" y1="343" x2="582" y2="343" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="582,343 576.1,346.8 576.1,339.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >伸出命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >原位 / 伸出到位</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >顺序状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >移动中</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：气缸移动中，两个到位信号都可能是 0。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="400.2857142857143" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="86" y="225" width="304" height="100" rx="6" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<line x1="110" y1="338" x2="110" y2="365" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="365" y1="338" x2="365" y2="365" stroke="var(--k-amber)" stroke-width="4" />
+<text x="110" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 A</text>
+<text x="365" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 B</text>
+<rect x="342" y="265" width="248" height="20" rx="0" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2" />
+<rect x="332" y="234" width="14" height="82" rx="0" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" />
+<rect x="590" y="241" width="18" height="68" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="104" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<rect x="338" y="202" width="40" height="16" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="124" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >原位开关</text>
+<text x="358" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >伸出到位开关</text>
+<text x="86" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >杆移动 ≠ 已到位；以对应传感器和超时判断。</text>
+<line x1="446" y1="343" x2="582" y2="343" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="582,343 576.1,346.8 576.1,339.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >伸出命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >原位 / 伸出到位</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >顺序状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >到位</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：伸出到位信号变 1，顺序程序才允许进入下一步。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="523.7142857142858" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="86" y="225" width="304" height="100" rx="6" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<line x1="110" y1="338" x2="110" y2="365" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="365" y1="338" x2="365" y2="365" stroke="var(--k-amber)" stroke-width="4" />
+<text x="110" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 A</text>
+<text x="365" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 B</text>
+<rect x="247.0" y="265" width="268.0" height="20" rx="0" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2" />
+<rect x="237.0" y="234" width="14" height="82" rx="0" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" />
+<rect x="515.0" y="241" width="18" height="68" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="104" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<rect x="338" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="124" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >原位开关</text>
+<text x="358" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >伸出到位开关</text>
+<text x="86" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >杆移动 ≠ 已到位；以对应传感器和超时判断。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >伸出命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >原位 / 伸出到位</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >顺序状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >移动中</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：本例采用撤销命令后回程的阀路；中途仍需等待。</text>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="647.1428571428571" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="86" y="225" width="304" height="100" rx="6" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<line x1="110" y1="338" x2="110" y2="365" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="365" y1="338" x2="365" y2="365" stroke="var(--k-amber)" stroke-width="4" />
+<text x="110" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 A</text>
+<text x="365" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 B</text>
+<rect x="152" y="265" width="288" height="20" rx="0" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2" />
+<rect x="142" y="234" width="14" height="82" rx="0" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" />
+<rect x="440" y="241" width="18" height="68" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="104" y="202" width="40" height="16" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<rect x="338" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="124" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >原位开关</text>
+<text x="358" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >伸出到位开关</text>
+<text x="86" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >杆移动 ≠ 已到位；以对应传感器和超时判断。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >伸出命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >原位 / 伸出到位</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >1 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >顺序状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >原位</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 6 步：原位反馈恢复为 1，完成一轮伸出、缩回。</text>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="770.5714285714286" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="86" y="225" width="304" height="100" rx="6" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<line x1="110" y1="338" x2="110" y2="365" stroke="var(--k-blue)" stroke-width="4" />
+<line x1="365" y1="338" x2="365" y2="365" stroke="var(--k-amber)" stroke-width="4" />
+<text x="110" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 A</text>
+<text x="365" y="391" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >气口 B</text>
+<rect x="218.5" y="265" width="274.0" height="20" rx="0" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2" />
+<rect x="208.5" y="234" width="14" height="82" rx="0" fill="var(--k-blue)" stroke="var(--k-blue)" stroke-width="1" />
+<rect x="492.5" y="241" width="18" height="68" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="104" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<rect x="338" y="202" width="40" height="16" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="124" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >原位开关</text>
+<text x="358" y="184" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >伸出到位开关</text>
+<text x="86" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >杆移动 ≠ 已到位；以对应传感器和超时判断。</text>
+<line x1="446" y1="343" x2="582" y2="343" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="582,343 576.1,346.8 576.1,339.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >伸出命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >原位 / 伸出到位</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >顺序状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >等待超时</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 7 步：另看反例：发出命令却停在中途，等待超时而非到位。</text>
+</g>
+<rect x="28" y="499" width="864" height="53" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="42" y="532" font-size="19.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >两个到位信号都为 0，可能只是移动中；应结合状态和超时。</text>
+<text x="28" y="582" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步 2 秒，不代表实际动作耗时。图外可选步骤、暂停和回看。</text>
+</svg>

@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" data-step-seconds="2" data-step-count="5" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">同样输入 100，为什么终点完全不同？</title>
+  <desc id="dsc">两条滑台都从 250 mm 起步：相对 +100，对比绝对到 100。；先记录共同起点 250 mm，并核对坐标零点和单位。；相对命令是在起点上加位移；绝对命令指定坐标值。；示意移动途中，两轴方向相反，均尚未到达目标。；上轴终点 350 mm，下轴终点 100 mm，等待各自完成反馈。；应结合当前请求完成与位置误差判断，不能只看受理成功。</desc>
+<text x="28" y="37" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >同样输入 100，为什么终点完全不同？</text>
+<text x="28" y="70" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >两条滑台都从 250 mm 起步：相对 +100，对比绝对到 100。</text>
+<rect x="30.0" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="114.4" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >共同起点</text>
+<rect x="202.8" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="287.20000000000005" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >解释命令</text>
+<rect x="375.6" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >运动中</text>
+<rect x="548.4000000000001" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="632.8000000000001" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >到达目标</text>
+<rect x="721.2" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="805.6" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >核对结果</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="30.0" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="63" y="185" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >相对 +100 mm</text>
+<line x1="80" y1="224" x2="578" y2="224" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="230" x2="80.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="230" x2="200.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="230" x2="380.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="230" x2="500.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="230" x2="560.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="208" x2="380" y2="232" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="360.0" y="207" width="40" height="34" rx="3" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="500.0" cy="224" r="5" fill="var(--k-blue)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="63" y="315" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >绝对到 100 mm</text>
+<line x1="80" y1="354" x2="578" y2="354" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="360" x2="80.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="360" x2="200.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="360" x2="380.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="360" x2="500.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="360" x2="560.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="338" x2="380" y2="362" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="360.0" y="337" width="40" height="34" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<circle cx="200.0" cy="354" r="5" fill="var(--k-amber)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >两轴共同起点</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >250 mm</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >相对移动目标</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >250 + 100 = 350</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绝对移动目标</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >100 mm</text>
+<text x="63" y="433" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >虚线标记起点，圆点标记目标；位置刻度单位为 mm。</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：先记录共同起点 250 mm，并核对坐标零点和单位。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="202.8" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="63" y="185" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >相对 +100 mm</text>
+<line x1="80" y1="224" x2="578" y2="224" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="230" x2="80.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="230" x2="200.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="230" x2="380.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="230" x2="500.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="230" x2="560.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="208" x2="380" y2="232" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="360.0" y="207" width="40" height="34" rx="3" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="500.0" cy="224" r="5" fill="var(--k-blue)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="63" y="315" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >绝对到 100 mm</text>
+<line x1="80" y1="354" x2="578" y2="354" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="360" x2="80.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="360" x2="200.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="360" x2="380.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="360" x2="500.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="360" x2="560.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="338" x2="380" y2="362" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="360.0" y="337" width="40" height="34" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<circle cx="200.0" cy="354" r="5" fill="var(--k-amber)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >两轴共同起点</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >250 mm</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >相对移动目标</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >250 + 100 = 350</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绝对移动目标</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >100 mm</text>
+<text x="63" y="433" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >虚线标记起点，圆点标记目标；位置刻度单位为 mm。</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：相对命令是在起点上加位移；绝对命令指定坐标值。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="375.6" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="63" y="185" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >相对 +100 mm</text>
+<line x1="80" y1="224" x2="578" y2="224" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="230" x2="80.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="230" x2="200.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="230" x2="380.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="230" x2="500.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="230" x2="560.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="208" x2="380" y2="232" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="420.0" y="207" width="40" height="34" rx="3" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="500.0" cy="224" r="5" fill="var(--k-blue)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="63" y="315" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >绝对到 100 mm</text>
+<line x1="80" y1="354" x2="578" y2="354" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="360" x2="80.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="360" x2="200.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="360" x2="380.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="360" x2="500.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="360" x2="560.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="338" x2="380" y2="362" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="270.0" y="337" width="40" height="34" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<circle cx="200.0" cy="354" r="5" fill="var(--k-amber)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >两轴共同起点</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >250 mm</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >相对移动目标</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >250 + 100 = 350</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绝对移动目标</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >100 mm</text>
+<text x="63" y="433" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >虚线标记起点，圆点标记目标；位置刻度单位为 mm。</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：示意移动途中，两轴方向相反，均尚未到达目标。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="548.4000000000001" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="63" y="185" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >相对 +100 mm</text>
+<line x1="80" y1="224" x2="578" y2="224" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="230" x2="80.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="230" x2="200.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="230" x2="380.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="230" x2="500.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="230" x2="560.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="208" x2="380" y2="232" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="480.0" y="207" width="40" height="34" rx="3" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="500.0" cy="224" r="5" fill="var(--k-blue)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="63" y="315" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >绝对到 100 mm</text>
+<line x1="80" y1="354" x2="578" y2="354" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="360" x2="80.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="360" x2="200.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="360" x2="380.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="360" x2="500.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="360" x2="560.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="338" x2="380" y2="362" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="180.0" y="337" width="40" height="34" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<circle cx="200.0" cy="354" r="5" fill="var(--k-amber)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >两轴共同起点</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >250 mm</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >相对移动目标</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >250 + 100 = 350</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绝对移动目标</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >100 mm</text>
+<text x="63" y="433" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >虚线标记起点，圆点标记目标；位置刻度单位为 mm。</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：上轴终点 350 mm，下轴终点 100 mm，等待各自完成反馈。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="721.2" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<text x="63" y="185" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >相对 +100 mm</text>
+<line x1="80" y1="224" x2="578" y2="224" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="230" x2="80.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="230" x2="200.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="230" x2="380.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="230" x2="500.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="230" x2="560.0" y2="238" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="263" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="208" x2="380" y2="232" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="480.0" y="207" width="40" height="34" rx="3" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="500.0" cy="224" r="5" fill="var(--k-blue)" stroke="var(--k-ink)" stroke-width="2"/>
+<text x="63" y="315" font-size="20.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >绝对到 100 mm</text>
+<line x1="80" y1="354" x2="578" y2="354" stroke="var(--k-muted)" stroke-width="6" />
+<line x1="80.0" y1="360" x2="80.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="80.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >0</text>
+<line x1="200.0" y1="360" x2="200.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="200.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >100</text>
+<line x1="380.0" y1="360" x2="380.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="380.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >250</text>
+<line x1="500.0" y1="360" x2="500.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="500.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >350</text>
+<line x1="560.0" y1="360" x2="560.0" y2="368" stroke="var(--k-line)" stroke-width="2" />
+<text x="560.0" y="393" font-size="17.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >400</text>
+<line x1="380" y1="338" x2="380" y2="362" stroke="var(--k-muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="180.0" y="337" width="40" height="34" rx="3" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<circle cx="200.0" cy="354" r="5" fill="var(--k-amber)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >两轴共同起点</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >250 mm</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >相对移动目标</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >250 + 100 = 350</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绝对移动目标</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >100 mm</text>
+<text x="63" y="433" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >虚线标记起点，圆点标记目标；位置刻度单位为 mm。</text>
+<text x="448" y="161" font-size="19.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >到位反馈成立</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：应结合当前请求完成与位置误差判断，不能只看受理成功。</text>
+</g>
+<rect x="28" y="499" width="864" height="53" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="42" y="532" font-size="19.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >相对终点 = 起点 + 位移；绝对终点 = 指定坐标。</text>
+<text x="28" y="582" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步 2 秒，不代表实际动作耗时。图外可选步骤、暂停和回看。</text>
+</svg>

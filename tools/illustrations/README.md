@@ -1,6 +1,6 @@
 # 原创 SVG 插图生成器
 
-`manuscript/assets/animations/` 与 `manuscript/assets/lad/` 下的 127 幅原创 SVG 由本目录脚本生成或迁移。SVG 是提交到仓库的成品；修改插图时，应修改生成器后重新生成，而不是直接改 SVG。
+`manuscript/assets/animations/` 与 `manuscript/assets/lad/` 下的 133 幅原创 SVG 由本目录脚本生成或迁移。SVG 是提交到仓库的成品；修改插图时，应修改生成器后重新生成，而不是直接改 SVG。
 
 ## 文件
 
@@ -11,6 +11,7 @@
 | `gen_anim2.py` | 第 1、4–8、14、17–19、21、24 章概念动画（含 FBD、EtherCAT DC） |
 | `gen_anim3.py` | `task-scheduling`、`opc-ua-subscription` |
 | `gen_anim4.py` | 24 章与附录 G 的 34 幅读图动画（波形、设备、曲线、逐步对照） |
+| `gen_field.py` | 6 幅实物与动作分步动画：接触器、气缸、光路、编码器、相对/绝对定位、堵料恢复 |
 | `gen_basics.py` | 4 幅入门慢放：按钮到灯、TON 中断重来、上升沿计件、模拟量换算；支持图外步骤阅读与跳转 |
 | `gen_wiring.py` | 接线图谱 W01–W20：20 幅接线原理动画 |
 | `gen_drives.py` | 传动图谱 D01–D15：15 幅运动控制与传动动画 |
@@ -27,6 +28,7 @@ python tools/illustrations/gen_anim.py
 python tools/illustrations/gen_anim2.py
 python tools/illustrations/gen_anim3.py
 python tools/illustrations/gen_anim4.py
+python tools/illustrations/gen_field.py
 python tools/illustrations/gen_basics.py
 python tools/illustrations/gen_wiring.py
 python tools/illustrations/gen_drives.py

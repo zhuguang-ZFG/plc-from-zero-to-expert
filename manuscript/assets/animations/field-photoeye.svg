@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" data-step-seconds="2" data-step-count="5" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">光电开关：工件遮断的是哪一段光路？</title>
+  <desc id="dsc">回归反射式示意：发射与接收同侧，对面安装反光板。；没有工件遮挡，去程和回程光路连通。；工件进入有效光路，接收光被遮断，遮挡量变为 1。；工件仍挡着：保持 1，不应每次扫描都重复计件。；工件已离开光路，接收恢复，遮挡量回到 0。；下一件带来新的 0 到 1 变化，计件才再次增加。</desc>
+<text x="28" y="37" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >光电开关：工件遮断的是哪一段光路？</text>
+<text x="28" y="70" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >回归反射式示意：发射与接收同侧，对面安装反光板。</text>
+<rect x="30.0" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="114.4" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >通光</text>
+<rect x="202.8" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="287.20000000000005" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >经过</text>
+<rect x="375.6" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >仍遮挡</text>
+<rect x="548.4000000000001" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="632.8000000000001" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >离开</text>
+<rect x="721.2" y="90" width="168.8" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="805.6" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >下一件</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="30.0" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="70" y="213" width="85" height="108" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<circle cx="148" cy="244" r="9" fill="var(--k-red)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="148" cy="285" r="9" fill="var(--k-green)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="547" y="200" width="28" height="130" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<text x="111" y="188" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >发射 / 接收</text>
+<text x="561" y="175" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >反光板</text>
+<line x1="156" y1="244" x2="547" y2="244" stroke="var(--k-red)" stroke-width="3" />
+<line x1="547" y1="285" x2="158" y2="285" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 7"/>
+<line x1="520" y1="285" x2="173" y2="285" stroke="var(--k-green)" stroke-width="2" />
+<polygon points="173,285 178.9,281.2 178.9,288.8" fill="var(--k-green)"/>
+<line x1="65" y1="399" x2="590" y2="399" stroke="var(--k-ink)" stroke-width="3" />
+<text x="65" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >红线去程，绿虚线回程；这里只画理想光路。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >接收光路</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >收到反射光</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >归一化遮挡量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >计件关注点</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >只数 0 → 1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：没有工件遮挡，去程和回程光路连通。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="202.8" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="70" y="213" width="85" height="108" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<circle cx="148" cy="244" r="9" fill="var(--k-red)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="148" cy="285" r="9" fill="var(--k-green)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="547" y="200" width="28" height="130" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<text x="111" y="188" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >发射 / 接收</text>
+<text x="561" y="175" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >反光板</text>
+<line x1="156" y1="244" x2="290" y2="244" stroke="var(--k-red)" stroke-width="3" />
+<line x1="547" y1="285" x2="365" y2="285" stroke="var(--k-muted)" stroke-width="3" stroke-dasharray="8 7"/>
+<rect x="290" y="219" width="75" height="96" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="327" y="273" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >工件</text>
+<line x1="65" y1="399" x2="590" y2="399" stroke="var(--k-ink)" stroke-width="3" />
+<text x="65" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >红线去程，绿虚线回程；这里只画理想光路。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >接收光路</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >中断</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >归一化遮挡量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >计件关注点</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >只数 0 → 1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：工件进入有效光路，接收光被遮断，遮挡量变为 1。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="375.6" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="70" y="213" width="85" height="108" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<circle cx="148" cy="244" r="9" fill="var(--k-red)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="148" cy="285" r="9" fill="var(--k-green)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="547" y="200" width="28" height="130" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<text x="111" y="188" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >发射 / 接收</text>
+<text x="561" y="175" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >反光板</text>
+<line x1="156" y1="244" x2="345" y2="244" stroke="var(--k-red)" stroke-width="3" />
+<line x1="547" y1="285" x2="420" y2="285" stroke="var(--k-muted)" stroke-width="3" stroke-dasharray="8 7"/>
+<rect x="345" y="219" width="75" height="96" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="382" y="273" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >工件</text>
+<line x1="65" y1="399" x2="590" y2="399" stroke="var(--k-ink)" stroke-width="3" />
+<text x="65" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >红线去程，绿虚线回程；这里只画理想光路。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >接收光路</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >中断</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >归一化遮挡量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >计件关注点</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >只数 0 → 1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：工件仍挡着：保持 1，不应每次扫描都重复计件。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="548.4000000000001" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="70" y="213" width="85" height="108" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<circle cx="148" cy="244" r="9" fill="var(--k-red)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="148" cy="285" r="9" fill="var(--k-green)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="547" y="200" width="28" height="130" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<text x="111" y="188" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >发射 / 接收</text>
+<text x="561" y="175" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >反光板</text>
+<line x1="156" y1="244" x2="547" y2="244" stroke="var(--k-red)" stroke-width="3" />
+<line x1="547" y1="285" x2="158" y2="285" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="8 7"/>
+<line x1="520" y1="285" x2="173" y2="285" stroke="var(--k-green)" stroke-width="2" />
+<polygon points="173,285 178.9,281.2 178.9,288.8" fill="var(--k-green)"/>
+<rect x="425" y="335" width="75" height="52" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="462" y="367" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >工件</text>
+<line x1="65" y1="399" x2="590" y2="399" stroke="var(--k-ink)" stroke-width="3" />
+<text x="65" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >红线去程，绿虚线回程；这里只画理想光路。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >接收光路</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >收到反射光</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >归一化遮挡量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >计件关注点</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >只数 0 → 1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：工件已离开光路，接收恢复，遮挡量回到 0。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="721.2" y="90" width="168.8" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="70" y="213" width="85" height="108" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2" />
+<circle cx="148" cy="244" r="9" fill="var(--k-red)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="148" cy="285" r="9" fill="var(--k-green)" stroke="var(--k-ink)" stroke-width="2"/>
+<rect x="547" y="200" width="28" height="130" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="3" />
+<text x="111" y="188" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="middle" >发射 / 接收</text>
+<text x="561" y="175" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >反光板</text>
+<line x1="156" y1="244" x2="270" y2="244" stroke="var(--k-red)" stroke-width="3" />
+<line x1="547" y1="285" x2="345" y2="285" stroke="var(--k-muted)" stroke-width="3" stroke-dasharray="8 7"/>
+<rect x="270" y="219" width="75" height="96" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<text x="307" y="273" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >工件</text>
+<line x1="65" y1="399" x2="590" y2="399" stroke="var(--k-ink)" stroke-width="3" />
+<text x="65" y="427" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >红线去程，绿虚线回程；这里只画理想光路。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >接收光路</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-amber)" text-anchor="start" >中断</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >归一化遮挡量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >计件关注点</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >只数 0 → 1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：下一件带来新的 0 到 1 变化，计件才再次增加。</text>
+</g>
+<rect x="28" y="499" width="864" height="53" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="42" y="532" font-size="19.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >本图把“遮挡”统一定义为 1；实际电平还要核对亮通/暗通。</text>
+<text x="28" y="582" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步 2 秒，不代表实际动作耗时。图外可选步骤、暂停和回看。</text>
+</svg>

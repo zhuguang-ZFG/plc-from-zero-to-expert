@@ -528,3 +528,48 @@ body { background: var(--page); }
   .home-labs, .home-paths { display: block; }
   .home-lab, .home-path { break-inside: avoid; }
 }
+
+/* 实物图不裁切，保留端子、铭牌和机构的相对位置。 */
+.md-typeset .fig-current-step { flex-basis: 100%; margin: .35rem 0; padding: .65rem .8rem; color: var(--fg); background: var(--surface); border-left: 3px solid var(--accent); font-size: .73rem; line-height: 1.8; overflow-wrap: anywhere; }
+.md-typeset .fig-motion-control button:disabled { opacity: .45; cursor: default; }
+.md-typeset .fig-storyboard button[aria-current="step"] { color: var(--accent); background: var(--surface); border-color: var(--accent); font-weight: 700; }
+body.hardware-viewer-open { overflow: hidden; }
+dialog.hardware-viewer { width: min(64rem, 96vw); max-width: 96vw; max-height: 94vh; max-height: 94dvh; padding: .9rem; margin: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--paper); color: var(--fg); overflow: auto; overscroll-behavior: contain; }
+.hardware-viewer::backdrop { background: rgb(0 0 0 / 75%); }
+.hardware-viewer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.md-typeset .hardware-viewer-toolbar h2 { flex: 1 1 12rem; margin: 0; padding: 0; border: 0; font-size: .95rem; }
+.hardware-viewer-toolbar :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .4rem .65rem; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); color: var(--fg); font: inherit; font-size: .7rem; cursor: pointer; }
+.hardware-viewer-toolbar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.hardware-viewer :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.md-typeset .hardware-viewer-hint { margin: .5rem 0; font-size: .65rem; color: var(--muted); }
+.hardware-viewer-viewport { max-height: 60vh; max-height: 60dvh; overflow: auto; background: white; border: 1px solid var(--border); overscroll-behavior: contain; }
+.md-typeset .hardware-viewer-viewport img { display: block; width: auto; height: auto; max-width: 100%; max-height: 58vh; max-height: 58dvh; margin: auto; object-fit: contain; }
+.md-typeset .hardware-viewer-viewport.is-zoomed img { max-width: none; max-height: none; margin: 0; }
+.hardware-viewer-caption { margin-top: .7rem; font-size: .73rem; overflow-wrap: anywhere; }
+.md-typeset .hardware-viewer-caption p { margin: .4rem 0; }
+.hardware-viewer-caption .hardware-credit { font-size: .63rem; color: var(--muted); }
+@media print { .hardware-viewer, .fig-current-step { display: none !important; } }
+.hardware-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 1.6rem; }
+.md-typeset figure.hardware-photo { display: flex; flex-direction: column; width: auto; min-width: 0; margin: 0; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--paper); text-align: left; }
+.hardware-photo-open { display: block; background: #ffffff; border-bottom: 1px solid var(--border); padding: .65rem; }
+.md-typeset .hardware-photo img { display: block; width: 100%; height: 15rem; object-fit: contain; margin: 0; }
+.md-typeset .hardware-photo figcaption { display: block; max-width: none; margin: 0; padding: .9rem; font-style: normal; text-align: left; }
+.hardware-photo figcaption > strong { font-size: .82rem; }
+.md-typeset .hardware-photo figcaption p { font-size: .73rem; margin: .6rem 0 0; }
+.md-typeset .hardware-photo .hardware-credit { font-size: .61rem; color: var(--muted); line-height: 1.8; overflow-wrap: anywhere; }
+.hardware-gallery > .hardware-photo:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.hardware-gallery > .hardware-photo:only-child .hardware-photo-open { border-bottom: 0; border-right: 1px solid var(--border); }
+.md-typeset .hardware-entry { display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1.25rem; margin: 1.5rem 0 2rem; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 7px; background: var(--surface); color: var(--fg); }
+.hardware-entry strong { font-size: .95rem; }
+.hardware-entry > span:last-child { font-size: .73rem; color: var(--muted); }
+.md-typeset .hardware-entry:hover { border-color: var(--accent); }
+@media (max-width: 44em) {
+  .hardware-gallery { grid-template-columns: 1fr; }
+  .hardware-gallery > .hardware-photo:only-child { display: flex; }
+  .hardware-gallery > .hardware-photo:only-child .hardware-photo-open { align-self: stretch; border-right: 0; border-bottom: 1px solid var(--border); }
+  .md-typeset .hardware-photo img { height: 16rem; }
+}
+@media print {
+  .hardware-gallery { display: block; }
+  .md-typeset figure.hardware-photo { break-inside: avoid; margin-bottom: 1rem; }
+}

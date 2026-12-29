@@ -17,7 +17,7 @@ hide:
   </div>
 </div>
 
-<div class="home-facts" aria-label="全书概览"><span><strong>24</strong> 章循序进阶</span><span><strong>3</strong> 个浏览器实验</span><span><strong>127</strong> 幅原创 SVG 图示</span><span><strong>7</strong> 个附录随时查阅</span></div>
+<div class="home-facts" aria-label="全书概览"><span><strong>24</strong> 章循序进阶</span><span><strong>3</strong> 个浏览器实验</span><span><strong>133</strong> 幅原创 SVG 图示</span><span><strong>7</strong> 个附录随时查阅</span></div>
 
 ## 先动手，把一个问题弄明白
 
@@ -29,7 +29,11 @@ hide:
   <a class="home-lab" href="state-lab/"><span class="home-card-label">实验 03 · 故障与恢复</span><h3>确认报警后，为什么不能启动？</h3><p>逐拍区分确认、复位与重新启动，导出记录核对结果。</p><span class="home-card-action">推演故障状态机 <span aria-hidden="true">→</span></span></a>
 </div>
 
+<a class="hardware-entry" href="atlas-hardware/"><span class="home-card-label">8 张新增实物照片 · 6 幅分步动画</span><strong>从实物到动作：把部件、信号和程序对上号</strong><span>看接触器怎样吸合、气缸如何到位、编码器怎样辨向，再用看图题检查理解 →</span></a>
+
 ## 按自己的起点，走向下一阶段
+
+看懂了却还不会独立做？先试[四道逐步例题](worked-examples.md)：从采样、计时、量程换算到故障恢复，先预测，再展开解析，最后改变条件重算。
 
 零基础从第一篇开始；已有项目经验，可以从当前问题进入。配合[六阶段项目验收](learning-path.md)，用交付物判断自己是否掌握。
 
@@ -50,6 +54,7 @@ hide:
 
 | 要解决的问题 | 阅读入口 |
 | --- | --- |
+| 把接触器、气缸与运动机构的实物对应到动作和反馈 | [从实物到动作](atlas-hardware.md) |
 | 识别传感器、执行器的外观和安装关系 | [传感器与执行器实物图集](atlas-sensors.md) |
 | 对照输入输出、模拟量和总线的接线关系 | [PLC 接线图谱 W01–W20](atlas-wiring.md) |
 | 理解变频器、伺服和机械传动 | [运动控制与传动图集 D01–D15](atlas-drives.md) |

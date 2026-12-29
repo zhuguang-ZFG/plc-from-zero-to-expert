@@ -1,0 +1,430 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" data-step-seconds="2" data-step-count="9" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">堵料之后：确认、复位和启动分别做什么？</title>
+  <desc id="dsc">普通控制教学模型；三拍是调用次数，不是三秒或安全延时。；先处于待机：无故障，软件运行命令为 0。；接受一次新的启动边沿，发出运行命令。；检测点开始遮挡，运行中连续遮挡累计到第一拍。；第二拍仍遮挡，尚未达到本教学模型的三拍门槛。；第三拍仍遮挡：锁存堵料故障，撤销运行命令。；确认只记录已知晓；堵料未清，不能复位或运行。；清除遮挡后，故障仍锁存，不会自动重新启动。；原因清除后接受新复位边沿，本次只回待机。；随后接受新的启动边沿，才再次发出运行命令。</desc>
+<text x="28" y="37" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >堵料之后：确认、复位和启动分别做什么？</text>
+<text x="28" y="70" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >普通控制教学模型；三拍是调用次数，不是三秒或安全延时。</text>
+<rect x="30.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="76.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >待机</text>
+<rect x="126.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="172.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >启动</text>
+<rect x="222.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="268.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >遮挡 1</text>
+<rect x="318.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="364.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >遮挡 2</text>
+<rect x="414.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >锁故障</text>
+<rect x="510.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="556.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >确认</text>
+<rect x="606.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="652.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >清原因</text>
+<rect x="702.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="748.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >新复位</text>
+<rect x="798.0" y="90" width="92.0" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="844.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >新启动</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="30.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="96" y1="304" x2="96" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="144" y1="304" x2="144" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="192" y1="304" x2="192" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="240" y1="304" x2="240" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="288" y1="304" x2="288" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="336" y1="304" x2="336" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="384" y1="304" x2="384" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="432" y1="304" x2="432" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="480" y1="304" x2="480" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="528" y1="304" x2="528" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="576" y1="304" x2="576" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="420" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >待机</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：先处于待机：无故障，软件运行命令为 0。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="126.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="86" y1="314" x2="106" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="134" y1="314" x2="154" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="182" y1="314" x2="202" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="230" y1="314" x2="250" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="278" y1="314" x2="298" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="326" y1="314" x2="346" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="374" y1="314" x2="394" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="422" y1="314" x2="442" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="470" y1="314" x2="490" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="518" y1="314" x2="538" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="566" y1="314" x2="586" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="160" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<line x1="100" y1="364" x2="260" y2="364" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="260,364 254.1,367.8 254.1,360.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >运行</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：接受一次新的启动边沿，发出运行命令。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="222.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="86" y1="314" x2="106" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="134" y1="314" x2="154" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="182" y1="314" x2="202" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="230" y1="314" x2="250" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="278" y1="314" x2="298" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="326" y1="314" x2="346" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="374" y1="314" x2="394" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="422" y1="314" x2="442" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="470" y1="314" x2="490" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="518" y1="314" x2="538" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="566" y1="314" x2="586" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="309" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-red)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<line x1="100" y1="364" x2="260" y2="364" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="260,364 254.1,367.8 254.1,360.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >运行</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：检测点开始遮挡，运行中连续遮挡累计到第一拍。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="318.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="86" y1="314" x2="106" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="134" y1="314" x2="154" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="182" y1="314" x2="202" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="230" y1="314" x2="250" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="278" y1="314" x2="298" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="326" y1="314" x2="346" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="374" y1="314" x2="394" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="422" y1="314" x2="442" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="470" y1="314" x2="490" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="518" y1="314" x2="538" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="566" y1="314" x2="586" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="309" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-red)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<line x1="100" y1="364" x2="260" y2="364" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="260,364 254.1,367.8 254.1,360.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >运行</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：第二拍仍遮挡，尚未达到本教学模型的三拍门槛。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="414.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="96" y1="304" x2="96" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="144" y1="304" x2="144" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="192" y1="304" x2="192" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="240" y1="304" x2="240" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="288" y1="304" x2="288" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="336" y1="304" x2="336" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="384" y1="304" x2="384" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="432" y1="304" x2="432" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="480" y1="304" x2="480" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="528" y1="304" x2="528" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="576" y1="304" x2="576" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="309" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-red)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >1 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >故障锁存</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：第三拍仍遮挡：锁存堵料故障，撤销运行命令。</text>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="510.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="96" y1="304" x2="96" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="144" y1="304" x2="144" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="192" y1="304" x2="192" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="240" y1="304" x2="240" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="288" y1="304" x2="288" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="336" y1="304" x2="336" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="384" y1="304" x2="384" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="432" y1="304" x2="432" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="480" y1="304" x2="480" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="528" y1="304" x2="528" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="576" y1="304" x2="576" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="309" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-red)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >1 / 1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >故障锁存</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 6 步：确认只记录已知晓；堵料未清，不能复位或运行。</text>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="606.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="96" y1="304" x2="96" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="144" y1="304" x2="144" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="192" y1="304" x2="192" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="240" y1="304" x2="240" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="288" y1="304" x2="288" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="336" y1="304" x2="336" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="384" y1="304" x2="384" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="432" y1="304" x2="432" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="480" y1="304" x2="480" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="528" y1="304" x2="528" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="576" y1="304" x2="576" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="420" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >1 / 1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >故障锁存</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 7 步：清除遮挡后，故障仍锁存，不会自动重新启动。</text>
+</g>
+<g opacity="0" data-step="7"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="702.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="96" y1="304" x2="96" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="144" y1="304" x2="144" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="192" y1="304" x2="192" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="240" y1="304" x2="240" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="288" y1="304" x2="288" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="336" y1="304" x2="336" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="384" y1="304" x2="384" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="432" y1="304" x2="432" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="480" y1="304" x2="480" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="528" y1="304" x2="528" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="576" y1="304" x2="576" y2="324" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="420" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >待机</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 8 步：原因清除后接受新复位边沿，本次只回待机。</text>
+</g>
+<g opacity="0" data-step="8"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+<rect x="798.0" y="90" width="92.0" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<rect x="65" y="283" width="530" height="62" rx="28" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3" />
+<circle cx="96" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="86" y1="314" x2="106" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="144" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="134" y1="314" x2="154" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="192" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="182" y1="314" x2="202" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="240" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="230" y1="314" x2="250" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="288" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="278" y1="314" x2="298" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="336" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="326" y1="314" x2="346" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="384" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="374" y1="314" x2="394" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="432" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="422" y1="314" x2="442" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="480" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="470" y1="314" x2="490" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="528" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="518" y1="314" x2="538" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<circle cx="576" cy="314" r="16" fill="var(--k-panel)" stroke="var(--k-muted)" stroke-width="2"/>
+<line x1="566" y1="314" x2="586" y2="314" stroke="var(--k-muted)" stroke-width="2" />
+<rect x="160" y="218" width="74" height="62" rx="2" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="2" />
+<rect x="329" y="190" width="36" height="31" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.2" />
+<line x1="347" y1="221" x2="347" y2="282" stroke="var(--k-green)" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="347" y="172" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >堵料检测点</text>
+<text x="65" y="403" font-size="19.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认 = 已知晓；复位 = 回待机；新启动 = 再运行。</text>
+<line x1="100" y1="364" x2="260" y2="364" stroke="var(--k-blue)" stroke-width="4" />
+<polygon points="260,364 254.1,367.8 254.1,360.2" fill="var(--k-blue)"/>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >软件运行命令</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >锁存 / 已确认</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >当前状态</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >运行</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 9 步：随后接受新的启动边沿，才再次发出运行命令。</text>
+</g>
+<rect x="28" y="499" width="864" height="53" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="42" y="532" font-size="19.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >软件运行命令不等于机械反馈；本图不实现急停或安全功能。</text>
+<text x="28" y="582" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步 2 秒，不代表实际动作耗时。图外可选步骤、暂停和回看。</text>
+</svg>

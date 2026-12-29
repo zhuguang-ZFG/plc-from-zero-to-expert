@@ -13,6 +13,7 @@ nav:
   - 故障状态机: state-lab.md
   - 六阶段学习路线: learning-path.md
   - 阅读指南: reading-guide.md
+  - 逐步例题与排错: worked-examples.md
   - 视频伴学: video-guide.md
   - 目录: 00-目录.md
   - 第一篇 认知与准备:
@@ -46,6 +47,7 @@ nav:
       - 第 23 章：高级编程: ch23.md
       - 第 24 章：架构、平台化与职业路线: ch24.md
   - 图谱:
+      - 从实物到动作: atlas-hardware.md
       - 传感器与执行器实物: atlas-sensors.md
       - PLC 接线原理: atlas-wiring.md
       - 运动控制与传动: atlas-drives.md
@@ -105,6 +107,7 @@ extra_css:
 extra_javascript:
   - assets/mermaid-init.js
   - assets/motion.js
+  - assets/hardware-viewer.js
   - assets/workbench.js
   - assets/pulse-lab.js
   - assets/state-lab.js

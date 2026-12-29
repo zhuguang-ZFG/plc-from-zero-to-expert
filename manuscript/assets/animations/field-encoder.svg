@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="600" viewBox="0 0 920 600" role="img" data-step-seconds="2" data-step-count="7" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">编码器：不只数脉冲，还要看谁先变化</title>
+  <desc id="dsc">仅演示 A 上升沿解码的一种方向约定；不是四倍频计数。；初始 A=0、B=0，计数为 0，先建立采样记忆。；A 出现上升沿，此时 B=0，按本图约定计数加 1。；B 随后变 1；没有新的 A 上升沿，计数保持。；A 下降不计数，当前两相为 0、1。；B 下降，一组相位状态走完；这不代表机械转完一圈。；现在反向：B 先升，A 仍为 0，计数保持。；A 再出现上升沿时 B=1，按本图约定计数减 1。</desc>
+<text x="28" y="37" font-size="25.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >编码器：不只数脉冲，还要看谁先变化</text>
+<text x="28" y="70" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >仅演示 A 上升沿解码的一种方向约定；不是四倍频计数。</text>
+<rect x="30.0" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="89.71428571428572" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >初始</text>
+<rect x="153.42857142857144" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="213.14285714285717" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A 先升</text>
+<rect x="276.8571428571429" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="336.5714285714286" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >B 再升</text>
+<rect x="400.2857142857143" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >A 下降</text>
+<rect x="523.7142857142858" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="583.4285714285714" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >回到零</text>
+<rect x="647.1428571428571" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="706.8571428571428" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >反向 B</text>
+<rect x="770.5714285714286" y="90" width="119.42857142857143" height="43" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="830.2857142857142" y="118" font-size="17.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >反向 A</text>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="30.0" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="273" cy="270" r="105" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3"/>
+<circle cx="273" cy="270" r="28" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="353.0" cy="270.0" r="12" fill="var(--k-amber)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="350.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="193.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="190.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<rect x="372" y="218" width="45" height="26" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="238" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >A 相：0</text>
+<rect x="372" y="275" width="45" height="26" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="295" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >B 相：0</text>
+<text x="88" y="402" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学解码：只在 A 上升沿看 B；B=0 加，B=1 减。</text>
+<text x="88" y="428" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >孔盘仅示意转动；实际相位波形由本图步骤表给出。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A / B 采样</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本步增量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >+0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >累计计数</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >0</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 1 步：初始 A=0、B=0，计数为 0，先建立采样记忆。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="153.42857142857144" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="273" cy="270" r="105" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3"/>
+<circle cx="273" cy="270" r="28" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="329.57" cy="326.57" r="12" fill="var(--k-amber)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="350.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="193.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="190.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="353.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<rect x="372" y="218" width="45" height="26" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="238" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >A 相：1</text>
+<rect x="372" y="275" width="45" height="26" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="295" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >B 相：0</text>
+<text x="88" y="402" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学解码：只在 A 上升沿看 B；B=0 加，B=1 减。</text>
+<text x="88" y="428" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >孔盘仅示意转动；实际相位波形由本图步骤表给出。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A / B 采样</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1 / 0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本步增量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >+1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >累计计数</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 2 步：A 出现上升沿，此时 B=0，按本图约定计数加 1。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="276.8571428571429" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="273" cy="270" r="105" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3"/>
+<circle cx="273" cy="270" r="28" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="273.0" cy="350.0" r="12" fill="var(--k-amber)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="193.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="190.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="353.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<rect x="372" y="218" width="45" height="26" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="238" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >A 相：1</text>
+<rect x="372" y="275" width="45" height="26" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="295" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >B 相：1</text>
+<text x="88" y="402" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学解码：只在 A 上升沿看 B；B=0 加，B=1 减。</text>
+<text x="88" y="428" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >孔盘仅示意转动；实际相位波形由本图步骤表给出。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A / B 采样</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1 / 1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本步增量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >+0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >累计计数</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 3 步：B 随后变 1；没有新的 A 上升沿，计数保持。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="400.2857142857143" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="273" cy="270" r="105" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3"/>
+<circle cx="273" cy="270" r="28" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="216.43" cy="326.57" r="12" fill="var(--k-amber)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="193.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="190.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="353.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="350.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<rect x="372" y="218" width="45" height="26" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="238" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >A 相：0</text>
+<rect x="372" y="275" width="45" height="26" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="295" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >B 相：1</text>
+<text x="88" y="402" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学解码：只在 A 上升沿看 B；B=0 加，B=1 减。</text>
+<text x="88" y="428" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >孔盘仅示意转动；实际相位波形由本图步骤表给出。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A / B 采样</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0 / 1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本步增量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >+0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >累计计数</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 4 步：A 下降不计数，当前两相为 0、1。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="523.7142857142858" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="273" cy="270" r="105" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3"/>
+<circle cx="273" cy="270" r="28" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="193.0" cy="270.0" r="12" fill="var(--k-amber)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="190.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="353.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="350.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<rect x="372" y="218" width="45" height="26" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="238" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >A 相：0</text>
+<rect x="372" y="275" width="45" height="26" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="295" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >B 相：0</text>
+<text x="88" y="402" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学解码：只在 A 上升沿看 B；B=0 加，B=1 减。</text>
+<text x="88" y="428" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >孔盘仅示意转动；实际相位波形由本图步骤表给出。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A / B 采样</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0 / 0</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本步增量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >+0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >累计计数</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 5 步：B 下降，一组相位状态走完；这不代表机械转完一圈。</text>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="647.1428571428571" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="273" cy="270" r="105" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3"/>
+<circle cx="273" cy="270" r="28" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="216.43" cy="326.57" r="12" fill="var(--k-amber)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="193.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="190.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="353.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="350.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<rect x="372" y="218" width="45" height="26" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="238" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >A 相：0</text>
+<rect x="372" y="275" width="45" height="26" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="295" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >B 相：1</text>
+<text x="88" y="402" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学解码：只在 A 上升沿看 B；B=0 加，B=1 减。</text>
+<text x="88" y="428" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >孔盘仅示意转动；实际相位波形由本图步骤表给出。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A / B 采样</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >0 / 1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本步增量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-muted)" text-anchor="start" >+0</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >累计计数</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >1</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 6 步：现在反向：B 先升，A 仍为 0，计数保持。</text>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+<rect x="770.5714285714286" y="90" width="119.42857142857143" height="43" rx="6" fill="none" stroke="var(--k-blue)" stroke-width="3" />
+<circle cx="273" cy="270" r="105" fill="var(--k-panel)" stroke="var(--k-ink)" stroke-width="3"/>
+<circle cx="273" cy="270" r="28" fill="var(--k-muted)" stroke="var(--k-ink)" stroke-width="2"/>
+<circle cx="273.0" cy="350.0" r="12" fill="var(--k-amber)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="193.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="216.43" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="273.0" cy="190.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="213.43" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="353.0" cy="270.0" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<circle cx="329.57" cy="326.57" r="12" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2"/>
+<rect x="372" y="218" width="45" height="26" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="238" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >A 相：1</text>
+<rect x="372" y="275" width="45" height="26" rx="6" fill="var(--k-green)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="437" y="295" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >B 相：1</text>
+<text x="88" y="402" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学解码：只在 A 上升沿看 B；B=0 加，B=1 减。</text>
+<text x="88" y="428" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >孔盘仅示意转动；实际相位波形由本图步骤表给出。</text>
+<rect x="652" y="166" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="189" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A / B 采样</text>
+<text x="666" y="217" font-size="24.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1 / 1</text>
+<rect x="652" y="244" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="267" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本步增量</text>
+<text x="666" y="295" font-size="24.0" font-weight="700" fill="var(--k-green)" text-anchor="start" >-1</text>
+<rect x="652" y="322" width="238" height="66" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="666" y="345" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >累计计数</text>
+<text x="666" y="373" font-size="24.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >0</text>
+<text x="28" y="477" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" data-step-note="true">第 7 步：A 再出现上升沿时 B=1，按本图约定计数减 1。</text>
+</g>
+<rect x="28" y="499" width="864" height="53" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="42" y="532" font-size="19.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >正反方向由接线与配置约定；实际需用高速输入校核采样能力。</text>
+<text x="28" y="582" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >教学慢放：每步 2 秒，不代表实际动作耗时。图外可选步骤、暂停和回看。</text>
+</svg>

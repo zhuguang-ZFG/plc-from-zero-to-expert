@@ -28,7 +28,7 @@ def run():
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base + "/", wait_until="domcontentloaded")
-            entry = page.locator('.bench-intro a[href="workbench/"]')
+            entry = page.locator('.home-actions a.home-button[href="workbench/"]')
             assert entry.get_attribute("href") == "workbench/"
             entry.click()
             lab = page.locator("[data-plc-lab]")

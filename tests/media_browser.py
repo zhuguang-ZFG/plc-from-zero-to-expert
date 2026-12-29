@@ -51,8 +51,11 @@ def run():
             target = guide.get_by_role('button').nth(2)
             target.focus()
             page.keyboard.press('Enter')
+            # Keyboard activation and the SVG timeline can settle on the next browser frame.
+            page.wait_for_function('(svg) => svg.getCurrentTime() === 4', arg=svg.element_handle())
             assert svg.evaluate('s => s.animationsPaused()')
             assert svg.evaluate('s => s.getCurrentTime()') == 4
+            expect(figure.locator('xpath=preceding-sibling::*[1]').locator('.fig-current-step')).to_contain_text('第 3 / 5 步')
             page.wait_for_timeout(50)
             phase = svg.locator('[data-step="2"]')
             assert phase.evaluate('s => getComputedStyle(s).opacity') == '1'
@@ -83,6 +86,36 @@ def run():
             expect(page.locator('.video-card')).to_have_count(8)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.screenshot(path=str(shots / 'video-guide-mobile.png'))
+            page.goto(base + '/worked-examples/')
+            expect(page.locator('.md-content details')).to_have_count(8)
+            for summary in page.locator('.md-content details summary').all():
+                summary.click()
+            expect(page.locator('.md-content table')).to_have_count(5)
+            expect(page.locator('.md-content .highlight')).to_have_count(6)
+            for scheme in ['default', 'slate']:
+                page.evaluate('(scheme) => document.body.dataset.mdColorScheme=scheme', scheme)
+                for width in [320, 390, 768, 1280]:
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (scheme, width)
+            page.set_viewport_size({'width': 390, 'height': 844})
+            page.locator('#confirmation').scroll_into_view_if_needed()
+            page.screenshot(path=str(shots / 'worked-examples-mobile.png'))
+            page.goto(base + '/ch12/')
+            plot = page.locator('img[src="../assets/plots/pid-reference.png"]')
+            plot.scroll_into_view_if_needed()
+            plot.evaluate('image => image.decode()')
+            assert plot.evaluate('image => image.naturalWidth >= 1500 && image.naturalHeight >= 1000')
+            for scheme in ['default', 'slate']:
+                page.evaluate('(scheme) => document.body.dataset.mdColorScheme=scheme', scheme)
+                for width in [320, 390, 768, 1280]:
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('pid', scheme, width)
+            for name in ['FB_PID_Pos.st', 'FB_FirstOrderPlant.st', 'PRG_PIDLab.st', 'pid-reference.csv']:
+                link = page.locator(f'a[href="../assets/examples/pid/{name}"]').first
+                expect(link).to_be_attached()
+                response = page.request.get(base + '/ch12/' + link.get_attribute('href'))
+                assert response.ok, name
+                assert len(response.body()) > 100, name
             assert not errors, errors
             assert not remote_media, remote_media
             fallback = browser.new_context(java_script_enabled=False)
@@ -90,9 +123,12 @@ def run():
             static.goto(base + '/video-guide/')
             expect(static.locator('.video-card a[target="_blank"]')).to_have_count(8)
             expect(static.locator('.video-card:visible')).to_have_count(8)
+            static.goto(base + '/worked-examples/')
+            static.locator('.md-content details summary').first.click()
+            expect(static.locator('.md-content table').nth(1)).to_be_visible()
             fallback.close()
             browser.close()
-            print('Media browser checks passed: filters, fallback links, keyboard step jumps, rewind, mobile dark.')
+            print('Media browser checks passed: filters, fallback links, keyboard step jumps, rewind, worked examples, PID downloads and mobile themes.')
     finally:
         server.shutdown()
 
