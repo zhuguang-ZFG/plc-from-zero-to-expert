@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from browser_support import launch_browser
 from pulse_browser import check_pulse
 from undo_browser import check_undo
 
@@ -23,7 +24,7 @@ def run():
     base = "http://127.0.0.1:" + str(server.server_port)
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(channel="chrome", headless=True)
+            browser = launch_browser(pw)
             page = browser.new_page(viewport={"width": 1280, "height": 1000})
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))

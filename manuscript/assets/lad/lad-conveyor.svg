@@ -159,7 +159,7 @@
 <line x1="403" y1="1152" x2="517" y2="1152" stroke="var(--k-line)" stroke-width="3" />
 <line x1="517" y1="1135" x2="517" y2="1169" stroke="var(--k-line)" stroke-width="3" />
 <line x1="543" y1="1135" x2="543" y2="1169" stroke="var(--k-line)" stroke-width="3" />
-<text x="530" y="1096" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xResetAccepted</text>
+<text x="530" y="1096" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xResetPulse</text>
 <line x1="512" y1="1172" x2="548" y2="1132" stroke="var(--k-line)" stroke-width="2.5" />
 <line x1="543" y1="1152" x2="580" y2="1152" stroke="var(--k-line)" stroke-width="3" />
 <line x1="580" y1="1152" x2="580" y2="1230" stroke="var(--k-line)" stroke-width="3" />
@@ -179,7 +179,7 @@
 <path d="M832 1135 Q846 1152 832 1169" fill="none" stroke="var(--k-line)" stroke-width="3"/>
 <text x="820" y="1122" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunLatch</text>
 <line x1="838" y1="1152" x2="875" y2="1152" stroke="var(--k-line)" stroke-width="3" />
-<text x="42" y="1270" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >同拍复位与启动：xResetAccepted=1，因此两条运行路径都不通过。</text>
+<text x="42" y="1270" font-size="18.0" font-weight="400" fill="var(--k-ink)" text-anchor="start" >新复位事件一律撤销运行；即使清料条件不足、复位被拒绝，同拍启动也不生效。</text>
 <rect x="28" y="1300" width="864" height="38" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
 <text x="42" y="1326" font-size="20.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >N60  输出映像：只在这里写 xContactorOut</text>
 <line x1="42" y1="1390" x2="42" y2="1362" stroke="var(--k-line)" stroke-width="3" />

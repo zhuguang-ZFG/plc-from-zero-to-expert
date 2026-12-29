@@ -46,7 +46,11 @@ python tools/check_site.py
 
 第 8 章梯形图入门插图由 `python tools/illustrations/gen_ladder_basics.py` 生成；启保停画面数据逐帧与桌面实验台模型比较。传送带源码在 `manuscript/assets/examples/ladder/FB_Conveyor.st`，修改后运行 `python tools/gen_ladder_guide.py` 同步正文。构建后运行 `python tests/ladder_browser.py` 检查全部分步画面、文字边界、源码下载和手机深浅色布局。
 
-可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存两种实验的桌面、手机和深色预览到 `.tmp/`。故障状态机使用 `python tests/state_browser.py`，检查故障恢复、键盘操作、CSV 导出、手机深色布局和无脚本说明。
+第 10、15 章的参考源码分别位于 `manuscript/assets/examples/wash/` 和 `assembly/`；修改后执行 `python tools/gen_process_labs.py` 同步正文。`tests/test_process_st.py` 直接读取源码，用 `tests/st_runtime.py` 的限定 ST 语法解释器执行工艺回归；计时采用理想毫秒时间，数值不模拟 PLC 的溢出、精度与调度，不能替代目标 IDE 编译和实机验证。
+
+浏览器检查已接入 Pages CI，覆盖实验台（含短脉冲）、故障状态机、媒体目录、实物图集与梯形图；通过后才部署。CI 使用固定版本 Playwright 的 Chromium，截图保存为 browser-screenshots 制品。本地安装 `python -m pip install -r requirements-browser.txt`，默认使用 Chrome；也可安装 `python -m playwright install chromium` 并设置环境变量 `PLC_BROWSER_CHANNEL=chromium` 使用同款浏览器。
+
+构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存两种实验的桌面、手机和深色预览到 `.tmp/`。故障状态机使用 `python tests/state_browser.py`，检查故障恢复、键盘操作、CSV 导出、手机深色布局和无脚本说明。
 
 运行 `python tests/media_browser.py` 检查视频筛选、无脚本原站链接、键盘步骤跳转、后退与手机深色显示。
 

@@ -288,7 +288,7 @@ def build_conveyor():
     heading(1030, 'N50  运行普通线圈：停机条件约束启动与自保持两条路径')
     last = 42
     for x, (label, nc) in zip((110, 250, 390, 530),
-                             [('xFault', True), ('xEStopNC', False), ('xStop', True), ('xResetAccepted', True)]):
+                             [('xFault', True), ('xEStopNC', False), ('xStop', True), ('xResetPulse', True)]):
         wire(p, last, 1152, x - 13, 1152)
         terminal(p, x, 1152, label, nc=nc, label_dy=56 if x == 530 else 30)
         last = x + 13
@@ -302,7 +302,7 @@ def build_conveyor():
     wire(p, 740, 1152, 802, 1152)
     output(p, 820, 1152, 'xRunLatch')
     wire(p, 838, 1152, 875, 1152)
-    p.append(txt(42, 1270, '同拍复位与启动：xResetAccepted=1，因此两条运行路径都不通过。', 18))
+    p.append(txt(42, 1270, '新复位事件一律撤销运行；即使清料条件不足、复位被拒绝，同拍启动也不生效。', 18))
     heading(1300, 'N60  输出映像：只在这里写 xContactorOut')
     static_series(p, 1390, [('xRunLatch', False), ('xEStopNC', False), ('xFault', True)], 'xContactorOut')
     p.append(txt(28, 1475, '结构图未模拟现场响应时间；本图只作普通 PLC 教学，不替代安全回路。', 18, fill=C['muted']))

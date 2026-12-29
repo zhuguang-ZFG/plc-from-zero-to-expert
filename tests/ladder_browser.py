@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from browser_support import launch_browser
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +20,7 @@ def run():
     base = f'http://127.0.0.1:{server.server_port}'
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(channel='chrome', headless=True)
+            browser = launch_browser(pw)
             page = browser.new_page(viewport={'width': 1440, 'height': 1050}, reduced_motion='reduce')
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
@@ -127,6 +128,21 @@ def run():
             expect(static.locator('svg[data-step-count]')).to_have_count(7)
             expect(static.get_by_role('heading', name='7. 接回整机与验收', exact=False)).to_be_visible()
             static.context.close()
+            for chapter, names in [('ch10', ['wash/E_WashState.st', 'wash/FB_WashStation.st']),
+                                   ('ch15', ['assembly/StationTypes.st', 'assembly/FB_Clamp.st',
+                                             'assembly/FB_Station.st', 'assembly/FB_AlarmSummary.st',
+                                             'assembly/PRG_AssemblyDemo.st'])]:
+                page.goto(base + '/' + chapter + '/', wait_until='networkidle')
+                for name in names:
+                    response = page.request.get(base + '/assets/examples/' + name)
+                    assert response.ok, name
+                    expect(page.locator('a[href="../assets/examples/' + name + '"]')).to_have_count(1)
+                    expected_source = ' '.join(response.text().split())
+                    displayed = page.locator('pre > code').all_text_contents()
+                    assert sum(' '.join(code.split()) == expected_source for code in displayed) == 1, name
+                for width in (320, 390, 768, 1280):
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (chapter, width)
             assert not errors, errors
             browser.close()
             print('Ladder browser checks passed: ch08 and eight case figures, every frame, bounds, downloads, themes, mobile zoom and no-JS.')

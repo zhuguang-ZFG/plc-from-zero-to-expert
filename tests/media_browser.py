@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from browser_support import launch_browser
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +20,7 @@ def run():
     base = f'http://127.0.0.1:{server.server_port}'
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(channel='chrome', headless=True)
+            browser = launch_browser(pw)
             page = browser.new_page(viewport={'width': 1280, 'height': 1000}, reduced_motion='reduce')
             errors, remote_media = [], []
             page.on('pageerror', lambda error: errors.append(str(error)))

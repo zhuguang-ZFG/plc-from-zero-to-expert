@@ -82,6 +82,12 @@ class ConveyorTeachingTests(unittest.TestCase):
         state = self.step(state, 50)
         self.assertTrue(self.step(state, 60, start=True)['output'])
 
+    def test_rejected_reset_also_blocks_start_or_clears_running(self):
+        for before in (self.step({}, 0), self.running()):
+            state = self.step(before, 30, reset=True, start=True, blocked=True)
+            self.assertFalse(state['reset_accepted'])
+            self.assertFalse(state['output'])
+
     def test_all_input_combinations_preserve_priority_and_do_not_mutate(self):
         states = [self.step({}, 0), self.running(), self.faulted()]
         keys = ('start', 'stop', 'reset', 'permit', 'blocked')
@@ -94,7 +100,8 @@ class ConveyorTeachingTests(unittest.TestCase):
                 self.assertEqual(inputs, source_inputs)
                 if not inputs['permit']:
                     self.assertTrue(after['fault'])
-                if after['fault'] or inputs['stop'] or after['reset_accepted']:
+                reset_event = state['synced'] and inputs['reset'] and not state['reset']
+                if after['fault'] or inputs['stop'] or reset_event:
                     self.assertFalse(after['output'])
                 self.assertEqual(after['output'], after['run'] and inputs['permit'] and not after['fault'])
 

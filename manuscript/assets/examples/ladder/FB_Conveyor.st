@@ -34,8 +34,8 @@ xResetAccepted := xResetPulse AND xEStopNC AND NOT xPhotoBlocked AND NOT xJam;
 // N40: ordinary coil equation, one writer. New causes dominate reset.
 xFault := xJam OR NOT xEStopNC OR (xFault AND NOT xResetAccepted);
 
-// N50: ordinary coil equation, one writer. Reset and start together do not run.
-xRunLatch := NOT xFault AND xEStopNC AND NOT xStop AND NOT xResetAccepted
+// N50: every fresh reset event inhibits running, even if reset is rejected.
+xRunLatch := NOT xFault AND xEStopNC AND NOT xStop AND NOT xResetPulse
     AND (xRunLatch OR xStartPulse);
 xRunning := xRunLatch;
 

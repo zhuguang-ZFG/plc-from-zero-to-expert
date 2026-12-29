@@ -64,7 +64,7 @@ def conveyor_step(before, inputs, now_ms, delay_ms=2000):
     jam = timing and elapsed >= delay_ms
     accepted = reset_pulse and permit and not blocked and not jam
     fault = jam or not permit or (before.get('fault', False) and not accepted)
-    run = not fault and permit and not stop and not accepted and (before.get('run', False) or start_pulse)
+    run = not fault and permit and not stop and not reset_pulse and (before.get('run', False) or start_pulse)
     return dict(now_ms=now_ms, synced=True, start=start, reset=reset, since=since,
                 elapsed=elapsed, jam=jam, reset_accepted=accepted, fault=fault, run=run,
                 output=run and permit and not fault)
