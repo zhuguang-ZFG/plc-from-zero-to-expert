@@ -10,6 +10,8 @@ nav:
   - 首页: index.md
   - 桌面实验台: workbench.md
   - 短脉冲捕手: pulse-lab.md
+  - 故障状态机: state-lab.md
+  - 六阶段学习路线: learning-path.md
   - 阅读指南: reading-guide.md
   - 视频伴学: video-guide.md
   - 目录: 00-目录.md
@@ -105,4 +107,5 @@ extra_javascript:
   - assets/motion.js
   - assets/workbench.js
   - assets/pulse-lab.js
+  - assets/state-lab.js
   - assets/video-guide.js

@@ -14,6 +14,9 @@
 - 实验与素材索引：[附录 E](manuscript/appendix-e.md)；参考资料：[附录 D](manuscript/appendix-d.md)。
 - [附录 G：包装线进阶算例](manuscript/appendix-g.md)：用离线记录复算定位误差、断网补传、OEE 与安全停止时间。
 
+- [六阶段学习路线](manuscript/learning-path.md)：用同一条包装线串起基础、编程、故障恢复、运动、集成与工程交付。
+- [故障状态机](manuscript/state-lab.md)：逐拍验证确认、复位和重新启动，支持 CSV 轨迹导出。
+
 ## 本地预览
 
 ```bash
@@ -27,14 +30,14 @@ python -m mkdocs serve
 ## 构建
 
 ```bash
-node --test tests/workbench.test.cjs tests/pulse-lab.test.cjs
+node --test tests/workbench.test.cjs tests/pulse-lab.test.cjs tests/state-lab.test.cjs
 python -m unittest discover -s tests -v
 python -m mkdocs build --strict
 ```
 
 视频目录维护在 `tools/video-catalog.json`；编辑后运行 `python tools/gen_video_guide.py` 更新伴学页面。
 
-可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存两种实验的桌面、手机和深色预览到 `.tmp/`。
+可选浏览器检查（需安装 Playwright 且本机有 Chrome）：构建后运行 `python tests/workbench_browser.py`，加 `--screenshots` 可保存两种实验的桌面、手机和深色预览到 `.tmp/`。故障状态机使用 `python tests/state_browser.py`，检查故障恢复、键盘操作、CSV 导出、手机深色布局和无脚本说明。
 
 运行 `python tests/media_browser.py` 检查视频筛选、无脚本原站链接、键盘步骤跳转、后退与手机深色显示。
 

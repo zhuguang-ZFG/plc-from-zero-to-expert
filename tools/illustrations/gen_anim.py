@@ -356,11 +356,11 @@ def build_data_pipeline():
 
 def build_double_buffer():
     p = header(920, 440, "多任务并发动画：无保护共享（撕裂）vs 双缓冲快照",
-               "左栏两个任务同时读写同一结构体，可能读到“半新半旧”的撕裂数据；右栏写任务写非活动槽后切换索引，读任务始终获得一致快照。")
+               "左栏共享结构体可能读到半新半旧数据；右栏示意双缓冲发布。只有保证读者复制期间所读槽不被回绕覆盖，并满足原子发布与可见性要求，才能获得一致快照。")
     p.append(rect(24, 52, 420, 360, "#fef2f2", "#fca5a5", 1.4, 6))
     p.append(rect(476, 52, 420, 360, "#f0fdf4", "#86efac", 1.4, 6))
     p.append(txt(44, 80, "无保护共享：竞态 / 撕裂", 13, 700, C["red"]))
-    p.append(txt(496, 80, "双缓冲快照：一致读取", 13, 700, C["green"]))
+    p.append(txt(496, 80, "双缓冲：先保证读槽不被覆盖", 13, 700, C["green"]))
     # 左
     p.append(rect(44, 112, 150, 56, "#ffffff", C["blue"], 2, 5))
     p.append(txt(119, 134, "1 ms 写任务", 11, 700, C["ink"], "middle"))
@@ -396,9 +396,9 @@ def build_double_buffer():
     p.append('<rect x="690" y="214" width="130" height="62" rx="5" fill="none" stroke="#2563eb" stroke-width="3.5">'
              '<animate attributeName="opacity" values="0.1;0.1;1;1;0.1" keyTimes="0;0.45;0.5;0.95;1" '
              'dur="4s" repeatCount="indefinite"/></rect>')
-    p.append(txt(496, 320, "写完整槽后切换单个索引 → 读侧始终拿到一致快照", 10.5, 600, C["green"]))
-    p.append(txt(496, 346, "若必须共享临界区：MUTEX 等待设超时、固定加锁顺序", 10.5, 400, C["muted"]))
-    p.append(txt(496, 380, "优先无锁设计；Ed4 MUTEX/SEMA 需按平台验证（第 23 章）", 10.5, 600, C["blue"]))
+    p.append(txt(496, 320, "前提：读者复制结束前，写者不得回绕覆盖该槽", 10.5, 600, C["green"]))
+    p.append(txt(496, 346, "只原子切换索引还不够；须验证槽所有权与可见性", 10.5, 400, C["muted"]))
+    p.append(txt(496, 380, "可用短临界区或读者确认协议；参见第 23.4 节反例", 10.5, 600, C["blue"]))
     save("double-buffer.svg", p)
 
 
