@@ -74,3 +74,15 @@
   color: color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
   text-align: center;
 }
+
+/* 代码块里的 Markdown 标题标记（# 开头）在浅色代码底上对比度不足 4.5:1 */
+.md-typeset .highlight .ge,
+.md-typeset .highlight .gh,
+.md-typeset .highlight .go,
+.md-typeset .highlight .gp,
+.md-typeset .highlight .gr,
+.md-typeset .highlight .gs,
+.md-typeset .highlight .gt,
+.md-typeset .highlight .gu {
+  color: var(--md-default-fg-color);
+}
