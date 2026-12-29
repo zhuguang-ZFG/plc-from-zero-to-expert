@@ -9,6 +9,15 @@ import os
 import re
 
 _IMG = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+\.svg)\)\s*$", re.M)
+_LAZY_IMG = re.compile(r'<img\b(?![^>]*\bloading=)[^>]*>', re.I)
+
+
+def _lazy_image(match):
+    tag = match.group(0)
+    extra = ' loading="lazy" decoding="async"'
+    if tag.endswith("/>"):
+        return tag[:-2] + extra + " />"
+    return tag[:-1] + extra + ">"
 
 
 def _inline_svg(svg_src, slug):
@@ -41,3 +50,7 @@ def on_page_markdown(markdown, *, page, config, files):
         return f'<figure class="fig">{_inline_svg(src, slug)}</figure>'
 
     return _IMG.sub(repl, markdown)
+
+
+def on_page_content(html, *, page, config, files):
+    return _LAZY_IMG.sub(_lazy_image, html)
