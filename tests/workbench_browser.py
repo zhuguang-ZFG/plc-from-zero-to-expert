@@ -8,6 +8,7 @@ import sys
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from pulse_browser import check_pulse
+from undo_browser import check_undo
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,6 +41,7 @@ def run():
             def steps(count=3):
                 for _ in range(count):
                     next_step.click()
+            check_undo(page)
             page.locator('[data-lab-challenge="hold"]').click()
             start.focus()
             page.keyboard.press("Space")
@@ -140,11 +142,12 @@ def run():
             fallback = context.new_page()
             fallback.goto(base + "/workbench/", wait_until="domcontentloaded")
             expect(fallback.locator("[data-lab-next]")).to_be_disabled()
+            expect(fallback.locator("[data-lab-undo]")).to_be_disabled()
             expect(fallback.locator("[data-lab-feedback]")).to_contain_text("需要 JavaScript")
             expect(fallback.locator("h2", has_text="在纸上也能做")).to_be_visible()
             context.close()
             browser.close()
-            print("Browser checks passed: 3 challenges, ladder, bounded traces, scan timing, keyboard, reset, SVG rewind/step/zoom, motion, mobile, dark and no-JS fallback")
+            print("Browser checks passed: undo snapshots, history bounds, challenge rollback, 3 challenges, ladder, bounded traces, scan timing, keyboard, reset, SVG rewind/step/zoom, motion, mobile, dark and no-JS fallback")
     finally:
         server.shutdown()
         server.server_close()

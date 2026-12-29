@@ -73,7 +73,8 @@
       </svg>
     </div>
   </details>
-  <div class="lab-actions"><button type="button" class="lab-next" data-lab-next disabled>执行下一步：采样输入</button><button type="button" data-lab-reset disabled>重新开始</button><label><input type="checkbox" data-lab-motion> 让机械动画静止</label></div>
+  <div class="lab-actions"><button type="button" class="lab-next" data-lab-next disabled>执行下一步：采样输入</button><button type="button" data-lab-undo disabled>撤销上一步</button><button type="button" data-lab-reset disabled>重新开始</button><label><input type="checkbox" data-lab-motion> 让机械动画静止</label></div>
+  <p class="lab-note">想重看刚才那一步？撤销会把开关、扫描阶段、轨迹和任务判定一起退回，最多保留最近 64 次操作。重新开始或换任务会清空回退记录。<span data-lab-undo-state role="status" aria-live="polite" aria-atomic="true">还没有可撤销的操作</span>。</p>
   <p class="lab-feedback" data-lab-feedback role="status" aria-live="polite" aria-atomic="true">实验台需要 JavaScript。也可以按下方的纸上推演步骤完成练习。</p>
   <details class="lab-log"><summary>扫描记录（最近 6 步）</summary><ol data-lab-log><li>尚未执行</li></ol></details>
   <div class="lab-challenge">
@@ -103,6 +104,8 @@
 松开启动，再做一轮。此时 Start 已经是 0，但表达式中的旧 xRun 是 1，所以新的 xRun 仍为 1。这就是自保持。再把停止请求置 1，完整执行一轮，看看哪一步真正让物理输出变为 0。
 
 ## 这个模型省略了什么
+
+撤销只用于回看推演，真实设备不会随页面操作倒转。
 
 这是一份离散扫描教学模型，按钮不是实时设备输入，画面速度也不对应毫秒。它省略了输入滤波、总线更新、任务调度和驱动器响应；启停逻辑没有加入复位及重新启动许可。图中电机连接只表示信号关系，不是电气接线图。实际 I/O 刷新方式请对照 [第 2 章](ch02.md)，安全功能见 [第 20 章](ch20.md)。
 

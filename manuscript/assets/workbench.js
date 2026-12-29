@@ -44,6 +44,7 @@
       let evidence = { started: false, rose: false, missed: false };
       const history = [];
       const trace = [];
+      const undo = [];
       const find = (selector) => lab.querySelector(selector);
       const bit = (value) => value ? "1" : "0";
       const feedback = find("[data-lab-feedback]");
@@ -94,7 +95,21 @@
         });
         find("[data-lab-trace]").replaceChildren(...nodes);
       }
+      function checkpoint() {
+        undo.push({ state: { ...state }, evidence: { ...evidence }, complete,
+          history: [...history], trace: trace.map(sample => ({ ...sample })),
+          feedback: feedback.textContent, result: result.textContent });
+        if (undo.length > 64) undo.shift();
+      }
+      function renderLog() {
+        find("[data-lab-log]").replaceChildren(...history.map((line) => {
+          const item = root.document.createElement("li"); item.textContent = line; return item;
+        }));
+      }
       function render() {
+        find("[data-lab-undo]").disabled = undo.length === 0;
+        find("[data-lab-undo-state]").textContent = undo.length ? "还能退回 " + undo.length + " 步" : "还没有可撤销的操作";
+        renderLog();
         lab.dataset.running = String(state.output && !motion.checked && visible && !root.document.hidden);
         find("[data-lab-cycle]").textContent = "已完成 " + state.cycles + " 轮扫描";
         find("[data-lab-machine]").textContent = "物理输出 Q0.0 = " + bit(state.output) + " · 传送带" + (state.output ? "运行" : "静止");
@@ -124,6 +139,7 @@
         state = initial();
         complete = false;
         evidence = { started: false, rose: false, missed: false };
+        undo.length = 0;
         history.length = 0;
         trace.length = 0;
         record("初");
@@ -134,6 +150,7 @@
       }
       for (const button of lab.querySelectorAll("[data-lab-input]")) {
         button.addEventListener("click", () => {
+          checkpoint();
           const key = button.dataset.labInput;
           state = { ...state, [key]: !state[key] };
           record(key === "start" ? "启" : "停");
@@ -146,6 +163,7 @@
         });
       }
       find("[data-lab-next]").addEventListener("click", () => {
+        checkpoint();
         const before = state;
         state = step(state);
         record(["采", "算", "刷"][before.phase]);
@@ -160,13 +178,23 @@
         feedback.textContent = message;
         history.unshift((state.cycles + (before.phase === 2 ? 0 : 1)) + " 轮 / " + message);
         history.splice(6);
-        find("[data-lab-log]").replaceChildren(...history.map((line) => {
-          const item = root.document.createElement("li"); item.textContent = line; return item;
-        }));
+
         if (challenge && !complete && solved(challenge, before, state, evidence)) {
           complete = true;
           result.textContent = "完成。" + challenges[challenge][2] + " 可以换个任务继续试。";
         }
+        render();
+      });
+      find("[data-lab-undo]").addEventListener("click", () => {
+        const previous = undo.pop();
+        if (!previous) return;
+        state = previous.state;
+        evidence = previous.evidence;
+        complete = previous.complete;
+        history.splice(0, history.length, ...previous.history);
+        trace.splice(0, trace.length, ...previous.trace);
+        feedback.textContent = previous.feedback;
+        result.textContent = previous.result;
         render();
       });
       find("[data-lab-reset]").addEventListener("click", reset);

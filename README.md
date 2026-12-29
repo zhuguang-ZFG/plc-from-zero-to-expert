@@ -6,7 +6,7 @@
 - 目录与写作约定：[`manuscript/00-目录.md`](manuscript/00-目录.md)
 - 全书内容：6 篇 24 章 + 7 个附录（约 36 万字），每章含参考代码、实验、小结、能力自检与习题；代码验证状态见对应说明。
 - [短脉冲捕手](manuscript/pulse-lab.md)：调整脉宽、采样周期与相位，对照传感器信号、输入映像和边沿计件。
-- [桌面实验台](manuscript/workbench.md)：在浏览器里分步运行启保停，对照梯形图、信号轨迹、输入映像与物理输出，完成自保持、停止优先与脉冲漏检三个任务。
+- [桌面实验台](manuscript/workbench.md)：在浏览器里分步运行启保停，随时撤销回看，对照梯形图、信号轨迹、输入映像与物理输出，完成自保持、停止优先与脉冲漏检三个任务。
 - [阅读指南](manuscript/reading-guide.md)：按学习起点选路线，分步读代码、看图，并记录可复核的实验结果。
 - 原创动画插图：123 幅 SVG（含 5 幅详细梯形图 LAD 能流动画与 118 幅概念、接线、传动及工艺动画，全站共 124 处引用），覆盖全部 24 章、附录 G 与专题图谱，全部 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
 - 专题图谱：[传感器与执行器实物](manuscript/atlas-sensors.md)、[PLC 接线](manuscript/atlas-wiring.md)、[运动控制与传动](manuscript/atlas-drives.md)、[工艺与故障排查](manuscript/atlas-process.md)。实物照片的来源、作者与许可见各图说明。
