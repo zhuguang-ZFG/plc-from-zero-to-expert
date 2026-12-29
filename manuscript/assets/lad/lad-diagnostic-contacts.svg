@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="850" viewBox="0 0 920 850" role="img" data-step-seconds="2" data-step-count="5" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">同一个停止输入，画反触点会发生什么？</title>
+  <desc id="dsc">点动模型：只在停止许可、驱动就绪和点动请求都为 1 时输出；无自保持。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >同一个停止输入，画反触点会发生什么？</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >点动模型：只在停止许可、驱动就绪和点动请求都为 1 时输出；无自保持。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;按钮松开，未点动&quot;, &quot;physical&quot;: &quot;松开 / 线路完好&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: true, &quot;jog&quot;: false, &quot;correct&quot;: false, &quot;wrong&quot;: false}, {&quot;label&quot;: &quot;按钮松开，保持点动&quot;, &quot;physical&quot;: &quot;松开 / 线路完好&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;correct&quot;: true, &quot;wrong&quot;: false}, {&quot;label&quot;: &quot;按下停止，仍保持点动&quot;, &quot;physical&quot;: &quot;按下 / 线路完好&quot;, &quot;stop_ok&quot;: false, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;correct&quot;: false, &quot;wrong&quot;: true}, {&quot;label&quot;: &quot;按钮松开，但输入线断开&quot;, &quot;physical&quot;: &quot;松开 / 输入线断开&quot;, &quot;stop_ok&quot;: false, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;correct&quot;: false, &quot;wrong&quot;: true}, {&quot;label&quot;: &quot;停止回路完好，但驱动未就绪&quot;, &quot;physical&quot;: &quot;松开 / 线路完好&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: false, &quot;jog&quot;: true, &quot;correct&quot;: false, &quot;wrong&quot;: false}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/5  按钮松开，未点动</text>
+<rect x="48" y="170" width="490" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0 现场状态</text>
+<text x="293.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >松开 / 线路完好</text>
+<rect x="565" y="170" width="307" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="718.5" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输入映像 xStopOK</text>
+<text x="718.5" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="48" y="300" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：检查停止许可为 1，才允许点动</text>
+<line x1="48" y1="342" x2="48" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="342" x2="872" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="365" x2="137" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="348" x2="137" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="348" x2="163" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="365" x2="163" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="365" x2="332" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="348" x2="332" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="348" x2="358" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="365" x2="358" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="365" x2="527" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="348" x2="527" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="348" x2="553" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="407" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="553" y1="365" x2="792" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 348 Q786 365 800 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 348 Q838 365 824 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="407" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="365" x2="872" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<text x="48" y="485" font-size="22.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误对照（仅纸上推演）：把停止许可画成取反触点</text>
+<line x1="48" y1="527" x2="48" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="527" x2="872" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="550" x2="137" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="533" x2="137" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="533" x2="163" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="132" y1="570" x2="168" y2="530" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="150" y="592" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="163" y1="550" x2="332" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="533" x2="332" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="533" x2="358" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="550" x2="527" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="533" x2="527" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="533" x2="553" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="592" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="553" y1="550" x2="792" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 533 Q786 550 800 567" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 533 Q838 550 824 567" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBadCmd</text>
+<text x="812" y="592" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="550" x2="872" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="691" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="正确命令=0，错误命令=0。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会修复接线。">
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >正确命令=0，错误命令=0。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会</text>
+<text x="44" y="746" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >修复接线。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/5  按钮松开，保持点动</text>
+<rect x="48" y="170" width="490" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0 现场状态</text>
+<text x="293.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >松开 / 线路完好</text>
+<rect x="565" y="170" width="307" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="718.5" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输入映像 xStopOK</text>
+<text x="718.5" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="48" y="300" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：检查停止许可为 1，才允许点动</text>
+<line x1="48" y1="342" x2="48" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="342" x2="872" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="365" x2="137" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="348" x2="137" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="348" x2="163" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="365" x2="163" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="365" x2="332" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="348" x2="332" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="348" x2="358" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="365" x2="358" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="365" x2="527" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="348" x2="527" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="348" x2="553" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<line x1="527" y1="365" x2="553" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="365" x2="792" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 348 Q786 365 800 382" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 348 Q838 365 824 382" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="407" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="365" x2="872" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<text x="48" y="485" font-size="22.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误对照（仅纸上推演）：把停止许可画成取反触点</text>
+<line x1="48" y1="527" x2="48" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="527" x2="872" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="550" x2="137" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="533" x2="137" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="533" x2="163" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="132" y1="570" x2="168" y2="530" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="150" y="592" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="163" y1="550" x2="332" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="533" x2="332" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="533" x2="358" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="550" x2="527" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="533" x2="527" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="533" x2="553" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="550" x2="792" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 533 Q786 550 800 567" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 533 Q838 550 824 567" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBadCmd</text>
+<text x="812" y="592" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="550" x2="872" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="691" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="正确命令=1，错误命令=0。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会修复接线。">
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >正确命令=1，错误命令=0。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会</text>
+<text x="44" y="746" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >修复接线。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/5  按下停止，仍保持点动</text>
+<rect x="48" y="170" width="490" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0 现场状态</text>
+<text x="293.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >按下 / 线路完好</text>
+<rect x="565" y="170" width="307" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="718.5" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输入映像 xStopOK</text>
+<text x="718.5" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="300" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：检查停止许可为 1，才允许点动</text>
+<line x1="48" y1="342" x2="48" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="342" x2="872" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="365" x2="137" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="348" x2="137" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="348" x2="163" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<text x="150" y="407" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="365" x2="332" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="348" x2="332" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="348" x2="358" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="365" x2="527" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="348" x2="527" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="348" x2="553" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="365" x2="792" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 348 Q786 365 800 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 348 Q838 365 824 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="407" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="365" x2="872" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<text x="48" y="485" font-size="22.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误对照（仅纸上推演）：把停止许可画成取反触点</text>
+<line x1="48" y1="527" x2="48" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="527" x2="872" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="550" x2="137" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="533" x2="137" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="533" x2="163" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="132" y1="570" x2="168" y2="530" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="137" y1="550" x2="163" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="163" y1="550" x2="332" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="533" x2="332" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="533" x2="358" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="550" x2="358" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="550" x2="527" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="533" x2="527" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="533" x2="553" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<line x1="527" y1="550" x2="553" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="550" x2="792" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 533 Q786 550 800 567" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 533 Q838 550 824 567" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBadCmd</text>
+<text x="812" y="592" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="550" x2="872" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="691" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="正确命令=0，错误命令=1。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会修复接线。">
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >正确命令=0，错误命令=1。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会</text>
+<text x="44" y="746" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >修复接线。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/5  按钮松开，但输入线断开</text>
+<rect x="48" y="170" width="490" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0 现场状态</text>
+<text x="293.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >松开 / 输入线断开</text>
+<rect x="565" y="170" width="307" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="718.5" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输入映像 xStopOK</text>
+<text x="718.5" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="300" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：检查停止许可为 1，才允许点动</text>
+<line x1="48" y1="342" x2="48" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="342" x2="872" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="365" x2="137" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="348" x2="137" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="348" x2="163" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<text x="150" y="407" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="365" x2="332" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="348" x2="332" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="348" x2="358" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="365" x2="527" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="348" x2="527" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="348" x2="553" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="365" x2="792" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 348 Q786 365 800 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 348 Q838 365 824 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="407" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="365" x2="872" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<text x="48" y="485" font-size="22.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误对照（仅纸上推演）：把停止许可画成取反触点</text>
+<line x1="48" y1="527" x2="48" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="527" x2="872" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="550" x2="137" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="533" x2="137" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="533" x2="163" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="132" y1="570" x2="168" y2="530" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="137" y1="550" x2="163" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="163" y1="550" x2="332" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="533" x2="332" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="533" x2="358" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="550" x2="358" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="550" x2="527" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="533" x2="527" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="533" x2="553" y2="567" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<line x1="527" y1="550" x2="553" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="550" x2="792" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 533 Q786 550 800 567" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 533 Q838 550 824 567" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBadCmd</text>
+<text x="812" y="592" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="550" x2="872" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="691" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="正确命令=0，错误命令=1。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会修复接线。">
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >正确命令=0，错误命令=1。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会</text>
+<text x="44" y="746" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >修复接线。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/5  停止回路完好，但驱动未就绪</text>
+<rect x="48" y="170" width="490" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="293.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >S0 现场状态</text>
+<text x="293.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >松开 / 线路完好</text>
+<rect x="565" y="170" width="307" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="718.5" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >输入映像 xStopOK</text>
+<text x="718.5" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="48" y="300" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：检查停止许可为 1，才允许点动</text>
+<line x1="48" y1="342" x2="48" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="342" x2="872" y2="388" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="365" x2="137" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="348" x2="137" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="348" x2="163" y2="382" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="365" x2="163" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="365" x2="332" y2="365" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="348" x2="332" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="348" x2="358" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="407" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="365" x2="527" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="348" x2="527" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="348" x2="553" y2="382" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="407" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="365" x2="792" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 348 Q786 365 800 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 348 Q838 365 824 382" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="335" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="407" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="365" x2="872" y2="365" stroke="var(--k-line)" stroke-width="3" />
+<text x="48" y="485" font-size="22.0" font-weight="700" fill="var(--k-red)" text-anchor="start" >错误对照（仅纸上推演）：把停止许可画成取反触点</text>
+<line x1="48" y1="527" x2="48" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="527" x2="872" y2="573" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="550" x2="137" y2="550" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="533" x2="137" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="533" x2="163" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="132" y1="570" x2="168" y2="530" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="150" y="592" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 1 / 不通过</text>
+<line x1="163" y1="550" x2="332" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="533" x2="332" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="533" x2="358" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="592" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="550" x2="527" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="533" x2="527" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="533" x2="553" y2="567" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="592" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="550" x2="792" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 533 Q786 550 800 567" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 533 Q838 550 824 567" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="520" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xBadCmd</text>
+<text x="812" y="592" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="550" x2="872" y2="550" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="691" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="正确命令=0，错误命令=0。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会修复接线。">
+<text x="44" y="718" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >正确命令=0，错误命令=0。输入 0 可能来自按下或断线；逻辑取反只改变判断，不会</text>
+<text x="44" y="746" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >修复接线。</text>
+</g>
+</g>
+<text x="28" y="825" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >两条横档是互相独立的比较方案，不接真实输出；S0 是普通停止教学输入，不是急停设计。</text>
+</svg>

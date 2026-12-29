@@ -51,7 +51,7 @@
 
 ## E.3 图示、接线图与动画索引
 
-> 全站共收录 141 幅原创 SVG 插图：本节索引 13 幅梯形图及入门逻辑图与 67 幅概念原理动画，另有专题图谱中的 55 幅动画，以及[实物与动作图集](atlas-hardware.md)中的 6 幅分步动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 145 处 SVG 插图引用。配套外部视频与观看练习见[视频伴学](video-guide.md)。
+> 全站共收录 143 幅原创 SVG 插图：本节索引 15 幅梯形图及入门逻辑图与 67 幅概念原理动画，另有专题图谱中的 55 幅动画，以及[实物与动作图集](atlas-hardware.md)中的 6 幅分步动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 147 处 SVG 插图引用。配套外部视频与观看练习见[视频伴学](video-guide.md)。
 
 ### 专题图谱
 
@@ -170,6 +170,13 @@
 > 站点 CSS 与 Mermaid 初始化脚本位于 `manuscript/assets/site.css` 与 `manuscript/assets/mermaid-init.js`；第三方素材不得脱离其许可与署名单独再分发。
 
 ### 梯形图进阶案例补充
+
+[梯形图诊断训练](ladder-diagnostics.md)增加两幅原创分步图，并提供[空白排查记录表](assets/examples/ladder/diagnosis-worksheet.csv)：
+
+| 插图 | 训练内容 |
+| --- | --- |
+| `assets/lad/lad-diagnostic-contacts.svg` | 五种输入情景下比较停止许可的正确触点与错误取反 |
+| `assets/lad/lad-diagnostic-chain.svg` | 六组独立快照，区分程序命令、输出映像、端子电压与运行反馈 |
 
 [案例与答案](ladder-cases.md)复用定时、边沿、模式图，并新增以下五幅原创图：
 

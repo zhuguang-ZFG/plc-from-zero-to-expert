@@ -1,0 +1,388 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="870" viewBox="0 0 920 870" role="img" data-step-seconds="2" data-step-count="6" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">线圈亮了，为什么仍不能证明电机已运行？</title>
+  <desc id="dsc">A～F 是独立快照，不是连续扫描；xJog=1，已越过正常刷新与反馈等待。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >线圈亮了，为什么仍不能证明电机已运行？</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >A～F 是独立快照，不是连续扫描；xJog=1，已越过正常刷新与反馈等待。</text>
+<metadata id="case-frames">[{&quot;id&quot;: &quot;A&quot;, &quot;label&quot;: &quot;A：正常对照&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;cmd&quot;: true, &quot;image&quot;: true, &quot;voltage&quot;: true, &quot;feedback&quot;: true, &quot;finding&quot;: &quot;本组观察无不一致&quot;, &quot;next&quot;: &quot;继续做停止与释放点动测试；不据此宣称整机验收通过&quot;}, {&quot;id&quot;: &quot;B&quot;, &quot;label&quot;: &quot;B：程序条件未满足&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: false, &quot;jog&quot;: true, &quot;cmd&quot;: false, &quot;image&quot;: false, &quot;voltage&quot;: false, &quot;feedback&quot;: false, &quot;finding&quot;: &quot;就绪条件为 0，命令应为 0&quot;, &quot;next&quot;: &quot;追查 xReady 的来源与驱动状态；不要旁路条件&quot;}, {&quot;id&quot;: &quot;C&quot;, &quot;label&quot;: &quot;C：命令与输出映像不一致&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;cmd&quot;: true, &quot;image&quot;: false, &quot;voltage&quot;: false, &quot;feedback&quot;: false, &quot;finding&quot;: &quot;命令 → 输出映像&quot;, &quot;next&quot;: &quot;核对变量映射、任务执行与交叉引用，查是否存在后续写入&quot;}, {&quot;id&quot;: &quot;D&quot;, &quot;label&quot;: &quot;D：映像与现场电压不一致&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;cmd&quot;: true, &quot;image&quot;: true, &quot;voltage&quot;: false, &quot;feedback&quot;: false, &quot;finding&quot;: &quot;输出映像 → 端子电压&quot;, &quot;next&quot;: &quot;核对模块状态、负载电源、公共端与测量参考点&quot;}, {&quot;id&quot;: &quot;E&quot;, &quot;label&quot;: &quot;E：有电压但未收到运行反馈&quot;, &quot;stop_ok&quot;: true, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;cmd&quot;: true, &quot;image&quot;: true, &quot;voltage&quot;: true, &quot;feedback&quot;: false, &quot;finding&quot;: &quot;端子电压之后，尚无运行反馈&quot;, &quot;next&quot;: &quot;独立确认机构动作，再查负载回路、反馈器件及输入映射&quot;}, {&quot;id&quot;: &quot;F&quot;, &quot;label&quot;: &quot;F：停止许可为 0&quot;, &quot;stop_ok&quot;: false, &quot;ready&quot;: true, &quot;jog&quot;: true, &quot;cmd&quot;: false, &quot;image&quot;: false, &quot;voltage&quot;: false, &quot;feedback&quot;: false, &quot;finding&quot;: &quot;停止条件不满足，命令应为 0&quot;, &quot;next&quot;: &quot;区分按钮按下、线路开路、供电或输入异常；仅凭该位不能定因&quot;}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/6  A：正常对照</text>
+<line x1="48" y1="217" x2="48" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="217" x2="872" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="240" x2="137" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="223" x2="137" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="223" x2="163" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="240" x2="163" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="240" x2="332" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="223" x2="332" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="223" x2="358" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="240" x2="358" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="240" x2="527" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="223" x2="527" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="223" x2="553" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<line x1="527" y1="240" x2="553" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="240" x2="792" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 223 Q786 240 800 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 223 Q838 240 824 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="282" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="240" x2="872" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="48" y="343" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >沿命令路径逐项取证：后面的值必须独立观察，不能由前面的值代填。</text>
+<rect x="28" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >① 程序命令</text>
+<text x="127.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="127" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<line x1="226" y1="424" x2="248" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="238" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="250" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >② 输出映像</text>
+<text x="349.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="349" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xQImage</text>
+<line x1="448" y1="424" x2="470" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="460" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="472" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >③ 端子实测</text>
+<text x="571.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="571" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电压存在</text>
+<line x1="670" y1="424" x2="692" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="682" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="694" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >④ 输入反馈</text>
+<text x="793.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="793" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xMotorFb</text>
+<text x="48" y="560" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >当前证据：本组观察无不一致</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="下一项核对：继续做停止与释放点动测试；不据此宣称整机验收通过。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >下一项核对：继续做停止与释放点动测试；不据此宣称整机验收通过。</text>
+</g>
+<text x="48" y="770" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 / 1 表示各观察点的结果；箭头表示排查顺序，不代表直接电气连接。</text>
+<text x="48" y="807" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >输出有电压 ≠ 负载有足够电流 ≠ 机构动作 ≠ 反馈可靠。</text>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/6  B：程序条件未满足</text>
+<line x1="48" y1="217" x2="48" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="217" x2="872" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="240" x2="137" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="223" x2="137" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="223" x2="163" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="240" x2="163" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="240" x2="332" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="223" x2="332" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="223" x2="358" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="282" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="358" y1="240" x2="527" y2="240" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="223" x2="527" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="223" x2="553" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="240" x2="792" y2="240" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 223 Q786 240 800 257" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 223 Q838 240 824 257" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="282" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="240" x2="872" y2="240" stroke="var(--k-line)" stroke-width="3" />
+<text x="48" y="343" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >沿命令路径逐项取证：后面的值必须独立观察，不能由前面的值代填。</text>
+<rect x="28" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >① 程序命令</text>
+<text x="127.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="127" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<line x1="226" y1="424" x2="248" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="238" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="250" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >② 输出映像</text>
+<text x="349.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="349" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xQImage</text>
+<line x1="448" y1="424" x2="470" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="460" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="472" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >③ 端子实测</text>
+<text x="571.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="571" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电压存在</text>
+<line x1="670" y1="424" x2="692" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="682" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="694" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >④ 输入反馈</text>
+<text x="793.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="793" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xMotorFb</text>
+<text x="48" y="560" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >当前证据：就绪条件为 0，命令应为 0</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="下一项核对：追查 xReady 的来源与驱动状态；不要旁路条件。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >下一项核对：追查 xReady 的来源与驱动状态；不要旁路条件。</text>
+</g>
+<text x="48" y="770" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 / 1 表示各观察点的结果；箭头表示排查顺序，不代表直接电气连接。</text>
+<text x="48" y="807" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >输出有电压 ≠ 负载有足够电流 ≠ 机构动作 ≠ 反馈可靠。</text>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/6  C：命令与输出映像不一致</text>
+<line x1="48" y1="217" x2="48" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="217" x2="872" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="240" x2="137" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="223" x2="137" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="223" x2="163" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="240" x2="163" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="240" x2="332" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="223" x2="332" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="223" x2="358" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="240" x2="358" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="240" x2="527" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="223" x2="527" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="223" x2="553" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<line x1="527" y1="240" x2="553" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="240" x2="792" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 223 Q786 240 800 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 223 Q838 240 824 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="282" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="240" x2="872" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="48" y="343" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >沿命令路径逐项取证：后面的值必须独立观察，不能由前面的值代填。</text>
+<rect x="28" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >① 程序命令</text>
+<text x="127.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="127" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<line x1="226" y1="424" x2="248" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="238" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="250" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >② 输出映像</text>
+<text x="349.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="349" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xQImage</text>
+<line x1="448" y1="424" x2="470" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="460" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="472" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >③ 端子实测</text>
+<text x="571.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="571" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电压存在</text>
+<line x1="670" y1="424" x2="692" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="682" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="694" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >④ 输入反馈</text>
+<text x="793.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="793" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xMotorFb</text>
+<text x="48" y="560" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >当前证据：命令 → 输出映像</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="下一项核对：核对变量映射、任务执行与交叉引用，查是否存在后续写入。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >下一项核对：核对变量映射、任务执行与交叉引用，查是否存在后续写入。</text>
+</g>
+<text x="48" y="770" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 / 1 表示各观察点的结果；箭头表示排查顺序，不代表直接电气连接。</text>
+<text x="48" y="807" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >输出有电压 ≠ 负载有足够电流 ≠ 机构动作 ≠ 反馈可靠。</text>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/6  D：映像与现场电压不一致</text>
+<line x1="48" y1="217" x2="48" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="217" x2="872" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="240" x2="137" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="223" x2="137" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="223" x2="163" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="240" x2="163" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="240" x2="332" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="223" x2="332" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="223" x2="358" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="240" x2="358" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="240" x2="527" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="223" x2="527" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="223" x2="553" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<line x1="527" y1="240" x2="553" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="240" x2="792" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 223 Q786 240 800 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 223 Q838 240 824 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="282" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="240" x2="872" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="48" y="343" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >沿命令路径逐项取证：后面的值必须独立观察，不能由前面的值代填。</text>
+<rect x="28" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >① 程序命令</text>
+<text x="127.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="127" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<line x1="226" y1="424" x2="248" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="238" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="250" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >② 输出映像</text>
+<text x="349.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="349" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xQImage</text>
+<line x1="448" y1="424" x2="470" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="460" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="472" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >③ 端子实测</text>
+<text x="571.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="571" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电压存在</text>
+<line x1="670" y1="424" x2="692" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="682" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="694" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >④ 输入反馈</text>
+<text x="793.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="793" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xMotorFb</text>
+<text x="48" y="560" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >当前证据：输出映像 → 端子电压</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="下一项核对：核对模块状态、负载电源、公共端与测量参考点。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >下一项核对：核对模块状态、负载电源、公共端与测量参考点。</text>
+</g>
+<text x="48" y="770" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 / 1 表示各观察点的结果；箭头表示排查顺序，不代表直接电气连接。</text>
+<text x="48" y="807" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >输出有电压 ≠ 负载有足够电流 ≠ 机构动作 ≠ 反馈可靠。</text>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/6  E：有电压但未收到运行反馈</text>
+<line x1="48" y1="217" x2="48" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="217" x2="872" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="240" x2="137" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="223" x2="137" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="163" y1="223" x2="163" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<line x1="137" y1="240" x2="163" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="150" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="163" y1="240" x2="332" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="332" y1="223" x2="332" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="358" y1="223" x2="358" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<line x1="332" y1="240" x2="358" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="345" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="240" x2="527" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="527" y1="223" x2="527" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<line x1="553" y1="223" x2="553" y2="257" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<line x1="527" y1="240" x2="553" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="540" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="240" x2="792" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 223 Q786 240 800 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 223 Q838 240 824 257" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="282" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<line x1="832" y1="240" x2="872" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<text x="48" y="343" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >沿命令路径逐项取证：后面的值必须独立观察，不能由前面的值代填。</text>
+<rect x="28" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >① 程序命令</text>
+<text x="127.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="127" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<line x1="226" y1="424" x2="248" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="238" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="250" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >② 输出映像</text>
+<text x="349.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="349" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xQImage</text>
+<line x1="448" y1="424" x2="470" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="460" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="472" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >③ 端子实测</text>
+<text x="571.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="571" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电压存在</text>
+<line x1="670" y1="424" x2="692" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="682" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="694" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >④ 输入反馈</text>
+<text x="793.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="793" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xMotorFb</text>
+<text x="48" y="560" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >当前证据：端子电压之后，尚无运行反馈</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="下一项核对：独立确认机构动作，再查负载回路、反馈器件及输入映射。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >下一项核对：独立确认机构动作，再查负载回路、反馈器件及输入映射。</text>
+</g>
+<text x="48" y="770" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 / 1 表示各观察点的结果；箭头表示排查顺序，不代表直接电气连接。</text>
+<text x="48" y="807" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >输出有电压 ≠ 负载有足够电流 ≠ 机构动作 ≠ 反馈可靠。</text>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >6/6  F：停止许可为 0</text>
+<line x1="48" y1="217" x2="48" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="872" y1="217" x2="872" y2="263" stroke="var(--k-line)" stroke-width="3" />
+<line x1="48" y1="240" x2="137" y2="240" stroke="var(--k-green)" stroke-width="3" />
+<line x1="137" y1="223" x2="137" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<line x1="163" y1="223" x2="163" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<text x="150" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStopOK</text>
+<text x="150" y="282" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="163" y1="240" x2="332" y2="240" stroke="var(--k-line)" stroke-width="3" />
+<line x1="332" y1="223" x2="332" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<line x1="358" y1="223" x2="358" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<text x="345" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xReady</text>
+<text x="345" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="358" y1="240" x2="527" y2="240" stroke="var(--k-line)" stroke-width="3" />
+<line x1="527" y1="223" x2="527" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<line x1="553" y1="223" x2="553" y2="257" stroke="var(--k-line)" stroke-width="3" />
+<text x="540" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xJog</text>
+<text x="540" y="282" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="553" y1="240" x2="792" y2="240" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 223 Q786 240 800 257" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 223 Q838 240 824 257" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="210" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<text x="812" y="282" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="240" x2="872" y2="240" stroke="var(--k-line)" stroke-width="3" />
+<text x="48" y="343" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >沿命令路径逐项取证：后面的值必须独立观察，不能由前面的值代填。</text>
+<rect x="28" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="127.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >① 程序命令</text>
+<text x="127.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="127" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRunCmd</text>
+<line x1="226" y1="424" x2="248" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="238" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="250" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="349.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >② 输出映像</text>
+<text x="349.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="349" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xQImage</text>
+<line x1="448" y1="424" x2="470" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="460" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="472" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="571.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >③ 端子实测</text>
+<text x="571.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="571" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >电压存在</text>
+<line x1="670" y1="424" x2="692" y2="424" stroke="var(--k-line)" stroke-width="3" />
+<text x="682" y="419" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >›</text>
+<rect x="694" y="383" width="198" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="793.0" y="410" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >④ 输入反馈</text>
+<text x="793.0" y="446" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="793" y="500" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xMotorFb</text>
+<text x="48" y="560" font-size="23.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >当前证据：停止条件不满足，命令应为 0</text>
+<rect x="28" y="623" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="下一项核对：区分按钮按下、线路开路、供电或输入异常；仅凭该位不能定因。">
+<text x="44" y="650" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >下一项核对：区分按钮按下、线路开路、供电或输入异常；仅凭该位不能定因。</text>
+</g>
+<text x="48" y="770" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 / 1 表示各观察点的结果；箭头表示排查顺序，不代表直接电气连接。</text>
+<text x="48" y="807" font-size="20.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >输出有电压 ≠ 负载有足够电流 ≠ 机构动作 ≠ 反馈可靠。</text>
+</g>
+</svg>

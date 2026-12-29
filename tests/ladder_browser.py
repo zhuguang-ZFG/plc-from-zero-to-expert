@@ -128,6 +128,54 @@ def run():
             expect(static.locator('svg[data-step-count]')).to_have_count(7)
             expect(static.get_by_role('heading', name='7. 接回整机与验收', exact=False)).to_be_visible()
             static.context.close()
+            page.set_viewport_size({'width': 1440, 'height': 1050})
+            page.goto(base + '/ladder-diagnostics/', wait_until='networkidle')
+            page.evaluate('document.fonts.ready')
+            diagnostic_figures = page.locator('figure.fig')
+            expect(diagnostic_figures).to_have_count(2)
+            for number, figure in enumerate(diagnostic_figures.all()):
+                svg = figure.locator('svg')
+                count = int(svg.get_attribute('data-step-count'))
+                assert count == (5, 6)[number]
+                guide = figure.locator('xpath=following-sibling::*[1]')
+                guide.locator('summary').click()
+                for index in range(count):
+                    guide.get_by_role('button').nth(index).click()
+                    frame = svg.locator(f'g[data-step="{index}"]')
+                    page.wait_for_function('e => getComputedStyle(e).opacity === "1"', arg=frame.element_handle())
+                    expect(guide.get_by_role('button').nth(index)).to_have_attribute('aria-current', 'step')
+                outside = svg.evaluate('''s => [...s.querySelectorAll('text')].filter(t => {
+                    const b=t.getBBox(), v=s.viewBox.baseVal;
+                    return b.x < -1 || b.y < -1 || b.x+b.width > v.width+1 || b.y+b.height > v.height+1;
+                }).map(t => t.textContent)''')
+                assert not outside, (number, outside)
+                guide.get_by_role('button').nth(2 if number == 0 else 4).click()
+                figure.screenshot(path=str(shots / f'lad-diagnostic-{number}-desktop.png'),
+                                  style='.md-header, .md-top { visibility: hidden !important; }')
+            for scheme in ('default', 'slate'):
+                page.evaluate('(scheme) => document.body.dataset.mdColorScheme=scheme', scheme)
+                for width in (320, 390, 768, 1280):
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('diagnosis', scheme, width)
+            page.set_viewport_size({'width': 390, 'height': 844})
+            figure = diagnostic_figures.nth(1)
+            figure.locator('xpath=preceding-sibling::*[1]').get_by_role('button', name='放大插图').click()
+            assert figure.evaluate('f => f.scrollWidth > f.clientWidth')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            figure.screenshot(path=str(shots / 'lad-diagnostic-mobile-dark.png'))
+            response = page.request.get(base + '/assets/examples/ladder/diagnosis-worksheet.csv')
+            assert response.ok and response.body().decode('utf-8-sig').count('\n') == 7
+            static = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844}).new_page()
+            static.goto(base + '/ladder-diagnostics/')
+            expect(static.locator('svg[data-step-count]')).to_have_count(2)
+            expect(static.locator('a[href="../assets/examples/ladder/diagnosis-worksheet.csv"]')).to_be_visible()
+            answers = static.locator('details.question').filter(has_text='参考答案')
+            expect(answers).to_have_count(2)
+            for answer in answers.all():
+                answer.locator('summary').click()
+                expect(answer.locator('p').last).to_be_visible()
+            assert static.locator('svg[data-step-count="5"] [data-step="0"]').evaluate('e => getComputedStyle(e).opacity === "1"')
+            static.context.close()
             for chapter, names in [('ch10', ['wash/E_WashState.st', 'wash/FB_WashStation.st']),
                                    ('ch15', ['assembly/StationTypes.st', 'assembly/FB_Clamp.st',
                                              'assembly/FB_Station.st', 'assembly/FB_AlarmSummary.st',
@@ -145,7 +193,7 @@ def run():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (chapter, width)
             assert not errors, errors
             browser.close()
-            print('Ladder browser checks passed: ch08 and eight case figures, every frame, bounds, downloads, themes, mobile zoom and no-JS.')
+            print('Ladder browser checks passed: ch08, eight case and two diagnostic figures; every frame, bounds, downloads, themes, mobile zoom and no-JS.')
     finally:
         server.shutdown()
 
