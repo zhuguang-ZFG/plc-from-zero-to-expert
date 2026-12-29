@@ -23,7 +23,7 @@
     }
     if (state.button) {
       state.button.textContent = state.userPaused ? "继续动画" : "暂停动画";
-      state.button.setAttribute("aria-pressed", String(state.userPaused));
+      state.button.classList.toggle("is-paused", state.userPaused);
     }
   }
 
@@ -41,7 +41,6 @@
     button.type = "button";
     button.className = "fig-motion-toggle";
     button.setAttribute("aria-controls", svg.id);
-    button.setAttribute("aria-pressed", String(state.userPaused));
     button.textContent = state.userPaused ? "继续动画" : "暂停动画";
     button.addEventListener("click", () => {
       state.userPaused = !state.userPaused;

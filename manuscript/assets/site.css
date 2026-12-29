@@ -98,7 +98,7 @@
   padding: 0.18rem 0.65rem;
   cursor: pointer;
 }
-.md-typeset .fig-motion-toggle[aria-pressed="true"] {
+.md-typeset .fig-motion-toggle.is-paused {
   background: color-mix(in srgb, var(--md-default-fg-color) 14%, var(--md-default-bg-color));
 }
 .md-typeset .fig-motion-toggle:hover {

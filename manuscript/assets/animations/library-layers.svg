@@ -30,23 +30,23 @@
 <rect x="60" y="330" width="620" height="48" rx="5" fill="var(--k-red-bg)" stroke="var(--k-red)" stroke-width="1.8" />
 <text x="72" y="348" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L4 项目应用层</text>
 <text x="72" y="372" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >PRG_Main · I/O 映射 · HMI/上位机接口（每项目生成）</text>
-<rect x="60" y="330" width="620" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.12;0.16" dur="8s" begin="5s" repeatCount="indefinite"/></rect>
+<rect x="60" y="330" width="620" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.16;1" dur="8s" begin="5s" repeatCount="indefinite"/></rect>
 <rect x="85" y="280" width="595" height="48" rx="5" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.8" />
 <text x="97" y="298" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L3 工艺/产品模板</text>
 <text x="97" y="322" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >PRG_AssemblyTemplate · 模式与配方结构</text>
-<rect x="85" y="280" width="595" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.12;0.16" dur="8s" begin="4s" repeatCount="indefinite"/></rect>
+<rect x="85" y="280" width="595" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.16;1" dur="8s" begin="4s" repeatCount="indefinite"/></rect>
 <rect x="110" y="230" width="570" height="48" rx="5" fill="var(--k-green-bg)" stroke="var(--k-green)" stroke-width="1.8" />
 <text x="122" y="248" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L2 单元库</text>
 <text x="122" y="272" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >FB_Station · FB_WashStation · FB_Transfer</text>
-<rect x="110" y="230" width="570" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.12;0.16" dur="8s" begin="3s" repeatCount="indefinite"/></rect>
+<rect x="110" y="230" width="570" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.16;1" dur="8s" begin="3s" repeatCount="indefinite"/></rect>
 <rect x="135" y="180" width="545" height="48" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.8" />
 <text x="147" y="198" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L1 设备/驱动库</text>
 <text x="147" y="222" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >FB_Clamp · FB_Motor · FB_AxisController（面向接口）</text>
-<rect x="135" y="180" width="545" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.12;0.16" dur="8s" begin="2s" repeatCount="indefinite"/></rect>
+<rect x="135" y="180" width="545" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.16;1" dur="8s" begin="2s" repeatCount="indefinite"/></rect>
 <rect x="160" y="130" width="520" height="48" rx="5" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="1.8" />
 <text x="172" y="148" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >L0 基础库</text>
 <text x="172" y="172" font-size="14.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >F_ScaleAI · F_Alpha · FB_BounceFilter · FB_LowPass</text>
-<rect x="160" y="130" width="520" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.12;0.16" dur="8s" begin="1s" repeatCount="indefinite"/></rect>
+<rect x="160" y="130" width="520" height="48" rx="5" fill="none" stroke="var(--k-green)" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.16;1" dur="8s" begin="1s" repeatCount="indefinite"/></rect>
 <rect x="700" y="130" width="180" height="248" rx="5" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.5" />
 <text x="790" y="156" font-size="14.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >配置驱动</text>
 <text x="790" y="196" font-size="14.0" font-weight="500" fill="var(--k-ink)" text-anchor="middle" >udiStationCount = 2 / 3 / 4</text>

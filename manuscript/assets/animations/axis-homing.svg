@@ -43,7 +43,7 @@
 <line x1="190" y1="190" x2="190" y2="202" stroke="var(--k-amber)" stroke-width="1.4" />
 <line x1="460" y1="190" x2="460" y2="202" stroke="var(--k-amber)" stroke-width="1.4" />
 <g><rect x="640" y="112" width="86" height="82" rx="6" fill="var(--k-blue-bg)" stroke="var(--k-blue)" stroke-width="2.4"/><text x="683" y="158" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle">滑台</text><animateTransform attributeName="transform" type="translate" calcMode="spline" values="0 0; -180 0; -180 0" keyTimes="0;0.6;1" keySplines="0.4 0 0.2 1;0 0 1 1" dur="6s" repeatCount="indefinite"/></g>
-<circle cx="460" cy="136" r="5" fill="var(--k-green)"><animate attributeName="r" values="5;9;5" keyTimes="0;0.12;0.3" dur="3s" begin="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.4;1" keyTimes="0;0.12;0.3" dur="3s" begin="3s" repeatCount="indefinite"/></circle>
+<circle cx="460" cy="136" r="5" fill="var(--k-green)"><animate attributeName="r" values="5;9;5;5" keyTimes="0;0.12;0.3;1" dur="3s" begin="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.4;1;1" keyTimes="0;0.12;0.3;1" dur="3s" begin="3s" repeatCount="indefinite"/></circle>
 <text x="460" y="274" font-size="14.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >回零完成：eState → Standstill，xHomed = TRUE，位置 = 0.0 mm</text>
 <rect x="60" y="300" width="800" height="96" rx="5" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1" />
 <text x="76" y="322" font-size="14.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >回零与限位规则（第 13 章 13.5）</text>

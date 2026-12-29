@@ -57,31 +57,31 @@
 <polygon points="42,122 36.9,125.2 36.9,118.8" fill="var(--k-amber)"/>
 <rect x="42" y="100" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="110" y="127" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Init</text>
-<rect x="42" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="0.0s" repeatCount="indefinite"/></rect>
+<rect x="42" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="0.0s" repeatCount="indefinite"/></rect>
 <rect x="202" y="100" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="270" y="127" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Idle</text>
-<rect x="202" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="1.2s" repeatCount="indefinite"/></rect>
+<rect x="202" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="1.2s" repeatCount="indefinite"/></rect>
 <rect x="362" y="100" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="430" y="127" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_DoorCheck</text>
-<rect x="362" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="2.4s" repeatCount="indefinite"/></rect>
+<rect x="362" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="2.4s" repeatCount="indefinite"/></rect>
 <rect x="522" y="100" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="590" y="127" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Fill</text>
-<rect x="522" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="3.6s" repeatCount="indefinite"/></rect>
+<rect x="522" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="3.6s" repeatCount="indefinite"/></rect>
 <rect x="682" y="100" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="750" y="127" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Heat</text>
-<rect x="682" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="4.8s" repeatCount="indefinite"/></rect>
+<rect x="682" y="100" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="4.8s" repeatCount="indefinite"/></rect>
 <rect x="682" y="230" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="750" y="257" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Spray</text>
-<rect x="682" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="6.0s" repeatCount="indefinite"/></rect>
+<rect x="682" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="6.0s" repeatCount="indefinite"/></rect>
 <rect x="522" y="230" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="590" y="257" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Drain</text>
-<rect x="522" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="7.2s" repeatCount="indefinite"/></rect>
+<rect x="522" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="7.2s" repeatCount="indefinite"/></rect>
 <rect x="362" y="230" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="430" y="257" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Dry</text>
-<rect x="362" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="8.4s" repeatCount="indefinite"/></rect>
+<rect x="362" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="8.4s" repeatCount="indefinite"/></rect>
 <rect x="202" y="230" width="136" height="44" rx="6" fill="var(--k-panel)" stroke="var(--k-blue-soft)" stroke-width="1.6" />
 <text x="270" y="257" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Done</text>
-<rect x="202" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.02;0.10;0.12" dur="10.8s" begin="9.6s" repeatCount="indefinite"/></rect>
+<rect x="202" y="230" width="136" height="44" rx="6" fill="none" stroke="var(--k-green)" stroke-width="3.5" opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.10;0.12;1" dur="10.8s" begin="9.6s" repeatCount="indefinite"/></rect>
 <rect x="42" y="230" width="136" height="44" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.6" />
 <text x="110" y="257" font-size="14.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >ST_Paused</text>
 <rect x="262" y="360" width="136" height="44" rx="6" fill="var(--k-amber-bg)" stroke="var(--k-amber)" stroke-width="1.6" />

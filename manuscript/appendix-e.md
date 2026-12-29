@@ -49,9 +49,11 @@
 
 ## E.3 图示、接线图与动画索引
 
+> 本节共收录 34 幅原创 SVG 动画插图：5 幅详细梯形图（LAD）与 29 幅概念原理动画；`lad-timer-counter.svg` 在第 8、11 章共用，全书合计 35 处插图引用。
+
 ### 详细梯形图（LAD）原创动画（SVG，CC BY-SA 4.0，见仓库 `LICENSE`）
 
-| 文件 | 内容 | 引用章节 |
+| 文件 | 内容 | 相关章节 |
 | --- | --- | --- |
 | `assets/lad/lad-start-stop.svg` | 启保停 LAD：母线、常开/常闭触点、并联自保持、单一输出线圈与等价 ST | 第 8 章 |
 | `assets/lad/lad-conveyor.svg` | 传送带联锁完整四网络 LAD：故障锁存、TON 堵料、运行状态与输出驱动 | 第 8 章 |
@@ -61,7 +63,7 @@
 
 ### 原创概念动画（SVG，CC BY-SA 4.0，见仓库 `LICENSE`）
 
-| 文件 | 内容 | 引用章节 |
+| 文件 | 内容 | 相关章节 |
 | --- | --- | --- |
 | `assets/animations/scan-cycle.svg` | 扫描周期：输入映像采样与输出刷新 | 第 2 章 |
 | `assets/animations/task-scheduling.svg` | 多任务周期调度、优先级抢占与 CPU 负载 | 第 2、11 章 |
@@ -95,7 +97,7 @@
 
 ### 照片与第三方素材（许可与署名见第 3 章“图片来源与许可”）
 
-| 文件 | 内容 | 引用章节 |
+| 文件 | 内容 | 相关章节 |
 | --- | --- | --- |
 | `assets/ch03/beckhoff-rack-io.jpg` | 远程 I/O 耦合器与端子实物 | 第 3、15 章 |
 | `assets/ch03/source-input-wiring.jpg` | PLC 输入源型接线示意 | 第 3 章 |
