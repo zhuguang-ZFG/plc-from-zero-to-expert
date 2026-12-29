@@ -1,6 +1,7 @@
 (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const states = new WeakMap();
+  let nextId = 0;
   const observer = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
         for (const entry of entries) {
@@ -33,11 +34,13 @@
     figure.dataset.motionToggle = "1";
     const caption = figure.nextElementSibling;
     const anchor = caption && caption.matches("p") && caption.querySelector("em:only-child") ? caption : figure;
+    if (!svg.id) svg.id = `fig-animation-${++nextId}`;
     const bar = document.createElement("div");
     bar.className = "fig-motion-control";
     const button = document.createElement("button");
     button.type = "button";
     button.className = "fig-motion-toggle";
+    button.setAttribute("aria-controls", svg.id);
     button.setAttribute("aria-pressed", String(state.userPaused));
     button.textContent = state.userPaused ? "继续动画" : "暂停动画";
     button.addEventListener("click", () => {

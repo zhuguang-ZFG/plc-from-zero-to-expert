@@ -16,13 +16,13 @@ def _inline_svg(svg_src, slug):
     svg_src = re.sub(r'<svg([^>]*?)>',
                      lambda m: "<svg" + re.sub(r'\s(width|height)="\d+"', "", m.group(1)) + ">",
                      svg_src, count=1)
-    # <title>/<desc> 的 id 加 slug 前缀，同页多幅插图时不重复；aria-labelledby 同步
-    m = re.search(r'aria-labelledby="([^"]+)"', svg_src)
-    ids = m.group(1).split() if m else []
-    for i in ids:
+    # 所有 id 加 slug 前缀，避免同页多幅图或重复内联时冲突；同步 url(#id)、href 和 aria-labelledby
+    for i in re.findall(r'\bid="([^"]+)"', svg_src):
         svg_src = svg_src.replace(f'id="{i}"', f'id="{slug}-{i}"')
-    if m:
-        svg_src = svg_src.replace(m.group(0), 'aria-labelledby="' + " ".join(f"{slug}-{i}" for i in ids) + '"')
+        svg_src = svg_src.replace(f"url(#{i})", f"url(#{slug}-{i})")
+        svg_src = svg_src.replace(f'href="#{i}"', f'href="#{slug}-{i}"')
+    svg_src = re.sub(r'aria-labelledby="([^"]*)"',
+                     lambda m: 'aria-labelledby="' + " ".join(f"{slug}-{i}" for i in m.group(1).split()) + '"', svg_src)
     return svg_src
 
 

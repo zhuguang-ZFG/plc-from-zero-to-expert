@@ -53,6 +53,8 @@
   border-radius: 10px;
   text-align: center;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 
 .md-typeset figure.fig > svg {
@@ -82,15 +84,22 @@
   margin: -1.4em 0 1.5em;
 }
 .md-typeset .fig-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   line-height: 1.4;
   color: var(--md-default-fg-color);
   background: color-mix(in srgb, var(--md-default-fg-color) 5%, var(--md-default-bg-color));
   border: 1px solid color-mix(in srgb, var(--md-default-fg-color) 55%, var(--md-default-bg-color));
   border-radius: 0.3rem;
-  padding: 0.08rem 0.5rem;
+  padding: 0.18rem 0.65rem;
   cursor: pointer;
+}
+.md-typeset .fig-motion-toggle[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--md-default-fg-color) 14%, var(--md-default-bg-color));
 }
 .md-typeset .fig-motion-toggle:hover {
   background: color-mix(in srgb, var(--md-default-fg-color) 10%, var(--md-default-bg-color));
