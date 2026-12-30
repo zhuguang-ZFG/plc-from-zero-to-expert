@@ -140,6 +140,32 @@ fn invalid_compile_invalidates_session() {
 }
 
 #[test]
+fn network_steps_preserve_scan_phases_and_snapshot_evidence() {
+    let mut s = sim("PROGRAM P\nVAR_OUTPUT x:BOOL; END_VAR\nx:=NOT x;\nx:=FALSE;\nEND_PROGRAM");
+    let ends = [3, 4];
+    let initial = s.json();
+    assert!(s.step_network(&[4, 3]).is_err());
+    assert_eq!(s.json(), initial);
+    s.step_network(&ends).unwrap();
+    assert_eq!(s.phase(), Phase::Sample);
+    s.step_network(&ends).unwrap();
+    assert_eq!(s.get("x").unwrap(), Value::Bool(true));
+    assert_eq!(s.output("x").unwrap(), Value::Bool(false));
+    let saved = s.snapshot();
+    s.step_network(&ends).unwrap();
+    assert_eq!(s.phase(), Phase::Executed);
+    let expected = s.json();
+    s.restore(&saved).unwrap();
+    s.step_network(&ends).unwrap();
+    assert_eq!(s.json(), expected);
+    s.step_network(&ends).unwrap();
+    assert_eq!(s.phase(), Phase::Refresh);
+    s.step_network(&ends).unwrap();
+    assert_eq!(s.phase(), Phase::Sample);
+    assert!(s.json().contains("\"evidence\":[]"));
+}
+
+#[test]
 fn bounded_and_malformed_sources_return_diagnostics() {
     for source in [
         "PROGRAM P VAR a:BOOL; A:INT; END_VAR END_PROGRAM".to_owned(),

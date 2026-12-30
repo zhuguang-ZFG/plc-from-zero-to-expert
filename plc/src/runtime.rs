@@ -1,6 +1,21 @@
-use crate::compiler::{evaluate, BlockKind, Op, Program};
+use crate::compiler::{evaluate, BlockKind, ExprOp, Op, Program};
 use crate::{Diagnostic, Location, Plant, PlantKind, Value};
+use std::collections::VecDeque;
 use std::sync::Arc;
+
+// Evidence belongs to the scan and is shared by snapshots, never inferred from final memory.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Evidence {
+    pc: usize,
+    at: Location,
+    reads: Vec<(usize, Value)>,
+    writes: Vec<(usize, Value, Value)>,
+}
+impl Evidence {
+    fn cost(&self) -> usize {
+        4 + self.reads.len() + self.writes.len() * 2
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Phase {
@@ -42,6 +57,8 @@ struct State {
     fault: Option<Diagnostic>,
     plant: Plant,
     period: u32,
+    evidence: VecDeque<Arc<Evidence>>,
+    evidence_truncated: bool,
 }
 #[derive(Debug, Clone)]
 pub struct Snapshot {
@@ -79,6 +96,8 @@ impl Simulator {
                 fault: None,
                 plant: Plant::default(),
                 period: period_ms,
+                evidence: VecDeque::new(),
+                evidence_truncated: false,
             },
         })
     }
@@ -188,6 +207,8 @@ impl Simulator {
             fault: None,
             plant,
             period: self.state.period,
+            evidence: VecDeque::new(),
+            evidence_truncated: false,
         };
     }
     fn bind_input(&mut self, name: &str, value: bool) {
@@ -236,6 +257,8 @@ impl Simulator {
         }
         self.state.scans += 1;
         self.state.pc = 0;
+        self.state.evidence.clear();
+        self.state.evidence_truncated = false;
         self.state.phase = Phase::Sample;
         self.state.at = Location::default();
         Ok(())
@@ -285,6 +308,36 @@ impl Simulator {
                 }
                 let instruction = self.program.code[self.state.pc].clone();
                 let before = self.state.clone();
+                let mut evidence = Evidence {
+                    pc: self.state.pc,
+                    at: instruction.at,
+                    reads: Vec::new(),
+                    writes: Vec::new(),
+                };
+                let mut read = |code: &[ExprOp]| {
+                    for op in code {
+                        if let ExprOp::Load(slot) = op {
+                            evidence.reads.push((*slot, before.memory[*slot]));
+                        }
+                    }
+                };
+                let writes: Vec<usize> = match &instruction.op {
+                    Op::Store(slot, code) => {
+                        read(code);
+                        vec![*slot]
+                    }
+                    Op::Branch(code, _) => {
+                        read(code);
+                        Vec::new()
+                    }
+                    Op::Call(index, args) => {
+                        for (_, code) in args {
+                            read(code);
+                        }
+                        self.program.blocks[*index].pins.values().copied().collect()
+                    }
+                    Op::Jump(_) => Vec::new(),
+                };
                 self.state.at = instruction.at;
                 self.state.phase = Phase::Execute;
                 self.state.pc += 1;
@@ -295,6 +348,18 @@ impl Simulator {
                     self.state.phase = Phase::Fault;
                     self.state.fault = Some(error.clone());
                     return Err(error);
+                }
+                for slot in writes {
+                    evidence
+                        .writes
+                        .push((slot, before.memory[slot], self.state.memory[slot]));
+                }
+                self.state.evidence.push_back(Arc::new(evidence));
+                while self.state.evidence.len() > 64
+                    || self.state.evidence.iter().map(|e| e.cost()).sum::<usize>() > 2048
+                {
+                    self.state.evidence.pop_front();
+                    self.state.evidence_truncated = true;
                 }
                 if self.state.pc >= self.program.code.len() {
                     self.state.phase = Phase::Executed;
@@ -391,6 +456,50 @@ impl Simulator {
             "扫描执行预算耗尽",
         ))
     }
+    /// Execute one source group; sampling and output refresh remain separate steps.
+    pub fn step_network(&mut self, ends: &[usize]) -> Result<(), Diagnostic> {
+        if ends.is_empty()
+            || ends.len() > 24
+            || ends.windows(2).any(|pair| pair[0] >= pair[1])
+            || ends
+                .iter()
+                .any(|line| !self.program.code.iter().any(|i| i.at.line == *line))
+            || self.program.code.last().map(|i| i.at.line) != ends.last().copied()
+        {
+            return Err(Diagnostic::new(
+                "E_NETWORK",
+                self.state.at,
+                "网络结束行无效，请重新生成并编译梯形图",
+            ));
+        }
+        if !matches!(self.state.phase, Phase::Sample | Phase::Execute) {
+            return self.step();
+        }
+        let Some(instruction) = self.program.code.get(self.state.pc) else {
+            return self.step();
+        };
+        let end = *ends
+            .iter()
+            .find(|&&line| line >= instruction.at.line)
+            .expect("validated final line");
+        for _ in 0..20_002 {
+            self.step()?;
+            if self.state.phase != Phase::Execute
+                || self
+                    .program
+                    .code
+                    .get(self.state.pc)
+                    .is_none_or(|i| i.at.line > end)
+            {
+                return Ok(());
+            }
+        }
+        Err(Diagnostic::new(
+            "R_BUDGET",
+            self.state.at,
+            "网络执行预算耗尽",
+        ))
+    }
     pub fn scan_at(&mut self, now: u64) -> Result<(), Diagnostic> {
         if !matches!(self.phase(), Phase::Ready | Phase::Refresh) {
             return Err(Diagnostic::new(
@@ -417,6 +526,9 @@ impl Simulator {
     }
 }
 impl Snapshot {
+    pub(crate) fn cost(&self) -> usize {
+        self.state.memory.len() * 3 + self.state.evidence.iter().map(|e| e.cost()).sum::<usize>()
+    }
     pub fn json(&self) -> String {
         state_json(&self.program, &self.state)
     }
@@ -452,9 +564,45 @@ fn state_json(program: &Program, state: &State) -> String {
         })
         .collect::<Vec<_>>()
         .join(",");
+    let evidence = state
+        .evidence
+        .iter()
+        .map(|e| {
+            let reads = e
+                .reads
+                .iter()
+                .map(|(slot, value)| {
+                    format!(
+                        r#"{{"name":{},"value":{}}}"#,
+                        quote(&program.variables[*slot].name),
+                        value.json()
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join(",");
+            let writes = e
+                .writes
+                .iter()
+                .map(|(slot, before, after)| {
+                    format!(
+                        r#"{{"name":{},"before":{},"after":{}}}"#,
+                        quote(&program.variables[*slot].name),
+                        before.json(),
+                        after.json()
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join(",");
+            format!(
+                r#"{{"pc":{},"line":{},"column":{},"reads":[{}],"writes":[{}]}}"#,
+                e.pc, e.at.line, e.at.column, reads, writes
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(",");
     let plant = &state.plant;
     format!(
-        r#"{{"time":{},"scan":{},"phase":{},"line":{},"column":{},"period":{},"variables":[{}],"fault":{},"plant":{{"kind":{},"enabled":{},"command":{},"feedback":{},"speed":{},"position":{},"sensor":{},"extended":{},"retracted":{},"jam":{},"feedbackFailure":{},"sensorStuck":{},"onDelay":{},"offDelay":{},"travelMs":{},"targetSpeed":{},"parcels":[{}]}}}}"#,
+        r#"{{"time":{},"scan":{},"phase":{},"line":{},"column":{},"period":{},"variables":[{}],"evidence":[{}],"evidenceTruncated":{},"fault":{},"plant":{{"kind":{},"enabled":{},"command":{},"feedback":{},"speed":{},"position":{},"sensor":{},"extended":{},"retracted":{},"jam":{},"feedbackFailure":{},"sensorStuck":{},"onDelay":{},"offDelay":{},"travelMs":{},"targetSpeed":{},"parcels":[{}]}}}}"#,
         state.now,
         state.scans,
         quote(state.phase.name()),
@@ -462,6 +610,8 @@ fn state_json(program: &Program, state: &State) -> String {
         state.at.column,
         state.period,
         variables,
+        evidence,
+        state.evidence_truncated,
         state
             .fault
             .as_ref()

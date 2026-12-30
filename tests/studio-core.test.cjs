@@ -81,3 +81,78 @@ test('invalid UTF-8 and oversized compilation invalidate old WASM sessions',asyn
   const oversized=send(0,new Uint8Array(262145).fill(32));assert.equal(oversized.error.code,'E_LIMIT');assert.equal(oversized.state,null);
   assert.equal(send(3,[]).ok,false);
 });
+
+test('ladder evidence preserves self-hold reads and upstream blocking',async()=>{
+  const send=await session(),doc=ladder.initial(),network=doc.networks[0];
+  const g=ladder.generate(doc);send(0,g.source);send(4,'xPermit=1\nxStart=1');
+  assert.equal(ladder.evidenceFor(network,g.networks.N1,send(2).state).status,'pending');
+  const executed=send(2).state,e=ladder.evidenceFor(network,g.networks.N1,executed);
+  assert.equal(e.branches[1].contacts[1].raw,false); // xMotor was read before writing TRUE.
+  assert.deepEqual(e.output,{name:'xMotor',before:false,after:true});
+  assert.equal(executed.variables.find(v=>v.name==='xMotor').output,false);
+  send(2);send(4,'xPermit=0');const stopped=ladder.evidenceFor(network,g.networks.N1,send(3).state);
+  assert.equal(stopped.branches[0].contacts[1].closed,true);
+  assert.equal(stopped.branches[0].contacts[1].powered,false);
+  network.branches=[[{name:'xStop',nc:true},{name:'xStart',nc:false}]];
+  const nc=ladder.generate(doc);send(0,nc.source);send(4,'xStop=0\nxStart=1');
+  const contact=ladder.evidenceFor(network,nc.networks.N1,send(3).state).branches[0].contacts[0];
+  assert.deepEqual(contact,{raw:false,closed:true,powered:true});
+});
+
+test('duplicate coils retain separate network writes and replay evidence',async()=>{
+  const send=await session(),doc={version:1,networks:[
+    {id:'N1',kind:'coil',output:'xMotor',branches:[[{name:'xStart',nc:false}]]},
+    {id:'N2',kind:'coil',output:'xMotor',branches:[[{name:'xStop',nc:false}]]}
+  ]},g=ladder.generate(doc),ends=Object.values(g.networks).map(n=>n.last).join(',');
+  send(0,g.source);send(4,'xStart=1');send(10,ends);
+  const first=send(10,ends);assert.equal(first.state.phase,'execute');
+  assert.equal(ladder.evidenceFor(doc.networks[1],g.networks.N2,first.state).status,'pending');
+  const second=send(10,ends);assert.equal(second.state.phase,'executed');
+  assert.equal(ladder.evidenceFor(doc.networks[0],g.networks.N1,second.state).output.after,true);
+  assert.equal(ladder.evidenceFor(doc.networks[1],g.networks.N2,second.state).output.after,false);
+  assert.deepEqual(send(6,String(first.cursor)).state,first.state);
+  assert.deepEqual(send(10,ends).state,second.state);
+  const refreshed=send(10,ends);assert.equal(refreshed.state.phase,'refresh');
+  const next=send(10,ends);assert.equal(next.state.phase,'sample');assert.deepEqual(next.state.evidence,[]);
+  assert.equal(send(10,'99999').error.code,'E_NETWORK');
+  assert.deepEqual(send(1).state,next.state);
+});
+
+test('network step groups function-block call and output with exact pin evidence',async()=>{
+  const send=await session(),doc={version:1,networks:[
+    {id:'N1',kind:'TON',instance:'delay',pt:20,output:'xTimed',branches:[[{name:'xIn',nc:false}]]},
+    {id:'N2',kind:'R_TRIG',instance:'edge',output:'xPulse',branches:[[{name:'xTimed',nc:false}]]}
+  ]},g=ladder.generate(doc),ends=Object.values(g.networks).map(n=>n.last).join(',');
+  send(0,g.source);send(4,'xIn=1');send(10,ends);
+  const partial=send(2).state;
+  assert.equal(ladder.evidenceFor(doc.networks[0],g.networks.N1,partial).status,'partial');
+  const done=send(10,ends).state;
+  assert.equal(ladder.evidenceFor(doc.networks[0],g.networks.N1,done).status,'done');
+  assert.equal(ladder.evidenceFor(doc.networks[1],g.networks.N2,done).status,'pending');
+  send(10,ends);send(10,ends);send(3);
+  const timed=send(3).state,e=ladder.evidenceFor(doc.networks[0],g.networks.N1,timed);
+  assert.deepEqual(e.pins.find(p=>p.name==='delay.ET'),{name:'delay.ET',before:10,after:20});
+  const edge=ladder.evidenceFor(doc.networks[1],g.networks.N2,timed);
+  assert.deepEqual(edge.pins.find(p=>p.name==='edge.M'),{name:'edge.M',before:false,after:true});
+  assert.equal(edge.output.after,true);
+});
+
+test('trace bounds, fault rollback and reset keep evidence honest',async()=>{
+  const send=await session();
+  const many='PROGRAM P\nVAR_OUTPUT x:BOOL; END_VAR\n'+Array.from({length:90},()=> 'x := NOT x XOR x XOR x;').join('\n')+'\nEND_PROGRAM';
+  send(0,many);const full=send(3).state;
+  assert.equal(full.evidenceTruncated,true);assert.equal(full.evidence.length,64);
+  assert.equal(ladder.evidenceFor({branches:[]},{first:3,last:3},full).status,'unavailable');
+  const reset=send(5).state;assert.deepEqual(reset.evidence,[]);assert.equal(reset.evidenceTruncated,false);
+  const bad='PROGRAM P\nVAR_OUTPUT x:INT; END_VAR\nx:=1;\nx:=x/0;\nEND_PROGRAM';
+  send(0,bad);const fault=send(3);assert.equal(fault.ok,false);
+  assert.equal(fault.state.evidence.length,1);assert.equal(fault.state.evidence[0].line,3);
+  assert.equal(fault.state.variables.find(v=>v.name==='x').value,1);
+  send(0,many);const batch=send(9,'300');assert.equal(batch.ok,true);
+  assert.ok(batch.history.length>=4&&batch.history.length<256);
+  assert.ok(JSON.stringify(batch).length<3_000_000);
+  const wide=many.replaceAll('NOT x XOR x XOR x',Array(50).fill('x').join(' XOR '));
+  send(0,wide);const bounded=send(3).state;
+  assert.ok(bounded.evidence.length<64);
+  assert.ok(bounded.evidence.reduce((cost,e)=>cost+4+e.reads.length+2*e.writes.length,0)<=2048);
+});

@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const source = $('source');
-  const ladder = PlcLadder.mount(document.querySelector('.ld'),text=>{source.value=text;dirty(false);});
+  const ladder = PlcLadder.mount(document.querySelector('.ld'),text=>{source.value=text;dirty();},()=>controls());
   const taskPanel=document.createElement('section');taskPanel.className='task-panel';$('guide').after(taskPanel);
   const tasks=PlcLessonGuide.mount(taskPanel,'start');
   const eventDetails=document.createElement('details'),eventTitle=document.createElement('summary'),eventList=document.createElement('ol');
@@ -96,6 +96,7 @@ END_PROGRAM`}
   function controls() {
     const runnable = !busy && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
     document.querySelectorAll('[data-exec]').forEach(button => { button.disabled = !runnable; });
+    $('network-step').disabled = !runnable || !ladder.bound();
     $('reset').disabled = busy || compiledVersion !== version || !reply?.state;
     $('compile').disabled = busy || workerFailed;
     $('history').disabled = busy || timer !== null || compiledVersion !== version || !reply?.history?.length;
@@ -128,20 +129,20 @@ END_PROGRAM`}
       });
       if (data.version !== version) return null;
       const result = data.result;
-      if (operation === 0) compiledVersion = result.ok ? version : -1;
+      if (operation === 0) { compiledVersion = result.ok ? version : -1; ladder.bind(payload,result.ok); }
       reply = result;
       if (!result.ok) {
         pause(); const e = result.error;
         setDiagnostic((e.line ? '第 ' + e.line + ' 行，第 ' + e.column + ' 列 · ' : '') + e.code + ' · ' + e.message, true);
         if (operation === 0 && e.line) selectLine(e.line);
       } else if (operation === 0) setDiagnostic('编译成功。运行结果来自 Rust/WASM；可用指令单步观察扫描阶段。');
-      else if ([2,3,9].includes(operation)) {
+      else if ([2,3,9,10].includes(operation)) {
         const s=result.state;
         const explanation={sample:'现场输入已复制到输入映像；本扫描按这些采样值执行。',execute:'正在执行第 '+s.line+' 行；输出端子保留上次刷新值。',executed:'语句已执行完毕；再单步一次提交输出端子。',refresh:'输出已刷新；机械反馈随后按设备延迟响应。'};
         setDiagnostic('t = '+s.time+' ms · '+(explanation[s.phase]||s.phase));
       }
       if (result.state) render();
-      if(result.ok&&[2,3,9].includes(operation))for(const state of result.history||[])tasks.observe(state);
+      if(result.ok&&[2,3,9,10].includes(operation))for(const state of result.history||[])tasks.observe(state);
       return result;
     } catch (error) { pause(); setDiagnostic(error.message, true); return null; }
     finally {
@@ -268,6 +269,7 @@ END_PROGRAM`}
     $('run').textContent='Ⅱ 暂停';controls();
   };
   $('step').onclick=async()=>{pause();await command(2);};
+  $('network-step').onclick=async()=>{pause();await command(10,ladder.endLines().join(','));};
   $('scan').onclick=async()=>{pause();await command(3);};
   $('reset').onclick=async()=>{pause();const result=await command(5);if(result?.ok)setDiagnostic('已复位：变量、定时器、边沿记忆、设备和虚拟时间恢复初值。');};
   $('history').onchange=async()=>{pause();await command(6,$('history').value);};
@@ -284,7 +286,7 @@ END_PROGRAM`}
     if(data.ladder)PlcLadder.generate(data.ladder);
     $('on-delay').value=data.onDelay;$('off-delay').value=data.offDelay;$('travel').value=data.travel;
     await loadLesson(data.lesson,data.source);$('plant').value=data.plant;await configure();
-    if(data.ladder)ladder.restore(data.ladder);
+    if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
   }
   $('import').onchange=async()=>{pause();try{const file=$('import').files[0];if(!file)return;if(file.size>1048576)throw new Error('工程文件不能超过 1 MB');await importProject(JSON.parse(await file.text()));$('storage').textContent='工程已导入；仿真从初始状态开始。';}catch(e){setDiagnostic('导入失败：'+e.message,true);}finally{$('import').value='';}};
   function csv() {

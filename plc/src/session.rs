@@ -43,9 +43,11 @@ impl Session {
         if let Some(simulator) = &self.simulator {
             self.history.truncate(self.cursor + 1);
             self.history.push_back(simulator.snapshot());
-            // Bound total serialized cells as well as the number of frames.
-            let capacity = (32_768 / simulator.program().variables().len().max(1)).clamp(4, 256);
-            if self.history.len() > capacity {
+            // Include execution evidence in the serialized history budget.
+            while self.history.len() > 4
+                && (self.history.len() > 256
+                    || self.history.iter().map(Snapshot::cost).sum::<usize>() > 131_072)
+            {
                 self.history.pop_front();
             }
             self.cursor = self.history.len() - 1;
@@ -176,6 +178,18 @@ impl Session {
                     self.record();
                     result?;
                 }
+            }
+            10 => {
+                let ends = payload
+                    .split(',')
+                    .map(|line| {
+                        line.parse::<usize>()
+                            .map_err(|_| Self::error("网络结束行格式错误"))
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                let result = simulator.step_network(&ends);
+                self.record();
+                result?;
             }
             _ => return Err(Self::error("未知命令")),
         }
