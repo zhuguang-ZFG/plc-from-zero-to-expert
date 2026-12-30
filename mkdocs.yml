@@ -16,6 +16,7 @@ nav:
   - 逐步例题与排错: worked-examples.md
   - 梯形图诊断训练: ladder-diagnostics.md
   - 梯形图进阶与排错: ladder-cases.md
+  - 顺序控制逐网络推演: ladder-sequence.md
   - 视频伴学: video-guide.md
   - 目录: 00-目录.md
   - 第一篇 认知与准备:

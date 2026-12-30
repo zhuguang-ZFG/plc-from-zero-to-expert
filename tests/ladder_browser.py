@@ -176,6 +176,65 @@ def run():
                 expect(answer.locator('p').last).to_be_visible()
             assert static.locator('svg[data-step-count="5"] [data-step="0"]').evaluate('e => getComputedStyle(e).opacity === "1"')
             static.context.close()
+            page.set_viewport_size({'width': 1440, 'height': 1050})
+            page.goto(base + '/ladder-sequence/', wait_until='networkidle')
+            page.evaluate('document.fonts.ready')
+            sequence_figures = page.locator('figure.fig')
+            expect(sequence_figures).to_have_count(2)
+            for number, figure in enumerate(sequence_figures.all()):
+                svg = figure.locator('svg')
+                expect(svg).to_have_attribute('data-step-count', '11')
+                guide = figure.locator('xpath=following-sibling::*[1]')
+                guide.locator('summary').click()
+                expect(guide.get_by_role('button')).to_have_count(11)
+                for index in range(11):
+                    guide.get_by_role('button').nth(index).click()
+                    frame = svg.locator(f'g[data-step="{index}"]')
+                    page.wait_for_function('e => getComputedStyle(e).opacity === "1"', arg=frame.element_handle())
+                    expect(guide.get_by_role('button').nth(index)).to_have_attribute('aria-current', 'step')
+                outside = svg.evaluate('''s => [...s.querySelectorAll('text')].filter(t => {
+                    const b=t.getBBox(), v=s.viewBox.baseVal;
+                    return b.x < -1 || b.y < -1 || b.x+b.width > v.width+1 || b.y+b.height > v.height+1;
+                }).map(t => t.textContent)''')
+                assert not outside, ('sequence', number, outside)
+                cramped = svg.evaluate('''s => [...s.querySelectorAll('[data-move-box]')].flatMap(g => {
+                    const r=g.querySelector('rect').getBBox();
+                    return [...g.querySelectorAll('text')].filter(t => {
+                        const b=t.getBBox();
+                        return b.x < r.x+2 || b.x+b.width > r.x+r.width-2 || b.y < r.y || b.y+b.height > r.y+r.height;
+                    }).map(t => t.textContent);
+                })''')
+                assert not cramped, cramped
+                guide.get_by_role('button').nth(2 if number == 0 else 7).click()
+                figure.screenshot(path=str(shots / f'lad-sequence-{number}-desktop.png'),
+                                  style='.md-header, .md-top { visibility: hidden !important; }')
+            for scheme in ('default', 'slate'):
+                page.evaluate('(scheme) => document.body.dataset.mdColorScheme=scheme', scheme)
+                for width in (320, 390, 768, 1280):
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('sequence', scheme, width)
+            page.set_viewport_size({'width': 390, 'height': 844})
+            figure = sequence_figures.nth(1)
+            figure.locator('xpath=preceding-sibling::*[1]').get_by_role('button', name='放大插图').click()
+            assert figure.evaluate('f => f.scrollWidth > f.clientWidth')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            figure.screenshot(path=str(shots / 'lad-sequence-mobile-dark.png'))
+            response = page.request.get(base + '/assets/examples/ladder/sequence-worksheet.csv')
+            assert response.ok and response.body().decode('utf-8-sig').count('\n') == 23
+            response = page.request.get(base + '/assets/examples/ladder/FB_SequenceLesson.st')
+            assert response.ok
+            expected_source = ' '.join(response.text().split())
+            assert sum(' '.join(code.split()) == expected_source for code in page.locator('pre > code').all_text_contents()) == 1
+            static = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844}).new_page()
+            static.goto(base + '/ladder-sequence/')
+            expect(static.locator('svg[data-step-count="11"]')).to_have_count(2)
+            expect(static.locator('a[href="../assets/examples/ladder/sequence-worksheet.csv"]')).to_be_visible()
+            expect(static.locator('a[href="../assets/examples/ladder/FB_SequenceLesson.st"]')).to_be_visible()
+            expect(static.locator('table').filter(has=static.get_by_role('columnheader', name='网络后')).locator('tbody tr')).to_have_count(22)
+            answer = static.locator('details.question').filter(has_text='参考答案：每题说出决定性网络')
+            answer.locator('summary').click()
+            expect(answer.locator('p').last).to_be_visible()
+            static.context.close()
             for chapter, names in [('ch10', ['wash/E_WashState.st', 'wash/FB_WashStation.st']),
                                    ('ch15', ['assembly/StationTypes.st', 'assembly/FB_Clamp.st',
                                              'assembly/FB_Station.st', 'assembly/FB_AlarmSummary.st',
@@ -193,7 +252,7 @@ def run():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (chapter, width)
             assert not errors, errors
             browser.close()
-            print('Ladder browser checks passed: ch08, eight case and two diagnostic figures; every frame, bounds, downloads, themes, mobile zoom and no-JS.')
+            print('Ladder browser checks passed: ch08, eight case, two diagnostic and two sequence figures; every frame, bounds, downloads, themes, mobile zoom and no-JS.')
     finally:
         server.shutdown()
 

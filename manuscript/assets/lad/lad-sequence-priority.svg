@@ -1,0 +1,521 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="800" viewBox="0 0 920 800" role="img" data-step-seconds="2" data-step-count="11" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">同拍竞争：到位、停止、失许可</title>
+  <desc id="dsc">每格只执行一个网络；同一次调用内输入固定。比较触点代表整数比较的布尔结果。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >同拍竞争：到位、停止、失许可</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >每格只执行一个网络；同一次调用内输入固定。比较触点代表整数比较的布尔结果。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;N10：冻结旧状态，初始化候选值&quot;, &quot;network&quot;: &quot;N10&quot;, &quot;title&quot;: &quot;冻结旧状态，初始化候选值&quot;, &quot;terms&quot;: [], &quot;target&quot;: &quot;oldState / nextState&quot;, &quot;source&quot;: &quot;state&quot;, &quot;active&quot;: true, &quot;op&quot;: &quot;snapshot&quot;, &quot;before&quot;: {&quot;oldState&quot;: null, &quot;nextState&quot;: null, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 10, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N20：等待态收到新启动&quot;, &quot;network&quot;: &quot;N20&quot;, &quot;title&quot;: &quot;等待态收到新启动&quot;, &quot;terms&quot;: [[&quot;oldState=0&quot;, false, false], [&quot;xStartEvent&quot;, false, false], [&quot;xResetEvent&quot;, false, true], [&quot;xHome&quot;, false, false]], &quot;target&quot;: &quot;nextState&quot;, &quot;source&quot;: 10, &quot;active&quot;: false, &quot;op&quot;: &quot;move&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 10, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 10, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N30：伸出态检测前端到位&quot;, &quot;network&quot;: &quot;N30&quot;, &quot;title&quot;: &quot;伸出态检测前端到位&quot;, &quot;terms&quot;: [[&quot;oldState=10&quot;, true, false], [&quot;xEnd&quot;, true, false]], &quot;target&quot;: &quot;nextState&quot;, &quot;source&quot;: 20, &quot;active&quot;: true, &quot;op&quot;: &quot;move&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 10, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 20, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N40：缩回态检测原位到位&quot;, &quot;network&quot;: &quot;N40&quot;, &quot;title&quot;: &quot;缩回态检测原位到位&quot;, &quot;terms&quot;: [[&quot;oldState=20&quot;, false, false], [&quot;xHome&quot;, false, false]], &quot;target&quot;: &quot;nextState&quot;, &quot;source&quot;: 30, &quot;active&quot;: false, &quot;op&quot;: &quot;move&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 20, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 20, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N50：完成态返回等待&quot;, &quot;network&quot;: &quot;N50&quot;, &quot;title&quot;: &quot;完成态返回等待&quot;, &quot;terms&quot;: [[&quot;oldState=30&quot;, false, false]], &quot;target&quot;: &quot;nextState&quot;, &quot;source&quot;: 0, &quot;active&quot;: false, &quot;op&quot;: &quot;move&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 20, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 20, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N61：停止覆盖普通候选&quot;, &quot;network&quot;: &quot;N61&quot;, &quot;title&quot;: &quot;停止覆盖普通候选&quot;, &quot;terms&quot;: [[&quot;oldState&lt;&gt;90&quot;, true, false], [&quot;xStop&quot;, true, false]], &quot;target&quot;: &quot;nextState&quot;, &quot;source&quot;: 0, &quot;active&quot;: true, &quot;op&quot;: &quot;move&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 20, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 0, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N62：旧故障态接受原位复位&quot;, &quot;network&quot;: &quot;N62&quot;, &quot;title&quot;: &quot;旧故障态接受原位复位&quot;, &quot;terms&quot;: [[&quot;oldState=90&quot;, false, false], [&quot;xResetEvent&quot;, false, false], [&quot;xHome&quot;, false, false]], &quot;target&quot;: &quot;nextState&quot;, &quot;source&quot;: 0, &quot;active&quot;: false, &quot;op&quot;: &quot;move&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 0, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 0, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N63：活动故障最后覆盖&quot;, &quot;network&quot;: &quot;N63&quot;, &quot;title&quot;: &quot;活动故障最后覆盖&quot;, &quot;terms&quot;: [[&quot;xPermit&quot;, false, true], [&quot;xHome&quot;, false, false], [&quot;xEnd&quot;, true, false]], &quot;target&quot;: &quot;nextState&quot;, &quot;source&quot;: 90, &quot;active&quot;: true, &quot;op&quot;: &quot;fault-or&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 0, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 90, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N70：提交最终候选到持久状态&quot;, &quot;network&quot;: &quot;N70&quot;, &quot;title&quot;: &quot;提交最终候选到持久状态&quot;, &quot;terms&quot;: [], &quot;target&quot;: &quot;state&quot;, &quot;source&quot;: &quot;nextState&quot;, &quot;active&quot;: true, &quot;op&quot;: &quot;move&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 90, &quot;state&quot;: 10, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 90, &quot;state&quot;: 90, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N80：按已提交状态写伸出线圈&quot;, &quot;network&quot;: &quot;N80&quot;, &quot;title&quot;: &quot;按已提交状态写伸出线圈&quot;, &quot;terms&quot;: [[&quot;state=10&quot;, false, false]], &quot;target&quot;: &quot;xExtend&quot;, &quot;source&quot;: null, &quot;active&quot;: false, &quot;op&quot;: &quot;coil&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 90, &quot;state&quot;: 90, &quot;xExtend&quot;: true, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 90, &quot;state&quot;: 90, &quot;xExtend&quot;: false, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}, {&quot;label&quot;: &quot;N90：按已提交状态写缩回线圈&quot;, &quot;network&quot;: &quot;N90&quot;, &quot;title&quot;: &quot;按已提交状态写缩回线圈&quot;, &quot;terms&quot;: [[&quot;state=20&quot;, false, false]], &quot;target&quot;: &quot;xRetract&quot;, &quot;source&quot;: null, &quot;active&quot;: false, &quot;op&quot;: &quot;coil&quot;, &quot;before&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 90, &quot;state&quot;: 90, &quot;xExtend&quot;: false, &quot;xRetract&quot;: false}, &quot;after&quot;: {&quot;oldState&quot;: 10, &quot;nextState&quot;: 90, &quot;state&quot;: 90, &quot;xExtend&quot;: false, &quot;xRetract&quot;: false}, &quot;inputs&quot;: {&quot;start&quot;: false, &quot;stop&quot;: true, &quot;reset&quot;: false, &quot;permit&quot;: false, &quot;home&quot;: false, &quot;end&quot;: true}}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/11  N10：冻结旧状态，初始化候选值</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="180" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="180" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="270" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="270" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: state</text>
+<text x="270" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: oldState</text>
+</g>
+<line x1="360" y1="320" x2="540" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="540" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="630" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="630" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: oldState</text>
+<text x="630" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<line x1="720" y1="320" x2="885" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >? → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >? → 10</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="按顺序复制两次：先冻结旧状态，再初始化候选。后面比较 oldState；不能让上次调用的候选残留。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >按顺序复制两次：先冻结旧状态，再初始化候选。后面比较 oldState；不能让上次调</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >用的候选残留。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/11  N20：等待态收到新启动</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState=0</text>
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="148" y1="320" x2="264" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<line x1="264" y1="303" x2="264" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="290" y1="303" x2="290" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="277" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStartEvent</text>
+<text x="277" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="290" y1="320" x2="406" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<line x1="406" y1="303" x2="406" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="432" y1="303" x2="432" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="419" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xResetEvent</text>
+<line x1="401" y1="340" x2="437" y2="300" stroke="var(--k-line)" stroke-width="2.5" />
+<text x="419" y="362" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="432" y1="320" x2="548" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<line x1="548" y1="303" x2="548" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="574" y1="303" x2="574" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="561" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xHome</text>
+<text x="561" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="574" y1="320" x2="690" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: 10</text>
+<text x="780" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件不成立，MOVE 不写入；nextState 保留 10。比较 oldState，而不是刚改变的候选值。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件不成立，MOVE 不写入；nextState 保留 10。比较 oldState，而不是刚改变的候</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >选值。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/11  N30：伸出态检测前端到位</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState=10</text>
+<line x1="122" y1="320" x2="148" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="148" y1="320" x2="264" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="264" y1="303" x2="264" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<line x1="290" y1="303" x2="290" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<text x="277" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xEnd</text>
+<line x1="264" y1="320" x2="290" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<text x="277" y="362" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="290" y1="320" x2="690" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: 20</text>
+<text x="780" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 20</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件成立，本网络把 nextState 写为 20。这还是候选值；state 与输出暂未在此网络更新。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件成立，本网络把 nextState 写为 20。这还是候选值；state 与输出暂未在此网络</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >更新。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/11  N40：缩回态检测原位到位</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState=20</text>
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="148" y1="320" x2="264" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<line x1="264" y1="303" x2="264" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="290" y1="303" x2="290" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="277" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xHome</text>
+<text x="277" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="290" y1="320" x2="690" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: 30</text>
+<text x="780" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >20 → 20</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件不成立，MOVE 不写入；nextState 保留 20。比较 oldState，而不是刚改变的候选值。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件不成立，MOVE 不写入；nextState 保留 20。比较 oldState，而不是刚改变的候</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >选值。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/11  N50：完成态返回等待</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState=30</text>
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="148" y1="320" x2="690" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: 0</text>
+<text x="780" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >20 → 20</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件不成立，MOVE 不写入；nextState 保留 20。比较 oldState，而不是刚改变的候选值。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件不成立，MOVE 不写入；nextState 保留 20。比较 oldState，而不是刚改变的候</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >选值。</text>
+</g>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >6/11  N61：停止覆盖普通候选</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState&lt;&gt;90</text>
+<line x1="122" y1="320" x2="148" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="148" y1="320" x2="264" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="264" y1="303" x2="264" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<line x1="290" y1="303" x2="290" y2="337" stroke="var(--k-green)" stroke-width="3" />
+<text x="277" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xStop</text>
+<line x1="264" y1="320" x2="290" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<text x="277" y="362" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="290" y1="320" x2="690" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: 0</text>
+<text x="780" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >20 → 0</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件成立，本网络把 nextState 写为 0。这还是候选值；state 与输出暂未在此网络更新。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件成立，本网络把 nextState 写为 0。这还是候选值；state 与输出暂未在此网络</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >更新。</text>
+</g>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >7/11  N62：旧故障态接受原位复位</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState=90</text>
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="148" y1="320" x2="264" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<line x1="264" y1="303" x2="264" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="290" y1="303" x2="290" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="277" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xResetEvent</text>
+<text x="277" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="290" y1="320" x2="406" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<line x1="406" y1="303" x2="406" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="432" y1="303" x2="432" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="419" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xHome</text>
+<text x="419" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="432" y1="320" x2="690" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: 0</text>
+<text x="780" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件不成立，MOVE 不写入；nextState 保留 0。比较 oldState，而不是刚改变的候选值。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件不成立，MOVE 不写入；nextState 保留 0。比较 oldState，而不是刚改变的候选</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >值。</text>
+</g>
+</g>
+<g opacity="0" data-step="7"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >8/11  N63：活动故障最后覆盖</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="270" x2="48" y2="370" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="270" x2="157" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="157" y1="253" x2="157" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="183" y1="253" x2="183" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<text x="170" y="240" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xPermit</text>
+<line x1="152" y1="290" x2="188" y2="250" stroke="var(--k-green)" stroke-width="2.5" />
+<line x1="157" y1="270" x2="183" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<text x="170" y="312" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 0 / 通过</text>
+<line x1="183" y1="270" x2="620" y2="270" stroke="var(--k-green)" stroke-width="3" />
+<line x1="48" y1="370" x2="157" y2="370" stroke="var(--k-green)" stroke-width="3" />
+<line x1="157" y1="353" x2="157" y2="387" stroke="var(--k-line)" stroke-width="3" />
+<line x1="183" y1="353" x2="183" y2="387" stroke="var(--k-line)" stroke-width="3" />
+<text x="170" y="340" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xHome</text>
+<text x="170" y="412" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="183" y1="370" x2="387" y2="370" stroke="var(--k-line)" stroke-width="3" />
+<line x1="387" y1="353" x2="387" y2="387" stroke="var(--k-line)" stroke-width="3" />
+<line x1="413" y1="353" x2="413" y2="387" stroke="var(--k-line)" stroke-width="3" />
+<text x="400" y="340" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xEnd</text>
+<text x="400" y="412" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="413" y1="370" x2="620" y2="370" stroke="var(--k-line)" stroke-width="3" />
+<line x1="620" y1="270" x2="620" y2="335" stroke="var(--k-green)" stroke-width="3" />
+<line x1="620" y1="370" x2="620" y2="335" stroke="var(--k-line)" stroke-width="3" />
+<line x1="620" y1="335" x2="690" y2="335" stroke="var(--k-green)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="287" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="317" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="345" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: 90</text>
+<text x="780" y="371" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: nextState</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 90</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="条件成立，本网络把 nextState 写为 90。这还是候选值；state 与输出暂未在此网络更新。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >条件成立，本网络把 nextState 写为 90。这还是候选值；state 与输出暂未在此网络</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >更新。</text>
+</g>
+</g>
+<g opacity="0" data-step="8"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;0;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >9/11  N70：提交最终候选到持久状态</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="690" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<g data-move-box="true">
+<rect x="690" y="272" width="180" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="780" y="302" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >MOVE</text>
+<text x="780" y="330" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >IN: nextState</text>
+<text x="780" y="356" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >OUT: state</text>
+</g>
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >90 → 90</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 90</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 1</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="只有这里提交 state：10 → 90。oldState 仍保持本轮起点，输出接下来分别解码。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >只有这里提交 state：10 → 90。oldState 仍保持本轮起点，输出接下来分别解码。</text>
+</g>
+</g>
+<g opacity="0" data-step="9"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;1;0" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >10/11  N80：按已提交状态写伸出线圈</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=10</text>
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="148" y1="320" x2="792" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 303 Q786 320 800 337" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 303 Q838 320 824 337" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="812" y="362" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="320" x2="885" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >90 → 90</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >90 → 90</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 → 0</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="普通线圈无论条件真假都写入。此网络把 xExtend 写为 0；物理输出刷新不在本图内。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >普通线圈无论条件真假都写入。此网络把 xExtend 写为 0；物理输出刷新不在本图内</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。</text>
+</g>
+</g>
+<g opacity="0" data-step="10"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;1" calcMode="discrete" dur="22s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >11/11  N90：按已提交状态写缩回线圈</text>
+<text x="48" y="185" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >输入：start=0  reset=0  home=0  end=1  stop=1  permit=0</text>
+<text x="48" y="220" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿色表示当前条件路径；框内是动作，是否执行由左侧条件决定。</text>
+<line x1="48" y1="320" x2="122" y2="320" stroke="var(--k-green)" stroke-width="3" />
+<line x1="122" y1="303" x2="122" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<line x1="148" y1="303" x2="148" y2="337" stroke="var(--k-line)" stroke-width="3" />
+<text x="135" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state=20</text>
+<text x="135" y="362" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="148" y1="320" x2="792" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 303 Q786 320 800 337" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 303 Q838 320 824 337" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="290" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812" y="362" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<line x1="832" y1="320" x2="885" y2="320" stroke="var(--k-line)" stroke-width="3" />
+<rect x="28" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="108.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >oldState</text>
+<text x="108.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >10 → 10</text>
+<rect x="204" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="284.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >nextState</text>
+<text x="284.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >90 → 90</text>
+<rect x="380" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >state</text>
+<text x="460.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >90 → 90</text>
+<rect x="556" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="636.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xExtend</text>
+<text x="636.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<rect x="732" y="465" width="160" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="812.0" y="492" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xRetract</text>
+<text x="812.0" y="528" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 → 0</text>
+<text x="48" y="580" font-size="19.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >卡片：本网络执行前 → 执行后；未写入的变量保持原值。</text>
+<rect x="28" y="613" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="普通线圈无论条件真假都写入。此网络把 xRetract 写为 0；物理输出刷新不在本图内。">
+<text x="44" y="640" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >普通线圈无论条件真假都写入。此网络把 xRetract 写为 0；物理输出刷新不在本图内</text>
+<text x="44" y="668" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >。</text>
+</g>
+</g>
+<text x="28" y="748" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >0 等待 / 10 伸出 / 20 缩回 / 30 完成 / 90 故障；输出仅作仿真变量。</text>
+<text x="28" y="780" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >网络间的值不等于现场动作；不含设备停止时间、任务抢占或安全回路响应模型。</text>
+</svg>

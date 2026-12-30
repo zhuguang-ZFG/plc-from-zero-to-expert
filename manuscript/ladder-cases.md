@@ -149,6 +149,8 @@ xReverse := xAllowed AND xRevReq AND NOT xFwdReq;
 
 nextState 是集中、明确优先级的临时计算值，可以被覆盖；持久的 state 和输出均只在一处写入。比较块、MOVE 使能与执行编号按目标平台配置。此为迁移结构示意，不是可导入 IDE 的工程文件。
 
+看懂状态图后，进入[顺序控制逐网络推演](ladder-sequence.md)：把一次调用拆成 N10～N90，比较正常到位与停止、失许可同拍；配有两幅 11 步图、ST 下载、静态记录与空白推演表。
+
 ```iecst
 // state 初值 0；oldState/nextState 为 INT；其余为 BOOL。
 // xStartEvent/xResetEvent 已做首拍屏蔽；每轮执行本片段。

@@ -9,7 +9,7 @@
 - [桌面实验台](manuscript/workbench.md)：在浏览器里分步运行启保停，随时撤销回看，对照梯形图、信号轨迹、输入映像与物理输出，完成自保持、停止优先与脉冲漏检三个任务。
 - [阅读指南](manuscript/reading-guide.md)：按学习起点选路线，分步读代码、看图，并记录可复核的实验结果。
 - [逐步例题与排错](manuscript/worked-examples.md)：四组采样、计时、换算与恢复题，附逐步解析、变化题和自动复核的离线代码。
-- 原创 SVG 插图：143 幅（含 15 幅梯形图及入门逻辑图与 128 幅概念、接线、传动及工艺图，全站共 147 处引用），覆盖全部 24 章、附录 G 与专题图谱。第 8 章新增按钮与程序触点、串并联、普通线圈与 RS 锁存对照；启保停支持 13 步采样、执行、刷新慢放。分步动画可跳转与前后回看。原创图示采用 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
+- 原创 SVG 插图：145 幅（含 17 幅梯形图及入门逻辑图与 128 幅概念、接线、传动及工艺图，全站共 149 处引用），覆盖全部 24 章、附录 G 与专题图谱。第 8 章新增按钮与程序触点、串并联、普通线圈与 RS 锁存对照；启保停支持 13 步采样、执行、刷新慢放。分步动画可跳转与前后回看。原创图示采用 CC BY-SA 4.0，见[附录 E](manuscript/appendix-e.md)。
 - [视频伴学](manuscript/video-guide.md)：8 个 B 站 / YouTube 视频入口，按平台与主题筛选，附选段、适用条件、章节对应与看后练习；仅链接原站，不重新分发第三方视频。
 - [从实物到动作](manuscript/atlas-hardware.md)：新增 8 张实物照片与 6 幅分步动画，涵盖接触器、气缸、光路、编码器、定位和故障恢复；每组附看图题。照片支持保留说明与署名的大图查看和细节放大，分步动画支持上一步、下一步与当前步骤说明。
 - 专题图谱：[传感器与执行器实物](manuscript/atlas-sensors.md)、[PLC 接线](manuscript/atlas-wiring.md)、[运动控制与传动](manuscript/atlas-drives.md)、[工艺与故障排查](manuscript/atlas-process.md)。实物照片的来源、作者与许可见各图说明。
@@ -63,6 +63,8 @@ python tools/check_site.py
 新增[梯形图进阶与排错](manuscript/ladder-cases.md)：定时计数、互锁、顺序控制与排错，含八幅配图、静态表与练习答案。图由 python tools/illustrations/gen_ladder_cases.py 生成，离线模型位于 tools/ladder_cases.py。
 
 [梯形图诊断训练](manuscript/ladder-diagnostics.md)衔接基础与进阶：两幅分步图、六组独立快照、折叠答案及空白 CSV，练习从停止输入沿命令、输出映像、端子电压查到运行反馈。运行 `python tools/illustrations/gen_ladder_diagnostics.py` 同步插图、观察表与下载文件。
+
+[顺序控制逐网络推演](manuscript/ladder-sequence.md)将一次调用拆成 11 个网络：两幅分步图、静态记录、七道变化题、ST 下载与空白 CSV。运行 `python tools/illustrations/gen_sequence_networks.py` 同步图与正文；回归直接执行下载的 ST 子集，检查 320 组状态/输入在每个网络后的值。
 
 后续改进以梯形图教学与配套插图为重点，具体顺序和验收要求见 [改进计划](ROADMAP.md)。
 

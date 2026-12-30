@@ -51,7 +51,7 @@
 
 ## E.3 图示、接线图与动画索引
 
-> 全站共收录 143 幅原创 SVG 插图：本节索引 15 幅梯形图及入门逻辑图与 67 幅概念原理动画，另有专题图谱中的 55 幅动画，以及[实物与动作图集](atlas-hardware.md)中的 6 幅分步动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 147 处 SVG 插图引用。配套外部视频与观看练习见[视频伴学](video-guide.md)。
+> 全站共收录 145 幅原创 SVG 插图：本节索引 17 幅梯形图及入门逻辑图与 67 幅概念原理动画，另有专题图谱中的 55 幅动画，以及[实物与动作图集](atlas-hardware.md)中的 6 幅分步动画；`lad-timer-counter.svg` 在第 8、11 章共用，全站合计 149 处 SVG 插图引用。配套外部视频与观看练习见[视频伴学](video-guide.md)。
 
 ### 专题图谱
 
@@ -170,6 +170,8 @@
 > 站点 CSS 与 Mermaid 初始化脚本位于 `manuscript/assets/site.css` 与 `manuscript/assets/mermaid-init.js`；第三方素材不得脱离其许可与署名单独再分发。
 
 ### 梯形图进阶案例补充
+
+[顺序控制逐网络推演](ladder-sequence.md)新增 `lad-sequence-arrival.svg`、`lad-sequence-priority.svg` 两幅 11 步图，展示比较触点、条件 MOVE、提交与普通线圈；提供[教学 FB 源码](assets/examples/ladder/FB_SequenceLesson.st)和[空白逐网络记录表](assets/examples/ladder/sequence-worksheet.csv)。
 
 [梯形图诊断训练](ladder-diagnostics.md)增加两幅原创分步图，并提供[空白排查记录表](assets/examples/ladder/diagnosis-worksheet.csv)：
 
