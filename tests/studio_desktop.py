@@ -1,5 +1,6 @@
 """Exercise the actual Windows WebView2 app, native Rust IPC and file dialogs."""
 import argparse
+from contextlib import ExitStack
 import ctypes
 from ctypes import wintypes
 import json
@@ -13,6 +14,34 @@ from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def configure_ci_webview(stack, executable, arguments, profile):
+    # WebView2 150+ ignores environment overrides in elevated Windows runners.
+    # https://github.com/MicrosoftEdge/WebView2Feedback/issues/5645
+    # Scope policy to this test executable on GitHub's disposable runner only.
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return
+    import winreg
+    for leaf, value in [('AdditionalBrowserArguments', arguments), ('UserDataFolder', str(profile))]:
+        key = stack.enter_context(winreg.CreateKeyEx(
+            winreg.HKEY_LOCAL_MACHINE,
+            'Software\\Policies\\Microsoft\\Edge\\WebView2\\' + leaf,
+            access=winreg.KEY_QUERY_VALUE | winreg.KEY_SET_VALUE | winreg.KEY_WOW64_64KEY))
+        try:
+            previous = winreg.QueryValueEx(key, executable.name)
+        except FileNotFoundError:
+            previous = None
+
+        def restore(key=key, previous=previous):
+            if previous is None:
+                winreg.DeleteValue(key, executable.name)
+            else:
+                winreg.SetValueEx(key, executable.name, 0, previous[1], previous[0])
+
+        winreg.SetValueEx(key, executable.name, 0, winreg.REG_SZ, value)
+        stack.callback(restore)
+    print('Configured temporary per-app WebView2 policy for elevated GitHub runner', flush=True)
 
 
 def run(executable):
@@ -60,7 +89,8 @@ def run(executable):
     startup = subprocess.STARTUPINFO()
     startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
     startup.wShowWindow = 0
-    process = subprocess.Popen([str(executable)], env=environment, startupinfo=startup)
+    process = None
+    policy = ExitStack()
 
     def dialog(path=None):
         deadline = time.monotonic() + 20
@@ -94,6 +124,8 @@ def run(executable):
         raise AssertionError('Native file dialog did not appear')
 
     try:
+        configure_ci_webview(policy, executable, environment['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'], profile)
+        process = subprocess.Popen([str(executable)], env=environment, startupinfo=startup)
         deadline = time.monotonic() + 30
         while True:
             if process.poll() is not None:
@@ -155,6 +187,22 @@ def run(executable):
             expect(page.locator('#storage')).to_contain_text(str(trace))
             assert 'xMotor@terminal' in trace.read_text(encoding='utf-8')
 
+            # The packaged app contains the progressive examples and compiles them natively.
+            page.locator('#ladder-focus').click()
+            expect(page.locator('#source')).to_be_hidden()
+            page.get_by_role('combobox',name='梯形图学习示例',exact=True).select_option('ton')
+            page.get_by_role('button',name='载入示例（可撤销）',exact=True).click()
+            page.locator('#compile').click();expect(page.locator('#network-step')).to_be_enabled()
+            expect(page.locator('#guide')).to_contain_text('梯形图练习 · 05 定时器')
+            expect(page.locator('.task-panel')).to_be_hidden()
+            expect(page.locator('.ld svg rect')).to_have_count(1)
+            page.get_by_role('checkbox',name='xEnable',exact=True).check();expect(scan).to_be_enabled()
+            for _ in range(3):click_ready('#scan')
+            expect(value('xTimed',3)).to_have_text('1')
+            expect(page.locator('.ld-pins')).to_contain_text('delay.ET 10 → 20 ms')
+            page.screenshot(path=str(folder/'windows-ladder-learning.png'),full_page=True)
+            page.locator('#ladder-focus').click();expect(page.locator('#source')).to_be_visible()
+
             page.locator('#source').fill('PROGRAM Broken q:=TRUE; END_PROGRAM')
             page.locator('#compile').click()
             expect(page.locator('#diagnostic')).to_contain_text('E_NAME')
@@ -209,9 +257,12 @@ def run(executable):
             browser.close()
         print('PASS: actual Windows WebView2, native Rust, offline LD/book/FB, native save/open/cancel/CSV, recovery')
     finally:
-        if process.poll() is None:
-            process.terminate()
-            process.wait(timeout=10)
+        try:
+            if process is not None and process.poll() is None:
+                process.terminate()
+                process.wait(timeout=10)
+        finally:
+            policy.close()
 
 
 if __name__ == '__main__':

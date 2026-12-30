@@ -58,14 +58,14 @@
     const output=outputEvent?.writes.find(w=>w.name.toUpperCase()===network.output.toUpperCase())||null;
     return{status:output?'done':'partial',branches,result:branches.some(b=>b.powered===true),output,pins:network.kind==='coil'?[]:logic.writes};
   }
-  function mount(container,onGenerate,onBindingChange=()=>{}){
+  function mount(container,onGenerate,onBindingChange=()=>{},options={}){
     let document=initial(),undo=[],redo=[],active=null,sourceMap=null,dragged=null,latest=null;
     const el=(tag,text)=>{const node=window.document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
     const summary=el('summary','梯形图编辑 · 串并联 / 线圈 / TON / R_TRIG'),hint=el('p','支路之间为 OR，同一支路内为 AND。生成 ST 并编译后，用网络单步观察：读值 → 触点闭合 → 支路导通 → 线圈写入。亮线表示电源能从左母线走到这里；闭合触点也可能被前面的断点阻断。');hint.className='hint';
-    const bar=el('div'),list=el('div'),message=el('p');bar.className='ld-actions';message.className='hint';
+    const bar=el('div'),list=el('div'),message=el('p'),body=el('fieldset');bar.className='ld-actions';message.className='hint';message.setAttribute('role','status');body.className='ld-body';
     const button=(text,handler)=>{const b=el('button',text);b.type='button';b.onclick=handler;return b;};
     function invalidate(){active=null;sourceMap=null;onBindingChange();}
-    function commit(change){undo.push(clone(document));if(undo.length>64)undo.shift();redo=[];change();invalidate();draw();}
+    function commit(change){if(body.disabled)return;undo.push(clone(document));if(undo.length>64)undo.shift();redo=[];change();invalidate();draw();}
     const back=button('撤销',()=>{if(!undo.length)return;redo.push(clone(document));document=undo.pop();invalidate();draw();});
     const forward=button('重做',()=>{if(!redo.length)return;undo.push(clone(document));document=redo.pop();invalidate();draw();});
     const addNetwork=button('+ 网络',()=>{
@@ -75,12 +75,30 @@
         document.networks.push({id,kind:'coil',output:'xOut'+id.slice(1),branches:[[{name:'xInput',nc:false}]]});
       });
     });
-    bar.append(addNetwork,back,forward,
-      button('生成 ST',()=>{try{const result=generate(document);invalidate();onGenerate(result.source);paint(latest);message.textContent=result.warnings.join('；')||'已生成 ST，编译成功后才显示执行证据。';}catch(e){message.textContent=e.message;}}));
-    container.replaceChildren(summary,hint,bar,list,message);
+    function build(compile=false){
+      if(body.disabled)return;
+      try{const result=generate(document);invalidate();message.textContent=result.warnings.join('；')||(compile?'正在生成并编译梯形图…':'已生成 ST，编译成功后才显示执行证据。');onGenerate(result.source,compile);paint(latest);}catch(e){message.textContent=e.message;}
+    }
+    bar.append(addNetwork,back,forward,button('生成 ST',()=>build()),button('生成并编译',()=>build(true)));
+    const library=el('section');library.className='ld-library';
+    const examples=options.examples||[],choose=el('select'),preview=el('p'),steps=el('ol'),current=el('p');
+    choose.id='ladder-example';choose.setAttribute('aria-label','梯形图学习示例');preview.className='hint';steps.className='ld-steps';current.className='ld-example-current hint';
+    if(examples.length){
+      const label=el('label','循序练习');label.htmlFor=choose.id;
+      for(const example of examples){const option=el('option',example.title);option.value=example.id;choose.append(option);}
+      choose.value=examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document))?.id||examples[0].id;
+      const selected=()=>examples.find(example=>example.id===choose.value);
+      function describe(){const example=selected();preview.textContent=example.concept;steps.replaceChildren(...example.steps.map(text=>el('li',text)));}
+      choose.onchange=describe;describe();
+      const load=button('载入示例（可撤销）',()=>{commit(()=>document=clone(selected().document));options.onLoad?.(selected());message.textContent='已载入示例图。点击“生成并编译”后按步骤操作现场输入；选择示例不会自动覆盖 ST。';});
+      const actions=el('div');actions.className='ld-actions';actions.append(choose,load);library.append(label,actions,preview,steps,current);
+    }
+    const legend=el('p','读值 → 常开/常闭 → 串并联导通 → 写入程序值 → 刷新端子。实线高亮表示导通，虚线表示未导通；旁边文字说明断点。');legend.className='ld-legend hint';
+    body.append(library,hint,bar,message,legend,list);container.replaceChildren(summary,body);
     function field(value,label,change){const input=el('input');input.value=value;input.setAttribute('aria-label',label);input.onchange=()=>commit(()=>change(input.value.trim()));return input;}
     function draw(){
       list.replaceChildren();back.disabled=!undo.length;forward.disabled=!redo.length;
+      current.textContent='当前图：'+(examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document))?.title||'自定义编辑')+'。上方步骤是所选示例的操作提示。';
       for(const[index,n]of document.networks.entries()){
         const section=el('section');section.className='ld-network';section.dataset.network=n.id;
         const head=el('div');head.className='ld-actions';const handle=el('strong',n.id);handle.draggable=true;handle.tabIndex=0;handle.title='拖动网络编号调整顺序，也可用上移和下移按钮';
@@ -113,7 +131,7 @@
         const labels={unbound:'待生成 ST 并编译绑定；图中修改不会自动改变程序。',pending:'本扫描尚未执行',fault:'本网络执行失败；未提交写入',unavailable:'本扫描证据已超出保留窗口',partial:'函数块已调用，输出赋值尚未执行',done:'已执行'};
         section.querySelector('.ld-status').textContent=n.id+' · 扫描 '+(state?.scan||0)+' · '+labels[evidence.status]+(evidence.output?' · '+n.output+'：'+bit(evidence.output.before)+' → '+bit(evidence.output.after)+'（程序值，端子在刷新阶段更新）':'');
         section.querySelector('.ld-pins').textContent=(evidence.pins||[]).map(pin=>pin.name+' '+Number(pin.before)+' → '+Number(pin.after)+(pin.name.toUpperCase().endsWith('.ET')||pin.name.toUpperCase().endsWith('.PT')?' ms':'')).join('；');
-        const ns='http://www.w3.org/2000/svg',add=(tag,attrs,text)=>{const node=window.document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;svg.append(node);};
+        const ns='http://www.w3.org/2000/svg',add=(tag,attrs,text)=>{const node=window.document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;svg.append(node);return node;};
         const height=n.branches.length*76+36;add('path',{d:'M12 15V'+(height-10)+'M628 15V'+(height-10),class:'rail'});
         for(const[bi,branch]of n.branches.entries()){
           const y=44+bi*76,branchEvidence=evidence.branches?.[bi];add('path',{d:'M12 '+y+'H35',class:branchEvidence?'energized':'wire'});add('path',{d:'M510 '+y+'H530',class:branchEvidence?.powered?'energized':'wire'});
@@ -121,15 +139,18 @@
             const x=35+ci*475/branch.length,width=475/branch.length,contact=branchEvidence?.contacts[ci],incoming=ci?branchEvidence?.contacts[ci-1].powered:Boolean(branchEvidence),cls=contact?.powered?'energized':'wire';
             add('path',{d:'M'+x+' '+y+'H'+(x+width*.35),class:incoming?'energized':'wire'});
             add('path',{d:'M'+(x+width*.65)+' '+y+'H'+(x+width)+'M'+(x+width*.35)+' '+(y-11)+'V'+(y+11)+'M'+(x+width*.65)+' '+(y-11)+'V'+(y+11)+(c.nc?'M'+(x+width*.3)+' '+(y+13)+'L'+(x+width*.7)+' '+(y-13):''),class:cls});
-            add('text',{x:x+width/2,y:y-17,'text-anchor':'middle'},c.name.length>Math.floor(width/7)?c.name.slice(0,Math.max(3,Math.floor(width/7)-1))+'…':c.name);
-            add('title',{},c.name+' · '+(c.nc?'常闭':'常开'));
+            const label=add('text',{x:x+width/2,y:y-17,'text-anchor':'middle','aria-label':c.name+' · '+(c.nc?'常闭':'常开')},c.name.length>Math.floor(width/7)?c.name.slice(0,Math.max(3,Math.floor(width/7)-1))+'…':c.name);
+            const title=window.document.createElementNS(ns,'title');title.textContent=c.name+' · '+(c.nc?'常闭':'常开');label.append(title);
             add('text',{x:x+width/2,y:y+27,'text-anchor':'middle'},contact?'读 '+bit(contact.raw)+' / '+(contact.closed===null?'未知':contact.closed?'闭合':'断开'):'读 ?');
             add('text',{x:x+width/2,y:y+42,'text-anchor':'middle'},contact?(contact.powered===null?'未知':contact.powered?'导通':contact.closed?'前级阻断':'此处断开'):'尚无执行证据');
           }
         }
-        add('path',{d:'M530 '+(44+(n.branches.length-1)*76)+'V44H568',class:evidence.result?'energized':'wire'});
-        add('path',{d:'M596 44H628',class:evidence.output?.after?'energized':'wire'});
-        add('circle',{cx:582,cy:44,r:14,class:evidence.output?.after?'energized':'wire'});add('text',{x:582,y:20,'text-anchor':'middle'},n.output.length>12?n.output.slice(0,11)+'…':n.output);add('text',{x:582,y:75,'text-anchor':'middle'},evidence.output?bit(evidence.output.before)+' → '+bit(evidence.output.after):'?');if(n.kind!=='coil')add('text',{x:582,y:94,'text-anchor':'middle'},n.kind);
+        const block=n.kind!=='coil';
+        add('path',{d:'M530 '+(44+(n.branches.length-1)*76)+'V44H'+(block?550:568),class:evidence.result?'energized':'wire'});
+        add('path',{d:'M'+(block?614:596)+' 44H628',class:evidence.output?.after?'energized':'wire'});
+        if(block){const q=evidence.pins?.find(pin=>pin.name.toUpperCase()===(n.instance+'.Q').toUpperCase());add('rect',{x:550,y:27,width:64,height:66,rx:4,class:q?.after?'energized':'wire'});add('text',{x:582,y:47,'text-anchor':'middle'},n.kind);add('text',{x:582,y:68,'text-anchor':'middle'},'Q '+(q?bit(q.before)+' → '+bit(q.after):'?'));}
+        else{add('circle',{cx:582,cy:44,r:14,class:evidence.output?.after?'energized':'wire'});add('text',{x:582,y:75,'text-anchor':'middle'},evidence.output?bit(evidence.output.before)+' → '+bit(evidence.output.after):'?');}
+        const outputLabel=add('text',{x:582,y:20,'text-anchor':'middle','aria-label':n.output},n.output.length>12?n.output.slice(0,11)+'…':n.output);const outputTitle=window.document.createElementNS(ns,'title');outputTitle.textContent=n.output;outputLabel.append(outputTitle);
       }
     }
     function bind(source,success=true){
@@ -137,7 +158,7 @@
       try{const generated=generate(document);if(success&&generated.source===source){active=generated;sourceMap=generated.map;message.textContent=generated.warnings.join('；')||'图与编译源码已绑定。可用网络单步观察执行证据。';}}catch{}
       paint(latest);onBindingChange();
     }
-    draw();return{paint,bind,bound:()=>Boolean(active),endLines:()=>active?Object.values(active.networks).map(n=>n.last):[],clear(){invalidate();paint(latest);},document:()=>clone(document),restore(value){generate(value);document=clone(value);undo=[];redo=[];invalidate();draw();}};
+    draw();return{paint,bind,compile:()=>build(true),setBusy(value){body.disabled=value;},example:()=>active?examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document)):null,bound:()=>Boolean(active),endLines:()=>active?Object.values(active.networks).map(n=>n.last):[],clear(){invalidate();paint(latest);},document:()=>clone(document),restore(value){generate(value);document=clone(value);undo=[];redo=[];invalidate();draw();}};
   }
   return{initial,generate,evidenceFor,mount};
 });

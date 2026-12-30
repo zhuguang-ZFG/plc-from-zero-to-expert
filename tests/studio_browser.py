@@ -154,8 +154,22 @@ def run():
             with page.expect_download() as info:
                 page.locator('#export').click()
             matching=Path(info.value.path()).read_bytes()
+            ld.get_by_role('button',name='+ 网络',exact=True).click()
+            page.evaluate("""() => {
+                const read=File.prototype.text;
+                File.prototype.text=function(){File.prototype.text=read;return read.call(this).then(text=>new Promise(resolve=>setTimeout(()=>resolve(text),1000)));};
+            }""")
             page.locator('#import').set_input_files({'name':'ladder.json','mimeType':'application/json','buffer':matching})
+            expect(scan).to_be_disabled()
+            expect(page.locator('#source')).to_have_attribute('readonly','')
+            expect(page.locator('#plant')).to_be_disabled()
+            page.evaluate("""() => {
+                document.querySelector('.ld-network strong').dispatchEvent(new DragEvent('dragstart',{bubbles:true}));
+                document.querySelectorAll('.ld-network')[1].dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true}));
+            }""")
+            assert ld.locator('.ld-network').first.get_attribute('data-network')=='N1'
             expect(page.locator('#network-step')).to_be_enabled()
+            expect(ld.locator('.ld-network')).to_have_count(1)
             mismatch=json.loads(matching);mismatch['source']=mismatch['source'].replace('xMotor :=','xMotor := NOT')
             page.locator('#import').set_input_files({'name':'different.json','mimeType':'application/json','buffer':json.dumps(mismatch).encode()})
             expect(scan).to_be_enabled();expect(page.locator('#network-step')).to_be_disabled()
@@ -194,6 +208,43 @@ def run():
             expect(page.locator('#network-step')).to_be_disabled()
             expect(ld.locator('.ld-status')).to_contain_text('待生成 ST 并编译绑定')
             ld.locator('summary').click()
+
+            # Learning examples preserve the draft, support undo, and compile real graphs.
+            page.goto(base+'?lesson=start');expect(scan).to_be_enabled()
+            original=page.locator('#source').input_value()
+            page.locator('#ladder-focus').click()
+            expect(page.locator('#source')).to_be_hidden()
+            expect(page.locator('#ladder-focus')).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#compile')).to_have_text('编译梯形图')
+            examples=page.get_by_role('combobox',name='梯形图学习示例',exact=True)
+            expect(examples.locator('option')).to_have_count(6)
+            examples.select_option('series')
+            ld.get_by_role('button',name='载入示例（可撤销）',exact=True).click()
+            assert page.locator('#source').input_value()==original
+            expect(ld.locator('.ld-example-current')).to_contain_text('01 串联')
+            ld.get_by_role('button',name='撤销',exact=True).click()
+            expect(ld.locator('.ld-example-current')).to_contain_text('04 自保持')
+            ld.get_by_role('button',name='重做',exact=True).click()
+            page.locator('#compile').click();expect(page.locator('#network-step')).to_be_enabled()
+            expect(page.locator('#guide')).to_contain_text('梯形图练习 · 01 串联')
+            expect(page.locator('.task-panel')).to_be_hidden()
+            page.get_by_role('checkbox',name='xA',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('xLamp',3)).to_have_text('0')
+            page.get_by_role('checkbox',name='xB',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('xLamp',3)).to_have_text('1')
+            page.locator('#ladder-focus').click();expect(page.locator('#source')).to_be_visible()
+            assert 'xA AND xB' in page.locator('#source').input_value()
+            page.locator('#ladder-focus').click()
+            examples.select_option('ton');ld.get_by_role('button',name='载入示例（可撤销）',exact=True).click()
+            ld.get_by_role('button',name='生成并编译',exact=True).click()
+            expect(page.locator('#network-step')).to_be_enabled()
+            expect(ld.locator('svg rect')).to_have_count(1)
+            page.get_by_role('checkbox',name='xEnable',exact=True).check();expect(scan).to_be_enabled()
+            for _ in range(3):click_ready('#scan')
+            expect(value('xTimed',3)).to_have_text('1')
+            expect(ld.locator('.ld-pins')).to_contain_text('delay.ET 10 → 20 ms')
+            expect(page.locator('#inputs')).to_contain_text('计时使能')
+            page.screenshot(path=str(shots/'studio-ladder-learning.png'),full_page=True)
             shots=ROOT/'.tmp';shots.mkdir(exist_ok=True)
             page.screenshot(path=str(shots/'studio-real-dark.png'),full_page=True)
             page.locator('#theme').click()

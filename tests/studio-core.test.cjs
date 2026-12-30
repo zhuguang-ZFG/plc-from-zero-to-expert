@@ -7,6 +7,7 @@ const os = require('node:os');
 const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname,'..');
 const ladder = require('../manuscript/assets/studio/ladder.js');
+const examples = require('../manuscript/assets/studio/ladder-lessons.js').list;
 const source = fs.readFileSync(path.join(root,'manuscript/assets/examples/ladder/FB_QualifiedBatch.st'),'utf8');
 async function session() {
   const {instance:{exports:e}}=await WebAssembly.instantiate(fs.readFileSync(path.join(root,'manuscript/assets/studio/plc_lesson.wasm')),{});
@@ -29,6 +30,28 @@ test('WASM matches native CLI for every textbook variable and scan',async()=>{
     assert.deepEqual(states,native);
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+const exampleScenarios={
+  series:[['xA=0\nxB=0',false],['xA=1',false],['xA=0\nxB=1',false],['xA=1',true]],
+  parallel:[['xA=0\nxB=0',false],['xA=1',true],['xA=0\nxB=1',true],['xB=0',false]],
+  nc:[['xStart=0\nxStop=0',false],['xStart=1',true],['xStop=1',false],['xStart=0',false]],
+  hold:[['xPermit=1\nxStart=1',true],['xStart=0',true],['xPermit=0\nxStart=1',false],['xPermit=1\nxStart=0',false]],
+  ton:[['xEnable=1',false],['',false],['',true],['xEnable=0',false]],
+  edge:[['xSignal=1',true],['',false],['xSignal=0',false],['xSignal=1',true]]
+};
+for(const example of examples)test('learning example '+example.id+' matches its promised scan behavior',async()=>{
+  const send=await session(),generated=ladder.generate(example.document);
+  assert.equal(send(0,generated.source).ok,true);
+  for(const [input,expected] of exampleScenarios[example.id]){
+    if(input)assert.equal(send(4,input).ok,true);
+    const result=send(3);assert.equal(result.ok,true);
+    const output=result.state.variables.find(v=>v.name===example.document.networks[0].output);
+    assert.equal(output.value,expected,example.id+' program value');
+    assert.equal(output.output,expected,example.id+' refreshed terminal');
+    const evidence=ladder.evidenceFor(example.document.networks[0],generated.networks.N1,result.state);
+    assert.equal(evidence.status,'done');assert.equal(evidence.output.after,expected);
+  }
+});
+
 test('WASM snapshot branch, atomic input validation and compile invalidation',async()=>{
   const send=await session();assert.equal(send(0,source).ok,true);
   assert.equal(send(4,'xEnable=1\nunknown=1').ok,false);

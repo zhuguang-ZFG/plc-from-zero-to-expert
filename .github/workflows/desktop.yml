@@ -57,7 +57,7 @@ jobs:
           cargo clippy --manifest-path desktop/src-tauri/Cargo.toml --locked --all-targets -- -D warnings
           node --test tests/studio-platform.test.cjs
       - name: Test actual native app offline and file dialogs
-        run: python tests/studio_desktop.py dist/PLC-Studio-0.1.0-windows-x64.exe
+        run: python tests/studio_desktop.py dist/PLC-Studio-0.1.1-windows-x64.exe
       - name: Preserve desktop screenshots
         if: always()
         uses: actions/upload-artifact@v4

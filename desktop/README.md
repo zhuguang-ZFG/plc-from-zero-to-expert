@@ -12,12 +12,14 @@ rustup target add wasm32-unknown-unknown
 python tools/build_desktop.py
 ```
 
-输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.0-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
+输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.1-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
 
 开发运行：在 `desktop/` 执行 `npm ci`，再执行 `npm run dev`。CLI 使用固定版本，Rust 使用提交的 Cargo.lock；新增依赖后核对锁文件。`cargo-platform` 锁定为 0.3.2，以兼容 Rust 1.95，避免新版的 1.97 要求。
 
 ## 使用
 
+- 点击“梯形图优先”收起源码，从串联、并联、常闭、自保持、TON、上升沿六个示例循序练习；选择后载入图形，再“生成并编译”。载入示例图可撤销，生成前保留原 ST。
+- 梯形图优先视图的顶部按钮编译当前图形；切回 ST 可对照源码。编辑图形会暂停仿真并解除执行证据绑定，编译匹配后重新启用网络单步。
 - Ctrl+S 打开原生保存对话框，将工程保存为 JSON；Ctrl+O 打开本地工程。
 - CSV、实验报告也通过原生保存对话框写入所选位置，取消不会写文件。
 - 导入/导出格式与网页版本相同，可互相交换工程。
@@ -33,7 +35,7 @@ cargo test --manifest-path desktop/src-tauri/Cargo.toml --locked
 cargo clippy --manifest-path desktop/src-tauri/Cargo.toml --locked --all-targets -- -D warnings
 node --test tests/studio-platform.test.cjs
 python -m pip install -r requirements-browser.txt
-python tests/studio_desktop.py dist/PLC-Studio-0.1.0-windows-x64.exe
+python tests/studio_desktop.py dist/PLC-Studio-0.1.1-windows-x64.exe
 ```
 
 离线站点暂存于 `.tmp/desktop-site/`；App 图标由 `tools/build_desktop.py` 生成，构建产物与依赖缓存不提交。桌面依赖采用各自许可证，Rust 核心仍保持无第三方依赖。桌面版本没有改变 PLC 支持范围和教学语义。

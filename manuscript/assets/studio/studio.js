@@ -2,7 +2,15 @@
 (() => {
   const $ = id => document.getElementById(id);
   const source = $('source');
-  const ladder = PlcLadder.mount(document.querySelector('.ld'),text=>{source.value=text;dirty();},()=>controls());
+  const ladder = PlcLadder.mount(document.querySelector('.ld'),(text,compile)=>{source.value=text;dirty();if(compile)void compileSource();},()=>{pause();controls();},{examples:PlcLadderLessons.list,onLoad:example=>{$('plant').value=['hold','nc'].includes(example.id)?'conveyor':'none';}});
+  let ladderFocus=false;
+  function editorView(focus){
+    ladderFocus=focus;document.querySelector('.editor-panel').classList.toggle('ladder-focus',focus);
+    $('ladder-focus').setAttribute('aria-pressed',String(focus));$('ladder-focus').textContent=focus?'查看 ST 源码':'梯形图优先';
+    $('compile').textContent=focus?'编译梯形图':'编译 ST';
+    if(focus)document.querySelector('.ld').open=true;
+  }
+  $('ladder-focus').onclick=()=>editorView(!ladderFocus);
   const taskPanel=document.createElement('section');taskPanel.className='task-panel';$('guide').after(taskPanel);
   const tasks=PlcLessonGuide.mount(taskPanel,'start');
   const eventDetails=document.createElement('details'),eventTitle=document.createElement('summary'),eventList=document.createElement('ol');
@@ -88,29 +96,35 @@ xExtend := iStep = 10 AND NOT xFault;
 END_PROGRAM`}
   };
   let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
-  let reply = null, workerFailed = false, fileBusy = false;
+  let reply = null, workerFailed = false, fileBusy = false, projectBusy = false;
   const pending = new Map();
   const worker = PlcPlatform.createTransport();
   const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
   function pause() { if (timer !== null) clearInterval(timer); timer = null; $('run').textContent = '▶ 运行'; }
   function controls() {
-    const runnable = !busy && !fileBusy && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
+    const unavailable=busy||fileBusy||projectBusy;
+    ladder.setBusy(unavailable||workerFailed);source.readOnly=fileBusy||projectBusy;
+    const example=ladder.example(),lesson=lessons[$('lesson').value];
+    taskPanel.hidden=Boolean(example);
+    $('guide').textContent=example?'梯形图练习 · '+example.title+'。'+example.concept:lesson.guide;
+    $('chapter').href='../../'+(example?'ch08':lesson.chapter)+'/';
+    const runnable = !unavailable && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
     document.querySelectorAll('[data-exec]').forEach(button => { button.disabled = !runnable; });
     $('network-step').disabled = !runnable || !ladder.bound();
-    $('reset').disabled = busy || compiledVersion !== version || !reply?.state;
-    $('compile').disabled = busy || workerFailed;
-    $('history').disabled = busy || timer !== null || compiledVersion !== version || !reply?.history?.length;
-    $('configure').disabled = busy || compiledVersion !== version || !reply?.state;
-    $('lesson').disabled = busy;
-    $('import').disabled = busy;
-    if($('desktop-open'))$('desktop-open').disabled=busy||fileBusy;
-    $('save').disabled=$('export').disabled=busy||fileBusy;
-    if(fileBusy)document.querySelectorAll('.toolbar button, #configure, #lesson').forEach(button=>button.disabled=true);
+    $('reset').disabled = unavailable || compiledVersion !== version || !reply?.state;
+    $('compile').disabled = unavailable || workerFailed;
+    $('history').disabled = unavailable || timer !== null || compiledVersion !== version || !reply?.history?.length;
+    $('configure').disabled = unavailable || compiledVersion !== version || !reply?.state;
+    $('lesson').disabled = unavailable;
+    $('import').disabled = unavailable;
+    if($('desktop-open'))$('desktop-open').disabled=unavailable;
+    $('save').disabled=$('export').disabled=unavailable;
+    for(const id of ['plant','on-delay','off-delay','travel'])$(id).disabled=unavailable;
     document.querySelectorAll('#inputs input, #jam, #feedback, #sensor').forEach(input=>{
       const bound=input.dataset.bound==='true';
-      input.disabled=busy||compiledVersion!==version||!reply?.state||bound;
+      input.disabled=unavailable||compiledVersion!==version||!reply?.state||bound;
     });
-    $('csv').disabled = $('report').disabled = busy || fileBusy || compiledVersion !== version || !reply?.state;
+    $('csv').disabled = $('report').disabled = unavailable || compiledVersion !== version || !reply?.state;
     $('build-state').textContent = compiledVersion === version ? (PlcPlatform.desktop?'Windows · Rust 原生内核':'Rust 内核 · 已编译') : '源码已变更 · 待编译';
   }
   function dirty(clearLadder=true) { pause(); version++; compiledVersion = -1; if(clearLadder)ladder.clear(); controls(); setDiagnostic('源码已修改，请重新编译后运行。旧轨迹暂留供参考。'); }
@@ -154,6 +168,7 @@ END_PROGRAM`}
     }
   }
   function selectLine(line) {
+    editorView(false);
     const lines = source.value.split('\n'), start = lines.slice(0,line-1).reduce((n,s) => n+s.length+1,0);
     source.focus(); source.setSelectionRange(start,start+(lines[line-1]?.length || 0));
     source.scrollTop = Math.max(0,(line-4)*23.4);
@@ -181,7 +196,8 @@ END_PROGRAM`}
     document.querySelectorAll('[data-phase]').forEach(item => item.classList.toggle('active',item.dataset.phase===phase));
     $('inputs').replaceChildren();
     for (const variable of state.variables.filter(v => v.scope === 'input')) {
-      const label = node('label',undefined,'check'), text = node('span',labels[variable.name] || variable.name);
+      const exampleLabels=ladder.example()?{xA:'条件 A',xB:'条件 B',xStop:'停止请求',xEnable:'计时使能',xSignal:'触发输入'}:{};
+      const label = node('label',undefined,'check'), text = node('span',exampleLabels[variable.name] || labels[variable.name] || variable.name);
       text.append(node('br'),node('strong',variable.name)); label.append(text);
       const input = document.createElement('input');
       input.type = variable.type === 'BOOL' ? 'checkbox' : 'number';
@@ -250,12 +266,13 @@ END_PROGRAM`}
   }
   async function loadLesson(key, override) {
     pause(); if(busy)return;
+    editorView(false);
     const lesson=lessons[key]; $('lesson').value=key; $('guide').textContent=lesson.guide; $('chapter').href='../../'+lesson.chapter+'/';
     tasks.lesson(key);
     if (!lesson.source) { const result=await fetch('../examples/ladder/FB_QualifiedBatch.st'); if(!result.ok)throw new Error('教材源码加载失败'); lesson.source=await result.text(); }
     source.value=override ?? lesson.source; $('plant').value=lesson.plant; dirty(); await compileSource();
   }
-  $('compile').onclick=compileSource;
+  $('compile').onclick=()=>ladderFocus?ladder.compile():compileSource();
   $('source-location').tabIndex=0;
   $('source-location').setAttribute('role','button');
   $('source-location').title='跳转到当前指令';
@@ -263,7 +280,8 @@ END_PROGRAM`}
   $('source-location').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();$('source-location').click();}};
   source.addEventListener('input',dirty);
   source.addEventListener('keydown',event => {
-    if((event.ctrlKey||event.metaKey)&&event.key==='Enter') {event.preventDefault(); compileSource();}
+    if(fileBusy||projectBusy)return;
+    if((event.ctrlKey||event.metaKey)&&event.key==='Enter') {event.preventDefault();if(!busy&&!fileBusy&&!projectBusy)compileSource();}
     if(event.key==='Tab') {event.preventDefault();source.setRangeText('  ',source.selectionStart,source.selectionEnd,'end');dirty();}
   });
   $('run').onclick=() => {
@@ -283,7 +301,7 @@ END_PROGRAM`}
   function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value)};}
   async function download(name,text,type='application/json') {
     if(PlcPlatform.desktop){
-      if(busy||fileBusy)return false;
+      if(busy||fileBusy||projectBusy)return false;
       pause();fileBusy=true;controls();
       try{const path=await PlcPlatform.save(name,text);if(path)$('storage').textContent='已保存：'+path;return Boolean(path);}
       catch(error){setDiagnostic('保存失败：'+error,true);return false;}
@@ -298,20 +316,25 @@ END_PROGRAM`}
   };
   $('export').onclick=()=>download('plc-studio.json',JSON.stringify(project(),null,2));
   async function importProject(data) {
-    if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!['none','conveyor','cylinder'].includes(data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
-    if(data.ladder)PlcLadder.generate(data.ladder);
-    $('on-delay').value=data.onDelay;$('off-delay').value=data.offDelay;$('travel').value=data.travel;
-    await loadLesson(data.lesson,data.source);$('plant').value=data.plant;await configure();
-    if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
+    if(projectBusy)throw new Error('工程正在载入，请稍候');
+    pause();projectBusy=true;controls();
+    try{
+      data=await data;
+      if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!['none','conveyor','cylinder'].includes(data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
+      if(data.ladder)PlcLadder.generate(data.ladder);
+      $('on-delay').value=data.onDelay;$('off-delay').value=data.offDelay;$('travel').value=data.travel;
+      await loadLesson(data.lesson,data.source);$('plant').value=data.plant;await configure();
+      if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
+    }finally{projectBusy=false;controls();}
   }
-  $('import').onchange=async()=>{pause();try{const file=$('import').files[0];if(!file)return;if(file.size>1048576)throw new Error('工程文件不能超过 1 MB');await importProject(JSON.parse(await file.text()));$('storage').textContent='工程已导入；仿真从初始状态开始。';}catch(e){setDiagnostic('导入失败：'+e.message,true);}finally{$('import').value='';}};
+  $('import').onchange=async()=>{if(busy||fileBusy||projectBusy)return;pause();try{const file=$('import').files[0];if(!file)return;if(file.size>1048576)throw new Error('工程文件不能超过 1 MB');await importProject(file.text().then(JSON.parse));$('storage').textContent='工程已导入；仿真从初始状态开始。';}catch(e){setDiagnostic('导入失败：'+e.message,true);}finally{$('import').value='';}};
   if(PlcPlatform.desktop){
     document.title='PLC Studio · Windows';
     document.querySelector('.brand small').textContent='Windows 桌面版 / 离线教材 + Rust 仿真';
     const open=document.createElement('button');open.id='desktop-open';open.textContent='打开工程';
     const importLabel=$('import').closest('label');importLabel.hidden=true;importLabel.before(open);
     open.onclick=async()=>{
-      if(busy||fileBusy)return;
+      if(busy||fileBusy||projectBusy)return;
       pause();fileBusy=true;controls();
       try{const text=await PlcPlatform.open();if(text===null)return;fileBusy=false;await importProject(JSON.parse(text));$('storage').textContent='工程已打开；仿真从初始状态开始。';}
       catch(error){setDiagnostic('打开失败：'+error,true);}
@@ -319,12 +342,12 @@ END_PROGRAM`}
     };
     document.addEventListener('keydown',event=>{
       if(!(event.ctrlKey||event.metaKey)||!['s','o'].includes(event.key.toLowerCase()))return;
-      event.preventDefault();if(!busy&&!fileBusy)(event.key.toLowerCase()==='s'?$('save'):open).click();
+      event.preventDefault();if(!busy&&!fileBusy&&!projectBusy)(event.key.toLowerCase()==='s'?$('save'):open).click();
     });
     let recoveryTimer;
     const scheduleRecovery=()=>{
       clearTimeout(recoveryTimer);
-      recoveryTimer=setTimeout(()=>{try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}},250);
+      recoveryTimer=setTimeout(()=>{if(projectBusy)return;try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}},250);
     };
     for(const event of ['input','change','click'])document.addEventListener(event,scheduleRecovery);
   }
@@ -342,7 +365,7 @@ END_PROGRAM`}
   $('report').onclick=()=>download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,trace:reply.history.slice(0,reply.cursor+1)},null,2));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();controls();}});
   window.addEventListener('beforeunload',()=>{
-    if(PlcPlatform.desktop)try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}
+    if(PlcPlatform.desktop&&!projectBusy)try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}
     worker.terminate();
   });
   (async()=>{
