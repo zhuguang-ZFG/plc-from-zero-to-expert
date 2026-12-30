@@ -138,6 +138,9 @@ impl Simulator {
         self.state.plant.feedback_failure = feedback_failure;
         self.state.plant.sensor_stuck = sensor_stuck;
     }
+    pub fn set_drive_failure(&mut self, failed: bool) {
+        self.state.plant.drive_failure = failed;
+    }
     pub fn get(&self, name: &str) -> Result<Value, Diagnostic> {
         Ok(self.state.memory[self.program.slot(name, self.state.at)?])
     }
@@ -186,13 +189,7 @@ impl Simulator {
         Ok(())
     }
     pub fn reset(&mut self) {
-        let old = &self.state.plant;
-        let mut plant = Plant::new(old.kind);
-        plant.enabled = old.enabled;
-        plant.on_delay = old.on_delay;
-        plant.off_delay = old.off_delay;
-        plant.travel_ms = old.travel_ms;
-        plant.target_speed = old.target_speed;
+        let plant = self.state.plant.reset_model();
         let memory: Vec<_> = self.program.variables.iter().map(|v| v.initial).collect();
         self.state = State {
             external: memory.clone(),
@@ -219,6 +216,22 @@ impl Simulator {
                 self.state.external[slot] = Value::Bool(value);
             }
         }
+    }
+    fn bind_number(&mut self, name: &str, value: i32) {
+        if let Some(&slot) = self.program.names.get(&name.to_ascii_uppercase()) {
+            if self.program.variables[slot].scope == "input"
+                && self.program.variables[slot].ty == crate::Type::Int
+            {
+                self.state.external[slot] = Value::Int(value.clamp(-32768, 32767) as i16);
+            }
+        }
+    }
+    fn terminal(&self, name: &str) -> Option<Value> {
+        self.program
+            .names
+            .get(&name.to_ascii_uppercase())
+            .filter(|&&slot| self.program.variables[slot].scope == "output")
+            .map(|&slot| self.state.outputs[slot])
     }
     fn sample(&mut self, now: u64) -> Result<(), Diagnostic> {
         if (self.state.scans > 0 && now <= self.state.now)
@@ -249,6 +262,35 @@ impl Simulator {
                 self.bind_input("xExtended", extended);
                 self.bind_input("xRetracted", retracted);
             }
+            let plant = &self.state.plant;
+            let proximity = plant.proximity;
+            let ready = plant.reported_feedback() && !plant.motion.alarm;
+            let in_position = plant.motion.in_position;
+            let alarm = plant.motion.alarm;
+            let gripped = plant.motion.gripper_closed;
+            let position = if kind == PlantKind::Stepper {
+                plant.motion.axes[0].position
+            } else {
+                plant.position
+            };
+            let joints: Vec<_> = plant.motion.axes.iter().map(|a| a.position).collect();
+            self.bind_input("xProximity", proximity);
+            if matches!(kind, PlantKind::Servo | PlantKind::Stepper | PlantKind::Arm) {
+                self.bind_input("xAxisReady", ready);
+                self.bind_input("xInPosition", in_position);
+                self.bind_input("xAxisFault", alarm);
+                self.bind_number("iActualPosition", position);
+                if kind == PlantKind::Arm {
+                    self.bind_input("xGripperClosed", gripped);
+                    for (index, position) in joints.iter().enumerate() {
+                        self.bind_number(&format!("iActualJoint{}", index + 1), *position);
+                    }
+                }
+            }
+            if kind == PlantKind::Servo {
+                self.bind_input("xExtended", extended);
+                self.bind_input("xRetracted", retracted);
+            }
         }
         for (i, v) in self.program.variables.iter().enumerate() {
             if v.scope == "input" {
@@ -269,17 +311,53 @@ impl Simulator {
                 self.state.outputs[i] = self.state.memory[i];
             }
         }
-        let command = ["xMotor", "xRun", "xForward", "xExtend"]
-            .iter()
-            .find_map(|name| {
-                self.program
-                    .names
-                    .get(&name.to_ascii_uppercase())
-                    .filter(|&&i| self.program.variables[i].scope == "output")
-                    .map(|&i| self.state.outputs[i].boolean())
+        let kind = self.state.plant.kind;
+        let bool_output = |name: &str| self.terminal(name).is_some_and(Value::boolean);
+        let command = match kind {
+            PlantKind::Cylinder => bool_output("xExtend"),
+            PlantKind::Servo | PlantKind::Arm => bool_output("xAxisEnable"),
+            PlantKind::Stepper => bool_output("xStepEnable"),
+            _ => ["xForward", "xMotor", "xRun"]
+                .iter()
+                .find_map(|name| self.terminal(name))
+                .is_some_and(Value::boolean),
+        };
+        let reverse = kind == PlantKind::Conveyor && bool_output("xReverse");
+        let reset = bool_output("xAxisReset");
+        let pulse = bool_output("xStep");
+        let direction = bool_output("xDirection");
+        let grip = bool_output("xGrip");
+        let targets: Vec<_> = (0..if kind == PlantKind::Arm { 6 } else { 1 })
+            .map(|index| {
+                let name = if kind == PlantKind::Arm {
+                    format!("iJoint{}", index + 1)
+                } else {
+                    "iTargetPosition".into()
+                };
+                match self.terminal(&name) {
+                    Some(Value::Int(v)) => i32::from(v),
+                    _ => 0,
+                }
             })
-            .unwrap_or(false);
-        self.state.plant.commit(command, self.state.now);
+            .collect();
+        let plant = &mut self.state.plant;
+        plant.commit(command, reverse, self.state.now);
+        if plant.enabled {
+            if matches!(kind, PlantKind::Servo | PlantKind::Arm) {
+                plant
+                    .motion
+                    .targets(&targets, kind == PlantKind::Arm, plant.stroke, reset);
+                plant.motion.grip(grip, self.state.now);
+            }
+            if kind == PlantKind::Stepper {
+                plant.motion.pulse(
+                    command && plant.feedback && !plant.drive_failure,
+                    pulse,
+                    direction,
+                    plant.jam,
+                );
+            }
+        }
         self.state.phase = Phase::Refresh;
         self.state.at = Location::default();
     }
@@ -527,7 +605,9 @@ impl Simulator {
 }
 impl Snapshot {
     pub(crate) fn cost(&self) -> usize {
-        self.state.memory.len() * 3 + self.state.evidence.iter().map(|e| e.cost()).sum::<usize>()
+        192 + self.state.plant.parcels.len()
+            + self.state.memory.len() * 3
+            + self.state.evidence.iter().map(|e| e.cost()).sum::<usize>()
     }
     pub fn json(&self) -> String {
         state_json(&self.program, &self.state)
@@ -602,7 +682,7 @@ fn state_json(program: &Program, state: &State) -> String {
         .join(",");
     let plant = &state.plant;
     format!(
-        r#"{{"time":{},"scan":{},"phase":{},"line":{},"column":{},"period":{},"variables":[{}],"evidence":[{}],"evidenceTruncated":{},"fault":{},"plant":{{"kind":{},"enabled":{},"command":{},"feedback":{},"speed":{},"position":{},"sensor":{},"extended":{},"retracted":{},"jam":{},"feedbackFailure":{},"sensorStuck":{},"onDelay":{},"offDelay":{},"travelMs":{},"targetSpeed":{},"parcels":[{}]}}}}"#,
+        r#"{{"time":{},"scan":{},"phase":{},"line":{},"column":{},"period":{},"variables":[{}],"evidence":[{}],"evidenceTruncated":{},"fault":{},"plant":{}}}"#,
         state.now,
         state.scans,
         quote(state.phase.name()),
@@ -617,31 +697,6 @@ fn state_json(program: &Program, state: &State) -> String {
             .as_ref()
             .map(Diagnostic::json)
             .unwrap_or_else(|| "null".into()),
-        quote(match plant.kind {
-            PlantKind::None => "none",
-            PlantKind::Conveyor => "conveyor",
-            PlantKind::Cylinder => "cylinder",
-        }),
-        plant.enabled,
-        plant.command,
-        plant.reported_feedback(),
-        plant.velocity,
-        plant.position,
-        plant.sensor,
-        plant.extended,
-        plant.retracted,
-        plant.jam,
-        plant.feedback_failure,
-        plant.sensor_stuck,
-        plant.on_delay,
-        plant.off_delay,
-        plant.travel_ms,
-        plant.target_speed,
-        plant
-            .parcels
-            .iter()
-            .map(ToString::to_string)
-            .collect::<Vec<_>>()
-            .join(",")
+        plant.json()
     )
 }

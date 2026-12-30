@@ -1,11 +1,14 @@
 /* Semantic ladder document -> bounded ST -> shared Rust compiler. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.PlcLadder=api;})(globalThis,()=>{
   'use strict';
+  const canvas=typeof module==='object'&&module.exports?require('./ladder-canvas.js'):globalThis.PlcLadderCanvas;
   const clone=value=>JSON.parse(JSON.stringify(value));
   const initial=()=>({version:1,networks:[{id:'N1',kind:'coil',output:'xMotor',branches:[[{name:'xPermit',nc:false},{name:'xStart',nc:false}],[{name:'xPermit',nc:false},{name:'xMotor',nc:false}]]}]});
   const reserved=new Set('PROGRAM END_PROGRAM FUNCTION_BLOCK END_FUNCTION_BLOCK VAR VAR_INPUT VAR_OUTPUT END_VAR IF THEN ELSE ELSIF END_IF TRUE FALSE BOOL INT TIME AND OR NOT XOR TON R_TRIG CTU'.split(' '));
-  function generate(document){
+  function generate(document,{draft=false}={}){
     if(document?.version!==1||!Array.isArray(document.networks)||document.networks.length<1||document.networks.length>24)throw new Error('需要 1..24 个梯形图网络');
+    document=clone(document);
+    for(const network of document.networks)if(network.canvas){const paths=canvas.branches(network.canvas,draft);if(paths)network.branches=paths;}
     const outputs=new Map(),inputs=new Map(),blocks=new Map(),ids=new Set(),warnings=[];
     function name(value){if(typeof value!=='string'||!/^[_a-zA-Z][_a-zA-Z0-9]{0,63}$/.test(value)||reserved.has(value.toUpperCase()))throw new Error('变量或实例名称无效：'+String(value));return value.toUpperCase();}
     for(const n of document.networks){
@@ -80,7 +83,7 @@
     return{steps,branches,output};
   }
   function mount(container,onGenerate,onBindingChange=()=>{},options={}){
-    let document=initial(),undo=[],redo=[],active=null,sourceMap=null,dragged=null,latest=null;
+    let document=initial(),undo=[],redo=[],active=null,sourceMap=null,dragged=null,latest=null,canvases=[];
     const el=(tag,text)=>{const node=window.document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
     const summary=el('summary','梯形图编辑 · 串并联 / 线圈 / TON / R_TRIG'),hint=el('p','支路之间为 OR，同一支路内为 AND。生成 ST 并编译后，用网络单步观察：读值 → 触点闭合 → 支路导通 → 线圈写入。亮线表示电源能从左母线走到这里；闭合触点也可能被前面的断点阻断。');hint.className='hint';
     const bar=el('div'),list=el('div'),message=el('p'),body=el('fieldset');bar.className='ld-actions';message.className='hint';message.setAttribute('role','status');body.className='ld-body';
@@ -100,6 +103,19 @@
       if(body.disabled)return;
       try{const result=generate(document);invalidate();message.textContent=result.warnings.join('；')||(compile?'正在生成并编译梯形图…':'已生成 ST，编译成功后才显示执行证据。');onGenerate(result.source,compile);paint(latest);}catch(e){message.textContent=e.message;}
     }
+    function newDraft(){
+      if(body.disabled)return false;
+      commit(()=>{document={version:1,networks:[{id:'N1',kind:'coil',output:'xOutput',branches:[[{name:'xInput',nc:false}]]}]};});
+      message.textContent='已新建梯形图：一个常开触点 → 一个输出线圈。可撤销恢复原图；编译前保留原 ST。';
+      return true;
+    }
+    container.addEventListener('keydown',event=>{
+      if(body.disabled||!(event.ctrlKey||event.metaKey))return;
+      const key=event.key.toLowerCase(),text=event.target.matches('input,textarea,select')||event.target.isContentEditable;
+      if(key==='enter'){event.preventDefault();if(text)event.target.blur();build(true);}
+      else if(!text&&key==='z'){event.preventDefault();(event.shiftKey?forward:back).click();}
+      else if(!text&&key==='y'){event.preventDefault();forward.click();}
+    });
     bar.append(addNetwork,back,forward,button('生成 ST',()=>build()),button('生成并编译',()=>build(true)));
     const library=el('section');library.className='ld-library';
     const examples=options.examples||[],choose=el('select'),preview=el('p'),steps=el('ol'),current=el('p');
@@ -115,10 +131,14 @@
       const actions=el('div');actions.className='ld-actions';actions.append(choose,load);library.append(label,actions,preview,steps,current);
     }
     const legend=el('p','读值 → 常开/常闭 → 串并联导通 → 写入程序值 → 刷新端子。实线高亮表示导通，虚线表示未导通；旁边文字说明断点。');legend.className='ld-legend hint';
-    body.append(library,hint,bar,message,legend,list);container.replaceChildren(summary,body);
+    const builder=el('div');builder.className='ld-builder-guide';
+    builder.append(el('strong','搭建步骤：拖入元件 → 连接端子 → 设置变量 → 编译运行'),el('p','每个网络都有自由接线画布。从工具栏拖入常开、常闭触点或接线节点，拖动图中元件移动位置，点击输出端子再点击输入端子接线。线条交叉不连接；通过同一端子或接线节点分支、合并。选中后 Delete 删除，Esc 取消接线；也可用按钮放置与键盘移动。输出可选线圈、TON 或上升沿。'));
+    builder.append(el('p','快捷键：Ctrl+Z 撤销 · Ctrl+Y / Ctrl+Shift+Z 重做 · Ctrl+A 全选触点与接线节点 · Ctrl+C / X / V 复制、剪切、粘贴整组及内部连线 · Ctrl+D 复制所选 · Delete / Backspace 删除 · 方向键移动，Shift 加速 · Esc 取消接线 · Ctrl+Enter 编译 · Ctrl+S 保存。Shift / Ctrl 点击或空白处框选可多选；空格拖动平移，Ctrl+滚轮缩放。输入框使用系统文本编辑快捷键。'));
+    body.append(builder,bar,message,list,library,hint,legend);container.replaceChildren(summary,body);
     function field(value,label,change){const input=el('input');input.value=value;input.setAttribute('aria-label',label);input.onchange=()=>commit(()=>change(input.value.trim()));return input;}
     function draw(){
-      list.replaceChildren();back.disabled=!undo.length;forward.disabled=!redo.length;
+      const canvasStates=new Map(canvases.map(editor=>[editor.id,editor.state()]));
+      list.replaceChildren();canvases=[];back.disabled=!undo.length;forward.disabled=!redo.length;
       current.textContent='当前图：'+(examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document))?.title||'自定义编辑')+'。上方步骤是所选示例的操作提示。';
       for(const[index,n]of document.networks.entries()){
         const section=el('section');section.className='ld-network';section.dataset.network=n.id;
@@ -128,14 +148,18 @@
         type.onchange=()=>commit(()=>{n.kind=type.value;n.instance=n.instance||'fb'+n.id.slice(1);n.pt=n.pt??20;});head.append(type,field(n.output,n.id+' 输出变量',value=>n.output=value));
         head.append(button('↑',()=>{if(index)commit(()=>{[document.networks[index-1],document.networks[index]]=[n,document.networks[index-1]];});}),button('↓',()=>{if(index<document.networks.length-1)commit(()=>{[document.networks[index+1],document.networks[index]]=[n,document.networks[index+1]];});}),button('删除',()=>commit(()=>document.networks.splice(index,1))));section.append(head);
         if(n.kind!=='coil'){const config=el('div');config.className='ld-actions';config.append(el('span','实例'),field(n.instance,n.id+' 实例名',value=>n.instance=value));if(n.kind==='TON')config.append(el('span','PT / ms'),field(n.pt,n.id+' 延时毫秒',value=>n.pt=Number(value)));section.append(config);}
-        for(const[bi,branch]of n.branches.entries()){
+        const workspace=el('section');workspace.className='ld-canvas-editor';workspace.append(el('h3','自由拖放与端子接线'));section.append(workspace);
+        canvases.push(canvas.mount(workspace,n,commit,()=>body.disabled,canvasStates.get(n.id)));
+        if(n.canvas)section.append(button('按当前支路重新自动布线',()=>{try{const paths=canvas.branches(n.canvas);commit(()=>{n.branches=paths;delete n.canvas;});}catch(e){message.textContent='请先修复接线再自动布线：'+e.message;}}));
+        for(const[bi,branch]of (n.canvas?[]:n.branches).entries()){
           const row=el('div');row.className='ld-branch';row.append(el('span',bi?'OR':'IF'));
           for(const[ci,c]of branch.entries()){
             const contact=el('div');contact.className='ld-contact';const polarity=button(c.nc?'|/|':'| |',()=>commit(()=>c.nc=!c.nc));polarity.setAttribute('aria-label',n.id+' 支路'+(bi+1)+' 触点'+(ci+1)+' 切换常开常闭');contact.append(polarity,field(c.name,n.id+' 支路'+(bi+1)+' 触点'+(ci+1),value=>c.name=value),button('×',()=>commit(()=>branch.splice(ci,1))));row.append(contact);
           }
-          row.append(button('+ 触点',()=>{if(branch.length<6)commit(()=>branch.push({name:'xInput',nc:false}));}),button('删支路',()=>commit(()=>n.branches.splice(bi,1))));section.append(row);
+          const addContact=nc=>{if(branch.length<6)commit(()=>branch.push({name:'xInput'+(branch.length+1),nc}));};
+          row.append(button('+ 常开触点',()=>addContact(false)),button('+ 常闭触点',()=>addContact(true)),button('删支路',()=>commit(()=>n.branches.splice(bi,1))));section.append(row);
         }
-        section.append(button('+ 并联支路',()=>{if(n.branches.length<6)commit(()=>n.branches.push([{name:'xInput',nc:false}]));}));
+        if(!n.canvas)section.append(button('+ 并联支路',()=>{if(n.branches.length<6)commit(()=>n.branches.push([{name:'xInput',nc:false}]));}));
         const status=el('p');status.className='ld-status';section.append(status);
         const diagram=window.document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.classList.add('ld-diagram');diagram.setAttribute('viewBox','0 0 640 '+(n.branches.length*76+36));diagram.setAttribute('role','group');diagram.setAttribute('aria-label',n.id+' 梯形图执行时读值与支路导通');
         diagram.style.minWidth=Math.max(480,Math.max(...n.branches.map(b=>b.length))*95+140)+'px';
@@ -167,15 +191,16 @@
           event.preventDefault();inspect(keys[next]);
         };
         inspector.ontoggle=()=>paint(latest);
-      }paint(latest);
+      }paint(latest);for(const editor of canvases)editor.restoreFocus();
     }
     function paint(state){
       latest=state;
       for(const n of document.networks){
-        const section=list.querySelector('[data-network="'+n.id+'"]'),svg=section.querySelector('svg');
+        const section=list.querySelector('[data-network="'+n.id+'"]'),svg=section.querySelector('svg.ld-diagram');
         const focused=svg.contains(window.document.activeElement)?window.document.activeElement.dataset.contact:null;
         svg.replaceChildren();section.classList.toggle('current',Boolean(sourceMap&&sourceMap[state?.line]===n.id));
         const evidence=active?evidenceFor(n,active.networks[n.id],state):{status:'unbound'};
+        canvases.find(editor=>editor.id===n.id)?.paint(evidence);
         const picker=section.querySelector('.ld-inspect-contact'),[selectedBranch,selectedContact]=picker.value.split(':').map(Number),explanation=explainFor(n,evidence,selectedBranch,selectedContact);
         const inspecting=section.querySelector('.ld-inspector').open;
         const observed=evidence.branches?.[selectedBranch]?.contacts[selectedContact];
@@ -219,7 +244,7 @@
       try{const generated=generate(document);if(success&&generated.source===source){active=generated;sourceMap=generated.map;message.textContent=generated.warnings.join('；')||'图与编译源码已绑定。可用网络单步观察执行证据。';}}catch{}
       paint(latest);onBindingChange();
     }
-    draw();return{paint,bind,compile:()=>build(true),setBusy(value){body.disabled=value;for(const contact of list.querySelectorAll('.ld-diagram-contact')){contact.setAttribute('tabindex',value?-1:0);contact.setAttribute('aria-disabled',String(value));}},example:()=>active?examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document)):null,bound:()=>Boolean(active),endLines:()=>active?Object.values(active.networks).map(n=>n.last):[],clear(){invalidate();paint(latest);},document:()=>clone(document),restore(value){generate(value);document=clone(value);undo=[];redo=[];invalidate();draw();}};
+    draw();return{paint,bind,newDraft,compile:()=>build(true),setBusy(value){body.disabled=value;for(const editor of canvases)editor.setBusy(value);for(const contact of list.querySelectorAll('.ld-diagram-contact')){contact.setAttribute('tabindex',value?-1:0);contact.setAttribute('aria-disabled',String(value));}},example:()=>active?examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document)):null,bound:()=>Boolean(active),endLines:()=>active?Object.values(active.networks).map(n=>n.last):[],clear(){invalidate();paint(latest);},document:()=>clone(document),restore(value){generate(value,{draft:true});document=clone(value);for(const network of document.networks)if(network.canvas){try{network.branches=canvas.branches(network.canvas);}catch{}}undo=[];redo=[];invalidate();draw();}};
   }
   return{initial,generate,evidenceFor,explainFor,mount};
 });

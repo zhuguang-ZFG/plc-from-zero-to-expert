@@ -5,6 +5,8 @@ from pathlib import Path
 from threading import Thread
 import json
 from playwright.sync_api import sync_playwright, expect
+from canvas_browser import exercise_canvas
+from equipment_browser import exercise_equipment
 from browser_support import launch_browser
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +33,7 @@ def run():
             page.goto(base)
             scan=page.locator('#scan')
             expect(scan).to_be_enabled()
+            exercise_equipment(page)
 
             def click_ready(selector):
                 page.locator(selector).click()
@@ -38,6 +41,61 @@ def run():
 
             def value(name, column=2):
                 return page.locator('#variables tr').filter(has=page.locator('td:first-child',has_text=name)).first.locator('td').nth(column)
+
+            # Start from the visible entry and construct a graph, without loading a template.
+            expect(page.get_by_role('button',name='新建梯形图',exact=True)).to_be_visible()
+            draft_source=page.locator('#source').input_value()
+            page.get_by_role('button',name='新建梯形图',exact=True).click()
+            builder=page.locator('.ld')
+            expect(page.locator('#source')).to_be_hidden()
+            expect(builder.locator('.ld-contact')).to_have_count(1)
+            expect(builder.get_by_label('N1 输出变量',exact=True)).to_have_value('xOutput')
+            builder.get_by_role('button',name='撤销',exact=True).click()
+            expect(builder.locator('.ld-contact')).to_have_count(4)
+            builder.get_by_role('button',name='重做',exact=True).click()
+            expect(builder.locator('.ld-contact')).to_have_count(1)
+            builder.get_by_label('N1 输出变量',exact=True).fill('xLamp')
+            builder.get_by_label('N1 输出变量',exact=True).press('Tab')
+            builder.get_by_role('button',name='+ 常开触点',exact=True).click()
+            expect(builder.locator('.ld-contact')).to_have_count(2)
+            builder.get_by_role('button',name='撤销',exact=True).click()
+            builder.get_by_role('button',name='+ 常闭触点',exact=True).click()
+            builder.get_by_label('N1 支路1 触点2',exact=True).fill('xStop')
+            builder.get_by_label('N1 支路1 触点2',exact=True).press('Tab')
+            builder.get_by_role('button',name='+ 并联支路',exact=True).click()
+            builder.get_by_label('N1 支路2 触点1',exact=True).fill('xOverride')
+            builder.get_by_label('N1 支路2 触点1',exact=True).press('Tab')
+            assert page.locator('#source').input_value()==draft_source
+            page.locator('#compile').click();expect(page.locator('#network-step')).to_be_enabled()
+            assert '(xInput AND NOT xStop) OR (xOverride)' in page.locator('#source').input_value()
+            page.get_by_role('checkbox',name='xInput',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('xLamp',3)).to_have_text('1')
+            page.get_by_role('checkbox',name='xStop',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('xLamp',3)).to_have_text('0')
+            page.get_by_role('checkbox',name='xOverride',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('xLamp',3)).to_have_text('1')
+            (ROOT/'.tmp').mkdir(exist_ok=True)
+            page.locator('.editor-panel').screenshot(path=str(ROOT/'.tmp/studio-ladder-builder.png'))
+            exercise_canvas(page)
+            page.locator('.ld-canvas [data-node=c1]').focus()
+            page.keyboard.press('Enter')
+            builder.get_by_label('N1 画布触点变量',exact=True).fill('xSavedContact')
+            page.keyboard.press('Control+s')
+            page.reload();expect(scan).to_be_enabled()
+            page.locator('#ladder-focus').click()
+            expect(page.locator('.ld-canvas [data-node=c1]')).to_have_attribute('transform','translate(400 220)')
+            expect(page.locator('.ld-canvas [data-node=c1]')).to_contain_text('xSavedContact')
+            edge=page.locator('.ld-canvas [data-edge="0"]')
+            edge.focus();edge.press('Delete')
+            page.keyboard.press('Control+s')
+            page.reload();expect(scan).to_be_enabled()
+            page.locator('#ladder-focus').click()
+            expect(page.locator('.ld-canvas [data-edge]')).to_have_count(3)
+            expect(page.locator('.ld-canvas-editor [role=status]')).to_contain_text('未连接')
+            expect(page.locator('#network-step')).to_be_disabled()
+            page.locator('.editor-panel').screenshot(path=str(ROOT/'.tmp/studio-free-canvas.png'))
+            page.evaluate('localStorage.clear()')
+            page.goto(base);expect(scan).to_be_enabled()
 
             page.get_by_role('checkbox',name='xStart',exact=True).focus()
             page.keyboard.press('Space')
@@ -71,7 +129,11 @@ def run():
             page.locator('#source').fill(original.replace('xPermit AND (xStart OR xMotor)','TRUE'))
             page.locator('#compile').click();expect(scan).to_be_enabled();click_ready('#scan')
             expect(value('xMotor',3)).to_have_text('1')
+            if not page.locator('#stroke').is_visible():
+                page.locator('.lessons details > summary').click()
+            page.locator('#stroke').fill('250')
             page.locator('#save').click();page.reload();expect(scan).to_be_enabled()
+            expect(page.locator('#stroke')).to_have_value('250')
             assert 'xMotor := TRUE' in page.locator('#source').input_value()
             with page.expect_download() as info:
                 page.locator('#export').click()
@@ -79,6 +141,7 @@ def run():
             exported=Path(info.value.path()).read_bytes()
             data=json.loads(exported)
             assert data['format']=='plc-studio' and data['version']==1 and 'ladder' in data
+            assert data['equipment']['stroke']==250 and data['equipment']['microsteps']==16
             page.locator('#source').fill('PROGRAM Empty END_PROGRAM')
             page.locator('#import').set_input_files({'name':'restored.json','mimeType':'application/json','buffer':exported})
             expect(scan).to_be_enabled()
@@ -142,7 +205,7 @@ def run():
             expect(value('xMotor')).to_have_text('1')
             expect(value('xMotor',3)).to_have_text('0')
             expect(ld.locator('.ld-status')).to_contain_text('xMotor：0 → 1')
-            expect(ld.locator('svg')).to_contain_text('读 0 / 断开')
+            expect(ld.locator('svg.ld-diagram')).to_contain_text('读 0 / 断开')
             ld.locator('.ld-inspector > summary').click()
             inspector=ld.locator('.ld-inspector')
             picker=ld.get_by_role('combobox',name='N1 详解触点',exact=True)
@@ -177,7 +240,7 @@ def run():
             expect(value('xMotor',3)).to_have_text('1')
             page.get_by_role('checkbox',name='xPermit',exact=True).uncheck();expect(scan).to_be_enabled()
             click_ready('#scan')
-            expect(ld.locator('svg')).to_contain_text('前级阻断')
+            expect(ld.locator('svg.ld-diagram')).to_contain_text('前级阻断')
             expect(ld.locator('.ld-status')).to_contain_text('xMotor：1 → 0')
             picker.select_option('0:1')
             expect(inspector).to_contain_text('xPermit（第 1 个）断开')
@@ -219,6 +282,7 @@ def run():
             expect(scan).to_be_disabled()
             expect(page.locator('#source')).to_have_attribute('readonly','')
             expect(page.locator('#plant')).to_be_disabled()
+            expect(page.locator('#new-ladder')).to_be_disabled()
             expect(ld.locator('.ld-diagram-contact').first).to_have_attribute('aria-disabled','true')
             expect(ld.locator('.ld-diagram-contact').first).to_have_attribute('tabindex','-1')
             page.evaluate("""() => document.querySelector('.ld-diagram-contact').dispatchEvent(new MouseEvent('click',{bubbles:true}))""")
@@ -300,7 +364,7 @@ def run():
             examples.select_option('ton');ld.get_by_role('button',name='载入示例（可撤销）',exact=True).click()
             ld.get_by_role('button',name='生成并编译',exact=True).click()
             expect(page.locator('#network-step')).to_be_enabled()
-            expect(ld.locator('svg rect')).to_have_count(1)
+            expect(ld.locator('svg.ld-diagram rect')).to_have_count(1)
             ld.locator('.ld-diagram-contact').click()
             expect(ld.locator('.ld-output-reason')).to_contain_text('尚不能判断')
             page.get_by_role('checkbox',name='xEnable',exact=True).check();expect(scan).to_be_enabled()

@@ -12,6 +12,8 @@ import time
 from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright, expect
+from canvas_browser import exercise_canvas
+from equipment_browser import exercise_equipment
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -188,6 +190,7 @@ def run(executable):
             expect(page.locator('#storage')).to_contain_text(str(saved), timeout=15000)
             project = json.loads(saved.read_text(encoding='utf-8'))
             assert project['format'] == 'plc-studio' and 'LadderLesson' in project['source']
+            assert project['equipment']['stroke'] == 100 and project['equipment']['microsteps'] == 16
             page.evaluate("document.getElementById('export').click()")
             dialog()  # cancel export, no file creation or error
             expect(scan).to_be_enabled()
@@ -205,7 +208,7 @@ def run(executable):
             page.locator('#compile').click();expect(page.locator('#network-step')).to_be_enabled()
             expect(page.locator('#guide')).to_contain_text('梯形图练习 · 05 定时器')
             expect(page.locator('.task-panel')).to_be_hidden()
-            expect(page.locator('.ld svg rect')).to_have_count(1)
+            expect(page.locator('.ld svg.ld-diagram rect')).to_have_count(1)
             page.get_by_role('checkbox',name='xEnable',exact=True).check();expect(scan).to_be_enabled()
             for _ in range(3):click_ready('#scan')
             expect(value('xTimed',3)).to_have_text('1')
@@ -213,6 +216,20 @@ def run(executable):
             page.locator('.ld-diagram-contact').click()
             expect(page.locator('.ld-inspector')).to_contain_text('已达到设定时间')
             page.screenshot(path=str(folder/'windows-ladder-learning.png'),full_page=True)
+            original_source=page.locator('#source').input_value()
+            page.get_by_role('button',name='新建梯形图',exact=True).click()
+            expect(page.locator('.ld-contact')).to_have_count(1)
+            assert page.locator('#source').input_value()==original_source
+            page.get_by_role('button',name='+ 常闭触点',exact=True).click()
+            page.get_by_label('N1 支路1 触点2',exact=True).fill('xStop')
+            page.get_by_label('N1 支路1 触点2',exact=True).press('Tab')
+            page.locator('#compile').click();expect(page.locator('#network-step')).to_be_enabled()
+            page.get_by_role('checkbox',name='xInput',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('xOutput',3)).to_have_text('1')
+            page.get_by_role('checkbox',name='xStop',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('xOutput',3)).to_have_text('0')
+            page.locator('.editor-panel').screenshot(path=str(folder/'windows-ladder-builder.png'))
+            exercise_canvas(page)
             page.locator('#ladder-focus').click();expect(page.locator('#source')).to_be_visible()
 
             page.locator('#source').fill('PROGRAM Broken q:=TRUE; END_PROGRAM')
@@ -225,6 +242,7 @@ def run(executable):
             expect(page.locator('#network-step')).to_be_enabled()
 
             # Original textbook FB must also load with networking disabled.
+            exercise_equipment(page)
             page.locator('#lesson').select_option('count')
             expect(scan).to_be_enabled()
             assert 'FUNCTION_BLOCK FB_QualifiedBatch' in page.locator('#source').input_value()

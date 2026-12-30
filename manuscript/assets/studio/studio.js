@@ -2,15 +2,17 @@
 (() => {
   const $ = id => document.getElementById(id);
   const source = $('source');
+  const equipment = PlcEquipment.mount();
   const ladder = PlcLadder.mount(document.querySelector('.ld'),(text,compile)=>{source.value=text;dirty();if(compile)void compileSource();},()=>{pause();controls();},{examples:PlcLadderLessons.list,onLoad:example=>{$('plant').value=['hold','nc'].includes(example.id)?'conveyor':'none';}});
   let ladderFocus=false;
   function editorView(focus){
     ladderFocus=focus;document.querySelector('.editor-panel').classList.toggle('ladder-focus',focus);
-    $('ladder-focus').setAttribute('aria-pressed',String(focus));$('ladder-focus').textContent=focus?'查看 ST 源码':'梯形图优先';
+    $('ladder-focus').setAttribute('aria-pressed',String(focus));$('ladder-focus').textContent=focus?'查看 ST 源码':'打开梯形图编辑器';
     $('compile').textContent=focus?'编译梯形图':'编译 ST';
     if(focus)document.querySelector('.ld').open=true;
   }
   $('ladder-focus').onclick=()=>editorView(!ladderFocus);
+  $('new-ladder').onclick=()=>{if(ladder.newDraft()){$('plant').value='none';editorView(true);}};
   const taskPanel=document.createElement('section');taskPanel.className='task-panel';$('guide').after(taskPanel);
   const tasks=PlcLessonGuide.mount(taskPanel,'start');
   const eventDetails=document.createElement('details'),eventTitle=document.createElement('summary'),eventList=document.createElement('ol');
@@ -36,7 +38,7 @@ END_VAR
 xMotor := xPermit AND (xStart OR xMotor);
 END_PROGRAM`},
     count: {title:'光电消抖与合格计件', chapter:'ch11', plant:'none', guide:'教材原版 FB。先保持透光至少 20 ms，再遮挡至少 20 ms。短暂透光不足以重新武装；同件反复抖动不能重复计件。xEnable 控制是否接收事件，满批后计数封顶为 2。'},
-    interlock: {title:'正反转互锁', chapter:'ch08', plant:'none', guide:'先启动正转，随后请求反转，应保持正转。断开允许条件后，两路都停止；同时请求正反转时，两路均不启动。此实验用输出变量检查互锁，无双向机械模型。', source:
+    interlock: {title:'正反转互锁', chapter:'ch08', plant:'conveyor', guide:'启动正转后请求反转，应保持正转。断开允许后两路输出停止，输送带减速；停止后单独请求反转，观察释放、吸合和反向运动。双向同时得电会由设备电气互锁阻止。', source:
 `PROGRAM Interlock
 VAR_INPUT
   xForwardStart : BOOL;
@@ -95,8 +97,11 @@ END_IF;
 xExtend := iStep = 10 AND NOT xFault;
 END_PROGRAM`}
   };
+  Object.assign(lessons,PlcEquipment.lessons);
   let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
   let reply = null, workerFailed = false, fileBusy = false, projectBusy = false;
+  let inputSignature = '';
+  let commandDone = Promise.resolve();
   const pending = new Map();
   const worker = PlcPlatform.createTransport();
   const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
@@ -110,17 +115,19 @@ END_PROGRAM`}
     $('chapter').href='../../'+(example?'ch08':lesson.chapter)+'/';
     const runnable = !unavailable && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
     document.querySelectorAll('[data-exec]').forEach(button => { button.disabled = !runnable; });
+    if(timer!==null)$('run').disabled=false;
     $('network-step').disabled = !runnable || !ladder.bound();
     $('reset').disabled = unavailable || compiledVersion !== version || !reply?.state;
     $('compile').disabled = unavailable || workerFailed;
+    $('new-ladder').disabled = unavailable || workerFailed;
     $('history').disabled = unavailable || timer !== null || compiledVersion !== version || !reply?.history?.length;
     $('configure').disabled = unavailable || compiledVersion !== version || !reply?.state;
     $('lesson').disabled = unavailable;
     $('import').disabled = unavailable;
     if($('desktop-open'))$('desktop-open').disabled=unavailable;
     $('save').disabled=$('export').disabled=unavailable;
-    for(const id of ['plant','on-delay','off-delay','travel'])$(id).disabled=unavailable;
-    document.querySelectorAll('#inputs input, #jam, #feedback, #sensor').forEach(input=>{
+    for(const id of ['plant','on-delay','off-delay','travel',...equipment.parameterIds])$(id).disabled=unavailable;
+    document.querySelectorAll('#inputs input, #jam, #feedback, #sensor, #drive-failure').forEach(input=>{
       const bound=input.dataset.bound==='true';
       input.disabled=unavailable||compiledVersion!==version||!reply?.state||bound;
     });
@@ -138,6 +145,8 @@ END_PROGRAM`}
     if (busy || fileBusy || workerFailed) return null;
     const focusInput=document.activeElement?.closest('#inputs') ? document.activeElement.getAttribute('aria-label') : null;
     busy = true; controls();
+    let finishCommand;
+    commandDone=new Promise(resolve=>{finishCommand=resolve;});
     const sentVersion = version;
     try {
       const data = await new Promise((resolve, reject) => {
@@ -164,6 +173,7 @@ END_PROGRAM`}
     } catch (error) { pause(); setDiagnostic(error.message, true); return null; }
     finally {
       busy = false; controls();
+      finishCommand();
       if(focusInput&&document.activeElement===document.body)document.querySelector('#inputs [aria-label="'+focusInput+'"]')?.focus();
     }
   }
@@ -179,32 +189,45 @@ END_PROGRAM`}
   }
   async function configure() {
     const kind = $('plant').value;
-    await command(8,[kind,kind === 'none' ? 0 : 1,$('on-delay').value,$('off-delay').value,$('travel').value,200].join(','));
+    try {
+      const p=equipment.read();
+      await command(8,[kind,kind==='none'?0:1,$('on-delay').value,$('off-delay').value,$('travel').value,p.targetSpeed,p.acceleration,p.deceleration,p.sensorResponse,p.inputFilter,p.stroke,p.parcelLength,Number(p.metalTarget),p.stepsPerRev,p.microsteps].join(','));
+    } catch(error) {setDiagnostic(error.message,true);}
   }
   const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求'};
   function inputBound(name, plant) {
-    return plant.enabled && (name === 'xFeedback' || (plant.kind === 'conveyor' && name === 'xPhotoBlocked') || (plant.kind === 'cylinder' && ['xExtended','xRetracted'].includes(name)));
+    return plant.enabled && (['xFeedback','xProximity'].includes(name) || (plant.kind==='conveyor'&&name==='xPhotoBlocked') || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
   }
   function node(tag, text, cls) { const element=document.createElement(tag); if (text !== undefined) element.textContent=text; if(cls)element.className=cls; return element; }
   function render() {
     const state = reply.state, plant = state.plant;
     $('time').replaceChildren(document.createTextNode(state.time+' '),node('em','ms'));
     $('scans').textContent = state.scan;
-    $('velocity').textContent = plant.kind === 'cylinder' ? (plant.position/10).toFixed(1)+' mm' : plant.speed+' mm/s';
     $('source-location').textContent = state.line ? '当前指令 · 第 '+state.line+' 行 / 第 '+state.column+' 列' : ({ready:'准备就绪',sample:'输入已采样',refresh:'输出已刷新',fault:'执行故障'}[state.phase] || '扫描中');
     const phase = state.phase === 'executed' ? 'execute' : state.phase;
     document.querySelectorAll('[data-phase]').forEach(item => item.classList.toggle('active',item.dataset.phase===phase));
-    $('inputs').replaceChildren();
-    for (const variable of state.variables.filter(v => v.scope === 'input')) {
+    const inputVariables=state.variables.filter(v=>v.scope==='input');
+    const signature=JSON.stringify(inputVariables.map(v=>[v.name,v.type]));
+    if(signature!==inputSignature){$('inputs').replaceChildren();inputSignature=signature;}
+    for (const [inputIndex,variable] of inputVariables.entries()) {
+      const existing=$('studio-input-'+inputIndex);
+      if(existing){
+        if(existing.type==='checkbox')existing.checked=variable.external;
+        else if(document.activeElement!==existing)existing.value=variable.external;
+        existing.dataset.bound=String(inputBound(variable.name,plant));
+        continue;
+      }
       const exampleLabels=ladder.example()?{xA:'条件 A',xB:'条件 B',xStop:'停止请求',xEnable:'计时使能',xSignal:'触发输入'}:{};
       const label = node('label',undefined,'check'), text = node('span',exampleLabels[variable.name] || labels[variable.name] || variable.name);
       text.append(node('br'),node('strong',variable.name)); label.append(text);
       const input = document.createElement('input');
+      input.id='studio-input-'+inputIndex;
       input.type = variable.type === 'BOOL' ? 'checkbox' : 'number';
       input.setAttribute('aria-label',variable.name);
       if(input.type === 'checkbox') input.checked = variable.external; else input.value=variable.external;
       input.disabled = inputBound(variable.name,plant);
       input.dataset.bound=String(input.disabled);
+      if(input.type==='number')input.addEventListener('focus',()=>{pause();});
       input.addEventListener('change', async () => {
         pause(); const value = input.type==='checkbox' ? Number(input.checked) : input.value;
         const result=await command(4,variable.name+'='+value);
@@ -219,22 +242,8 @@ END_PROGRAM`}
     $('history').max=Math.max(0,reply.history.length-1); $('history').value=reply.cursor;
     $('history-label').textContent=(reply.cursor+1)+' / '+reply.history.length;
     ['jam','feedback','sensor'].forEach((id,index) => { $(id).checked=[plant.jam,plant.feedbackFailure,plant.sensorStuck][index]; });
-    $('plant-caption').textContent=plant.enabled ? (plant.kind==='cylinder' ? '100 mm · 单电控气缸' : '850 mm · 输送带') : '手动输入 · 设备未联动';
-    $('conveyor').toggleAttribute('hidden',plant.kind === 'cylinder');
-    $('cylinder-scene').toggleAttribute('hidden',plant.kind !== 'cylinder');
-    const lit='#57dbb2', off='#566175';
-    $('command-led').style.fill=plant.command ? lit : off;
-    $('feedback-led').style.fill=plant.feedback ? lit : off;
-    $('sensor-led').style.fill=plant.sensor ? '#ff6577' : lit;
-    $('beam').style.opacity=plant.sensor ? '.2' : '.9';
-    const namespace='http://www.w3.org/2000/svg';
-    $('parcels').replaceChildren(...plant.parcels.map(position => {
-      const g=document.createElementNS(namespace,'g'), x=58+position/8500*584, rect=document.createElementNS(namespace,'rect'), path=document.createElementNS(namespace,'path');
-      for(const [key,value] of Object.entries({x,y:137,width:41,height:44,rx:3,fill:'#c49960',stroke:'#f0c589','stroke-width':1.5}))rect.setAttribute(key,value);
-      path.setAttribute('d','M'+(x+20)+' 137V181M'+x+' 148H'+(x+41)); path.setAttribute('stroke','#85633c'); path.setAttribute('fill','none'); g.append(rect,path); return g;
-    }));
-    $('piston').setAttribute('width',50+plant.position/1000*220);
-    $('piston-head').setAttribute('x',385+plant.position/1000*220);
+    $('drive-failure').checked=plant.driveFailure;
+    equipment.render(state);
     drawWaves();
     ladder.paint(state);
     const events=[];
@@ -246,7 +255,7 @@ END_PROGRAM`}
         if(v.scope==='input'&&old.external!==v.external)changes.push(v.name+' 现场 '+Number(old.external)+' → '+Number(v.external));
         if(v.scope==='output'&&old.output!==v.output)changes.push(v.name+' 端子 '+Number(old.output)+' → '+Number(v.output));
       });
-      for(const [key,label]of[['jam','机械卡住'],['feedbackFailure','反馈失效'],['sensorStuck','传感器故障']])if(before.plant[key]!==after.plant[key])changes.push(label+(after.plant[key]?' 注入':' 恢复'));
+      for(const [key,label]of[['jam','机械卡住'],['feedbackFailure','反馈失效'],['sensorStuck','传感器故障'],['driveFailure','驱动失效'],['axisAlarm','轴报警'],['interlock','方向互锁']])if(before.plant[key]!==after.plant[key])changes.push(label+(after.plant[key]?' 触发':' 恢复'));
       if(after.fault&&!before.fault)changes.push(after.fault.code+' '+after.fault.message);
       if(changes.length)events.push(after.time+' ms · '+changes.join('；'));
     }
@@ -260,7 +269,7 @@ END_PROGRAM`}
     const add=(tag,attrs,text) => { const e=document.createElementNS(ns,tag); for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value); if(text!==undefined)e.textContent=text; svg.append(e); };
     signals.forEach((signal,index) => {
       const y=25+index*31; add('text',{x:0,y:y+4},signal.name); add('line',{x1:170,x2:630,y1:y+10,y2:y+10});
-      let d=''; frames.forEach((frame,i) => { const x=175+i/Math.max(1,frames.length-1)*450, value=frame.variables.find(v=>v.name===signal.name)?.value, level=y+(value ? -5 : 10); d+=(i ? 'H'+x+'V'+level : 'M'+x+' '+level); }); add('path',{d});
+      let d=''; frames.forEach((frame,i) => { const x=175+(frame.time-frames[0].time)/Math.max(1,frames.at(-1).time-frames[0].time)*450, value=frame.variables.find(v=>v.name===signal.name)?.value, level=y+(value ? -5 : 10); d+=(i ? 'H'+x+'V'+level : 'M'+x+' '+level); }); add('path',{d});
     });
     add('text',{x:175,y:232},(frames[0]?.time||0)+' ms'); add('text',{x:630,y:232,'text-anchor':'end'},(frames.at(-1)?.time||0)+' ms');
   }
@@ -269,6 +278,7 @@ END_PROGRAM`}
     editorView(false);
     const lesson=lessons[key]; $('lesson').value=key; $('guide').textContent=lesson.guide; $('chapter').href='../../'+lesson.chapter+'/';
     tasks.lesson(key);
+    equipment.apply(lesson.settings);
     if (!lesson.source) { const result=await fetch('../examples/ladder/FB_QualifiedBatch.st'); if(!result.ok)throw new Error('教材源码加载失败'); lesson.source=await result.text(); }
     source.value=override ?? lesson.source; $('plant').value=lesson.plant; dirty(); await compileSource();
   }
@@ -286,7 +296,7 @@ END_PROGRAM`}
   });
   $('run').onclick=() => {
     if(timer!==null){pause();controls();return;}
-    timer=setInterval(async () => {if(!busy)await command(9,String(10*Number($('speed').value)));},100);
+    timer=setInterval(async () => {if(!busy)await command(9,String(4*Number($('speed').value)));},40);
     $('run').textContent='Ⅱ 暂停';controls();
   };
   $('step').onclick=async()=>{pause();await command(2);};
@@ -295,10 +305,10 @@ END_PROGRAM`}
   $('reset').onclick=async()=>{pause();const result=await command(5);if(result?.ok)setDiagnostic('已复位：变量、定时器、边沿记忆、设备和虚拟时间恢复初值。');};
   $('history').onchange=async()=>{pause();await command(6,$('history').value);};
   $('configure').onclick=async()=>{pause();await configure();};
-  for(const id of ['jam','feedback','sensor'])$(id).onchange=async()=>{pause();const result=await command(7,['jam','feedback','sensor'].map(key=>Number($(key).checked)).join(','));if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算。');};
+  for(const id of ['jam','feedback','sensor','drive-failure'])$(id).onchange=async()=>{pause();const result=await command(7,['jam','feedback','sensor','drive-failure'].map(key=>Number($(key).checked)).join(','));if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算。');};
   $('lesson').onchange=()=>loadLesson($('lesson').value).catch(e=>setDiagnostic(e.message,true));
   $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';};
-  function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value)};}
+  function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value),equipment:equipment.read()};}
   async function download(name,text,type='application/json') {
     if(PlcPlatform.desktop){
       if(busy||fileBusy||projectBusy)return false;
@@ -310,20 +320,29 @@ END_PROGRAM`}
     const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;
   }
   $('save').onclick=async()=>{
-    if(PlcPlatform.desktop&&!await download('plc-studio.json',JSON.stringify(project(),null,2)))return;
-    try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));if(!PlcPlatform.desktop)$('storage').textContent='工程已保存在此浏览器；下次打开自动恢复。';}
-    catch{if(!PlcPlatform.desktop)$('storage').textContent='浏览器保存不可用，请导出工程。';}
+    try{
+      const data=project();
+      if(PlcPlatform.desktop&&!await download('plc-studio.json',JSON.stringify(data,null,2)))return;
+      try{localStorage.setItem('plc-studio-v1',JSON.stringify(data));if(!PlcPlatform.desktop)$('storage').textContent='工程已保存在此浏览器；下次打开自动恢复。';}
+      catch{if(!PlcPlatform.desktop)$('storage').textContent='浏览器保存不可用，请导出工程。';}
+    }catch(error){setDiagnostic(error.message,true);}
   };
-  $('export').onclick=()=>download('plc-studio.json',JSON.stringify(project(),null,2));
+  $('export').onclick=()=>{try{return download('plc-studio.json',JSON.stringify(project(),null,2));}catch(error){setDiagnostic(error.message,true);}};
+  if(!PlcPlatform.desktop)document.addEventListener('keydown',async event=>{
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s'){
+      event.preventDefault();if(!fileBusy&&!projectBusy){document.activeElement?.blur();await commandDone;if(!busy&&!fileBusy&&!projectBusy)$('save').click();}
+    }
+  });
   async function importProject(data) {
     if(projectBusy)throw new Error('工程正在载入，请稍候');
     pause();projectBusy=true;controls();
     try{
       data=await data;
-      if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!['none','conveyor','cylinder'].includes(data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
-      if(data.ladder)PlcLadder.generate(data.ladder);
+      if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!Object.hasOwn(PlcEquipment.names,data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
+      const equipmentData=PlcEquipment.normalized(data.equipment);
+      if(data.ladder)PlcLadder.generate(data.ladder,{draft:true});
       $('on-delay').value=data.onDelay;$('off-delay').value=data.offDelay;$('travel').value=data.travel;
-      await loadLesson(data.lesson,data.source);$('plant').value=data.plant;await configure();
+      await loadLesson(data.lesson,data.source);equipment.apply(equipmentData);$('plant').value=data.plant;await configure();
       if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
     }finally{projectBusy=false;controls();}
   }
@@ -340,9 +359,9 @@ END_PROGRAM`}
       catch(error){setDiagnostic('打开失败：'+error,true);}
       finally{fileBusy=false;controls();}
     };
-    document.addEventListener('keydown',event=>{
+    document.addEventListener('keydown',async event=>{
       if(!(event.ctrlKey||event.metaKey)||!['s','o'].includes(event.key.toLowerCase()))return;
-      event.preventDefault();if(!busy&&!fileBusy&&!projectBusy)(event.key.toLowerCase()==='s'?$('save'):open).click();
+      event.preventDefault();if(!fileBusy&&!projectBusy){if(event.key.toLowerCase()==='s')document.activeElement?.blur();await commandDone;if(!busy&&!fileBusy&&!projectBusy)(event.key.toLowerCase()==='s'?$('save'):open).click();}
     });
     let recoveryTimer;
     const scheduleRecovery=()=>{
@@ -359,10 +378,13 @@ END_PROGRAM`}
       if(v.scope==='output')result.push({index,key:'output',name:name+'@terminal'});
       return result;
     });
-    return ['time_ms,scan,phase,'+fields.map(f=>f.name).join(','),...reply.history.slice(0,reply.cursor+1).map(s=>[s.time,s.scan,s.phase,...fields.map(f=>Number(s.variables[f.index][f.key]))].join(','))].join('\n');
+    const deviceFields=[['speed','device_velocity_'+(reply.state.plant.kind==='arm'?'deg_s':'mm_s')],['position','device_position_'+(reply.state.plant.kind==='arm'?'0_1deg':'0_1mm')],['driveDirection','device_drive_direction'],['rawSensor','photo_geometry'],['sensorOutput','photo_output'],['sensor','photo_filtered'],['proximity','proximity_input'],['axisAlarm','axis_alarm'],['inPosition','axis_in_position'],['pulseCount','step_command_count'],['actualSteps','step_actual_count'],['missedSteps','step_lost_count']];
+    const units=reply.state.plant.kind==='servo'?'0_1mm':'0_1deg';
+    const axisFields=reply.state.plant.kind==='arm'?6:['servo','stepper'].includes(reply.state.plant.kind)?1:0;
+    return ['time_ms,scan,phase,'+[...fields.map(f=>f.name),...deviceFields.map(f=>f[1]),...Array.from({length:axisFields},(_,i)=>'axis'+(i+1)+'_position_'+units)].join(','),...reply.history.slice(0,reply.cursor+1).map(s=>[s.time,s.scan,s.phase,...fields.map(f=>Number(s.variables[f.index][f.key])),...deviceFields.map(f=>Number(s.plant[f[0]])),...s.plant.axes.slice(0,axisFields).map(a=>a.position)].join(','))].join('\n');
   }
   $('csv').onclick=()=>download('plc-trace.csv',csv(),'text/csv;charset=utf-8');
-  $('report').onclick=()=>download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,trace:reply.history.slice(0,reply.cursor+1)},null,2));
+  $('report').onclick=()=>{try{return download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,trace:reply.history.slice(0,reply.cursor+1)},null,2));}catch(error){setDiagnostic(error.message,true);}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();controls();}});
   window.addEventListener('beforeunload',()=>{
     if(PlcPlatform.desktop&&!projectBusy)try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}

@@ -12,14 +12,21 @@ rustup target add wasm32-unknown-unknown
 python tools/build_desktop.py
 ```
 
-输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.3-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
+输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.6-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
 
 开发运行：在 `desktop/` 执行 `npm ci`，再执行 `npm run dev`。CLI 使用固定版本，Rust 使用提交的 Cargo.lock；新增依赖后核对锁文件。`cargo-platform` 锁定为 0.3.2，以兼容 Rust 1.95，避免新版的 1.97 要求。
 
 ## 使用
 
-- 点击“梯形图优先”收起源码，从串联、并联、常闭、自保持、TON、上升沿六个示例循序练习；选择后载入图形，再“生成并编译”。载入示例图可撤销，生成前保留原 ST。
-- 梯形图优先视图的顶部按钮编译当前图形；切回 ST 可对照源码。编辑图形会暂停仿真并解除执行证据绑定，编译匹配后重新启用网络单步。
+- 0.1.6 新增伺服定位轴、STEP / DIR 步进电机、六轴机械臂与夹爪、光电与电感接近开关实验；气缸支持可配行程和两端到位。设备反馈来自 Rust 模型，支持斜坡、惯性、限位、丢步、受阻报警和快照回看；模型参数随工程保存。
+
+- 0.1.5 支持多选 / 框选、整组移动与对齐、复制 / 剪切 / 粘贴并保留内部连线；Ctrl+A 选择触点和接线节点。编辑画布直接显示实际扫描读值与导通状态，历史回看同步更新。新增适应窗口、指针中心滚轮缩放和空格 / 中键拖动平移。
+
+- 每个网络提供自由接线画布：拖入常开、常闭触点或接线节点，拖动元件定位，点击两个相反方向的端子接线；选择元件或连线后 Delete 删除。缩放、滚动、键盘移动、撤销与重做均可用。接线决定编译逻辑，断线、回路和悬空元件会明确报错；元件位置、线路和未接完的草稿随 JSON 工程保存。
+
+- 在“程序编辑”顶部点击“新建梯形图”从单触点网络开始；按行内“+ 常开触点 / + 常闭触点”串联，再用“+ 并联支路”增加通路，修改触点和输出名称，点击顶部“编译梯形图”运行。新建可撤销，编译前保留原 ST。
+- 点击“打开梯形图编辑器”收起源码，从串联、并联、常闭、自保持、TON、上升沿六个示例循序练习；选择后载入图形，再“生成并编译”。载入示例图可撤销，生成前保留原 ST。
+- 打开梯形图编辑器视图的顶部按钮编译当前图形；切回 ST 可对照源码。编辑图形会暂停仿真并解除执行证据绑定，编译匹配后重新启用网络单步。
 - Ctrl+S 打开原生保存对话框，将工程保存为 JSON；Ctrl+O 打开本地工程。
 - CSV、实验报告也通过原生保存对话框写入所选位置，取消不会写文件。
 - 导入/导出格式与网页版本相同，可互相交换工程。
@@ -35,7 +42,7 @@ cargo test --manifest-path desktop/src-tauri/Cargo.toml --locked
 cargo clippy --manifest-path desktop/src-tauri/Cargo.toml --locked --all-targets -- -D warnings
 node --test tests/studio-platform.test.cjs
 python -m pip install -r requirements-browser.txt
-python tests/studio_desktop.py dist/PLC-Studio-0.1.3-windows-x64.exe
+python tests/studio_desktop.py dist/PLC-Studio-0.1.6-windows-x64.exe
 ```
 
 离线站点暂存于 `.tmp/desktop-site/`；App 图标由 `tools/build_desktop.py` 生成，构建产物与依赖缓存不提交。桌面依赖采用各自许可证，Rust 核心仍保持无第三方依赖。桌面版本没有改变 PLC 支持范围和教学语义。

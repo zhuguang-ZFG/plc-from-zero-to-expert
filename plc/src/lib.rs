@@ -2,6 +2,7 @@
 #![deny(unsafe_code)]
 mod compiler;
 mod lexer;
+mod motion;
 mod parser;
 mod plant;
 mod runtime;

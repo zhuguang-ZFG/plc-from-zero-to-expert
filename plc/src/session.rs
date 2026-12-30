@@ -121,15 +121,19 @@ impl Session {
             }
             7 => {
                 let fields: Vec<_> = payload.split(',').collect();
-                if fields.len() != 3 || fields.iter().any(|s| !["0", "1"].contains(s)) {
-                    return Err(Self::error("故障参数需要 jam,feedback,sensor 三个 0/1"));
+                if ![3, 4].contains(&fields.len()) || fields.iter().any(|s| !["0", "1"].contains(s))
+                {
+                    return Err(Self::error(
+                        "故障参数需要 jam,feedback,sensor[,drive] 的 0/1",
+                    ));
                 }
                 simulator.set_faults(fields[0] == "1", fields[1] == "1", fields[2] == "1");
+                simulator.set_drive_failure(fields.get(3) == Some(&"1"));
                 self.record();
             }
             8 => {
                 let fields: Vec<_> = payload.split(',').collect();
-                if fields.len() != 6 {
+                if ![6, 15].contains(&fields.len()) {
                     return Err(Self::error(
                         "设备配置需要 kind,enabled,on_delay,off_delay,travel_ms,speed",
                     ));
@@ -138,6 +142,9 @@ impl Session {
                     "none" => PlantKind::None,
                     "conveyor" => PlantKind::Conveyor,
                     "cylinder" => PlantKind::Cylinder,
+                    "servo" => PlantKind::Servo,
+                    "stepper" => PlantKind::Stepper,
+                    "arm" => PlantKind::Arm,
                     _ => return Err(Self::error("未知设备模型")),
                 };
                 if !["0", "1"].contains(&fields[1]) {
@@ -163,6 +170,29 @@ impl Session {
                 plant.off_delay = numbers[1];
                 plant.travel_ms = numbers[2];
                 plant.target_speed = numbers[3];
+                if numbers.len() == 13 {
+                    if !(1..=100_000).contains(&numbers[4])
+                        || !(1..=100_000).contains(&numbers[5])
+                        || numbers[6] > 1000
+                        || numbers[7] > 1000
+                        || !(1..=2000).contains(&numbers[8])
+                        || !(1..=200).contains(&numbers[9])
+                        || numbers[10] > 1
+                        || !(1..=10_000).contains(&numbers[11])
+                        || !(1..=256).contains(&numbers[12])
+                    {
+                        return Err(Self::error("运动或传感器参数超出范围"));
+                    }
+                    plant.acceleration = numbers[4];
+                    plant.deceleration = numbers[5];
+                    plant.sensor_response = numbers[6];
+                    plant.input_filter = numbers[7];
+                    plant.stroke = numbers[8];
+                    plant.parcel_length = numbers[9];
+                    plant.metal_target = numbers[10] == 1;
+                    plant.motion.steps_per_rev = numbers[11];
+                    plant.motion.microsteps = numbers[12];
+                }
                 simulator.set_plant(plant)?;
                 self.record();
             }
