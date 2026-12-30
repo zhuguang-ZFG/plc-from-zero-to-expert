@@ -152,6 +152,27 @@ def run():
             expect(inspector).to_contain_text('xMotor = 0')
             expect(inspector).to_contain_text('至少一条支路导通')
             expect(inspector).to_contain_text('xMotor 从 0 变为 1')
+            selected=ld.locator('.ld-diagram-contact[aria-pressed=true]')
+            expect(selected).to_have_attribute('data-contact','1:1')
+            expect(ld.locator('.ld-diagram-contact')).to_have_count(4)
+            # SVG selection opens the explanation and survives repaint without losing focus.
+            selected_scan=ld.locator('.ld-status').inner_text()
+            inspector.locator('summary').click()
+            expect(selected).to_have_count(0)
+            diagram_contact=ld.locator('.ld-diagram-contact[data-contact="0:1"]')
+            diagram_contact.click()
+            expect(inspector).to_have_attribute('open','')
+            expect(picker).to_have_value('0:1')
+            expect(diagram_contact).to_be_focused()
+            expect(inspector).to_contain_text('xStart = 1')
+            page.keyboard.press('End')
+            expect(picker).to_have_value('1:1')
+            expect(selected).to_be_focused()
+            page.keyboard.press('Home');page.keyboard.press('ArrowRight')
+            expect(picker).to_have_value('0:1')
+            page.keyboard.press('Space')
+            expect(diagram_contact).to_be_focused()
+            assert ld.locator('.ld-status').inner_text()==selected_scan
             click_ready('#network-step')
             expect(value('xMotor',3)).to_have_text('1')
             page.get_by_role('checkbox',name='xPermit',exact=True).uncheck();expect(scan).to_be_enabled()
@@ -160,12 +181,36 @@ def run():
             expect(ld.locator('.ld-status')).to_contain_text('xMotor：1 → 0')
             picker.select_option('0:1')
             expect(inspector).to_contain_text('xPermit（第 1 个）断开')
+            expect(ld.locator('.ld-blocker')).to_have_attribute('data-contact','0:0')
+            expect(ld.locator('.ld-blocker')).to_contain_text('断点')
+            expect(selected).to_have_attribute('data-contact','0:1')
+            page.set_viewport_size({'width':390,'height':844})
+            ld.locator('.ld-diagram-contact[data-contact="0:0"]').focus()
+            page.keyboard.press('End')
+            expect(selected).to_have_attribute('data-contact','1:1')
+            scroll_end=ld.locator('.ld-viewport').evaluate('(node)=>node.scrollLeft')
+            assert scroll_end>0
+            expect(selected).to_be_focused()
+            page.keyboard.press('Home')
+            assert ld.locator('.ld-viewport').evaluate('(node)=>node.scrollLeft')<scroll_end
+            expect(selected).to_have_attribute('data-contact','0:0')
+            page.set_viewport_size({'width':1440,'height':1100})
+            picker.select_option('0:1')
+            # Historical replay removes blockers that did not exist in that scan.
+            history_end=page.locator('#history').get_attribute('max')
+            page.locator('#history').fill('2');page.locator('#history').dispatch_event('change');expect(scan).to_be_enabled()
+            expect(ld.locator('.ld-blocker')).to_have_count(0)
+            expect(selected).to_have_attribute('data-contact','0:1')
+            page.locator('#history').fill(history_end);page.locator('#history').dispatch_event('change');expect(scan).to_be_enabled()
+            expect(ld.locator('.ld-blocker')).to_have_attribute('data-contact','0:0')
 
             # Binding survives a matching import, and rejects a different compiled source.
             with page.expect_download() as info:
                 page.locator('#export').click()
             matching=Path(info.value.path()).read_bytes()
             ld.get_by_role('button',name='+ 网络',exact=True).click()
+            ld.locator('[data-network="N1"] .ld-inspector > summary').click()
+            ld.get_by_role('combobox',name='N1 详解触点',exact=True).select_option('0:1')
             page.evaluate("""() => {
                 const read=File.prototype.text;
                 File.prototype.text=function(){File.prototype.text=read;return read.call(this).then(text=>new Promise(resolve=>setTimeout(()=>resolve(text),1000)));};
@@ -174,6 +219,10 @@ def run():
             expect(scan).to_be_disabled()
             expect(page.locator('#source')).to_have_attribute('readonly','')
             expect(page.locator('#plant')).to_be_disabled()
+            expect(ld.locator('.ld-diagram-contact').first).to_have_attribute('aria-disabled','true')
+            expect(ld.locator('.ld-diagram-contact').first).to_have_attribute('tabindex','-1')
+            page.evaluate("""() => document.querySelector('.ld-diagram-contact').dispatchEvent(new MouseEvent('click',{bubbles:true}))""")
+            expect(ld.get_by_role('combobox',name='N1 详解触点',exact=True)).to_have_value('0:1')
             page.evaluate("""() => {
                 document.querySelector('.ld-network strong').dispatchEvent(new DragEvent('dragstart',{bubbles:true}));
                 document.querySelectorAll('.ld-network')[1].dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true}));
@@ -219,6 +268,7 @@ def run():
             expect(page.locator('#network-step')).to_be_disabled()
             expect(ld.locator('.ld-status')).to_contain_text('待生成 ST 并编译绑定')
             expect(ld.locator('.ld-output-reason')).to_contain_text('尚不能判断')
+            expect(ld.locator('.ld-blocker')).to_have_count(0)
             ld.locator(':scope > summary').click()
 
             # Learning examples preserve the draft, support undo, and compile real graphs.
@@ -251,11 +301,14 @@ def run():
             ld.get_by_role('button',name='生成并编译',exact=True).click()
             expect(page.locator('#network-step')).to_be_enabled()
             expect(ld.locator('svg rect')).to_have_count(1)
+            ld.locator('.ld-diagram-contact').click()
+            expect(ld.locator('.ld-output-reason')).to_contain_text('尚不能判断')
             page.get_by_role('checkbox',name='xEnable',exact=True).check();expect(scan).to_be_enabled()
             for _ in range(3):click_ready('#scan')
             expect(value('xTimed',3)).to_have_text('1')
             expect(ld.locator('.ld-pins')).to_contain_text('delay.ET 10 → 20 ms')
             expect(page.locator('#inputs')).to_contain_text('计时使能')
+            expect(ld.locator('.ld-inspector')).to_contain_text('已达到设定时间')
             page.screenshot(path=str(shots/'studio-ladder-learning.png'),full_page=True)
             shots=ROOT/'.tmp';shots.mkdir(exist_ok=True)
             page.screenshot(path=str(shots/'studio-real-dark.png'),full_page=True)

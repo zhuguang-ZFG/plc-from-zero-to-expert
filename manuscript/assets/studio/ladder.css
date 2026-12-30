@@ -19,3 +19,11 @@
 .ld-inspect-contact{display:block;max-width:100%;width:100%;min-height:36px;margin-top:12px;font-size:12px}
 .ld-reason-steps,.ld-branch-results{padding-left:22px;margin:12px 0}.ld-reason-steps li{padding:4px 0}
 .ld-output-reason{border-top:1px solid var(--line);padding-top:10px;margin-bottom:0}
+.ld-diagram-contact{cursor:pointer;outline:none}.ld-diagram-contact[aria-disabled=true]{cursor:default}
+.ld-diagram .ld-contact-hit{fill:transparent;stroke:none;stroke-width:1.5;stroke-dasharray:none}
+.ld-diagram-contact:hover>.ld-contact-hit{stroke:var(--muted)}
+.ld-diagram-contact[aria-pressed=true]>.ld-contact-hit{stroke:var(--accent);fill:var(--panel)}
+.ld-diagram-contact.ld-blocker>.ld-contact-hit{stroke:var(--warn);stroke-dasharray:4 3}
+.ld-diagram-contact.ld-blocker>text:last-child{fill:var(--warn);font-weight:bold}
+.ld-diagram-contact:focus-visible>.ld-contact-hit{stroke:var(--text);stroke-width:2.5;stroke-dasharray:2 2}
+.ld-inspect-help{margin:8px 0}

@@ -73,3 +73,11 @@ Rust/WASM 工作台首版（2026-12-30）另见 [支持矩阵与证据](docs/plc
 Node 20 项、Python 81 项、MkDocs 严格构建、51 页资源检查与实际 WASM 浏览器回归通过。Windows 0.1.2 安装包和独立 EXE 构建成功；真实 WebView2 离线通过新讲解、自保持、TON、原生保存/打开/取消/CSV、教材/计件 FB 和重启恢复。已检查 `.tmp/studio-contact-reason.png`，原生截图位于 `.tmp/desktop-test/`。
 
 0.1.1 的教材部署与 Windows 构建工作流均已远程通过，包含原生 App 自动化。0.1.2 的远程结果以推送后的新工作流为准。两次 GitNexus 变更分析仍为 partial/UNKNOWN，旧索引未覆盖 Studio 模块；本轮以调用点核对及上述回归补充验证。
+
+## 梯形图图文联动与桌面 0.1.3（2026-12-30）
+
+触点可直接点击展开对应讲解，并与下拉框选择双向同步；重复变量按支路和位置区分。所选触点用实线框，前级首个断点用虚线框和文字，历史回看与证据解绑同步更新。支持方向键、Home/End、Enter/空格，重绘恢复焦点，窄屏键盘导航滚动显示目标。操作锁同时覆盖 SVG 的交互和 Tab 顺序，观察操作不改变扫描结果。
+
+Node 20 项、Python 81 项、MkDocs 严格构建、51 页静态资源检查及实际 WASM 浏览器回归通过。新增界面回归涵盖双向选择、同名触点定位、焦点、手机滚动、历史断点变化、导入合成点击拦截及编辑解绑。已检查深/浅色与手机截图，位于 .tmp/studio-contact-reason.png、.tmp/studio-contact-selection-light.png 和 .tmp/studio-contact-selection-mobile.png。
+
+最终 Windows 0.1.3 EXE 与 NSIS 安装包已生成；打包脚本哈希与当前源码一致。真实 WebView2 离线回归通过点图讲解、键盘切换、TON、原生保存/打开/取消/CSV、教材、计件 FB 与重启恢复。0.1.2 提交的两条远程工作流均已成功；0.1.3 以新推送的 CI 结果为准。GitNexus 多次分析仍为 partial/UNKNOWN，旧索引没有映射 Studio 模块，未将零命中视为无影响。

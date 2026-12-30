@@ -137,24 +137,49 @@
         }
         section.append(button('+ 并联支路',()=>{if(n.branches.length<6)commit(()=>n.branches.push([{name:'xInput',nc:false}]));}));
         const status=el('p');status.className='ld-status';section.append(status);
-        const diagram=window.document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.classList.add('ld-diagram');diagram.setAttribute('viewBox','0 0 640 '+(n.branches.length*76+36));diagram.setAttribute('role','img');diagram.setAttribute('aria-label',n.id+' 梯形图执行时读值与支路导通');
+        const diagram=window.document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.classList.add('ld-diagram');diagram.setAttribute('viewBox','0 0 640 '+(n.branches.length*76+36));diagram.setAttribute('role','group');diagram.setAttribute('aria-label',n.id+' 梯形图执行时读值与支路导通');
         diagram.style.minWidth=Math.max(480,Math.max(...n.branches.map(b=>b.length))*95+140)+'px';
         const viewport=el('div');viewport.className='ld-viewport';viewport.tabIndex=0;viewport.setAttribute('role','region');viewport.setAttribute('aria-label',n.id+' 梯形图，可横向滚动查看');viewport.append(diagram);section.append(viewport);
         const pins=el('p');pins.className='ld-pins hint';section.append(pins);list.append(section);
-        const inspector=el('details');inspector.className='ld-inspector';
+        const inspector=el('details');inspector.className='ld-inspector';inspector.id='ladder-inspector-'+n.id;
         const inspectTitle=el('summary','为什么导通？逐步看懂本网络'),picker=el('select'),inspectSteps=el('ol'),branchResults=el('ul'),outputReason=el('p');
         picker.setAttribute('aria-label',n.id+' 详解触点');picker.className='ld-inspect-contact';
         for(const[bi,branch]of n.branches.entries())for(const[ci,c]of branch.entries()){const option=el('option','支路 '+(bi+1)+' · 触点 '+(ci+1)+' · '+c.name+'（'+(c.nc?'常闭':'常开')+'）');option.value=bi+':'+ci;picker.append(option);}
         picker.onchange=()=>paint(latest);inspectSteps.className='ld-reason-steps';branchResults.className='ld-branch-results';outputReason.className='ld-output-reason';
         inspector.append(inspectTitle,picker,inspectSteps,branchResults,outputReason);section.append(inspector);
+        const help=el('p','点击图中触点或按 Enter / 空格查看讲解；方向键切换触点。实线框为所选触点，带“断点”的虚线框为阻断它的前级触点。');help.className='ld-inspect-help hint';viewport.after(help);
+        function inspect(value){
+          if(body.disabled)return;
+          picker.value=value;inspector.open=true;
+          diagram.querySelector('[data-contact="'+value+'"]')?.focus({preventScroll:true});
+          paint(latest);
+          diagram.querySelector('[data-contact="'+value+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+        }
+        diagram.onclick=event=>{const contact=event.target.closest('[data-contact]');if(contact)inspect(contact.dataset.contact);};
+        diagram.onkeydown=event=>{
+          const contact=event.target.closest('[data-contact]');if(!contact||body.disabled)return;
+          const keys=Array.from(picker.options,option=>option.value),index=keys.indexOf(contact.dataset.contact);
+          let next=index;
+          if(event.key==='ArrowRight'||event.key==='ArrowDown')next=Math.min(keys.length-1,index+1);
+          else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=Math.max(0,index-1);
+          else if(event.key==='Home')next=0;else if(event.key==='End')next=keys.length-1;
+          else if(event.key!=='Enter'&&event.key!==' ')return;
+          event.preventDefault();inspect(keys[next]);
+        };
+        inspector.ontoggle=()=>paint(latest);
       }paint(latest);
     }
     function paint(state){
       latest=state;
       for(const n of document.networks){
-        const section=list.querySelector('[data-network="'+n.id+'"]'),svg=section.querySelector('svg');svg.replaceChildren();section.classList.toggle('current',Boolean(sourceMap&&sourceMap[state?.line]===n.id));
+        const section=list.querySelector('[data-network="'+n.id+'"]'),svg=section.querySelector('svg');
+        const focused=svg.contains(window.document.activeElement)?window.document.activeElement.dataset.contact:null;
+        svg.replaceChildren();section.classList.toggle('current',Boolean(sourceMap&&sourceMap[state?.line]===n.id));
         const evidence=active?evidenceFor(n,active.networks[n.id],state):{status:'unbound'};
-        const picker=section.querySelector('.ld-inspect-contact'),[bi,ci]=picker.value.split(':').map(Number),explanation=explainFor(n,evidence,bi,ci);
+        const picker=section.querySelector('.ld-inspect-contact'),[selectedBranch,selectedContact]=picker.value.split(':').map(Number),explanation=explainFor(n,evidence,selectedBranch,selectedContact);
+        const inspecting=section.querySelector('.ld-inspector').open;
+        const observed=evidence.branches?.[selectedBranch]?.contacts[selectedContact];
+        const blocker=inspecting&&observed?.powered===false?n.branches[selectedBranch].slice(0,selectedContact).findIndex((_,i)=>evidence.branches[selectedBranch].contacts[i].closed===false):-1;
         section.querySelector('.ld-reason-steps').replaceChildren(...explanation.steps.map(text=>el('li',text)));
         section.querySelector('.ld-branch-results').replaceChildren(...explanation.branches.map(text=>el('li',text)));
         section.querySelector('.ld-output-reason').textContent=explanation.output;
@@ -162,18 +187,22 @@
         const labels={unbound:'待生成 ST 并编译绑定；图中修改不会自动改变程序。',pending:'本扫描尚未执行',fault:'本网络执行失败；未提交写入',unavailable:'本扫描证据已超出保留窗口',partial:'函数块已调用，输出赋值尚未执行',done:'已执行'};
         section.querySelector('.ld-status').textContent=n.id+' · 扫描 '+(state?.scan||0)+' · '+labels[evidence.status]+(evidence.output?' · '+n.output+'：'+bit(evidence.output.before)+' → '+bit(evidence.output.after)+'（程序值，端子在刷新阶段更新）':'');
         section.querySelector('.ld-pins').textContent=(evidence.pins||[]).map(pin=>pin.name+' '+Number(pin.before)+' → '+Number(pin.after)+(pin.name.toUpperCase().endsWith('.ET')||pin.name.toUpperCase().endsWith('.PT')?' ms':'')).join('；');
-        const ns='http://www.w3.org/2000/svg',add=(tag,attrs,text)=>{const node=window.document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;svg.append(node);return node;};
+        const ns='http://www.w3.org/2000/svg',add=(tag,attrs,text,parent=svg)=>{const node=window.document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;parent.append(node);return node;};
         const height=n.branches.length*76+36;add('path',{d:'M12 15V'+(height-10)+'M628 15V'+(height-10),class:'rail'});
         for(const[bi,branch]of n.branches.entries()){
           const y=44+bi*76,branchEvidence=evidence.branches?.[bi];add('path',{d:'M12 '+y+'H35',class:branchEvidence?'energized':'wire'});add('path',{d:'M510 '+y+'H530',class:branchEvidence?.powered?'energized':'wire'});
           for(const[ci,c]of branch.entries()){
             const x=35+ci*475/branch.length,width=475/branch.length,contact=branchEvidence?.contacts[ci],incoming=ci?branchEvidence?.contacts[ci-1].powered:Boolean(branchEvidence),cls=contact?.powered?'energized':'wire';
-            add('path',{d:'M'+x+' '+y+'H'+(x+width*.35),class:incoming?'energized':'wire'});
-            add('path',{d:'M'+(x+width*.65)+' '+y+'H'+(x+width)+'M'+(x+width*.35)+' '+(y-11)+'V'+(y+11)+'M'+(x+width*.65)+' '+(y-11)+'V'+(y+11)+(c.nc?'M'+(x+width*.3)+' '+(y+13)+'L'+(x+width*.7)+' '+(y-13):''),class:cls});
-            const label=add('text',{x:x+width/2,y:y-17,'text-anchor':'middle','aria-label':c.name+' · '+(c.nc?'常闭':'常开')},c.name.length>Math.floor(width/7)?c.name.slice(0,Math.max(3,Math.floor(width/7)-1))+'…':c.name);
+            const selected=inspecting&&bi===selectedBranch&&ci===selectedContact,isBlocker=bi===selectedBranch&&ci===blocker;
+            const group=add('g',{class:'ld-diagram-contact'+(isBlocker?' ld-blocker':''),'data-contact':bi+':'+ci,role:'button',tabindex:body.disabled?-1:0,'aria-disabled':String(body.disabled),'aria-pressed':String(selected),'aria-controls':'ladder-inspector-'+n.id,'aria-label':n.id+' 支路 '+(bi+1)+' 触点 '+(ci+1)+' '+c.name+' '+(c.nc?'常闭':'常开')+(isBlocker?'，前级断点':'')+'，查看讲解'});
+            const item=(tag,attrs,text)=>add(tag,attrs,text,group);
+            item('path',{d:'M'+(x+3)+' '+(y-29)+'H'+(x+width-3)+'V'+(y+47)+'H'+(x+3)+'Z',class:'ld-contact-hit'});
+            item('path',{d:'M'+x+' '+y+'H'+(x+width*.35),class:incoming?'energized':'wire'});
+            item('path',{d:'M'+(x+width*.65)+' '+y+'H'+(x+width)+'M'+(x+width*.35)+' '+(y-11)+'V'+(y+11)+'M'+(x+width*.65)+' '+(y-11)+'V'+(y+11)+(c.nc?'M'+(x+width*.3)+' '+(y+13)+'L'+(x+width*.7)+' '+(y-13):''),class:cls});
+            const label=item('text',{x:x+width/2,y:y-17,'text-anchor':'middle'},c.name.length>Math.floor(width/7)?c.name.slice(0,Math.max(3,Math.floor(width/7)-1))+'…':c.name);
             const title=window.document.createElementNS(ns,'title');title.textContent=c.name+' · '+(c.nc?'常闭':'常开');label.append(title);
-            add('text',{x:x+width/2,y:y+27,'text-anchor':'middle'},contact?'读 '+bit(contact.raw)+' / '+(contact.closed===null?'未知':contact.closed?'闭合':'断开'):'读 ?');
-            add('text',{x:x+width/2,y:y+42,'text-anchor':'middle'},contact?(contact.powered===null?'未知':contact.powered?'导通':contact.closed?'前级阻断':'此处断开'):'尚无执行证据');
+            item('text',{x:x+width/2,y:y+27,'text-anchor':'middle'},contact?'读 '+bit(contact.raw)+' / '+(contact.closed===null?'未知':contact.closed?'闭合':'断开'):'读 ?');
+            item('text',{x:x+width/2,y:y+42,'text-anchor':'middle'},(isBlocker?'断点 · ':'')+(contact?(contact.powered===null?'未知':contact.powered?'导通':contact.closed?'前级阻断':'此处断开'):'尚无执行证据'));
           }
         }
         const block=n.kind!=='coil';
@@ -182,6 +211,7 @@
         if(block){const q=evidence.pins?.find(pin=>pin.name.toUpperCase()===(n.instance+'.Q').toUpperCase());add('rect',{x:550,y:27,width:64,height:66,rx:4,class:q?.after?'energized':'wire'});add('text',{x:582,y:47,'text-anchor':'middle'},n.kind);add('text',{x:582,y:68,'text-anchor':'middle'},'Q '+(q?bit(q.before)+' → '+bit(q.after):'?'));}
         else{add('circle',{cx:582,cy:44,r:14,class:evidence.output?.after?'energized':'wire'});add('text',{x:582,y:75,'text-anchor':'middle'},evidence.output?bit(evidence.output.before)+' → '+bit(evidence.output.after):'?');}
         const outputLabel=add('text',{x:582,y:20,'text-anchor':'middle','aria-label':n.output},n.output.length>12?n.output.slice(0,11)+'…':n.output);const outputTitle=window.document.createElementNS(ns,'title');outputTitle.textContent=n.output;outputLabel.append(outputTitle);
+        if(focused)svg.querySelector('[data-contact="'+focused+'"]')?.focus({preventScroll:true});
       }
     }
     function bind(source,success=true){
@@ -189,7 +219,7 @@
       try{const generated=generate(document);if(success&&generated.source===source){active=generated;sourceMap=generated.map;message.textContent=generated.warnings.join('；')||'图与编译源码已绑定。可用网络单步观察执行证据。';}}catch{}
       paint(latest);onBindingChange();
     }
-    draw();return{paint,bind,compile:()=>build(true),setBusy(value){body.disabled=value;},example:()=>active?examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document)):null,bound:()=>Boolean(active),endLines:()=>active?Object.values(active.networks).map(n=>n.last):[],clear(){invalidate();paint(latest);},document:()=>clone(document),restore(value){generate(value);document=clone(value);undo=[];redo=[];invalidate();draw();}};
+    draw();return{paint,bind,compile:()=>build(true),setBusy(value){body.disabled=value;for(const contact of list.querySelectorAll('.ld-diagram-contact')){contact.setAttribute('tabindex',value?-1:0);contact.setAttribute('aria-disabled',String(value));}},example:()=>active?examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document)):null,bound:()=>Boolean(active),endLines:()=>active?Object.values(active.networks).map(n=>n.last):[],clear(){invalidate();paint(latest);},document:()=>clone(document),restore(value){generate(value);document=clone(value);undo=[];redo=[];invalidate();draw();}};
   }
   return{initial,generate,evidenceFor,explainFor,mount};
 });
