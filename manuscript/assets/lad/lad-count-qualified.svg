@@ -1,0 +1,701 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="940" viewBox="0 0 920 940" role="img" data-step-seconds="2" data-step-count="18" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">计一件之前：稳定遮挡，还要先有稳定离开</title>
+  <desc id="dsc">每 10 ms 调用；遮挡与透光都确认 20 ms。初始未允许计件，先观察稳定透光。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >计一件之前：稳定遮挡，还要先有稳定离开</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >每 10 ms 调用；遮挡与透光都确认 20 ms。初始未允许计件，先观察稳定透光。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;t=0 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 0, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 0, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=10 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 10, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 10, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 0, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=20 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 20, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 20, &quot;confirmed&quot;: false, &quot;clear&quot;: true, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 0, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=30 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 30, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 0, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=40 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 40, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 0, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=50 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 50, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 0, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=60 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 60, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 10, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 0, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=70 ms / 遮挡=1，计件事件=1&quot;, &quot;now&quot;: 70, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 20, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: true, &quot;clear&quot;: false, &quot;rise&quot;: true, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: false, &quot;event&quot;: true, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=80 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 80, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: true, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=90 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 90, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=100 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 100, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 10, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=110 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 110, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 20, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: true, &quot;clear&quot;: false, &quot;rise&quot;: true, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=120 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 120, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: true, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=130 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 130, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 10, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: false, &quot;armed&quot;: false, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=140 ms / 遮挡=0，计件事件=0&quot;, &quot;now&quot;: 140, &quot;blocked&quot;: false, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 20, &quot;confirmed&quot;: false, &quot;clear&quot;: true, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: false, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=150 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 150, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 0, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=160 ms / 遮挡=1，计件事件=0&quot;, &quot;now&quot;: 160, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 10, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: false, &quot;clear&quot;: false, &quot;rise&quot;: false, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: true, &quot;event&quot;: false, &quot;count&quot;: 1, &quot;full&quot;: false}, {&quot;label&quot;: &quot;t=170 ms / 遮挡=1，计件事件=1&quot;, &quot;now&quot;: 170, &quot;blocked&quot;: true, &quot;enabled&quot;: true, &quot;reset&quot;: false, &quot;blocked_et&quot;: 20, &quot;clear_et&quot;: 0, &quot;confirmed&quot;: true, &quot;clear&quot;: false, &quot;rise&quot;: true, &quot;previous&quot;: false, &quot;old_armed&quot;: true, &quot;eligible&quot;: true, &quot;armed&quot;: false, &quot;event&quot;: true, &quot;count&quot;: 2, &quot;full&quot;: true}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/18  t=0 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/18  t=10 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=10 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=10 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=10 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/18  t=20 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=20 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=1</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=20 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=20 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/18  t=30 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="4"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >5/18  t=40 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="5"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >6/18  t=50 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="6"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >7/18  t=60 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=10 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=10 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=10 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 0/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="7"><animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >8/18  t=70 ms / 遮挡=1，计件事件=1</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=20 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=1</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=20 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=20 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="8"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >9/18  t=80 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="9"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >10/18  t=90 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="10"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >11/18  t=100 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=10 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=10 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=10 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="11"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >12/18  t=110 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=20 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=1</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=20 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=20 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="12"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >13/18  t=120 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="13"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >14/18  t=130 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=10 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 0 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=10 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=10 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="14"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >15/18  t=140 ms / 遮挡=0，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=20 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=1</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 0 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=20 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=20 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="15"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >16/18  t=150 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=0 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="16"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >17/18  t=160 ms / 遮挡=1，计件事件=0</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=10 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >0</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 1</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=10 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=10 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 1/2。</text>
+</g>
+</g>
+<g opacity="0" data-step="17"><animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1" calcMode="discrete" dur="36s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >18/18  t=170 ms / 遮挡=1，计件事件=1</text>
+<rect x="28" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="153.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >原始遮挡</text>
+<text x="153.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="335" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >本轮使能 / 复位</text>
+<text x="460.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1 / 0</text>
+<rect x="642" y="170" width="250" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="767.0" y="197" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >批次数量 / 满批</text>
+<text x="767.0" y="233" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >2 / 1</text>
+<rect x="48" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="233" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonBlocked</text>
+<text x="233" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=20 ms</text>
+<text x="233" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=1</text>
+<rect x="500" y="297" width="370" height="115" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="685" y="326" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >TON tonClear</text>
+<text x="685" y="361" font-size="21.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >PT=20 ms / ET=0 ms</text>
+<text x="685" y="394" font-size="21.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >Q=0</text>
+<text x="48" y="451" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >确认遮挡的上升沿 → 允许计件 → 使能且无复位 → 接受事件</text>
+<rect x="28" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="166.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >上升沿 rtBlocked.Q</text>
+<text x="166.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="322" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="460.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >N40 前允许计件</text>
+<text x="460.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<rect x="616" y="480" width="276" height="82" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="754.0" y="507" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >接受 xCountEvent</text>
+<text x="754.0" y="543" font-size="26.0" font-weight="700" fill="var(--k-blue)" text-anchor="middle" >1</text>
+<text x="48" y="608" font-size="21.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >允许计件 xArmed：调用前 1 → 事件判定前 1 → 调用后 0</text>
+<text x="48" y="653" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认到位沿出现就消耗允许状态；只有稳定透光才能重新允许计下一件。</text>
+<rect x="28" y="713" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="遮挡 ET=20 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 2/2。">
+<text x="44" y="740" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >遮挡 ET=20 ms；透光 ET=0 ms。短遮挡不确认，短透光不重新允许。本批数量 2/2。</text>
+</g>
+</g>
+<text x="28" y="860" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >绿光或短暂跳变不是计件证据；需对照采样、两个 ET、确认沿与允许状态。</text>
+<text x="28" y="903" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >20 ms 是教学阈值；短于采样间隔的变化仍可能不可见，不能用此模型替代高速计数。</text>
+</svg>

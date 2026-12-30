@@ -235,6 +235,51 @@ def run():
             answer.locator('summary').click()
             expect(answer.locator('p').last).to_be_visible()
             static.context.close()
+            page.set_viewport_size({'width': 1440, 'height': 1050})
+            page.goto(base + '/ch11/', wait_until='networkidle')
+            page.evaluate('document.fonts.ready')
+            for number, (title, count, selected) in enumerate([
+                    ('使能放在边沿前面', 4, 3), ('计一件之前', 18, 11)]):
+                figure = page.locator('figure.fig').filter(has=page.locator('svg title', has_text=title))
+                expect(figure).to_have_count(1)
+                svg = figure.locator('svg')
+                expect(svg).to_have_attribute('data-step-count', str(count))
+                guide = figure.locator('xpath=following-sibling::*[1]')
+                guide.locator('summary').click()
+                expect(guide.get_by_role('button')).to_have_count(count)
+                for index in range(count):
+                    guide.get_by_role('button').nth(index).click()
+                    frame = svg.locator(f'g[data-step="{index}"]')
+                    page.wait_for_function('e => getComputedStyle(e).opacity === "1"', arg=frame.element_handle())
+                    expect(guide.get_by_role('button').nth(index)).to_have_attribute('aria-current', 'step')
+                outside = svg.evaluate('''s => [...s.querySelectorAll('text')].filter(t => {
+                    const b=t.getBBox(), v=s.viewBox.baseVal;
+                    return b.x < -1 || b.y < -1 || b.x+b.width > v.width+1 || b.y+b.height > v.height+1;
+                }).map(t => t.textContent)''')
+                assert not outside, ('count', number, outside)
+                guide.get_by_role('button').nth(selected).click()
+                figure.screenshot(path=str(shots / f'lad-qualified-count-{number}-desktop.png'),
+                                  style='.md-header, .md-top { visibility: hidden !important; }')
+            response = page.request.get(base + '/assets/examples/ladder/FB_QualifiedBatch.st')
+            assert response.ok
+            expected_source = ' '.join(response.text().split())
+            assert sum(' '.join(code.split()) == expected_source for code in page.locator('pre > code').all_text_contents()) == 1
+            response = page.request.get(base + '/assets/examples/ladder/qualified-count-worksheet.csv')
+            assert response.ok and response.body().decode('utf-8-sig').count('\n') == 19
+            for scheme in ('default', 'slate'):
+                page.evaluate('(scheme) => document.body.dataset.mdColorScheme=scheme', scheme)
+                for width in (320, 390, 768, 1280):
+                    page.set_viewport_size({'width': width, 'height': 844})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), ('count', scheme, width)
+            static = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844}).new_page()
+            static.goto(base + '/ch11/')
+            expect(static.locator('svg[data-step-count="18"]')).to_have_count(1)
+            expect(static.locator('a[href="../assets/examples/ladder/FB_QualifiedBatch.st"]')).to_be_visible()
+            expect(static.locator('a[href="../assets/examples/ladder/qualified-count-worksheet.csv"]')).to_be_visible()
+            answer = static.locator('details.question').filter(has_text='参考答案与恢复条件')
+            answer.locator('summary').click()
+            expect(answer.locator('p').last).to_be_visible()
+            static.context.close()
             for chapter, names in [('ch10', ['wash/E_WashState.st', 'wash/FB_WashStation.st']),
                                    ('ch15', ['assembly/StationTypes.st', 'assembly/FB_Clamp.st',
                                              'assembly/FB_Station.st', 'assembly/FB_AlarmSummary.st',
@@ -252,7 +297,7 @@ def run():
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (chapter, width)
             assert not errors, errors
             browser.close()
-            print('Ladder browser checks passed: ch08, eight case, two diagnostic and two sequence figures; every frame, bounds, downloads, themes, mobile zoom and no-JS.')
+            print('Ladder browser checks passed: ch08, eight cases, diagnosis, sequence and qualified counting; every frame, bounds, downloads, themes, mobile zoom and no-JS.')
     finally:
         server.shutdown()
 

@@ -17,7 +17,7 @@ hide:
   </div>
 </div>
 
-<div class="home-facts" aria-label="全书概览"><span><strong>24</strong> 章循序进阶</span><span><strong>3</strong> 个浏览器实验</span><span><strong>145</strong> 幅原创 SVG 图示</span><span><strong>7</strong> 个附录随时查阅</span></div>
+<div class="home-facts" aria-label="全书概览"><span><strong>24</strong> 章循序进阶</span><span><strong>3</strong> 个浏览器实验</span><span><strong>147</strong> 幅原创 SVG 图示</span><span><strong>7</strong> 个附录随时查阅</span></div>
 
 ## 先动手，把一个问题弄明白
 
@@ -34,6 +34,8 @@ hide:
 ## 按自己的起点，走向下一阶段
 
 想专练梯形图？打开[进阶与排错案例](ladder-cases.md)，从定时计件做到互锁、顺序控制和双线圈排错。
+
+计件不准时，先做[第 11 章信号与事件综合练习](ch11.md#qualified-count)：分清稳定电平、确认沿和可接受事件，逐拍查出使能误造沿与同件重复计入。
 
 看得懂横档，却不会独立查故障？试试[梯形图诊断训练](ladder-diagnostics.md)：先算命令，再沿输出映像、端子电压和运行反馈逐项取证，配套六组练习与空白记录表。
 

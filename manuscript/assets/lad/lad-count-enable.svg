@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="820" viewBox="0 0 920 820" role="img" data-step-seconds="2" data-step-count="4" aria-labelledby="ttl dsc" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei','Source Han Sans SC','Segoe UI',system-ui,sans-serif">
+<style>
+  figure.fig svg {
+    --k-ink:var(--md-default-fg-color);
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 80%, var(--md-default-bg-color));
+    --k-line:var(--md-default-fg-color--light); --k-bus:var(--md-default-fg-color);
+    --k-panel:var(--md-default-bg-color);
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 60%, var(--md-default-bg-color));
+    --k-bg:var(--md-default-bg-color);
+    --k-blue-soft:color-mix(in srgb, var(--k-blue) 55%, var(--md-default-fg-color--light));
+    --k-green-soft:color-mix(in srgb, var(--k-green) 55%, var(--md-default-fg-color--light));
+    --k-amber-soft:color-mix(in srgb, var(--k-amber) 60%, var(--md-default-fg-color--light));
+    --k-red-soft:color-mix(in srgb, var(--k-red) 55%, var(--md-default-fg-color--light));
+    --k-blue:#1d4ed8; --k-blue-bg:#dbeafe;
+    --k-green:#166534; --k-green-bg:#dcfce7;
+    --k-amber:#92400e; --k-amber-bg:#fef3c7;
+    --k-red:#991b1b; --k-red-bg:#fee2e2;
+  }
+  [data-md-color-scheme="slate"] figure.fig svg {
+    --k-muted:color-mix(in srgb, var(--md-default-fg-color) 95%, var(--md-default-bg-color));
+    --k-border:color-mix(in srgb, var(--md-default-fg-color) 75%, var(--md-default-bg-color));
+    --k-blue:#93c5fd; --k-blue-bg:#1e3a5f;
+    --k-green:#4ade80; --k-green-bg:#14532d;
+    --k-amber:#fbbf24; --k-amber-bg:#78350f;
+    --k-red:#fca5a5; --k-red-bg:#7f1d1d;
+  }
+</style>
+  <title id="ttl">使能放在边沿前面，会不会凭空多计一件？</title>
+  <desc id="dsc">确认位一直为 1 时，只切换使能；两只边沿实例都每轮调用，初始记忆为 0。</desc>
+<text x="28" y="40" font-size="26.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >使能放在边沿前面，会不会凭空多计一件？</text>
+<text x="28" y="76" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >确认位一直为 1 时，只切换使能；两只边沿实例都每轮调用，初始记忆为 0。</text>
+<metadata id="case-frames">[{&quot;label&quot;: &quot;t=0 ms / 确认位=0，使能=1&quot;, &quot;now&quot;: 0, &quot;confirmed&quot;: false, &quot;enable&quot;: true, &quot;bad_clk&quot;: false, &quot;bad_event&quot;: false, &quot;raw_event&quot;: false, &quot;good_event&quot;: false, &quot;previous_bad&quot;: false, &quot;previous_good&quot;: false}, {&quot;label&quot;: &quot;t=10 ms / 确认位=1，使能=1&quot;, &quot;now&quot;: 10, &quot;confirmed&quot;: true, &quot;enable&quot;: true, &quot;bad_clk&quot;: true, &quot;bad_event&quot;: true, &quot;raw_event&quot;: true, &quot;good_event&quot;: true, &quot;previous_bad&quot;: false, &quot;previous_good&quot;: false}, {&quot;label&quot;: &quot;t=20 ms / 确认位=1，使能=0&quot;, &quot;now&quot;: 20, &quot;confirmed&quot;: true, &quot;enable&quot;: false, &quot;bad_clk&quot;: false, &quot;bad_event&quot;: false, &quot;raw_event&quot;: false, &quot;good_event&quot;: false, &quot;previous_bad&quot;: true, &quot;previous_good&quot;: true}, {&quot;label&quot;: &quot;t=30 ms / 确认位=1，使能=1&quot;, &quot;now&quot;: 30, &quot;confirmed&quot;: true, &quot;enable&quot;: true, &quot;bad_clk&quot;: true, &quot;bad_event&quot;: true, &quot;raw_event&quot;: false, &quot;good_event&quot;: false, &quot;previous_bad&quot;: false, &quot;previous_good&quot;: true}]</metadata>
+<g opacity="1" data-step="0"><animate attributeName="opacity" values="1;0;0;0" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >1/4  t=0 ms / 确认位=0，使能=1</text>
+<text x="48" y="205" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >错误对照：CLK := xConfirmed AND xEnable</text>
+<rect x="305" y="227" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="260" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="282" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=0</text>
+<text x="430" y="358" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=0 / 本次 Q=0</text>
+<line x1="235" y1="287" x2="305" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="555" y1="287" x2="652" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="652" y1="287" x2="792" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 270 Q786 287 800 304" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 270 Q838 287 824 304" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="257" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="329" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="48" y="435" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：CLK := xConfirmed；事件后再检查使能</text>
+<rect x="305" y="457" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="490" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="512" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=0</text>
+<text x="430" y="588" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=0 / 本次 Q=0</text>
+<line x1="235" y1="517" x2="305" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<line x1="555" y1="517" x2="652" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<line x1="652" y1="500" x2="652" y2="534" stroke="var(--k-line)" stroke-width="3" />
+<line x1="678" y1="500" x2="678" y2="534" stroke="var(--k-line)" stroke-width="3" />
+<text x="665" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xEnable</text>
+<text x="665" y="559" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="678" y1="517" x2="792" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 500 Q786 517 800 534" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 500 Q838 517 824 534" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="559" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="确认位=0，使能=1；错误计件=0，正确计件=0。重新使能不代表物料重新到达。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认位=0，使能=1；错误计件=0，正确计件=0。重新使能不代表物料重新到达。</text>
+</g>
+</g>
+<g opacity="0" data-step="1"><animate attributeName="opacity" values="0;1;0;0" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >2/4  t=10 ms / 确认位=1，使能=1</text>
+<text x="48" y="205" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >错误对照：CLK := xConfirmed AND xEnable</text>
+<rect x="305" y="227" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="260" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="282" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=1</text>
+<text x="430" y="358" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=0 / 本次 Q=1</text>
+<line x1="235" y1="287" x2="305" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="555" y1="287" x2="652" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="652" y1="287" x2="792" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 270 Q786 287 800 304" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 270 Q838 287 824 304" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="257" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="329" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<text x="48" y="435" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：CLK := xConfirmed；事件后再检查使能</text>
+<rect x="305" y="457" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="490" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="512" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=1</text>
+<text x="430" y="588" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=0 / 本次 Q=1</text>
+<line x1="235" y1="517" x2="305" y2="517" stroke="var(--k-green)" stroke-width="3" />
+<line x1="555" y1="517" x2="652" y2="517" stroke="var(--k-green)" stroke-width="3" />
+<line x1="652" y1="500" x2="652" y2="534" stroke="var(--k-green)" stroke-width="3" />
+<line x1="678" y1="500" x2="678" y2="534" stroke="var(--k-green)" stroke-width="3" />
+<text x="665" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xEnable</text>
+<line x1="652" y1="517" x2="678" y2="517" stroke="var(--k-green)" stroke-width="3" />
+<text x="665" y="559" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="678" y1="517" x2="792" y2="517" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 500 Q786 517 800 534" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 500 Q838 517 824 534" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="559" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="确认位=1，使能=1；错误计件=1，正确计件=1。重新使能不代表物料重新到达。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认位=1，使能=1；错误计件=1，正确计件=1。重新使能不代表物料重新到达。</text>
+</g>
+</g>
+<g opacity="0" data-step="2"><animate attributeName="opacity" values="0;0;1;0" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >3/4  t=20 ms / 确认位=1，使能=0</text>
+<text x="48" y="205" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >错误对照：CLK := xConfirmed AND xEnable</text>
+<rect x="305" y="227" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="260" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="282" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=0</text>
+<text x="430" y="358" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=1 / 本次 Q=0</text>
+<line x1="235" y1="287" x2="305" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="555" y1="287" x2="652" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<line x1="652" y1="287" x2="792" y2="287" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 270 Q786 287 800 304" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 270 Q838 287 824 304" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="257" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="329" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<text x="48" y="435" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：CLK := xConfirmed；事件后再检查使能</text>
+<rect x="305" y="457" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="490" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="512" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=1</text>
+<text x="430" y="588" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=1 / 本次 Q=0</text>
+<line x1="235" y1="517" x2="305" y2="517" stroke="var(--k-green)" stroke-width="3" />
+<line x1="555" y1="517" x2="652" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<line x1="652" y1="500" x2="652" y2="534" stroke="var(--k-line)" stroke-width="3" />
+<line x1="678" y1="500" x2="678" y2="534" stroke="var(--k-line)" stroke-width="3" />
+<text x="665" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xEnable</text>
+<text x="665" y="559" font-size="17.0" font-weight="400" fill="var(--k-muted)" text-anchor="middle" >值 0 / 不通过</text>
+<line x1="678" y1="517" x2="792" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 500 Q786 517 800 534" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 500 Q838 517 824 534" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="559" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="确认位=1，使能=0；错误计件=0，正确计件=0。重新使能不代表物料重新到达。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认位=1，使能=0；错误计件=0，正确计件=0。重新使能不代表物料重新到达。</text>
+</g>
+</g>
+<g opacity="0" data-step="3"><animate attributeName="opacity" values="0;0;0;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+<rect x="28" y="98" width="864" height="47" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<text x="44" y="129" font-size="22.0" font-weight="700" fill="var(--k-blue)" text-anchor="start" >4/4  t=30 ms / 确认位=1，使能=1</text>
+<text x="48" y="205" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >错误对照：CLK := xConfirmed AND xEnable</text>
+<rect x="305" y="227" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="260" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="294" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="282" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=1</text>
+<text x="430" y="358" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=0 / 本次 Q=1</text>
+<line x1="235" y1="287" x2="305" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="555" y1="287" x2="652" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<line x1="652" y1="287" x2="792" y2="287" stroke="var(--k-green)" stroke-width="3" />
+<path d="M800 270 Q786 287 800 304" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<path d="M824 270 Q838 287 824 304" fill="none" stroke="var(--k-green)" stroke-width="3"/>
+<text x="812" y="257" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="329" font-size="18.0" font-weight="700" fill="var(--k-green)" text-anchor="middle" >写入 1</text>
+<text x="48" y="435" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="start" >正确：CLK := xConfirmed；事件后再检查使能</text>
+<rect x="305" y="457" width="250" height="96" rx="6" fill="var(--k-panel)" stroke="var(--k-border)" stroke-width="1.2" />
+<text x="430" y="490" font-size="23.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >R_TRIG</text>
+<text x="320" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >CLK</text>
+<text x="540" y="524" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="end" >Q</text>
+<text x="175" y="512" font-size="22.0" font-weight="700" fill="var(--k-ink)" text-anchor="middle" >CLK=1</text>
+<text x="430" y="588" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >调用前记忆=1 / 本次 Q=0</text>
+<line x1="235" y1="517" x2="305" y2="517" stroke="var(--k-green)" stroke-width="3" />
+<line x1="555" y1="517" x2="652" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<line x1="652" y1="500" x2="652" y2="534" stroke="var(--k-line)" stroke-width="3" />
+<line x1="678" y1="500" x2="678" y2="534" stroke="var(--k-line)" stroke-width="3" />
+<text x="665" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >xEnable</text>
+<text x="665" y="559" font-size="17.0" font-weight="400" fill="var(--k-green)" text-anchor="middle" >值 1 / 通过</text>
+<line x1="678" y1="517" x2="792" y2="517" stroke="var(--k-line)" stroke-width="3" />
+<path d="M800 500 Q786 517 800 534" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<path d="M824 500 Q838 517 824 534" fill="none" stroke="var(--k-line)" stroke-width="3"/>
+<text x="812" y="487" font-size="18.0" font-weight="600" fill="var(--k-ink)" text-anchor="middle" >计件脉冲</text>
+<text x="812" y="559" font-size="18.0" font-weight="700" fill="var(--k-line)" text-anchor="middle" >写入 0</text>
+<rect x="28" y="663" width="864" height="85" rx="6" fill="var(--k-blue-bg)" stroke="none" stroke-width="1.2" />
+<g data-step-note="true" aria-label="确认位=1，使能=1；错误计件=1，正确计件=0。重新使能不代表物料重新到达。">
+<text x="44" y="690" font-size="20.0" font-weight="600" fill="var(--k-ink)" text-anchor="start" >确认位=1，使能=1；错误计件=1，正确计件=0。重新使能不代表物料重新到达。</text>
+</g>
+</g>
+<text x="28" y="790" font-size="18.0" font-weight="400" fill="var(--k-muted)" text-anchor="start" >本图只比较事件门控位置；稳定确认与重新允许计件，见下一幅完整链路。</text>
+</svg>
