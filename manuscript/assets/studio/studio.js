@@ -129,8 +129,8 @@ END_PROGRAM`}
   let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
   let reply = null, workerFailed = false, fileBusy = false, projectBusy = false;
   let grading = false, pathProgress = loadPathProgress(), currentUnitId = null, exerciseDrafts = {}, caseItems = [], hintIndex = 0;
-  let inputSignature = '';
-  let commandDone = Promise.resolve();
+  let inputSignature = '', liveInputs = new Map(), liveFaults = {};
+  let commandDone = Promise.resolve(), liveCommand = Promise.resolve();
   const pending = new Map();
   const worker = PlcPlatform.createTransport();
   const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
@@ -164,9 +164,10 @@ END_PROGRAM`}
     answerButton.disabled=restartButton.disabled=gradeButton.disabled;
     hintButton.disabled=gradeButton.disabled||hintIndex>=((lessons[$('lesson').value]?.exercise?.hints)||[]).length;
     if(!nextButton.hidden)nextButton.disabled=unavailable||workerFailed||nextButton.dataset.next==='';
+    const fieldUnavailable=fileBusy||projectBusy||grading||workerFailed||(!timer&&busy);
     document.querySelectorAll('#inputs input, #jam, #feedback, #sensor, #drive-failure').forEach(input=>{
       const bound=input.dataset.bound==='true';
-      input.disabled=unavailable||compiledVersion!==version||!reply?.state||bound;
+      input.disabled=fieldUnavailable||compiledVersion!==version||!reply?.state||bound;
     });
     $('csv').disabled = $('report').disabled = unavailable || compiledVersion !== version || !reply?.state;
     $('build-state').textContent = compiledVersion === version ? (PlcPlatform.desktop?'Windows · Rust 原生内核':'Rust 内核 · 已编译') : '源码已变更 · 待编译';
@@ -214,6 +215,15 @@ END_PROGRAM`}
       if(focusInput&&document.activeElement===document.body)document.querySelector('#inputs [aria-label="'+focusInput+'"]')?.focus();
     }
   }
+  function queueLive(operation,payload){
+    const run=liveCommand.then(async()=>{
+      while(busy&&!workerFailed){await commandDone;}
+      if(workerFailed||fileBusy||projectBusy)return null;
+      return command(operation,payload);
+    });
+    liveCommand=run.catch(()=>null);
+    return run;
+  }
   function selectLine(line) {
     editorView(false);
     const lines = source.value.split('\n'), start = lines.slice(0,line-1).reduce((n,s) => n+s.length+1,0);
@@ -249,8 +259,9 @@ END_PROGRAM`}
     for (const [inputIndex,variable] of inputVariables.entries()) {
       const existing=$('studio-input-'+inputIndex);
       if(existing){
-        if(existing.type==='checkbox')existing.checked=variable.external;
-        else if(document.activeElement!==existing)existing.value=variable.external;
+        const pending=liveInputs.get(variable.name);
+        if(existing.type==='checkbox')existing.checked=pending!==undefined?Boolean(pending):variable.external;
+        else if(document.activeElement!==existing&&pending===undefined)existing.value=variable.external;
         existing.dataset.bound=String(inputBound(variable.name,plant));
         continue;
       }
@@ -264,11 +275,13 @@ END_PROGRAM`}
       if(input.type === 'checkbox') input.checked = variable.external; else input.value=variable.external;
       input.disabled = inputBound(variable.name,plant);
       input.dataset.bound=String(input.disabled);
-      if(input.type==='number')input.addEventListener('focus',()=>{pause();});
       input.addEventListener('change', async () => {
-        pause(); const value = input.type==='checkbox' ? Number(input.checked) : input.value;
-        const result=await command(4,variable.name+'='+value);
-        if(result?.ok) setDiagnostic(variable.name+' 的现场输入已更改，等待下一次采样。');
+        const value = input.type==='checkbox' ? Number(input.checked) : input.value;
+        if(input.type==='checkbox')liveInputs.set(variable.name,Number(input.checked));
+        const result=await queueLive(4,variable.name+'='+value);
+        liveInputs.delete(variable.name);
+        if(result?.ok) setDiagnostic(variable.name+' 的现场输入已更改，'+(timer!==null?'将在下一扫描生效；仿真继续运行。':'等待下一次采样。'));
+        else if(reply?.state)render();
       }); label.append(input); $('inputs').append(label);
     }
     $('variables').replaceChildren(...state.variables.map(v => {
@@ -278,8 +291,8 @@ END_PROGRAM`}
     }));
     $('history').max=Math.max(0,reply.history.length-1); $('history').value=reply.cursor;
     $('history-label').textContent=(reply.cursor+1)+' / '+reply.history.length;
-    ['jam','feedback','sensor'].forEach((id,index) => { $(id).checked=[plant.jam,plant.feedbackFailure,plant.sensorStuck][index]; });
-    $('drive-failure').checked=plant.driveFailure;
+    ['jam','feedback','sensor'].forEach((id,index) => { $(id).checked=liveFaults[id]!==undefined?liveFaults[id]:[plant.jam,plant.feedbackFailure,plant.sensorStuck][index]; });
+    $('drive-failure').checked=liveFaults['drive-failure']!==undefined?liveFaults['drive-failure']:plant.driveFailure;
     equipment.render(state);
     drawWaves();
     ladder.paint(state);
@@ -417,7 +430,7 @@ END_PROGRAM`}
     editorView(false);
     const previousKey=$('lesson').value,previousLesson=lessons[previousKey];
     if(previousLesson?.exercise&&previousKey!==key)exerciseDrafts[previousKey]=source.value;
-    const lesson=lessons[key]; $('lesson').value=key; $('guide').textContent=lesson.guide; $('chapter').href='../../'+lesson.chapter+'/';
+    const lesson=lessons[key]; $('lesson').value=key; $('guide').textContent=lesson.guide; $('chapter').href='../../'+lesson.chapter+'/';liveInputs.clear();liveFaults={};
     tasks.lesson(key);
     const unit=PlcCurriculum.unitForLesson(key);currentUnitId=unit?unit.id:null;
     updateExercise(key);
@@ -450,7 +463,7 @@ END_PROGRAM`}
   $('reset').onclick=async()=>{pause();const result=await command(5);if(result?.ok)setDiagnostic('已复位：变量、定时器、边沿记忆、设备和虚拟时间恢复初值。');};
   $('history').onchange=async()=>{pause();await command(6,$('history').value);};
   $('configure').onclick=async()=>{pause();await configure();};
-  for(const id of ['jam','feedback','sensor','drive-failure'])$(id).onchange=async()=>{pause();const result=await command(7,['jam','feedback','sensor','drive-failure'].map(key=>Number($(key).checked)).join(','));if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算。');};
+  for(const id of ['jam','feedback','sensor','drive-failure'])$(id).onchange=async()=>{liveFaults[id]=$(id).checked;const result=await queueLive(7,['jam','feedback','sensor','drive-failure'].map(key=>Number($(key).checked)).join(','));delete liveFaults[id];if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算'+(timer!==null?'；仿真继续运行。':''));};
   $('lesson').onchange=()=>loadLesson($('lesson').value).catch(e=>setDiagnostic(e.message,true));
   gradeButton.onclick=()=>runGrade();
   hintButton.onclick=()=>showHint();
