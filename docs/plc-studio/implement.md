@@ -12,9 +12,9 @@
   - `python -m unittest discover -s tests`：81 项通过；`python tools/check_plc_core.py`：518 个计件模型对照场景通过。
   - `python tests/studio_browser.py`：通过；新增 CTU 示例 UI 载入、编译、计数与引脚显示；学习路径 19 单元 / 进度计数更新。
   - `python -m mkdocs build --strict` 与 `python tools/check_site.py`：通过；51 个 HTML 页面，0 个本地链接 / 资源 / ID 问题。
-  - 桌面 0.1.9：`python tools/build_desktop.py` 重新构建独立 EXE / NSIS 安装包，`python tests/studio_desktop.py dist/PLC-Studio-0.1.9-windows-x64.exe` 真实 WebView2 离线回归通过。
+  - 桌面 0.1.9：`python tools/build_desktop.py` 重新构建独立 EXE / NSIS 安装包，`python tests/studio_desktop.py dist/PLC-Studio-0.1.9-windows-x64.exe` 真实 WebView2 离线回归通过。CI 首次推送暴露 WebView2 拖放失败后，在 `ladder-canvas.js` 增加原生 / 指针拖放兜底并重新构建桌面，回归通过。
   - `task_verify plan/run`：unverified（verification-baseline-unavailable / project-or-git-baseline-unavailable），未提供已配置检查证据。
-  - 未重新执行远程 GitHub Actions；推送后的 Pages 与 Windows 工作流结果需以实际运行确认。
+  - GitHub Actions：提交 9453b64 的 Pages run 52742845993 通过；Windows 桌面 run 52742845891 在画布拖放步骤失败；提交 b853b82 修复后，Pages run 52742867841 与 Windows 桌面 run 52742867870 均通过（含真实 WebView2 回归）。
 
 ## 配色与布局重构 / 0.1.8（2026-12-30）
 
