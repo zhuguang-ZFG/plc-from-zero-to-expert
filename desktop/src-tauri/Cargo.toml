@@ -1,0 +1,22 @@
+[package]
+name = "plc-studio"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+publish = false
+license = "CC-BY-SA-4.0"
+description = "Offline Windows PLC teaching workbench"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+plc-lesson = { path = "../../plc" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

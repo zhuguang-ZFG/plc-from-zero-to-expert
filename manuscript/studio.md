@@ -56,6 +56,22 @@
 
 ## 本地构建
 
+### Windows 桌面 App
+
+桌面版沿用此工作台，直接调用 Rust 原生内核。可安装到 Windows，也可在已安装 WebView2 的电脑上运行独立 EXE；不需要启动本地网页服务器。教材正文、四个实验、本地图片和动画随应用打包。视频和外部资料在系统浏览器中打开，需要联网。
+
+Ctrl+S 将工程保存到本地 JSON 文件，Ctrl+O 打开已有工程；CSV 和实验报告使用 Windows 保存对话框。工程格式与网页版通用。最近编辑内容会在本机恢复，重新打开时仿真从初始状态开始。
+
+在仓库根目录安装好 Rust/MSVC、Node.js 与 Python 依赖后，运行：
+
+```powershell
+python tools/build_desktop.py
+```
+
+生成的独立 EXE 和安装包位于 `dist/`。独立 EXE 依赖系统的 Microsoft Edge WebView2；安装包会在缺少运行时时下载它，因此这类电脑首次安装需要联网。首版支持 Windows x64，安装包尚未签名。详细构建与验证步骤见仓库 `desktop/README.md`。
+
+### 网页版
+
 需要 Rust 工具链与 Python：
 
 ```sh

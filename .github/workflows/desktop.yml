@@ -1,0 +1,73 @@
+name: Build Windows desktop app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'plc/**'
+      - 'manuscript/**'
+      - 'tools/build_desktop.py'
+      - 'tools/build_studio.py'
+      - 'tests/studio_desktop.py'
+      - 'tests/studio-platform.test.cjs'
+      - '.github/workflows/desktop.yml'
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - 'plc/**'
+      - 'manuscript/assets/studio/**'
+      - 'tools/build_desktop.py'
+      - 'tests/studio_desktop.py'
+      - 'tests/studio-platform.test.cjs'
+      - '.github/workflows/desktop.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Install build and test prerequisites
+        run: |
+          python -m pip install -r requirements.txt -r requirements-browser.txt
+          rustup target add wasm32-unknown-unknown
+      - name: Build executable and installer
+        run: python tools/build_desktop.py
+      - name: Test native desktop code and shared transport
+        run: |
+          cargo test --manifest-path desktop/src-tauri/Cargo.toml --locked
+          cargo fmt --manifest-path desktop/src-tauri/Cargo.toml -- --check
+          cargo clippy --manifest-path desktop/src-tauri/Cargo.toml --locked --all-targets -- -D warnings
+          node --test tests/studio-platform.test.cjs
+      - name: Test actual native app offline and file dialogs
+        run: python tests/studio_desktop.py dist/PLC-Studio-0.1.0-windows-x64.exe
+      - name: Preserve desktop screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-desktop-screenshots
+          path: .tmp/desktop-test/*.png
+          if-no-files-found: ignore
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: PLC-Studio-Windows-x64
+          path: dist/*.exe
+          if-no-files-found: error

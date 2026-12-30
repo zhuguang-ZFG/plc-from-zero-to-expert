@@ -88,13 +88,13 @@ xExtend := iStep = 10 AND NOT xFault;
 END_PROGRAM`}
   };
   let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
-  let reply = null, workerFailed = false;
+  let reply = null, workerFailed = false, fileBusy = false;
   const pending = new Map();
-  const worker = new Worker('worker.js');
+  const worker = PlcPlatform.createTransport();
   const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
   function pause() { if (timer !== null) clearInterval(timer); timer = null; $('run').textContent = '▶ 运行'; }
   function controls() {
-    const runnable = !busy && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
+    const runnable = !busy && !fileBusy && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
     document.querySelectorAll('[data-exec]').forEach(button => { button.disabled = !runnable; });
     $('network-step').disabled = !runnable || !ladder.bound();
     $('reset').disabled = busy || compiledVersion !== version || !reply?.state;
@@ -103,22 +103,25 @@ END_PROGRAM`}
     $('configure').disabled = busy || compiledVersion !== version || !reply?.state;
     $('lesson').disabled = busy;
     $('import').disabled = busy;
+    if($('desktop-open'))$('desktop-open').disabled=busy||fileBusy;
+    $('save').disabled=$('export').disabled=busy||fileBusy;
+    if(fileBusy)document.querySelectorAll('.toolbar button, #configure, #lesson').forEach(button=>button.disabled=true);
     document.querySelectorAll('#inputs input, #jam, #feedback, #sensor').forEach(input=>{
       const bound=input.dataset.bound==='true';
       input.disabled=busy||compiledVersion!==version||!reply?.state||bound;
     });
-    $('csv').disabled = $('report').disabled = compiledVersion !== version || !reply?.state;
-    $('build-state').textContent = compiledVersion === version ? 'Rust 内核 · 已编译' : '源码已变更 · 待编译';
+    $('csv').disabled = $('report').disabled = busy || fileBusy || compiledVersion !== version || !reply?.state;
+    $('build-state').textContent = compiledVersion === version ? (PlcPlatform.desktop?'Windows · Rust 原生内核':'Rust 内核 · 已编译') : '源码已变更 · 待编译';
   }
   function dirty(clearLadder=true) { pause(); version++; compiledVersion = -1; if(clearLadder)ladder.clear(); controls(); setDiagnostic('源码已修改，请重新编译后运行。旧轨迹暂留供参考。'); }
   worker.onmessage = ({data}) => { const task = pending.get(data.id); if (task) { pending.delete(data.id); task.resolve(data); } };
   worker.onerror = event => {
     workerFailed = true; pause(); busy = false;
     for (const task of pending.values()) task.reject(new Error(event.message || 'Worker 加载失败'));
-    pending.clear(); controls(); setDiagnostic('运行内核加载失败，请刷新页面。', true);
+    pending.clear(); controls(); setDiagnostic('运行内核加载失败，请'+(PlcPlatform.desktop?'重启应用。':'刷新页面。'), true);
   };
   async function command(operation, payload = '') {
-    if (busy || workerFailed) return null;
+    if (busy || fileBusy || workerFailed) return null;
     const focusInput=document.activeElement?.closest('#inputs') ? document.activeElement.getAttribute('aria-label') : null;
     busy = true; controls();
     const sentVersion = version;
@@ -135,7 +138,7 @@ END_PROGRAM`}
         pause(); const e = result.error;
         setDiagnostic((e.line ? '第 ' + e.line + ' 行，第 ' + e.column + ' 列 · ' : '') + e.code + ' · ' + e.message, true);
         if (operation === 0 && e.line) selectLine(e.line);
-      } else if (operation === 0) setDiagnostic('编译成功。运行结果来自 Rust/WASM；可用指令单步观察扫描阶段。');
+      } else if (operation === 0) setDiagnostic('编译成功。运行结果来自 '+(PlcPlatform.desktop?'Rust 原生内核':'Rust/WASM')+'；可用指令单步观察扫描阶段。');
       else if ([2,3,9,10].includes(operation)) {
         const s=result.state;
         const explanation={sample:'现场输入已复制到输入映像；本扫描按这些采样值执行。',execute:'正在执行第 '+s.line+' 行；输出端子保留上次刷新值。',executed:'语句已执行完毕；再单步一次提交输出端子。',refresh:'输出已刷新；机械反馈随后按设备延迟响应。'};
@@ -278,8 +281,21 @@ END_PROGRAM`}
   $('lesson').onchange=()=>loadLesson($('lesson').value).catch(e=>setDiagnostic(e.message,true));
   $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';};
   function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value)};}
-  function download(name,text,type='application/json') {const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  $('save').onclick=()=>{try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));$('storage').textContent='工程已保存在此浏览器；下次打开自动恢复。';}catch{$('storage').textContent='浏览器保存不可用，请导出工程。';}};
+  async function download(name,text,type='application/json') {
+    if(PlcPlatform.desktop){
+      if(busy||fileBusy)return false;
+      pause();fileBusy=true;controls();
+      try{const path=await PlcPlatform.save(name,text);if(path)$('storage').textContent='已保存：'+path;return Boolean(path);}
+      catch(error){setDiagnostic('保存失败：'+error,true);return false;}
+      finally{fileBusy=false;controls();}
+    }
+    const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;
+  }
+  $('save').onclick=async()=>{
+    if(PlcPlatform.desktop&&!await download('plc-studio.json',JSON.stringify(project(),null,2)))return;
+    try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));if(!PlcPlatform.desktop)$('storage').textContent='工程已保存在此浏览器；下次打开自动恢复。';}
+    catch{if(!PlcPlatform.desktop)$('storage').textContent='浏览器保存不可用，请导出工程。';}
+  };
   $('export').onclick=()=>download('plc-studio.json',JSON.stringify(project(),null,2));
   async function importProject(data) {
     if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!['none','conveyor','cylinder'].includes(data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
@@ -289,6 +305,29 @@ END_PROGRAM`}
     if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
   }
   $('import').onchange=async()=>{pause();try{const file=$('import').files[0];if(!file)return;if(file.size>1048576)throw new Error('工程文件不能超过 1 MB');await importProject(JSON.parse(await file.text()));$('storage').textContent='工程已导入；仿真从初始状态开始。';}catch(e){setDiagnostic('导入失败：'+e.message,true);}finally{$('import').value='';}};
+  if(PlcPlatform.desktop){
+    document.title='PLC Studio · Windows';
+    document.querySelector('.brand small').textContent='Windows 桌面版 / 离线教材 + Rust 仿真';
+    const open=document.createElement('button');open.id='desktop-open';open.textContent='打开工程';
+    const importLabel=$('import').closest('label');importLabel.hidden=true;importLabel.before(open);
+    open.onclick=async()=>{
+      if(busy||fileBusy)return;
+      pause();fileBusy=true;controls();
+      try{const text=await PlcPlatform.open();if(text===null)return;fileBusy=false;await importProject(JSON.parse(text));$('storage').textContent='工程已打开；仿真从初始状态开始。';}
+      catch(error){setDiagnostic('打开失败：'+error,true);}
+      finally{fileBusy=false;controls();}
+    };
+    document.addEventListener('keydown',event=>{
+      if(!(event.ctrlKey||event.metaKey)||!['s','o'].includes(event.key.toLowerCase()))return;
+      event.preventDefault();if(!busy&&!fileBusy)(event.key.toLowerCase()==='s'?$('save'):open).click();
+    });
+    let recoveryTimer;
+    const scheduleRecovery=()=>{
+      clearTimeout(recoveryTimer);
+      recoveryTimer=setTimeout(()=>{try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}},250);
+    };
+    for(const event of ['input','change','click'])document.addEventListener(event,scheduleRecovery);
+  }
   function csv() {
     const fields=reply.state.variables.flatMap((v,index)=>{
       const name=v.name+(v.type==='TIME'?'_ms':'');
@@ -302,12 +341,15 @@ END_PROGRAM`}
   $('csv').onclick=()=>download('plc-trace.csv',csv(),'text/csv;charset=utf-8');
   $('report').onclick=()=>download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,trace:reply.history.slice(0,reply.cursor+1)},null,2));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();controls();}});
-  window.addEventListener('beforeunload',()=>worker.terminate());
+  window.addEventListener('beforeunload',()=>{
+    if(PlcPlatform.desktop)try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}
+    worker.terminate();
+  });
   (async()=>{
     const requested=new URLSearchParams(location.search).get('lesson');
     if(requested&&Object.hasOwn(lessons,requested))return loadLesson(requested);
     let saved;try{saved=localStorage.getItem('plc-studio-v1');}catch{}
-    if(saved){try{await importProject(JSON.parse(saved));$('storage').textContent='已恢复此浏览器保存的工程。';return;}catch{$('storage').textContent='保存的工程不可用，已打开默认实验。';}}
+    if(saved){try{await importProject(JSON.parse(saved));$('storage').textContent=PlcPlatform.desktop?'已恢复本机最近编辑的工程；仿真从初始状态开始。':'已恢复此浏览器保存的工程。';return;}catch{$('storage').textContent='保存的工程不可用，已打开默认实验。';}}
     await loadLesson('start');
   })().catch(e=>setDiagnostic(e.message,true));
 })();

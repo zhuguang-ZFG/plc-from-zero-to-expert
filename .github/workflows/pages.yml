@@ -48,6 +48,8 @@ jobs:
         run: python tools/check_plc_core.py
       - name: Test native and WASM parity
         run: node --test tests/studio-core.test.cjs
+      - name: Test desktop and browser transport
+        run: node --test tests/studio-platform.test.cjs
       - name: Test PLC scan model
         run: node --test tests/workbench.test.cjs tests/pulse-lab.test.cjs tests/state-lab.test.cjs tests/book-examples.test.cjs tests/ladder-teaching.test.cjs
       - name: Test documentation hooks

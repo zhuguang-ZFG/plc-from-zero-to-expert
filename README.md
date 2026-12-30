@@ -74,6 +74,8 @@ python tools/check_site.py
 
 本轮问题修复、验证结果与目标 PLC 验证边界见 [教材验证记录](QUALITY.md)。
 
+[Windows 桌面 App](desktop/README.md)直接运行 Rust 编译与仿真内核，包含离线教材、梯形图编辑和四个实验，并支持本地工程打开/保存、CSV 与报告导出。运行 `python tools/build_desktop.py` 生成 EXE 和安装包；Windows 构建工作流提供安装产物。
+
 新增[梯形图进阶与排错](manuscript/ladder-cases.md)：定时计数、互锁、顺序控制与排错，含八幅配图、静态表与练习答案。图由 python tools/illustrations/gen_ladder_cases.py 生成，离线模型位于 tools/ladder_cases.py。
 
 [梯形图诊断训练](manuscript/ladder-diagnostics.md)衔接基础与进阶：两幅分步图、六组独立快照、折叠答案及空白 CSV，练习从停止输入沿命令、输出映像、端子电压查到运行反馈。运行 `python tools/illustrations/gen_ladder_diagnostics.py` 同步插图、观察表与下载文件。

@@ -2,6 +2,8 @@
 
 Rust ST 编译器、虚拟时间内核与 WASM 浏览器工作台已实现首版。真实入口见 [实验室使用说明](../../manuscript/studio.md)，内核支持矩阵和取舍见 [实现决定](adr-001-teaching-core.md)。本目录的 prototype.html 仍是早期预设数据原型，不是实际运行入口。
 
+Windows 桌面版位于 [desktop/](../../desktop/README.md)，复用界面并直接调用 Rust 内核，打包离线教材及本地图片/动画，提供原生工程打开/保存与 EXE/NSIS 构建流程。
+
 - [产品需求与阶段](prd.md)：功能范围、“精美/逼真”的验收要求。
 - [技术设计](design.md)：Rust 编译、公共 IR、仿真时间、设备模型和界面分层。
 - [实施与验收](implement.md)：M1～M5 的依赖和完成门槛。
