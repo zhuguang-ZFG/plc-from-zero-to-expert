@@ -7,6 +7,7 @@
 - 语义边界：TOF 在 IN=1 时立即为 1，IN 断开后保持 PT 再关断，ET 在延时窗口内计数并保持 PT；TP 在上升沿启动一次 PT 宽度的脉冲，期间不重触发；CTU 仅在 CU 上升沿加 1、RESET 优先、达到 PV 后 Q 保持 1；SET / RESET 线圈以 `x := rung OR x` 与 `x := NOT rung AND x` 生成，网络顺序决定优先级。仍不增加自定义 FB、数组、结构体、比较 / 算术梯形图块或硬件映射。
 - 练习提示：11 个分级练习新增逐步提示（`hints`），面板明确自动验收只检查“验收场景”列出的输入、时序和设备字段，不是任意程序的等价性证明；不改变评分器、语言子集或设备模型。
 - 实时现场操作：连续运行中可直接改变现场输入（含数值设定）或注入 / 清除设备故障，不必先暂停；播放速度新增 0.5×，便于观察接触器、传感器与定时边界。
+- 精密节拍：连续运行按墙钟目标虚拟时间与当前状态时间差计算每批扫描数（最多 1000 扫描/批），切换倍速时重定基准；临时卡顿后追赶目标时间，避免长期漂移和倍速跳变。
 - 验收（本次范围收尾实际执行）：
   - Rust `cargo test --manifest-path plc/Cargo.toml --offline`：21 项通过（core 10、equipment 11；新增 TOF/TP 边界与非重触发）。fmt / clippy 通过。
   - `python tools/build_studio.py`：通过，WASM 201,480 字节。
@@ -17,6 +18,7 @@
   - 桌面 0.1.9：`python tools/build_desktop.py` 重新构建独立 EXE / NSIS 安装包，`python tests/studio_desktop.py dist/PLC-Studio-0.1.9-windows-x64.exe` 真实 WebView2 离线回归通过。CI 首次推送暴露 WebView2 拖放失败后，在 `ladder-canvas.js` 增加原生 / 指针拖放兜底并重新构建桌面，回归通过。
   - 练习提示：Node 59、实际 WASM 浏览器回归与独立 Playwright 检查（逐条展开、按钮禁用、范围说明可见）通过；桌面 0.1.9 重新构建与 WebView2 回归通过。
   - 实时现场操作：独立 Playwright 检查连续运行中切换 xStart / xPermit、注入 jam 后 xFault 置位且运行保持“Ⅱ 暂停”通过；完整浏览器与桌面 WebView2 回归通过。
+  - 精密节拍：独立 Playwright 检查 0.5× 下 1.2 s 墙钟推进 600 ms 虚拟时间、运行中切回 0.5× 后 0.8 s 推进 400 ms，未出现倍速跳变。
   - `task_verify plan/run`：unverified（verification-baseline-unavailable / project-or-git-baseline-unavailable），未提供已配置检查证据。
   - GitHub Actions：提交 9453b64 的 Pages run 52742845993 通过；Windows 桌面 run 52742845891 在画布拖放步骤失败；提交 b853b82 修复后，Pages run 52742867841 与 Windows 桌面 run 52742867870 均通过（含真实 WebView2 回归）。本次提示改动提交 747ab50 的 Pages run 52753202743 与 Windows 桌面 run 52753202606 均通过。本次实时操作改动提交 7141cbf 的 Pages run 52757022740 与 Windows 桌面 run 52757022845 均通过。
 

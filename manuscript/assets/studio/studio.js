@@ -130,11 +130,11 @@ END_PROGRAM`}
   let reply = null, workerFailed = false, fileBusy = false, projectBusy = false;
   let grading = false, pathProgress = loadPathProgress(), currentUnitId = null, exerciseDrafts = {}, caseItems = [], hintIndex = 0;
   let inputSignature = '', liveInputs = new Map(), liveFaults = {};
-  let commandDone = Promise.resolve(), liveCommand = Promise.resolve();
+  let commandDone = Promise.resolve(), liveCommand = Promise.resolve(), runBaseWall = 0, runBaseVirtual = 0;
   const pending = new Map();
   const worker = PlcPlatform.createTransport();
   const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
-  function pause() { if (timer !== null) clearInterval(timer); timer = null; $('run').textContent = '▶ 运行'; }
+  function pause() { clearInterval(timer); timer = null; runBaseWall = 0; $('run').textContent = '▶ 运行'; }
   function controls() {
     const unavailable=busy||fileBusy||projectBusy||grading;
     ladder.setBusy(unavailable||workerFailed);source.readOnly=fileBusy||projectBusy||grading;
@@ -452,11 +452,24 @@ END_PROGRAM`}
     if((event.ctrlKey||event.metaKey)&&event.key==='Enter') {event.preventDefault();if(!busy&&!fileBusy&&!projectBusy)compileSource();}
     if(event.key==='Tab') {event.preventDefault();source.setRangeText('  ',source.selectionStart,source.selectionEnd,'end');dirty();}
   });
+  function rebaseRunClock(){runBaseWall=performance.now();runBaseVirtual=reply?.state?.time??0;}
   $('run').onclick=() => {
     if(timer!==null){pause();controls();return;}
-    timer=setInterval(async () => {if(!busy)await command(9,String(4*Number($('speed').value)));},40);
+    if(!reply?.state)return;
+    rebaseRunClock();
+    timer=setInterval(async () => {
+      if(timer===null||busy||!reply?.state)return;
+      const speed=Number($('speed').value),period=Number(reply.state.period)||10;
+      if(!Number.isFinite(speed)||speed<=0)return;
+      if(!runBaseWall)rebaseRunClock();
+      const targetVirtual=runBaseVirtual+(performance.now()-runBaseWall)*speed;
+      const needed=Math.floor((targetVirtual-reply.state.time)/period);
+      if(needed<=0)return;
+      await command(9,String(Math.min(1000,needed)));
+    },40);
     $('run').textContent='Ⅱ 暂停';controls();
   };
+  $('speed').addEventListener('change',()=>{if(timer!==null)rebaseRunClock();});
   $('step').onclick=async()=>{pause();await command(2);};
   $('network-step').onclick=async()=>{pause();await command(10,ladder.endLines().join(','));};
   $('scan').onclick=async()=>{pause();await command(3);};
