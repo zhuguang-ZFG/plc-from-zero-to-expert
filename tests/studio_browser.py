@@ -133,6 +133,9 @@ def run():
             if not page.locator('#stroke').is_visible():
                 page.locator('#device-config > summary').click()
             page.locator('#stroke').fill('250')
+            page.locator('#scan-settings > summary').click()
+            page.locator('#periodMs').fill('17')
+            page.locator('#jitterMs').fill('3')
             page.locator('#save').click();page.reload();expect(scan).to_be_enabled()
             expect(page.locator('#stroke')).to_have_value('250')
             assert 'xMotor := TRUE' in page.locator('#source').input_value()
@@ -142,20 +145,24 @@ def run():
             exported=Path(info.value.path()).read_bytes()
             data=json.loads(exported)
             assert data['format']=='plc-studio' and data['version']==1 and 'ladder' in data
+            assert data['timing']['periodMs']==17 and data['timing']['jitterMs']==3
             assert data['equipment']['stroke']==250 and data['equipment']['microsteps']==16
             page.locator('#source').fill('PROGRAM Empty END_PROGRAM')
             page.locator('#import').set_input_files({'name':'restored.json','mimeType':'application/json','buffer':exported})
             expect(scan).to_be_enabled()
             assert 'xMotor := TRUE' in page.locator('#source').input_value()
+            expect(page.locator('#scan-status')).to_contain_text('周期 17 ± 3 ms')
             with page.expect_download() as info:
                 page.locator('#report').click()
             assert info.value.suggested_filename=='plc-experiment.json'
             with page.expect_download() as info:
                 page.locator('#csv').click()
-            assert 'xMotor@terminal' in Path(info.value.path()).read_text(encoding='utf-8')
+            trace=Path(info.value.path()).read_text(encoding='utf-8')
+            assert 'xMotor@terminal' in trace and 'elapsed_us' in trace and 'NaN' not in trace
             click_ready('#scan');click_ready('#scan')
             page.locator('#history').fill('1');page.locator('#history').dispatch_event('change');expect(scan).to_be_enabled()
             expect(page.locator('#time')).to_contain_text('0')
+            expect(page.locator('#scan-status')).to_contain_text('周期 17 ± 3 ms')
 
             page.goto(base+'?lesson=count');expect(scan).to_be_enabled()
             assert 'FUNCTION_BLOCK FB_QualifiedBatch' in page.locator('#source').input_value()

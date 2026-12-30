@@ -6,6 +6,7 @@ mod motion;
 mod parser;
 mod plant;
 mod runtime;
+mod sensor;
 pub mod session;
 #[cfg(target_arch = "wasm32")]
 // Only the five uniquely named ABI export attributes need this exception.
@@ -13,8 +14,9 @@ pub mod session;
 #[allow(unsafe_code)]
 mod wasm;
 pub use compiler::{compile, Program, Variable};
-pub use plant::{Plant, PlantKind};
-pub use runtime::{Phase, Simulator, Snapshot};
+pub use plant::{MotorConfig, Plant, PlantKind};
+pub use runtime::{Phase, ScanTiming, Simulator, Snapshot};
+pub use sensor::SensorConfig;
 use std::fmt;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

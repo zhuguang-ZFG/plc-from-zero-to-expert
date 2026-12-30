@@ -3,6 +3,18 @@
   const $ = id => document.getElementById(id);
   const source = $('source');
   const equipment = PlcEquipment.mount();
+  const timingIds=['periodMs','jitterMs','inputMs','instructionUs','outputMs','watchdogMs'];
+  function timingSettings(data=Object.fromEntries(timingIds.map(id=>[id,Number($(id).defaultValue)]))){
+    for(const id of timingIds){
+      const field=$(id),value=data?.[id];
+      if(!Number.isInteger(value)||value<Number(field.min)||value>Number(field.max))
+        throw new Error(field.parentElement.textContent+' 需要 '+field.min+'～'+field.max+' 的整数');
+    }
+    if(data.jitterMs>=data.periodMs)throw new Error('扫描抖动必须小于周期');
+    return data;
+  }
+  function readTiming(){return timingSettings(Object.fromEntries(timingIds.map(id=>[id,$(id).valueAsNumber])));}
+  function applyTiming(data){for(const id of timingIds)$(id).value=data[id];}
   const ladder = PlcLadder.mount(document.querySelector('.ld'),(text,compile)=>{source.value=text;dirty();if(compile)void compileSource();},()=>{pause();controls();},{examples:PlcLadderLessons.list,onLoad:example=>{$('plant').value=['hold','nc'].includes(example.id)?'conveyor':'none';}});
   let ladderFocus=false;
   function editorView(focus){
@@ -156,7 +168,7 @@ END_PROGRAM`}
     $('import').disabled = unavailable;
     if($('desktop-open'))$('desktop-open').disabled=unavailable;
     $('save').disabled=$('export').disabled=unavailable;
-    for(const id of ['plant','on-delay','off-delay','travel',...equipment.parameterIds])$(id).disabled=unavailable;
+    for(const id of ['plant','on-delay','off-delay','travel',...equipment.parameterIds,...timingIds])$(id).disabled=unavailable;
     if(isExercise)$('plant').disabled=true;
     for(const button of pathPanel.querySelectorAll('.path-unit'))button.disabled=unavailable||workerFailed;
     pathReset.disabled=unavailable||workerFailed;
@@ -200,13 +212,14 @@ END_PROGRAM`}
         setDiagnostic((e.line ? '第 ' + e.line + ' 行，第 ' + e.column + ' 列 · ' : '') + e.code + ' · ' + e.message, true);
         if (operation === 0 && e.line) selectLine(e.line);
       } else if (operation === 0) setDiagnostic('编译成功。运行结果来自 '+(PlcPlatform.desktop?'Rust 原生内核':'Rust/WASM')+'；可用指令单步观察扫描阶段。');
-      else if ([2,3,9,10].includes(operation)) {
+      else if ([2,3,9,10,11].includes(operation)) {
         const s=result.state;
         const explanation={sample:'现场输入已复制到输入映像；本扫描按这些采样值执行。',execute:'正在执行第 '+s.line+' 行；输出端子保留上次刷新值。',executed:'语句已执行完毕；再单步一次提交输出端子。',refresh:'输出已刷新；机械反馈随后按设备延迟响应。'};
         setDiagnostic('t = '+s.time+' ms · '+(explanation[s.phase]||s.phase));
       }
+      if(operation===6&&result.ok)applyTiming({...result.state.task,periodMs:result.state.period});
       if (result.state) render();
-      if(result.ok&&[2,3,9,10].includes(operation))for(const state of result.history||[])tasks.observe(state);
+      if(result.ok&&[2,3,9,10,11].includes(operation))for(const state of result.history||[])tasks.observe(state);
       return result;
     } catch (error) { pause(); setDiagnostic(error.message, true); return null; }
     finally {
@@ -238,18 +251,28 @@ END_PROGRAM`}
     const kind = $('plant').value;
     try {
       const p=equipment.read();
-      await command(8,[kind,kind==='none'?0:1,$('on-delay').value,$('off-delay').value,$('travel').value,p.targetSpeed,p.acceleration,p.deceleration,p.sensorResponse,p.inputFilter,p.stroke,p.parcelLength,Number(p.metalTarget),p.stepsPerRev,p.microsteps].join(','));
+      const settings=[kind,kind==='none'?0:1,$('on-delay').value,$('off-delay').value,$('travel').value,p.targetSpeed,p.acceleration,p.deceleration,p.sensorResponse,p.inputFilter,p.stroke,p.parcelLength,Number(p.metalTarget),p.stepsPerRev,p.microsteps];
+      if(kind==='cylinder')settings.push(p.pressureKpa,p.boreMm,p.rodMm,p.resistanceN,p.extendFlow,p.retractFlow);
+      if(kind==='conveyor'&&p.motorEnabled)settings.push(p.massKg,p.radiusMm,p.frictionN,p.staticN,p.ratedMnm,p.peakMnm,p.tripMs);
+      const sensors=kind==='conveyor'?'|sensors,'+[p.photoMm,p.proximityMm,p.hysteresisTenths,p.bounceMs,p.falsePerMille,p.missPerMille,p.windowMs,p.noiseSeed].join(','):'';
+      const timing=readTiming();
+      return await command(8,settings.join(',')+sensors+'|timing,'+timingIds.map(id=>timing[id]).join(','));
     } catch(error) {setDiagnostic(error.message,true);}
   }
-  const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求',xA:'条件 A',xB:'条件 B',xC:'条件 C',xD:'条件 D',xStop:'停止请求',xSignal:'边沿输入',xPulse:'脉冲输入',xCloseGrip:'夹爪闭合',iTarget:'目标位置 0.1 mm',iJ1:'J1 目标 0.1°',iJ2:'J2 目标 0.1°',iJ3:'J3 目标 0.1°',iJ4:'J4 目标 0.1°',iJ5:'J5 目标 0.1°',iJ6:'J6 目标 0.1°'};
+  const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoPulse:'光电脉冲捕获',iPhotoCount:'光电累计上升沿',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求',xA:'条件 A',xB:'条件 B',xC:'条件 C',xD:'条件 D',xStop:'停止请求',xSignal:'边沿输入',xPulse:'脉冲输入',xCloseGrip:'夹爪闭合',iTarget:'目标位置 0.1 mm',iJ1:'J1 目标 0.1°',iJ2:'J2 目标 0.1°',iJ3:'J3 目标 0.1°',iJ4:'J4 目标 0.1°',iJ5:'J5 目标 0.1°',iJ6:'J6 目标 0.1°'};
   function inputBound(name, plant) {
-    return plant.enabled && (['xFeedback','xProximity'].includes(name) || (plant.kind==='conveyor'&&name==='xPhotoBlocked') || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
+    if(plant.enabled&&plant.motorEnabled&&name.toLowerCase()==='xoverload')return true;
+    return plant.enabled && (['xFeedback','xProximity'].includes(name) || (plant.kind==='conveyor'&&['xphotoblocked','xphotopulse','iphotocount'].includes(name.toLowerCase())) || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
   }
   function node(tag, text, cls) { const element=document.createElement(tag); if (text !== undefined) element.textContent=text; if(cls)element.className=cls; return element; }
   function render() {
     const state = reply.state, plant = state.plant;
     $('time').replaceChildren(document.createTextNode(state.time+' '),node('em','ms'));
     $('scans').textContent = state.scan;
+    const t=state.task;
+    $('scan-status').textContent='周期 '+state.period+' ± '+t.jitterMs+' ms'+(state.scan?
+      ' · 本次计划 '+t.planned+' ms · 上次间隔 '+(state.scan>1?t.interval+' ms':'—')+' · 已耗时 '+t.elapsedUs+' µs'+(t.elapsedUs>t.planned*1000?' · 扫描超期':''):'')+
+      (state.fault?.code==='R_WATCHDOG'?' · 看门狗超时':'');
     $('source-location').textContent = state.line ? '当前指令 · 第 '+state.line+' 行 / 第 '+state.column+' 列' : ({ready:'准备就绪',sample:'输入已采样',refresh:'输出已刷新',fault:'执行故障'}[state.phase] || '扫描中');
     const phase = state.phase === 'executed' ? 'execute' : state.phase;
     document.querySelectorAll('[data-phase]').forEach(item => item.classList.toggle('active',item.dataset.phase===phase));
@@ -425,7 +448,7 @@ END_PROGRAM`}
     if(unit.id===currentUnitId&&unit.lesson===$('lesson').value)return;
     await loadLesson(unit.lesson);
   }
-  async function loadLesson(key, override) {
+  async function loadLesson(key, saved) {
     pause(); if(busy||grading)return;
     editorView(false);
     const previousKey=$('lesson').value,previousLesson=lessons[previousKey];
@@ -434,11 +457,16 @@ END_PROGRAM`}
     tasks.lesson(key);
     const unit=PlcCurriculum.unitForLesson(key);currentUnitId=unit?unit.id:null;
     updateExercise(key);
-    equipment.apply(lesson.settings);
-    $('travel').value=Number.isFinite(lesson.settings?.travel)?lesson.settings.travel:1000;
+    applyTiming(saved?.timing??timingSettings());
+    equipment.apply(saved?.equipment??lesson.settings);
+    $('travel').value=saved?.travel??lesson.settings?.travel??1000;
+    if(saved){
+      $('on-delay').value=saved.onDelay;
+      $('off-delay').value=saved.offDelay;
+    }
     if (!lesson.source) { const result=await fetch('../examples/ladder/FB_QualifiedBatch.st'); if(!result.ok)throw new Error('教材源码加载失败'); lesson.source=await result.text(); }
-    source.value=override ?? (lesson.exercise&&exerciseDrafts[key]!==undefined?exerciseDrafts[key]:lesson.source);
-    $('plant').value=lesson.plant; dirty(); await compileSource(); renderPath();
+    source.value=saved?.source ?? (lesson.exercise&&exerciseDrafts[key]!==undefined?exerciseDrafts[key]:lesson.source);
+    $('plant').value=saved?.plant??lesson.plant; dirty(); await compileSource(); renderPath();
   }
   $('compile').onclick=()=>ladderFocus?ladder.compile():compileSource();
   $('source-location').tabIndex=0;
@@ -459,13 +487,13 @@ END_PROGRAM`}
     rebaseRunClock();
     timer=setInterval(async () => {
       if(timer===null||busy||!reply?.state)return;
-      const speed=Number($('speed').value),period=Number(reply.state.period)||10;
+      const speed=Number($('speed').value);
       if(!Number.isFinite(speed)||speed<=0)return;
       if(!runBaseWall)rebaseRunClock();
       const targetVirtual=runBaseVirtual+(performance.now()-runBaseWall)*speed;
-      const needed=Math.floor((targetVirtual-reply.state.time)/period);
-      if(needed<=0)return;
-      await command(9,String(Math.min(1000,needed)));
+      const {phase,time,task}=reply.state;
+      if(targetVirtual<(phase==='refresh'?Math.max(time,task.start+task.planned):time))return;
+      await command(11,String(Math.floor(targetVirtual)));
     },40);
     $('run').textContent='Ⅱ 暂停';controls();
   };
@@ -475,7 +503,7 @@ END_PROGRAM`}
   $('scan').onclick=async()=>{pause();await command(3);};
   $('reset').onclick=async()=>{pause();const result=await command(5);if(result?.ok)setDiagnostic('已复位：变量、定时器、边沿记忆、设备和虚拟时间恢复初值。');};
   $('history').onchange=async()=>{pause();await command(6,$('history').value);};
-  $('configure').onclick=async()=>{pause();await configure();};
+  $('configure').onclick=async()=>{pause();if((await configure())?.ok)setDiagnostic('参数已应用，扫描周期 '+reply.state.period+' ms。');};
   for(const id of ['jam','feedback','sensor','drive-failure'])$(id).onchange=async()=>{liveFaults[id]=$(id).checked;const result=await queueLive(7,['jam','feedback','sensor','drive-failure'].map(key=>Number($(key).checked)).join(','));delete liveFaults[id];if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算'+(timer!==null?'；仿真继续运行。':''));};
   $('lesson').onchange=()=>loadLesson($('lesson').value).catch(e=>setDiagnostic(e.message,true));
   gradeButton.onclick=()=>runGrade();
@@ -504,7 +532,7 @@ END_PROGRAM`}
   }
   applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
   $('theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
-  function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value),equipment:equipment.read()};}
+  function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value),timing:readTiming(),equipment:equipment.read()};}
   async function download(name,text,type='application/json') {
     if(PlcPlatform.desktop){
       if(busy||fileBusy||projectBusy)return false;
@@ -535,11 +563,10 @@ END_PROGRAM`}
     try{
       data=await data;
       if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!Object.hasOwn(PlcEquipment.names,data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
+      const timing=timingSettings(data.timing);
       const equipmentData=PlcEquipment.normalized(data.equipment);
       if(data.ladder)PlcLadder.generate(data.ladder,{draft:true});
-      await loadLesson(data.lesson,data.source);
-      $('on-delay').value=data.onDelay;$('off-delay').value=data.offDelay;$('travel').value=data.travel;
-      equipment.apply(equipmentData);$('plant').value=data.plant;await configure();
+      await loadLesson(data.lesson,{...data,timing,equipment:equipmentData});
       if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
     }finally{projectBusy=false;controls();}
   }
@@ -575,10 +602,10 @@ END_PROGRAM`}
       if(v.scope==='output')result.push({index,key:'output',name:name+'@terminal'});
       return result;
     });
-    const deviceFields=[['speed','device_velocity_'+(reply.state.plant.kind==='arm'?'deg_s':'mm_s')],['position','device_position_'+(reply.state.plant.kind==='arm'?'0_1deg':'0_1mm')],['driveDirection','device_drive_direction'],['rawSensor','photo_geometry'],['sensorOutput','photo_output'],['sensor','photo_filtered'],['proximity','proximity_input'],['axisAlarm','axis_alarm'],['inPosition','axis_in_position'],['pulseCount','step_command_count'],['actualSteps','step_actual_count'],['missedSteps','step_lost_count']];
+    const deviceFields=[['speed','device_velocity_'+(reply.state.plant.kind==='arm'?'deg_s':'mm_s')],['position','device_position_'+(reply.state.plant.kind==='arm'?'0_1deg':'0_1mm')],['driveDirection','device_drive_direction'],['rawSensor','photo_geometry'],['sensorOutput','photo_output'],['sensor','photo_filtered'],['photoEdges','photo_edges'],['proximity','proximity_input'],['axisAlarm','axis_alarm'],['inPosition','axis_in_position'],['pulseCount','step_command_count'],['actualSteps','step_actual_count'],['missedSteps','step_lost_count']];
     const units=reply.state.plant.kind==='servo'?'0_1mm':'0_1deg';
     const axisFields=reply.state.plant.kind==='arm'?6:['servo','stepper'].includes(reply.state.plant.kind)?1:0;
-    return ['time_ms,scan,phase,'+[...fields.map(f=>f.name),...deviceFields.map(f=>f[1]),...Array.from({length:axisFields},(_,i)=>'axis'+(i+1)+'_position_'+units)].join(','),...reply.history.slice(0,reply.cursor+1).map(s=>[s.time,s.scan,s.phase,...fields.map(f=>Number(s.variables[f.index][f.key])),...deviceFields.map(f=>Number(s.plant[f[0]])),...s.plant.axes.slice(0,axisFields).map(a=>a.position)].join(','))].join('\n');
+    return ['time_ms,scan,phase,scan_start_ms,interval_ms,planned_ms,elapsed_us,'+[...fields.map(f=>f.name),...deviceFields.map(f=>f[1]),...Array.from({length:axisFields},(_,i)=>'axis'+(i+1)+'_position_'+units)].join(','),...reply.history.slice(0,reply.cursor+1).map(s=>[s.time,s.scan,s.phase,s.task.start,s.task.interval,s.task.planned,s.task.elapsedUs,...fields.map(f=>Number(s.variables[f.index][f.key])),...deviceFields.map(([key])=>s.plant[key]==null?'':Number(s.plant[key])),...s.plant.axes.slice(0,axisFields).map(a=>a.position)].join(','))].join('\n');
   }
   $('csv').onclick=()=>download('plc-trace.csv',csv(),'text/csv;charset=utf-8');
   $('report').onclick=()=>{try{return download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,trace:reply.history.slice(0,reply.cursor+1)},null,2));}catch(error){setDiagnostic(error.message,true);}};

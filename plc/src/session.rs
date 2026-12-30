@@ -5,6 +5,7 @@ use std::collections::VecDeque;
 pub struct Session {
     simulator: Option<Simulator>,
     history: VecDeque<Snapshot>,
+    history_cost: usize,
     cursor: usize,
 }
 impl Session {
@@ -41,14 +42,18 @@ impl Session {
     }
     fn record(&mut self) {
         if let Some(simulator) = &self.simulator {
-            self.history.truncate(self.cursor + 1);
-            self.history.push_back(simulator.snapshot());
+            // A step after rewind replaces the previous future.
+            while self.history.len() > self.cursor + 1 {
+                self.history_cost -= self.history.pop_back().unwrap().cost();
+            }
+            let snapshot = simulator.snapshot();
+            self.history_cost += snapshot.cost();
+            self.history.push_back(snapshot);
             // Include execution evidence in the serialized history budget.
             while self.history.len() > 4
-                && (self.history.len() > 256
-                    || self.history.iter().map(Snapshot::cost).sum::<usize>() > 131_072)
+                && (self.history.len() > 256 || self.history_cost > 131_072)
             {
-                self.history.pop_front();
+                self.history_cost -= self.history.pop_front().unwrap().cost();
             }
             self.cursor = self.history.len() - 1;
         }
@@ -58,6 +63,7 @@ impl Session {
             // Failed compilation invalidates the old runnable session.
             self.simulator = None;
             self.history.clear();
+            self.history_cost = 0;
             self.cursor = 0;
             let program = compile(payload)?;
             self.simulator = Some(Simulator::new(program, 10)?);
@@ -105,6 +111,7 @@ impl Session {
             5 => {
                 simulator.reset();
                 self.history.clear();
+                self.history_cost = 0;
                 self.cursor = 0;
                 self.record();
             }
@@ -132,8 +139,15 @@ impl Session {
                 self.record();
             }
             8 => {
+                let (payload, timing) = payload
+                    .split_once("|timing,")
+                    .map_or((payload, None), |(base, t)| (base, Some(t)));
+                let (payload, sensor_fields) = match payload.split_once("|sensors,") {
+                    Some((base, suffix)) => (base, Some(suffix)),
+                    None => (payload, None),
+                };
                 let fields: Vec<_> = payload.split(',').collect();
-                if ![6, 15].contains(&fields.len()) {
+                if ![6, 15, 21, 22].contains(&fields.len()) {
                     return Err(Self::error(
                         "设备配置需要 kind,enabled,on_delay,off_delay,travel_ms,speed",
                     ));
@@ -170,7 +184,7 @@ impl Session {
                 plant.off_delay = numbers[1];
                 plant.travel_ms = numbers[2];
                 plant.target_speed = numbers[3];
-                if numbers.len() == 13 {
+                if numbers.len() >= 13 {
                     if !(1..=100_000).contains(&numbers[4])
                         || !(1..=100_000).contains(&numbers[5])
                         || numbers[6] > 1000
@@ -193,6 +207,98 @@ impl Session {
                     plant.motion.steps_per_rev = numbers[11];
                     plant.motion.microsteps = numbers[12];
                 }
+                if numbers.len() == 19 {
+                    plant.pressure_kpa = numbers[13];
+                    plant.bore_mm = numbers[14];
+                    plant.rod_mm = numbers[15];
+                    plant.resistance_n = numbers[16];
+                    plant.extend_flow = numbers[17];
+                    plant.retract_flow = numbers[18];
+                    if kind != PlantKind::Cylinder
+                        || plant.pressure_kpa > 1000
+                        || !(2..=250).contains(&plant.bore_mm)
+                        || !(1..plant.bore_mm).contains(&plant.rod_mm)
+                        || plant.resistance_n > 50_000
+                        || plant.extend_flow > 100
+                        || plant.retract_flow > 100
+                    {
+                        return Err(Self::error("气缸参数超出范围或杆径不小于缸径"));
+                    }
+                }
+                if numbers.len() == 20 {
+                    let motor = crate::MotorConfig {
+                        mass_kg: numbers[13],
+                        radius_mm: numbers[14],
+                        friction_n: numbers[15],
+                        static_n: numbers[16],
+                        rated_mnm: numbers[17],
+                        peak_mnm: numbers[18],
+                        trip_ms: numbers[19],
+                    };
+                    if kind != PlantKind::Conveyor
+                        || !(1..=10_000).contains(&motor.mass_kg)
+                        || !(1..=1000).contains(&motor.radius_mm)
+                        || !(motor.friction_n..=10_000).contains(&motor.static_n)
+                        || !(1..=1_000_000).contains(&motor.peak_mnm)
+                        || !(1..=motor.peak_mnm).contains(&motor.rated_mnm)
+                        || !(1..=60_000).contains(&motor.trip_ms)
+                    {
+                        return Err(Self::error("输送带负载或过载保护参数无效"));
+                    }
+                    plant.motor = Some(motor);
+                }
+                if let Some(suffix) = sensor_fields {
+                    let values = suffix
+                        .split(',')
+                        .map(str::parse::<u32>)
+                        .collect::<Result<Vec<_>, _>>()
+                        .map_err(|_| Self::error("开关检测参数需要非负整数"))?;
+                    if kind != PlantKind::Conveyor
+                        || values.len() != 8
+                        || !(400..=600).contains(&values[0])
+                        || !(500..=700).contains(&values[1])
+                        || values[2] > 200
+                        || values[3] > 100
+                        || values[4] > 1000
+                        || values[5] > 1000
+                        || !(1..=1000).contains(&values[6])
+                        || !(1..=1000000).contains(&values[7])
+                    {
+                        return Err(Self::error("输送带开关位置或干扰参数无效"));
+                    }
+                    plant.sensors = crate::SensorConfig {
+                        photo_mm: values[0],
+                        proximity_mm: values[1],
+                        hysteresis_tenths: values[2],
+                        bounce_ms: values[3],
+                        false_per_mille: values[4],
+                        miss_per_mille: values[5],
+                        window_ms: values[6],
+                        seed: values[7],
+                    };
+                }
+                if let Some(fields) = timing {
+                    let values = fields
+                        .split(',')
+                        .map(str::parse::<u32>)
+                        .collect::<Result<Vec<_>, _>>()
+                        .map_err(|_| Self::error("扫描参数需要非负整数"))?;
+                    let [period, jitter_ms, input_ms, instruction_us, output_ms, watchdog_ms] =
+                        values[..]
+                    else {
+                        return Err(Self::error("扫描配置需要六个参数"));
+                    };
+                    simulator.set_timing(
+                        period,
+                        crate::ScanTiming {
+                            jitter_ms,
+                            input_ms,
+                            instruction_us,
+                            output_ms,
+                            watchdog_ms,
+                        },
+                    )?;
+                }
                 simulator.set_plant(plant)?;
                 self.record();
             }
@@ -205,6 +311,21 @@ impl Session {
                 }
                 for _ in 0..count {
                     let result = self.simulator.as_mut().expect("checked session").scan();
+                    self.record();
+                    result?;
+                }
+            }
+            // Finish each due scan even if refresh crosses the playback target.
+            11 => {
+                let target = payload
+                    .parse::<u64>()
+                    .map_err(|_| Self::error("目标时间需要非负整数"))?;
+                for _ in 0..1000 {
+                    let sim = self.simulator.as_mut().expect("checked session");
+                    if sim.next_start()? > target {
+                        break;
+                    }
+                    let result = sim.scan();
                     self.record();
                     result?;
                 }
@@ -224,5 +345,42 @@ impl Session {
             _ => return Err(Self::error("未知命令")),
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn history_budget_tracks_eviction_branch_reset_and_recompile() {
+        let mut session = Session::default();
+        let source = format!(
+            "PROGRAM P VAR q:BOOL; END_VAR {} END_PROGRAM",
+            "q:=NOT q;".repeat(64)
+        );
+        for (operation, payload) in [
+            (0, source.as_str()),
+            (9, "300"),
+            (6, "2"),
+            (3, ""),
+            (9, "300"),
+            (5, ""),
+            (9, "20"),
+            (0, source.as_str()),
+        ] {
+            session.apply(operation, payload).unwrap();
+            assert_eq!(
+                session.history_cost,
+                session.history.iter().map(Snapshot::cost).sum::<usize>()
+            );
+            assert!(session.history_cost <= 131_072);
+            match operation {
+                3 => assert_eq!(session.history.len(), 4),
+                0 | 5 => assert_eq!(session.history.len(), 1),
+                9 if payload == "300" => assert!(session.history.len() < 256),
+                _ => (),
+            }
+        }
     }
 }

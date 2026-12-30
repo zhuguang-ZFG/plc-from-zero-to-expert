@@ -44,6 +44,38 @@ struct BlockState {
     calls: u64,
     previous: bool,
 }
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ScanTiming {
+    pub jitter_ms: u32,
+    pub input_ms: u32,
+    pub instruction_us: u32,
+    pub output_ms: u32,
+    pub watchdog_ms: u32,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct ScanClock {
+    timing: ScanTiming,
+    start: u64,
+    interval: u64,
+    planned: u32,
+    elapsed_us: u64,
+    random: u32,
+    sampled_edges: u64,
+}
+
+impl ScanClock {
+    fn start_cycle(&mut self, now: u64, period: u32, first: bool) {
+        self.interval = if first { 0 } else { now - self.start };
+        self.start = now;
+        self.elapsed_us = 0;
+        let jitter = self.timing.jitter_ms;
+        // Reproducible schedule, independent of playback speed and scan batching.
+        self.random = self.random.wrapping_mul(1664525).wrapping_add(1013904223);
+        self.planned = period - jitter + (self.random >> 8) % (2 * jitter + 1);
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct State {
     memory: Vec<Value>,
@@ -58,6 +90,7 @@ struct State {
     fault: Option<Diagnostic>,
     plant: Plant,
     period: u32,
+    clock: ScanClock,
     evidence: VecDeque<Arc<Evidence>>,
     evidence_truncated: bool,
 }
@@ -97,6 +130,7 @@ impl Simulator {
                 fault: None,
                 plant: Plant::default(),
                 period: period_ms,
+                clock: ScanClock::default(),
                 evidence: VecDeque::new(),
                 evidence_truncated: false,
             },
@@ -122,6 +156,28 @@ impl Simulator {
     }
     pub fn plant(&self) -> &Plant {
         &self.state.plant
+    }
+    pub fn set_timing(&mut self, period: u32, timing: ScanTiming) -> Result<(), Diagnostic> {
+        if self.state.scans != 0
+            || !(1..=1000).contains(&period)
+            || timing.jitter_ms >= period
+            || timing.input_ms > 1000
+            || timing.output_ms > 1000
+            || timing.instruction_us > 1000
+            || timing.watchdog_ms > 60000
+        {
+            return Err(Diagnostic::new(
+                "E_PERIOD",
+                self.state.at,
+                "请先复位，确认周期为 1～1000 ms、抖动小于周期，且执行与传输时间在范围内",
+            ));
+        }
+        self.state.period = period;
+        self.state.clock = ScanClock {
+            timing,
+            ..ScanClock::default()
+        };
+        Ok(())
     }
     pub fn set_plant(&mut self, plant: Plant) -> Result<(), Diagnostic> {
         if self.state.scans != 0 {
@@ -205,6 +261,10 @@ impl Simulator {
             fault: None,
             plant,
             period: self.state.period,
+            clock: ScanClock {
+                timing: self.state.clock.timing,
+                ..ScanClock::default()
+            },
             evidence: VecDeque::new(),
             evidence_truncated: false,
         };
@@ -234,8 +294,42 @@ impl Simulator {
             .filter(|&&slot| self.program.variables[slot].scope == "output")
             .map(|&slot| self.state.outputs[slot])
     }
+    fn charge(&mut self, us: u32, finish: bool) -> Result<(), Diagnostic> {
+        let clock = &mut self.state.clock;
+        clock.elapsed_us += u64::from(us);
+        let limit = u64::from(clock.timing.watchdog_ms) * 1000;
+        let expired = limit != 0 && clock.elapsed_us > limit;
+        if expired {
+            clock.elapsed_us = limit;
+        }
+        // Accumulate fractional instruction costs. Round only the final refresh up.
+        let ms = if finish {
+            clock.elapsed_us.div_ceil(1000)
+        } else {
+            clock.elapsed_us / 1000
+        };
+        let end = clock
+            .start
+            .checked_add(ms)
+            .ok_or_else(|| Diagnostic::new("E_TIME", self.state.at, "虚拟时间超出范围"))?;
+        if end > self.state.now {
+            self.state.plant.advance(end);
+            self.state.now = end;
+        }
+        if expired {
+            let fault = Diagnostic::new(
+                "R_WATCHDOG",
+                self.state.at,
+                "扫描看门狗超时，已暂停并保留上次刷新的输出。请复位后检查任务耗时。",
+            );
+            self.state.phase = Phase::Fault;
+            self.state.fault = Some(fault.clone());
+            return Err(fault);
+        }
+        Ok(())
+    }
     fn sample(&mut self, now: u64) -> Result<(), Diagnostic> {
-        if (self.state.scans > 0 && now <= self.state.now)
+        if (self.state.scans > 0 && (now <= self.state.clock.start || now < self.state.now))
             || now.saturating_sub(self.state.now) > 60_000
         {
             return Err(Diagnostic::new(
@@ -246,6 +340,9 @@ impl Simulator {
         }
         self.state.plant.advance(now);
         self.state.now = now;
+        self.state
+            .clock
+            .start_cycle(now, self.state.period, self.state.scans == 0);
         if self.state.plant.enabled {
             let plant = &self.state.plant;
             let (sensor, feedback, extended, retracted, kind) = (
@@ -258,6 +355,13 @@ impl Simulator {
             self.bind_input("xFeedback", feedback);
             if kind == PlantKind::Conveyor {
                 self.bind_input("xPhotoBlocked", sensor);
+                let edges = self.state.plant.photo_edges;
+                self.bind_input("xPhotoPulse", edges != self.state.clock.sampled_edges);
+                self.bind_number("iPhotoCount", (edges % 32768) as i32);
+                self.state.clock.sampled_edges = edges;
+                if self.state.plant.motor.is_some() {
+                    self.bind_input("xOverload", self.state.plant.overload);
+                }
             }
             if kind == PlantKind::Cylinder {
                 self.bind_input("xExtended", extended);
@@ -304,9 +408,11 @@ impl Simulator {
         self.state.evidence_truncated = false;
         self.state.phase = Phase::Sample;
         self.state.at = Location::default();
-        Ok(())
+        self.charge(self.state.clock.timing.input_ms * 1000, false)
     }
-    fn refresh(&mut self) {
+    fn refresh(&mut self) -> Result<(), Diagnostic> {
+        self.state.at = Location::default();
+        self.charge(self.state.clock.timing.output_ms * 1000, true)?;
         for (i, v) in self.program.variables.iter().enumerate() {
             if v.scope == "output" {
                 self.state.outputs[i] = self.state.memory[i];
@@ -325,6 +431,7 @@ impl Simulator {
         };
         let reverse = kind == PlantKind::Conveyor && bool_output("xReverse");
         let reset = bool_output("xAxisReset");
+        let motor_reset = bool_output("xMotorReset");
         let pulse = bool_output("xStep");
         let direction = bool_output("xDirection");
         let grip = bool_output("xGrip");
@@ -342,6 +449,9 @@ impl Simulator {
             })
             .collect();
         let plant = &mut self.state.plant;
+        if plant.motor.is_some() {
+            plant.motor_reset(motor_reset, !command && !reverse);
+        }
         plant.commit(command, reverse, self.state.now);
         if plant.enabled {
             if matches!(kind, PlantKind::Servo | PlantKind::Arm) {
@@ -361,32 +471,32 @@ impl Simulator {
         }
         self.state.phase = Phase::Refresh;
         self.state.at = Location::default();
+        Ok(())
+    }
+    pub(crate) fn next_start(&self) -> Result<u64, Diagnostic> {
+        if self.state.phase != Phase::Refresh {
+            return Ok(self.state.now);
+        }
+        self.state
+            .clock
+            .start
+            .checked_add(u64::from(self.state.clock.planned))
+            .map(|t| t.max(self.state.now))
+            .ok_or_else(|| Diagnostic::new("E_TIME", self.state.at, "虚拟时间超出范围"))
     }
     pub fn step(&mut self) -> Result<(), Diagnostic> {
         if let Some(fault) = &self.state.fault {
             return Err(fault.clone());
         }
         match self.state.phase {
-            Phase::Ready | Phase::Refresh => {
-                let now = if self.state.scans == 0 {
-                    0
-                } else {
-                    self.state
-                        .now
-                        .checked_add(u64::from(self.state.period))
-                        .ok_or_else(|| {
-                            Diagnostic::new("E_TIME", self.state.at, "虚拟时间超出范围")
-                        })?
-                };
-                self.sample(now)
-            }
+            Phase::Ready | Phase::Refresh => self.sample(self.next_start()?),
             Phase::Sample | Phase::Execute => {
                 if self.state.pc >= self.program.code.len() {
-                    self.refresh();
-                    return Ok(());
+                    return self.refresh();
                 }
                 let instruction = self.program.code[self.state.pc].clone();
-                let before = self.state.clone();
+                self.state.at = instruction.at;
+                self.charge(self.state.clock.timing.instruction_us, false)?;
                 let mut evidence = Evidence {
                     pc: self.state.pc,
                     at: instruction.at,
@@ -396,42 +506,41 @@ impl Simulator {
                 let mut read = |code: &[ExprOp]| {
                     for op in code {
                         if let ExprOp::Load(slot) = op {
-                            evidence.reads.push((*slot, before.memory[*slot]));
+                            evidence.reads.push((*slot, self.state.memory[*slot]));
                         }
                     }
                 };
-                let writes: Vec<usize> = match &instruction.op {
+                let mut track_write = |slot: usize| {
+                    let old = self.state.memory[slot];
+                    evidence.writes.push((slot, old, old));
+                };
+                match &instruction.op {
                     Op::Store(slot, code) => {
                         read(code);
-                        vec![*slot]
+                        track_write(*slot);
                     }
-                    Op::Branch(code, _) => {
-                        read(code);
-                        Vec::new()
-                    }
+                    Op::Branch(code, _) => read(code),
                     Op::Call(index, args) => {
                         for (_, code) in args {
                             read(code);
                         }
-                        self.program.blocks[*index].pins.values().copied().collect()
+                        for slot in self.program.blocks[*index].pins.values() {
+                            track_write(*slot);
+                        }
                     }
-                    Op::Jump(_) => Vec::new(),
-                };
-                self.state.at = instruction.at;
-                self.state.phase = Phase::Execute;
+                    Op::Jump(_) => (),
+                }
                 self.state.pc += 1;
-                let result = self.execute(instruction.op);
-                if let Err(error) = result {
-                    self.state = before;
+                if let Err(error) = self.execute(instruction.op) {
+                    self.state.pc -= 1;
                     self.state.at = error.location;
                     self.state.phase = Phase::Fault;
                     self.state.fault = Some(error.clone());
                     return Err(error);
                 }
-                for slot in writes {
-                    evidence
-                        .writes
-                        .push((slot, before.memory[slot], self.state.memory[slot]));
+                self.state.phase = Phase::Execute;
+                for (slot, _, value) in &mut evidence.writes {
+                    *value = self.state.memory[*slot];
                 }
                 self.state.evidence.push_back(Arc::new(evidence));
                 while self.state.evidence.len() > 64
@@ -445,13 +554,12 @@ impl Simulator {
                 }
                 Ok(())
             }
-            Phase::Executed => {
-                self.refresh();
-                Ok(())
-            }
+            Phase::Executed => self.refresh(),
             Phase::Fault => unreachable!(),
         }
     }
+    // Evaluate all fallible expressions before committing any writes, including
+    // every argument of a block. On failure the caller only restores the PC.
     fn execute(&mut self, op: Op) -> Result<(), Diagnostic> {
         match op {
             Op::Store(slot, code) => self.state.memory[slot] = evaluate(&code, &self.state.memory)?,
@@ -732,14 +840,29 @@ fn state_json(program: &Program, state: &State) -> String {
         .collect::<Vec<_>>()
         .join(",");
     let plant = &state.plant;
+    let clock = &state.clock;
+    let timing = clock.timing;
+    let task = format!(
+        r#"{{"start":{},"interval":{},"planned":{},"elapsedUs":{},"watchdogMs":{},"jitterMs":{},"instructionUs":{},"inputMs":{},"outputMs":{}}}"#,
+        clock.start,
+        clock.interval,
+        clock.planned,
+        clock.elapsed_us,
+        timing.watchdog_ms,
+        timing.jitter_ms,
+        timing.instruction_us,
+        timing.input_ms,
+        timing.output_ms
+    );
     format!(
-        r#"{{"time":{},"scan":{},"phase":{},"line":{},"column":{},"period":{},"variables":[{}],"evidence":[{}],"evidenceTruncated":{},"fault":{},"plant":{}}}"#,
+        r#"{{"time":{},"scan":{},"phase":{},"line":{},"column":{},"period":{},"task":{},"variables":[{}],"evidence":[{}],"evidenceTruncated":{},"fault":{},"plant":{}}}"#,
         state.now,
         state.scans,
         quote(state.phase.name()),
         state.at.line,
         state.at.column,
         state.period,
+        task,
         variables,
         evidence,
         state.evidence_truncated,

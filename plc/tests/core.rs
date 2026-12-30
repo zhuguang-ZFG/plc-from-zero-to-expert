@@ -240,3 +240,67 @@ fn bounded_and_malformed_sources_return_diagnostics() {
         let _ = compile(&text);
     }
 }
+
+#[test]
+fn watchdog_accepts_exact_limit_and_preserves_last_terminal_on_trip() {
+    let mut s = sim("PROGRAM P VAR_INPUT slow:BOOL; END_VAR VAR_OUTPUT q:BOOL; END_VAR q:=NOT slow; IF slow THEN q:=FALSE; END_IF; END_PROGRAM");
+    s.set_timing(
+        10,
+        plc_lesson_core::ScanTiming {
+            instruction_us: 500,
+            watchdog_ms: 1,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    s.scan().unwrap();
+    assert_eq!(s.time(), 1);
+    assert_eq!(s.output("q").unwrap(), Value::Bool(true));
+    s.set_input("slow", Value::Bool(true)).unwrap();
+    assert_eq!(s.scan().unwrap_err().code, "R_WATCHDOG");
+    assert_eq!(s.time(), 11);
+    assert_eq!(s.get("q").unwrap(), Value::Bool(false));
+    assert_eq!(s.output("q").unwrap(), Value::Bool(true));
+    assert_eq!(s.step().unwrap_err().code, "R_WATCHDOG");
+    s.reset();
+    s.scan().unwrap();
+    assert_eq!(s.time(), 1);
+}
+
+#[test]
+fn mid_scan_restore_preserves_fractional_cost_and_next_release() {
+    let mut s = sim(TIMER);
+    s.set_timing(
+        8,
+        plc_lesson_core::ScanTiming {
+            jitter_ms: 3,
+            input_ms: 1,
+            instruction_us: 625,
+            output_ms: 2,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    s.step().unwrap();
+    s.step().unwrap();
+    assert_eq!(s.time(), 1);
+    let snapshot = s.snapshot();
+    s.scan().unwrap();
+    assert_eq!(s.time(), 5);
+    s.scan().unwrap();
+    let expected = s.json();
+    s.restore(&snapshot).unwrap();
+    s.scan().unwrap();
+    s.scan().unwrap();
+    assert_eq!(s.json(), expected);
+}
+
+#[test]
+fn failed_block_argument_does_not_commit_earlier_pins() {
+    let mut s =
+        sim("PROGRAM P VAR c:CTU; n:INT; END_VAR c(CU:=TRUE, RESET:=FALSE, PV:=1/n); END_PROGRAM");
+    assert_eq!(s.scan().unwrap_err().code, "R_ZERO");
+    assert_eq!(s.get("c.CU").unwrap(), Value::Bool(false));
+    assert_eq!(s.get("c.CV").unwrap(), Value::Int(0));
+    assert_eq!(s.phase(), Phase::Fault);
+}

@@ -79,8 +79,8 @@ def main():
     version = tomllib.loads((desktop / 'src-tauri/Cargo.toml').read_text(encoding='utf-8'))['package']['version']
     shutil.copyfile(release / 'plc-studio.exe', destination / f'PLC-Studio-{version}-windows-x64.exe')
     if not args.no_bundle:
-        for installer in (release / 'bundle/nsis').glob('*.exe'):
-            shutil.copyfile(installer, destination / installer.name)
+        installer = release / 'bundle/nsis' / f'PLC Studio_{version}_x64-setup.exe'
+        shutil.copyfile(installer, destination / installer.name)
     print(f'Desktop artifacts: {destination}', flush=True)
 
 

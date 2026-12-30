@@ -67,11 +67,24 @@
           <label>吸合延迟 ms<input id="on-delay" type="number" min="0" max="10000" value="20"></label>
           <label>释放延迟 ms<input id="off-delay" type="number" min="0" max="10000" value="30"></label>
           <label>气缸行程 ms<input id="travel" type="number" min="1" max="60000" value="1000"></label>
+          <details id="scan-settings">
+            <summary>PLC 扫描与看门狗</summary>
+            <div class="equipment-parameters">
+              <label>周期 ms<input type="number" id="periodMs" min="1" max="1000" value="10"></label>
+              <label>抖动 ±ms<input type="number" id="jitterMs" min="0" max="999" value="0"></label>
+              <label>输入传输 ms<input type="number" id="inputMs" min="0" max="1000" value="0"></label>
+              <label>每条指令 µs<input type="number" id="instructionUs" min="0" max="1000" value="0"></label>
+              <label>输出传输 ms<input type="number" id="outputMs" min="0" max="1000" value="0"></label>
+              <label>看门狗 ms<input type="number" id="watchdogMs" min="0" max="60000" value="0"></label>
+            </div>
+            <p class="hint">抖动须小于周期。看门狗为 0 时关闭，超时暂停并保持上次输出。</p>
+          </details>
           <button id="configure" type="button">应用参数（需重置）</button>
           <label class="check"><input type="checkbox" id="jam">机械卡住 / 卡料</label>
           <label class="check"><input type="checkbox" id="feedback">反馈信号失效</label>
           <label class="check"><input type="checkbox" id="sensor">传感器卡在遮挡状态</label>
         </details>
+        <p class="hint plant-explanation" id="scan-status"></p>
         <p class="hint plant-explanation">灯、物料位置和反馈延迟均读取 Rust 仿真状态。默认周期 10 ms；播放倍率只改变墙钟播放速度。</p>
       </section>
     </div>

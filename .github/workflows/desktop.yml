@@ -12,6 +12,7 @@ on:
       - 'tools/build_studio.py'
       - 'tests/studio_desktop.py'
       - 'tests/canvas_browser.py'
+      - 'tests/equipment_browser.py'
       - 'tests/curriculum_browser.py'
       - 'tests/curriculum.test.cjs'
       - 'tests/ladder-canvas.test.cjs'
@@ -25,6 +26,7 @@ on:
       - 'tools/build_desktop.py'
       - 'tests/studio_desktop.py'
       - 'tests/canvas_browser.py'
+      - 'tests/equipment_browser.py'
       - 'tests/curriculum_browser.py'
       - 'tests/curriculum.test.cjs'
       - 'tests/ladder-canvas.test.cjs'
@@ -65,7 +67,9 @@ jobs:
           cargo clippy --manifest-path desktop/src-tauri/Cargo.toml --locked --all-targets -- -D warnings
           node --test tests/studio-platform.test.cjs tests/ladder-canvas.test.cjs tests/curriculum.test.cjs
       - name: Test actual native app offline and file dialogs
-        run: python tests/studio_desktop.py dist/PLC-Studio-0.1.9-windows-x64.exe
+        run: |
+          $version = (Get-Content -Raw desktop/package.json | ConvertFrom-Json).version
+          python tests/studio_desktop.py "dist/PLC-Studio-$version-windows-x64.exe"
       - name: Preserve desktop screenshots
         if: always()
         uses: actions/upload-artifact@v4

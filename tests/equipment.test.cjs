@@ -27,6 +27,86 @@ for(const [id,lesson]of Object.entries(equipment.lessons))test('actual WASM comp
   assert.equal(send(9,'400').history.some(s=>s.plant.sensor),true);
  }
 });
+test('switch interference preserves geometry, validates settings and yields to stuck-high',async()=>{
+ const send=await session();send(0,equipment.lessons.sensors.source);
+ const base='conveyor,1,20,30,1000,200,500,500,2,3,100,60,1,200,16';
+ const legacy=send(8,base).state;
+ assert.equal(legacy.plant.photoMm,500);assert.equal(legacy.plant.proximityMm,600);
+ assert.throws(()=>equipment.normalized({noiseSeed:0}));
+ for(const bad of ['420,580,0,0,0,0,0,1','420,580,0,0,1001,0,10,1','420,580,0','399,580,0,0,0,0,10,1']){
+  assert.equal(send(8,base+'|sensors,'+bad).ok,false);assert.deepEqual(send(1).state,legacy);
+ }
+ assert.equal(send(8,base+',20,50,5,8,600,1000,1000|sensors,420,580,0,0,1000,1000,10,1').ok,true);
+ const p=send(9,'3').state.plant;
+ assert.equal(p.motorEnabled,true);assert.equal(p.rawSensor,true);assert.equal(p.photoCause,'miss');
+ assert.equal(p.sensor,false);assert.equal(p.rawProximity,false);assert.equal(p.proximityCause,'false');
+ assert.equal(p.proximityOutput,true);assert.equal(p.proximity,true);
+ assert.equal(send(7,'0,0,1,0').ok,true);
+ const stuck=send(9,'3').state.plant;
+ assert.equal(stuck.photoCause,'stuck');assert.equal(stuck.sensor,true);
+});
+test('seeded switch traces replay for batched and individual WASM scans',async()=>{
+ const a=await session(),b=await session(),c=await session();
+ for(const send of [a,b,c]){
+  send(0,equipment.lessons.sensors.source);
+  assert.equal(send(8,'conveyor,1,20,30,1000,200|sensors,500,600,0,0,500,0,17,'+(send===c?12:11)).ok,true);
+ }
+ const capture=s=>[s.plant.sensor,s.plant.proximity];
+ const trace=send=>send(9,'30').history.slice(-30).map(capture);
+ const expected=trace(a);
+ assert.deepEqual(Array.from({length:30},()=>capture(b(3).state)),expected);
+ assert.notDeepEqual(trace(c),expected);
+});
+test('conveyor load is optional, validates geometry and trips without a jam fault',async()=>{
+ const send=await session();
+ send(0,'PROGRAM P VAR_INPUT xOverload:BOOL; END_VAR VAR_OUTPUT xMotor:BOOL; alarm:BOOL; END_VAR xMotor:=TRUE; alarm:=xOverload; END_PROGRAM');
+ const base='conveyor,1,20,30,1000,200,500,500,2,3,100,60,1,200,16';
+ const legacy=send(8,base).state;
+ assert.equal(equipment.normalized().motorEnabled,false);
+ assert.throws(()=>equipment.normalized({ratedMnm:1001}));
+ assert.throws(()=>equipment.normalized({staticN:4}));
+ for(const bad of ['20,0,5,8,600,1000,100','20,50,5,4,600,1000,100','20,50,5,8,1001,1000,100','20,50,5,8,600,1000,0']){
+  assert.equal(send(8,base+','+bad).ok,false);assert.deepEqual(send(1).state,legacy);
+ }
+ assert.equal(send(8,base+',20,50,5,25,600,1000,100').ok,true);
+ const result=send(9,'20');
+ const at=time=>result.history.find(s=>s.time===time).plant;
+ assert.equal(at(110).torqueMnm,1000);assert.equal(at(110).overloadMs,90);
+ assert.equal(at(120).overload,true);assert.equal(at(120).torqueMnm,0);
+ assert.equal(at(120).feedback,true);assert.equal(at(150).feedback,false);
+ assert.equal(result.state.plant.beltTravel,0);assert.equal(result.state.plant.jam,false);
+});
+test('pneumatics preserve legacy timing and reject invalid settings atomically',async()=>{
+ const send=await session();
+ send(0,'PROGRAM P VAR_INPUT run:BOOL; END_VAR VAR_OUTPUT xExtend:BOOL; END_VAR xExtend:=run; END_PROGRAM');
+ const base='cylinder,1,0,0,1000,200,500,500,2,3,100,60,1,200,16';
+ const legacy=send(8,base).state;
+ assert.equal(legacy.plant.pressureKpa,600);
+ assert.equal(legacy.plant.retractFlow,100);
+ assert.throws(()=>equipment.normalized({boreMm:12,rodMm:12}));
+ for(const suffix of ['600,32,32,0,100,100','1001,32,12,0,100,100','600,32,12,0,101,100']){
+  assert.equal(send(8,base+','+suffix).ok,false);assert.deepEqual(send(1).state,legacy);
+ }
+ for(const settings of ['0,32,12,0,100,100','600,32,12,0,0,100']){
+  assert.equal(send(8,base+','+settings).ok,true);
+  send(4,'run=1');const p=send(9,'10').state.plant;
+  assert.equal(p.stalled,true);assert.equal(p.position,0);assert.equal(p.flowLpm,0);
+  send(0,'PROGRAM P VAR_INPUT run:BOOL; END_VAR VAR_OUTPUT xExtend:BOOL; END_VAR xExtend:=run; END_PROGRAM');
+ }
+ assert.equal(send(8,base+',600,32,12,0,50,25').ok,true);
+ send(4,'run=1');const out=send(9,'20').state.plant;
+ assert.equal(out.speed,50);assert.ok(Math.abs(out.flowLpm-2.41274)<0.00001);
+ send(4,'run=0');const back=send(3).state.plant;
+ assert.equal(back.speed,-25);assert.ok(Math.abs(back.forceN-414.69)<0.01);
+ assert.equal(back.stalled,false);
+});
+test('slow cylinder reports fractional speed even between display increments',async()=>{
+ const send=await session();
+ assert.equal(send(0,'PROGRAM P VAR_OUTPUT xExtend:BOOL; END_VAR xExtend:=TRUE; END_PROGRAM').ok,true);
+ assert.equal(send(8,'cylinder,1,20,30,60000,200,500,500,2,3,15,60,1,200,16').ok,true);
+ const p=send(9,'10').state.plant;
+ assert.equal(p.position,0);assert.equal(p.speed,0.25);
+});
 test('servo model replay and scan batching preserve exact state',async()=>{
  const a=await session(),b=await session(),source=equipment.lessons.servo.source;
  for(const send of [a,b]){send(0,source);configure(send,'servo',{targetSpeed:50});send(4,'xEnable=1');}
@@ -47,4 +127,37 @@ test('WASM servo obeys low acceleration independently of a large deceleration',a
  assert.equal(configure(send,'servo',{targetSpeed:50,acceleration:1,deceleration:100000}).ok,true);
  send(4,'xEnable=1');const start=send(9,'12');
  assert.equal(start.state.plant.position,0);assert.equal(start.state.plant.speed,0);
+});
+
+const belt='conveyor,1,0,0,1000,200,500,500,0,0,100,60,1,200,16|timing,';
+test('scan costs, overruns, invalid settings and watchdog hold',async()=>{
+ const send=await session();send(0,equipment.lessons.sensors.source);
+ const before=send(1).state;
+ for(const bad of ['5,5,0,0,0,0','0,0,0,0,0,0','5,0,0,1001,0,0','1,2']){
+  assert.equal(send(8,belt+bad).ok,false);assert.deepEqual(send(1).state,before);
+ }
+ assert.ok(send(8,belt+'5,0,2,500,2,0').ok);
+ assert.equal(send(2).state.time,2);
+ const first=send(3).state;
+ assert.equal(first.task.elapsedUs,5500);assert.equal(first.time,6);
+ assert.deepEqual(send(11,'5').state,first);
+ assert.equal(send(11,'6').state.task.interval,6);
+ send(5);send(8,belt+'5,0,2,500,2,5');send(4,'xEnable=1');
+ const trip=send(11,'100');assert.equal(trip.error.code,'R_WATCHDOG');
+ assert.equal(trip.state.time,5);assert.equal(trip.state.scan,1);
+ const motor=trip.state.variables.find(v=>v.name==='xMotor');
+ assert.equal(motor.value,true);assert.equal(motor.output,false);
+ assert.equal(send(5).state.task.watchdogMs,5);
+});
+test('jitter and sensor latch replay identically across playback batches',async()=>{
+ const send=await session();send(0,equipment.lessons.sensors.source);
+ assert.ok(send(8,belt+'1000,5,0,0,0,0').ok);send(4,'xEnable=1');
+ const start=send(3),second=send(3).state;
+ assert.equal(second.task.interval,start.state.task.planned);
+ const read=name=>second.variables.find(v=>v.name===name).value;
+ assert.equal(read('xPhotoBlocked'),false);assert.equal(read('xPhotoPulse'),true);assert.equal(read('iPhotoCount'),1);
+ const final=send(11,'10000').state;
+ send(6,String(start.cursor));assert.deepEqual(send(3).state,second);
+ for(let t=1000;t<=10000;t+=1000)send(11,String(t));
+ assert.deepEqual(send(1).state,final);
 });
