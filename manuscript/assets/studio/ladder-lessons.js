@@ -21,7 +21,19 @@
       document:diagram([[no('xEnable')]],'xTimed',{kind:'TON',instance:'delay',pt:20})},
     {id:'edge',title:'06 上升沿 · 持续输入只触发一次',concept:'R_TRIG 比较当前 CLK 与上次调用记忆 M；只有从 0 到 1 的那一次调用输出脉冲。',
       steps:['把 xSignal 置 1，扫描一次，xPulse=1；观察 CLK、Q 和 M 的变化。','保持 xSignal=1 再扫描，xPulse 回到 0，不能持续触发。','先给 0 并扫描，再给 1 并扫描，才能产生下一次脉冲。'],
-      document:diagram([[no('xSignal')]],'xPulse',{kind:'R_TRIG',instance:'edge'})}
+      document:diagram([[no('xSignal')]],'xPulse',{kind:'R_TRIG',instance:'edge'})},
+    {id:'tof',title:'07 TOF 关断延时 · 断电后保持',concept:'TOF 在 IN=1 时立即输出；IN 变 0 后，Q 继续为 1 直到 ET 达到 PT（示例 30 ms）。',
+      steps:['把 xEnable 置 1，扫描后 xTimed 立即为 1。','把 xEnable 置 0，继续逐次扫描：前 30 ms 内 xTimed 保持 1。','满 30 ms 后 xTimed 回到 0；重新给 xEnable=1 可再次开始。'],
+      document:diagram([[no('xEnable')]],'xTimed',{kind:'TOF',instance:'offDelay',pt:30})},
+    {id:'tp',title:'08 TP 脉冲定时 · 上升沿定宽输出',concept:'TP 在 IN 的上升沿启动一次 PT 宽度的脉冲（示例 40 ms）；脉冲期间不重触发。',
+      steps:['把 xSignal 置 1，扫描后 xPulse 立即为 1。','把 xSignal 置 0，继续扫描：40 ms 内 xPulse 保持 1，期间再次给上升沿也不会延长。','满 40 ms 后 xPulse 回到 0；之后再给新的上升沿才能重新触发。'],
+      document:diagram([[no('xSignal')]],'xPulse',{kind:'TP',instance:'pulse',pt:40})},
+    {id:'ctu',title:'09 CTU 计数器 · 上升沿与复位',concept:'CTU 对 CU 的上升沿加 1；RESET 清零优先；PV=3 时 Q 置 1。可同时输出计数值 iCount。',
+      steps:['把 xPulse 从 0 改到 1，扫描后 iCount=1、xDone=0。','保持 xPulse=1 再扫描，计数不变；先回 0 再置 1 才会继续加 1。','计到 3 后 xDone=1；把 xReset 置 1 清零并回到 0。'],
+      document:{version:1,networks:[{id:'N1',kind:'CTU',output:'xDone',instance:'counter',pv:3,reset:'xReset',count:'iCount',branches:[[{name:'xPulse',nc:false}]]}]}},
+    {id:'setreset',title:'10 SET / RESET · 置位复位与优先级',concept:'SET 线圈在支路导通时置 1 并保持；RESET 线圈在支路导通时清 0。两个网络顺序执行，后写的 RESET 优先。',
+      steps:['把 xSet 置 1，扫描后 xLamp=1；释放 xSet 再扫描，xLamp 保持 1。','把 xReset 置 1，扫描后 xLamp=0；释放 xReset 不改变结果。','同时给 xSet 和 xReset，按网络顺序 RESET 优先，xLamp=0。'],
+      document:{version:1,networks:[{id:'N1',kind:'SET',output:'xLamp',branches:[[{name:'xSet',nc:false}]]},{id:'N2',kind:'RESET',output:'xLamp',branches:[[{name:'xReset',nc:false}]]}]}}
   ];
   return{list};
 });

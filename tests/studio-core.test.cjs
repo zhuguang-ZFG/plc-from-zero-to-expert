@@ -36,7 +36,11 @@ const exampleScenarios={
   nc:[['xStart=0\nxStop=0',false],['xStart=1',true],['xStop=1',false],['xStart=0',false]],
   hold:[['xPermit=1\nxStart=1',true],['xStart=0',true],['xPermit=0\nxStart=1',false],['xPermit=1\nxStart=0',false]],
   ton:[['xEnable=1',false],['',false],['',true],['xEnable=0',false]],
-  edge:[['xSignal=1',true],['',false],['xSignal=0',false],['xSignal=1',true]]
+  edge:[['xSignal=1',true],['',false],['xSignal=0',false],['xSignal=1',true]],
+  tof:[['xEnable=1',true],['',true],['xEnable=0',true],['',true],['',true],['',false]],
+  tp:[['xSignal=1',true],['',true],['xSignal=0',true],['',true],['',false]],
+  ctu:[['xPulse=1',false],['xPulse=0',false],['xPulse=1',false],['xPulse=0',false],['xPulse=1',true]],
+  setreset:[['xSet=1\nxReset=0',true],['xSet=0',true],['xReset=1',false],['xSet=1\nxReset=1',false],['xReset=0\nxSet=0',false],['xSet=1',true]]
 };
 for(const example of examples)test('learning example '+example.id+' matches its promised scan behavior',async()=>{
   const send=await session(),generated=ladder.generate(example.document);
@@ -47,7 +51,8 @@ for(const example of examples)test('learning example '+example.id+' matches its 
     const output=result.state.variables.find(v=>v.name===example.document.networks[0].output);
     assert.equal(output.value,expected,example.id+' program value');
     assert.equal(output.output,expected,example.id+' refreshed terminal');
-    const evidence=ladder.evidenceFor(example.document.networks[0],generated.networks.N1,result.state);
+    const last=example.document.networks.at(-1);
+    const evidence=ladder.evidenceFor(last,generated.networks[last.id],result.state);
     assert.equal(evidence.status,'done');assert.equal(evidence.output.after,expected);
   }
 });

@@ -47,7 +47,7 @@ jobs:
       - name: Compare textbook ST against independent model
         run: python tools/check_plc_core.py
       - name: Test native and WASM parity
-        run: node --test tests/studio-core.test.cjs tests/ladder-canvas.test.cjs
+        run: node --test tests/studio-core.test.cjs tests/ladder-canvas.test.cjs tests/curriculum.test.cjs
       - name: Test desktop and browser transport
         run: node --test tests/studio-platform.test.cjs
       - name: Test PLC scan model

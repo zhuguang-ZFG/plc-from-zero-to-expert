@@ -76,7 +76,7 @@ pub(crate) fn parse(source: &str) -> Result<Unit, Diagnostic> {
             }
             p.expect(":")?;
             let type_name = p.take();
-            if !["BOOL", "INT", "TIME", "TON", "R_TRIG", "CTU"]
+            if !["BOOL", "INT", "TIME", "TON", "TOF", "TP", "R_TRIG", "CTU"]
                 .iter()
                 .any(|s| type_name.text.eq_ignore_ascii_case(s))
             {

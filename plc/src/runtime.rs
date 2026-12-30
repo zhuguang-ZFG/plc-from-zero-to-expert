@@ -42,6 +42,7 @@ impl Phase {
 struct BlockState {
     since: Option<u64>,
     calls: u64,
+    previous: bool,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct State {
@@ -491,6 +492,56 @@ impl Simulator {
                             .min(u64::from(pt)) as u32;
                         memory[pins["ET"]] = Value::Time(elapsed);
                         memory[pins["Q"]] = Value::Bool(level && elapsed >= pt);
+                    }
+                    BlockKind::Tof => {
+                        let level = memory[pins["IN"]].boolean();
+                        let Value::Time(pt) = memory[pins["PT"]] else {
+                            unreachable!()
+                        };
+                        if level {
+                            state.since = None;
+                            state.previous = true;
+                            memory[pins["ET"]] = Value::Time(0);
+                            memory[pins["Q"]] = Value::Bool(true);
+                        } else {
+                            if state.previous {
+                                state.previous = false;
+                                state.since = Some(self.state.now);
+                            }
+                            let (elapsed, q) = state
+                                .since
+                                .map(|since| {
+                                    let elapsed = (self.state.now - since).min(u64::from(pt));
+                                    (elapsed, elapsed < u64::from(pt))
+                                })
+                                .unwrap_or((0, false));
+                            memory[pins["ET"]] = Value::Time(elapsed as u32);
+                            memory[pins["Q"]] = Value::Bool(q);
+                        }
+                    }
+                    BlockKind::Tp => {
+                        let level = memory[pins["IN"]].boolean();
+                        let Value::Time(pt) = memory[pins["PT"]] else {
+                            unreachable!()
+                        };
+                        if let Some(since) = state.since {
+                            let elapsed = (self.state.now - since).min(u64::from(pt));
+                            memory[pins["ET"]] = Value::Time(elapsed as u32);
+                            if elapsed >= u64::from(pt) {
+                                state.since = None;
+                                memory[pins["Q"]] = Value::Bool(false);
+                            } else {
+                                memory[pins["Q"]] = Value::Bool(true);
+                            }
+                        } else {
+                            memory[pins["ET"]] = Value::Time(0);
+                            memory[pins["Q"]] = Value::Bool(false);
+                            if level && !state.previous && pt > 0 {
+                                state.since = Some(self.state.now);
+                                memory[pins["Q"]] = Value::Bool(true);
+                            }
+                        }
+                        state.previous = level;
                     }
                     BlockKind::Edge => {
                         let level = memory[pins["CLK"]].boolean();

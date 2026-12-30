@@ -14,7 +14,31 @@
   $('ladder-focus').onclick=()=>editorView(!ladderFocus);
   $('new-ladder').onclick=()=>{if(ladder.newDraft()){$('plant').value='none';editorView(true);}};
   const taskPanel=document.createElement('section');taskPanel.className='task-panel';$('guide').after(taskPanel);
-  const tasks=PlcLessonGuide.mount(taskPanel,'start');
+  let pathReady=false;
+  const tasks=PlcLessonGuide.mount(taskPanel,'start',()=>{if(pathReady)renderPath();});
+  const pathPanel=node('section',undefined,'path-panel');pathPanel.setAttribute('aria-labelledby','path-title');
+  const pathHead=node('div',undefined,'path-head'),pathTitles=node('div'),pathTitle=node('h2','学习路径');pathTitle.id='path-title';
+  pathTitles.append(node('div','ZERO TO EXPERT','eyebrow'),pathTitle);
+  const pathCount=node('span','0 / 0','badge path-badge');pathHead.append(pathTitles,pathCount);
+  const pathHint=node('p','按 入门 → 进阶 → 精通 完成观察实验与自动验收练习；进度保存在本机。','hint');
+  const pathBar=node('div',undefined,'path-bar');pathBar.setAttribute('role','progressbar');pathBar.setAttribute('aria-valuemin','0');pathBar.setAttribute('aria-label','学习路径完成进度');
+  const pathFill=node('i');pathBar.append(pathFill);
+  const pathLevels=node('div',undefined,'path-levels'),pathReset=node('button','重置学习进度','path-reset');
+  pathPanel.append(pathHead,pathHint,pathBar,pathLevels,pathReset);
+  document.querySelector('.lessons').prepend(pathPanel);
+  const exercisePanel=node('section',undefined,'exercise-panel');exercisePanel.hidden=true;exercisePanel.setAttribute('aria-labelledby','exercise-title');
+  const exTitle=node('h2');exTitle.id='exercise-title';
+  const exSummary=node('p',undefined,'hint');exSummary.id='exercise-summary';
+  const exGoals=node('ul');exGoals.className='exercise-goals';
+  const exCases=node('ol');exCases.className='exercise-cases';exCases.setAttribute('aria-label','验收场景');
+  const gradeButton=node('button','自动验收','primary');gradeButton.id='grade-run';
+  const answerButton=node('button','查看参考答案');answerButton.id='grade-answer';
+  const restartButton=node('button','恢复起始代码');restartButton.id='grade-restart';
+  const exActions=node('div',undefined,'exercise-actions');exActions.append(gradeButton,answerButton,restartButton);
+  const gradeResult=node('div',undefined,'grade-result');gradeResult.id='grade-result';gradeResult.setAttribute('role','status');gradeResult.setAttribute('aria-live','polite');
+  const nextButton=node('button','继续下一关 →');nextButton.id='next-unit';nextButton.hidden=true;
+  exercisePanel.append(node('div','GRADED PRACTICE · 自动验收','eyebrow'),exTitle,exSummary,node('h3','学习目标'),exGoals,node('h3','验收场景'),exCases,exActions,gradeResult,nextButton);
+  taskPanel.before(exercisePanel);
   const eventDetails=document.createElement('details'),eventTitle=document.createElement('summary'),eventList=document.createElement('ol');
   eventDetails.className='event-log';eventTitle.textContent='最近事件 · 输入 / 输出 / 故障';eventList.setAttribute('aria-label','最近仿真事件');eventDetails.append(eventTitle,eventList);document.querySelector('.monitor').append(eventDetails);
   const layoutBar=document.createElement('div');layoutBar.className='layout-tools';
@@ -97,9 +121,11 @@ END_IF;
 xExtend := iStep = 10 AND NOT xFault;
 END_PROGRAM`}
   };
-  Object.assign(lessons,PlcEquipment.lessons);
+  Object.assign(lessons,PlcEquipment.lessons,PlcExercises.lessons);
+  {const group=document.createElement('optgroup');group.label='分级练习 · 自动验收';for(const exercise of PlcExercises.list){const option=document.createElement('option');option.value=exercise.lessonId;option.textContent='练习 · '+exercise.title;group.append(option);}$('lesson').append(group);}
   let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
   let reply = null, workerFailed = false, fileBusy = false, projectBusy = false;
+  let grading = false, pathProgress = loadPathProgress(), currentUnitId = null, exerciseDrafts = {}, caseItems = [];
   let inputSignature = '';
   let commandDone = Promise.resolve();
   const pending = new Map();
@@ -107,10 +133,11 @@ END_PROGRAM`}
   const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
   function pause() { if (timer !== null) clearInterval(timer); timer = null; $('run').textContent = '▶ 运行'; }
   function controls() {
-    const unavailable=busy||fileBusy||projectBusy;
-    ladder.setBusy(unavailable||workerFailed);source.readOnly=fileBusy||projectBusy;
-    const example=ladder.example(),lesson=lessons[$('lesson').value];
-    taskPanel.hidden=Boolean(example);
+    const unavailable=busy||fileBusy||projectBusy||grading;
+    ladder.setBusy(unavailable||workerFailed);source.readOnly=fileBusy||projectBusy||grading;
+    const example=ladder.example(),lesson=lessons[$('lesson').value],isExercise=Boolean(lesson.exercise);
+    taskPanel.hidden=Boolean(example)||isExercise;
+    exercisePanel.hidden=Boolean(example)||!isExercise;
     $('guide').textContent=example?'梯形图练习 · '+example.title+'。'+example.concept:lesson.guide;
     $('chapter').href='../../'+(example?'ch08':lesson.chapter)+'/';
     const runnable = !unavailable && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
@@ -127,6 +154,12 @@ END_PROGRAM`}
     if($('desktop-open'))$('desktop-open').disabled=unavailable;
     $('save').disabled=$('export').disabled=unavailable;
     for(const id of ['plant','on-delay','off-delay','travel',...equipment.parameterIds])$(id).disabled=unavailable;
+    if(isExercise)$('plant').disabled=true;
+    for(const button of pathPanel.querySelectorAll('.path-unit'))button.disabled=unavailable||workerFailed;
+    pathReset.disabled=unavailable||workerFailed;
+    gradeButton.disabled=unavailable||workerFailed||!exercisePanel.dataset.lesson;
+    answerButton.disabled=restartButton.disabled=gradeButton.disabled;
+    if(!nextButton.hidden)nextButton.disabled=unavailable||workerFailed||nextButton.dataset.next==='';
     document.querySelectorAll('#inputs input, #jam, #feedback, #sensor, #drive-failure').forEach(input=>{
       const bound=input.dataset.bound==='true';
       input.disabled=unavailable||compiledVersion!==version||!reply?.state||bound;
@@ -194,7 +227,7 @@ END_PROGRAM`}
       await command(8,[kind,kind==='none'?0:1,$('on-delay').value,$('off-delay').value,$('travel').value,p.targetSpeed,p.acceleration,p.deceleration,p.sensorResponse,p.inputFilter,p.stroke,p.parcelLength,Number(p.metalTarget),p.stepsPerRev,p.microsteps].join(','));
     } catch(error) {setDiagnostic(error.message,true);}
   }
-  const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求'};
+  const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求',xA:'条件 A',xB:'条件 B',xC:'条件 C',xD:'条件 D',xStop:'停止请求',xSignal:'边沿输入',xPulse:'脉冲输入',xCloseGrip:'夹爪闭合',iTarget:'目标位置 0.1 mm',iJ1:'J1 目标 0.1°',iJ2:'J2 目标 0.1°',iJ3:'J3 目标 0.1°',iJ4:'J4 目标 0.1°',iJ5:'J5 目标 0.1°',iJ6:'J6 目标 0.1°'};
   function inputBound(name, plant) {
     return plant.enabled && (['xFeedback','xProximity'].includes(name) || (plant.kind==='conveyor'&&name==='xPhotoBlocked') || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
   }
@@ -273,14 +306,112 @@ END_PROGRAM`}
     });
     add('text',{x:175,y:232},(frames[0]?.time||0)+' ms'); add('text',{x:630,y:232,'text-anchor':'end'},(frames.at(-1)?.time||0)+' ms');
   }
+  function loadPathProgress(){try{const data=JSON.parse(localStorage.getItem('plc-studio-path-v1')||'{}');if(data&&typeof data==='object'&&!Array.isArray(data)&&data.completed&&typeof data.completed==='object'&&!Array.isArray(data.completed))return{completed:data.completed};}catch{}return{completed:{}};}
+  function savePathProgress(){try{localStorage.setItem('plc-studio-path-v1',JSON.stringify(pathProgress));}catch{}}
+  function isUnitDone(unit){return Boolean(pathProgress.completed[unit.id])||(unit.kind==='lesson'&&tasks.isComplete(unit.lesson));}
+  function doneSet(){const set=new Set();for(const unit of PlcCurriculum.units)if(isUnitDone(unit))set.add(unit.id);return set;}
+  function pathUnavailable(){return busy||fileBusy||projectBusy||grading||workerFailed;}
+  function renderPath(){
+    pathReady=true;
+    const done=doneSet(),summary=PlcCurriculum.summarize(done),disabled=pathUnavailable();
+    pathCount.textContent=summary.done+' / '+summary.total;
+    pathFill.style.width=(summary.total?summary.done/summary.total*100:0)+'%';
+    pathBar.setAttribute('aria-valuemax',String(summary.total));pathBar.setAttribute('aria-valuenow',String(summary.done));pathBar.setAttribute('aria-valuetext',summary.done+' / '+summary.total+' 已完成');
+    pathLevels.replaceChildren(...PlcCurriculum.levels.map(level=>{
+      const info=summary.levels.find(item=>item.id===level.id);
+      const group=node('section',undefined,'path-level');group.dataset.level=level.id;
+      const head=node('h3');head.append(document.createTextNode(level.title+' '),node('small',info.done+' / '+info.total));
+      const list=node('ol');list.className='path-units';
+      for(const unit of PlcCurriculum.units.filter(item=>item.level===level.id)){
+        const complete=done.has(unit.id),current=unit.id===currentUnitId;
+        const button=node('button',undefined,'path-unit'+(complete?' done':'')+(current?' current':''));button.type='button';button.dataset.unit=unit.id;
+        if(current)button.setAttribute('aria-current','true');
+        button.disabled=disabled||!Object.hasOwn(lessons,unit.lesson);
+        const mark=node('span',complete?'✓':'○','path-mark');mark.setAttribute('aria-hidden','true');
+        const text=node('span',undefined,'path-unit-text');text.append(node('b',unit.title),node('small',(unit.kind==='exercise'?'自动验收':'观察实验')+' · '+unit.brief));
+        button.append(mark,text);button.onclick=()=>selectUnit(unit.id).catch(error=>setDiagnostic(error.message,true));
+        const li=node('li');li.append(button);list.append(li);
+      }
+      group.append(head,node('p',level.subtitle,'hint'),list);return group;
+    }));
+    const exercise=lessons[$('lesson').value]?.exercise;
+    if(exercise){
+      const unit=PlcCurriculum.unitForLesson($('lesson').value),complete=unit?isUnitDone(unit):false,next=PlcCurriculum.nextUnit(done,currentUnitId);
+      nextButton.hidden=!complete;nextButton.dataset.next=next?next.id:'';
+      nextButton.textContent=next?'继续下一关：'+next.title+' →':'已全部完成';nextButton.disabled=disabled||!next;
+    }else{nextButton.hidden=true;nextButton.dataset.next='';}
+    pathReset.disabled=disabled;
+    gradeButton.disabled=disabled||!exercisePanel.dataset.lesson;
+    answerButton.disabled=restartButton.disabled=gradeButton.disabled;
+  }
+  function updateExercise(key){
+    const exercise=lessons[key]?.exercise;
+    if(!exercise){exercisePanel.hidden=true;exercisePanel.dataset.lesson='';caseItems=[];nextButton.hidden=true;nextButton.dataset.next='';return;}
+    exercisePanel.hidden=ladder.example()?true:false;exercisePanel.dataset.lesson=key;
+    exTitle.textContent=exercise.title;exSummary.textContent=exercise.summary;
+    exGoals.replaceChildren(...exercise.objectives.map(text=>node('li',text)));
+    caseItems=exercise.tests.map(test=>{const li=node('li');li.append(node('b','○ '+test.name));return li;});
+    exCases.replaceChildren(...caseItems);
+    gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','尚未验收：修改程序后点击“自动验收”。','hint'));
+  }
+  function renderGrade(result){
+    gradeResult.replaceChildren();gradeResult.className='grade-result';
+    const cases=result.cases||[],passed=cases.filter(entry=>entry.ok).length;
+    if(result.compileError){gradeResult.classList.add('fail');gradeResult.append(node('p','✗ 编译失败：第 '+(result.compileError.line||1)+' 行'+(result.compileError.column?'，第 '+result.compileError.column+' 列':'')+' · '+result.compileError.code+' · '+result.compileError.message,'grade-summary'));return;}
+    if(result.error){gradeResult.classList.add('fail');gradeResult.append(node('p','✗ '+result.error,'grade-summary'));return;}
+    gradeResult.classList.add(result.ok?'pass':'fail');
+    gradeResult.append(node('p',(result.ok?'✓ 验收通过：':'✗ 未通过：')+passed+' / '+cases.length+' 个场景'+(result.ok?'全部符合预期':'通过'),'grade-summary'));
+    cases.forEach((entry,index)=>{
+      const li=caseItems[index];if(!li)return;
+      li.className=entry.ok?'case-pass':'case-fail';
+      li.replaceChildren(node('b',(entry.ok?'✓ ':'✗ ')+entry.name));
+      if(entry.error)li.append(node('p',entry.error,'grade-detail'));
+      for(const check of (entry.checks||[]).filter(item=>!item.ok))li.append(node('p',check.text,'grade-detail'));
+    });
+  }
+  async function rawCommand(operation,payload=''){
+    const data=await new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});worker.postMessage({id,version,operation,payload});});
+    return data.result;
+  }
+  async function runGrade(){
+    if(pathUnavailable())return;
+    const key=$('lesson').value,lesson=lessons[key],exercise=lesson?.exercise;
+    if(!exercise)return;
+    pause();grading=true;controls();
+    gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','正在用 Rust 内核运行 '+exercise.tests.length+' 个验收场景…','grade-summary'));
+    caseItems.forEach((li,index)=>{li.className='';li.replaceChildren(node('b','… '+exercise.tests[index].name));});
+    let result;
+    try{result=await PlcGrader.grade(exercise,source.value,rawCommand);}
+    catch(error){result={ok:false,error:'验收执行失败：'+error.message,compileError:null,cases:[]};}
+    renderGrade(result);
+    const unit=PlcCurriculum.unitForLesson(key);
+    if(result.ok&&unit){pathProgress.completed[unit.id]={at:new Date().toISOString(),cases:result.cases.length};savePathProgress();}
+    grading=false;controls();
+    await compileSource();
+    if(result.ok)setDiagnostic('自动验收通过：'+result.cases.length+' 个场景全部符合预期。当前程序已重新编译，可继续单步观察。');
+    renderPath();
+  }
+  async function selectUnit(unitId){
+    if(pathUnavailable())return;
+    const unit=PlcCurriculum.units.find(item=>item.id===unitId);
+    if(!unit||!Object.hasOwn(lessons,unit.lesson))return;
+    if(unit.id===currentUnitId&&unit.lesson===$('lesson').value)return;
+    await loadLesson(unit.lesson);
+  }
   async function loadLesson(key, override) {
-    pause(); if(busy)return;
+    pause(); if(busy||grading)return;
     editorView(false);
+    const previousKey=$('lesson').value,previousLesson=lessons[previousKey];
+    if(previousLesson?.exercise&&previousKey!==key)exerciseDrafts[previousKey]=source.value;
     const lesson=lessons[key]; $('lesson').value=key; $('guide').textContent=lesson.guide; $('chapter').href='../../'+lesson.chapter+'/';
     tasks.lesson(key);
+    const unit=PlcCurriculum.unitForLesson(key);currentUnitId=unit?unit.id:null;
+    updateExercise(key);
     equipment.apply(lesson.settings);
+    $('travel').value=Number.isFinite(lesson.settings?.travel)?lesson.settings.travel:1000;
     if (!lesson.source) { const result=await fetch('../examples/ladder/FB_QualifiedBatch.st'); if(!result.ok)throw new Error('教材源码加载失败'); lesson.source=await result.text(); }
-    source.value=override ?? lesson.source; $('plant').value=lesson.plant; dirty(); await compileSource();
+    source.value=override ?? (lesson.exercise&&exerciseDrafts[key]!==undefined?exerciseDrafts[key]:lesson.source);
+    $('plant').value=lesson.plant; dirty(); await compileSource(); renderPath();
   }
   $('compile').onclick=()=>ladderFocus?ladder.compile():compileSource();
   $('source-location').tabIndex=0;
@@ -307,7 +438,31 @@ END_PROGRAM`}
   $('configure').onclick=async()=>{pause();await configure();};
   for(const id of ['jam','feedback','sensor','drive-failure'])$(id).onchange=async()=>{pause();const result=await command(7,['jam','feedback','sensor','drive-failure'].map(key=>Number($(key).checked)).join(','));if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算。');};
   $('lesson').onchange=()=>loadLesson($('lesson').value).catch(e=>setDiagnostic(e.message,true));
-  $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';};
+  gradeButton.onclick=()=>runGrade();
+  answerButton.onclick=async()=>{
+    if(pathUnavailable())return;
+    const key=$('lesson').value,lesson=lessons[key];if(!lesson?.exercise)return;
+    pause();source.value=lesson.exercise.solution;exerciseDrafts[key]=source.value;dirty();updateExercise(key);
+    gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','已载入参考答案：对照每段逻辑后，建议点击“恢复起始代码”独立重写并重新验收。','hint'));
+    await compileSource();renderPath();
+  };
+  restartButton.onclick=async()=>{
+    if(pathUnavailable())return;
+    const key=$('lesson').value,lesson=lessons[key];if(!lesson?.exercise)return;
+    pause();delete exerciseDrafts[key];source.value=lesson.exercise.starter;dirty();updateExercise(key);
+    await compileSource();renderPath();
+  };
+  nextButton.onclick=()=>{if(pathUnavailable())return;const next=PlcCurriculum.nextUnit(doneSet(),currentUnitId);if(next)selectUnit(next.id).catch(error=>setDiagnostic(error.message,true));};
+  pathReset.onclick=()=>{if(pathUnavailable())return;pathProgress={completed:{}};savePathProgress();tasks.clear();renderPath();setDiagnostic('已重置学习路径与观察任务进度。');};
+  function applyTheme(theme){
+    const value=theme==='dark'?'dark':'light';
+    document.documentElement.dataset.theme=value;
+    try{localStorage.setItem('plc-studio-theme',value);}catch{}
+    $('theme').setAttribute('aria-pressed',String(value==='dark'));
+    $('theme').title=value==='dark'?'切换到浅色主题':'切换到深色主题';
+  }
+  applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
+  $('theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
   function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value),equipment:equipment.read()};}
   async function download(name,text,type='application/json') {
     if(PlcPlatform.desktop){
@@ -341,8 +496,9 @@ END_PROGRAM`}
       if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!Object.hasOwn(PlcEquipment.names,data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
       const equipmentData=PlcEquipment.normalized(data.equipment);
       if(data.ladder)PlcLadder.generate(data.ladder,{draft:true});
+      await loadLesson(data.lesson,data.source);
       $('on-delay').value=data.onDelay;$('off-delay').value=data.offDelay;$('travel').value=data.travel;
-      await loadLesson(data.lesson,data.source);equipment.apply(equipmentData);$('plant').value=data.plant;await configure();
+      equipment.apply(equipmentData);$('plant').value=data.plant;await configure();
       if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
     }finally{projectBusy=false;controls();}
   }
@@ -396,5 +552,6 @@ END_PROGRAM`}
     let saved;try{saved=localStorage.getItem('plc-studio-v1');}catch{}
     if(saved){try{await importProject(JSON.parse(saved));$('storage').textContent=PlcPlatform.desktop?'已恢复本机最近编辑的工程；仿真从初始状态开始。':'已恢复此浏览器保存的工程。';return;}catch{$('storage').textContent='保存的工程不可用，已打开默认实验。';}}
     await loadLesson('start');
+    renderPath();
   })().catch(e=>setDiagnostic(e.message,true));
 })();

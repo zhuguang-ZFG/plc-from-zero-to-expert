@@ -1,6 +1,50 @@
 # 实施与验收清单
 
-## 当前增量：设备真实时序 / 0.1.6（2026-12-30）
+## 当前增量：梯形图进阶元件与定时练习 / 0.1.9（2026-12-30）
+
+- 行为缺口：梯形图只有普通线圈、TON 与 R_TRIG，无法在图形中练习关断延时、脉冲定时、计数和置位复位；ST 内核也缺少 TOF / TP。
+- 修改范围：`plc/src/{parser,compiler,runtime}.rs` 增加 TOF / TP 引脚与定时状态；`manuscript/assets/studio/ladder.js` 与 `ladder-canvas.js` 支持 CTU / TOF / TP / SET / RESET 生成、配置、解释与画布符号；`ladder-lessons.js` 增加四个示例；`exercises.js` 与 `curriculum.js` 增加 SET/RESET 与 TOF/TP 两个分级练习，路径为 19 单元 / 11 练习；桌面统一 0.1.9。
+- 语义边界：TOF 在 IN=1 时立即为 1，IN 断开后保持 PT 再关断，ET 在延时窗口内计数并保持 PT；TP 在上升沿启动一次 PT 宽度的脉冲，期间不重触发；CTU 仅在 CU 上升沿加 1、RESET 优先、达到 PV 后 Q 保持 1；SET / RESET 线圈以 `x := rung OR x` 与 `x := NOT rung AND x` 生成，网络顺序决定优先级。仍不增加自定义 FB、数组、结构体、比较 / 算术梯形图块或硬件映射。
+- 验收（本次范围收尾实际执行）：
+  - Rust `cargo test --manifest-path plc/Cargo.toml --offline`：21 项通过（core 10、equipment 11；新增 TOF/TP 边界与非重触发）。fmt / clippy 通过。
+  - `python tools/build_studio.py`：通过，WASM 201,480 字节。
+  - Node：`node --test tests/curriculum.test.cjs tests/studio-core.test.cjs tests/ladder-canvas.test.cjs tests/ladder-teaching.test.cjs tests/studio-platform.test.cjs tests/equipment.test.cjs`：59 项通过；覆盖 11 个练习参考答案 / 起点代码、10 个梯形图示例实际编译与行为、CTU 引脚与读写证据。
+  - `python -m unittest discover -s tests`：81 项通过；`python tools/check_plc_core.py`：518 个计件模型对照场景通过。
+  - `python tests/studio_browser.py`：通过；新增 CTU 示例 UI 载入、编译、计数与引脚显示；学习路径 19 单元 / 进度计数更新。
+  - `python -m mkdocs build --strict` 与 `python tools/check_site.py`：通过；51 个 HTML 页面，0 个本地链接 / 资源 / ID 问题。
+  - 桌面 0.1.9：`python tools/build_desktop.py` 重新构建独立 EXE / NSIS 安装包，`python tests/studio_desktop.py dist/PLC-Studio-0.1.9-windows-x64.exe` 真实 WebView2 离线回归通过。
+  - `task_verify plan/run`：unverified（verification-baseline-unavailable / project-or-git-baseline-unavailable），未提供已配置检查证据。
+  - 未重新执行远程 GitHub Actions；推送后的 Pages 与 Windows 工作流结果需以实际运行确认。
+
+## 配色与布局重构 / 0.1.8（2026-12-30）
+
+- 行为缺口：工作台默认深色霓虹主题可读性单一；左侧栏把学习路径、说明、任务、输入与设备参数堆在一起，现场输入被长列表推到下方；设备现场 SVG 只有深色配色，浅色主题下不协调；主题选择不持久。
+- 修改边界：`index.html` 改为顶部工程选择器 + 左侧学习路径与说明栏 + 中间工作区 + 右侧设备现场（含现场操作与设备参数）；`studio.css` 整体重写为浅色优先、可切换深色的双主题与状态色（交互蓝 / 导通绿 / 警告橙 / 错误红）；`studio.js` 持久化主题并调整学习路径容器；`equipment.js` 增加未绑定设备的场景占位；`ladder.css` 同步导通信号色、场景透明背景与取消设备面板粘滞；`tests/equipment_browser.py`、`tests/studio_browser.py` 更新设备参数折叠选择器并验证主题持久化；桌面统一 0.1.8。
+- 保持既有行为：所有按钮、输入、自动验收、梯形图画布、快照与设备实验不变；设备面板中的现场操作与设备参数只是移动位置，`#plant` 等控件仍按原名称工作。
+- 验收（本轮执行）：
+  - `python tests/studio_browser.py`：通过；覆盖新布局、学习路径、自动验收、设备面板操作、画布、主题切换与持久化、320～1440 px 响应式。
+  - `python tests/curriculum_browser.py` 通过 `studio_browser.py` 与 `studio_desktop.py` 执行。
+  - `node --test tests/studio-platform.test.cjs ...` 等既有 Node 测试无需改动；本轮未修改执行内核或自动验收逻辑。
+  - 桌面 0.1.8：独立 EXE 与 NSIS 安装包（7.56 MiB）构建成功；真实 WebView2 离线回归通过新布局、主题持久化、学习路径与自动验收，以及原有画布 / 计件 FB / 教材 / 原生保存 / 打开 / 取消 / CSV / 重启恢复。
+  - 未重新执行远程 GitHub Actions；推送后的 Pages 与 Windows 工作流结果需以实际运行确认。
+
+## 学习路径与分级自动验收 / 0.1.7（2026-12-30）
+
+- 行为缺口：工作台已有实验与设备模型，但缺少从入门到精通的连续路线、行为型自动评分和统一完成进度；观察任务只记录快照提示。
+- 修改范围：新增 `exercises.js`（9 个分级练习的起点、参考答案、设备参数与场景）、`grader.js`（用现有会话操作编译 / 配置 / 复位 / 输入 / 故障 / 批量扫描并核对变量、输出端子与设备字段）、`curriculum.js`（入门 3 / 进阶 6 / 精通 8 共 17 个单元、完成统计与下一关）；`studio.js`、`lesson-guide.js`、`index.html`、`studio.css` 接入左侧学习路径、自动验收面板、练习草稿、观察任务完成联动与本地进度；`desktop/` 统一为 0.1.7。
+- 评分语义：不读取源码文本；编译失败显示诊断；每个场景从复位开始并可注入故障；失败项显示期望 / 实际与虚拟时间、扫描次数。验收结束重新编译当前工程，恢复可单步的干净起点。
+- 练习内容：基础逻辑、启保停与停止优先、TON 与 R_TRIG、CTU、稳定计件与批次封顶、互锁与输送带换向、气缸顺序与故障复位、伺服定位与报警复位、机械臂限位保护。教材 `FB_QualifiedBatch.st` 与稳定计件练习使用同一组场景核对，双方都通过。
+- 边界：只使用现有 BOOL / INT / TIME、IF、TON / TOF / TP / R_TRIG / CTU 与六类设备模型；自动验收覆盖列出场景，不是任意程序的等价性证明；明确不包含自定义 FB、数组、结构体、比较 / 算术梯形图块或物理设备验证，也不新增目标 IDE 编译或实机验证。
+- 验收（本轮执行）：
+  - `node --test tests/curriculum.test.cjs tests/studio-core.test.cjs tests/ladder-canvas.test.cjs tests/ladder-teaching.test.cjs tests/studio-platform.test.cjs tests/equipment.test.cjs`：49 项通过。其中 curriculum 6 项覆盖 9 个参考答案全通过、9 个起点代码可编译且至少失败一个场景、教材 FB 通过、缺变量 / 编译失败 / 故障隔离。
+  - `python -m unittest discover -s tests`：81 项通过。
+  - `python tools/build_studio.py`：通过，生成 WASM 199,071 字节。
+  - `python -m mkdocs build --strict` 与 `python tools/check_site.py`：通过；51 个 HTML 页面，0 个本地链接 / 资源 / ID 问题。
+  - `python tests/studio_browser.py`：通过；新增 `tests/curriculum_browser.py` 覆盖路径加载、起点失败详情、参考答案通过、进度持久化、草稿保留、编译错误、观察任务联动与重置、320～1440 px 响应式。
+  - 桌面 0.1.7：独立 EXE 与 NSIS 安装包（7.55 MiB）构建成功；真实 WebView2 离线回归通过新增学习路径与自动验收，以及原有原生保存 / 打开 / 取消 / CSV、教材、计件 FB、重启恢复。GitNexus 旧索引仍未覆盖 Studio，未把零符号命中当作无影响。
+  - 未重新执行远程 GitHub Actions；推送后的 Pages 与 Windows 工作流结果需以实际运行确认。
+
+## 设备真实时序 / 0.1.6（2026-12-30）
 
 - 行为缺口：正反转只监视输出，输送带无法反向；固定斜坡与瞬时光电无法区分几何遮挡、传感器输出和模块输入，现场光束位置也未按模型坐标绘制。
 - 修改边界：`plc/src/plant.rs` 实现双向驱动、先释放再吸合、独立加减速与光电响应/输入滤波；runtime/session 负责输出绑定、配置验证、快照和序列化；Studio 增加带单位的参数、实际状态驱动的机构视图与因果链，项目可保存新参数且兼容旧文件。
@@ -67,7 +111,7 @@ P0 验证记录（2026-12-30）：Node 语法检查通过；Chrome 核对 10 个
 - [x] 逐网络停留、触点/支路结果、线圈写入前后值和 FB 实例引脚展示。（由 Rust 读写证据投影；支持的有序网络范围。）
 - [ ] 启保停、计件与对应 ST 的轨迹一致；反例覆盖停止优先和同件重计。
 
-扩展顺序：比较/算术块 → CTU → 置位/复位及优先级 → 自定义 FB。每项先定语义和测试再加入工具箱。
+已完成 CTU、置位/复位及优先级、TOF / TP 与 10 个配套示例、11 个分级练习。当前范围到此为止：不计划加入比较 / 算术梯形图块、自定义 FB、数组或结构体；如要改变语言或验收基线，需另行确认范围和测试。每项新元件仍先定语义和测试再加入工具箱。
 
 ## M4：设备闭环与故障训练
 
@@ -93,7 +137,7 @@ P0 验证记录（2026-12-30）：Node 语法检查通过；Chrome 核对 10 个
 
 下一轮已落实到 0.1.2：在每个网络下方增加可选择触点的逐步讲解，直接消费指令读写证据；具体验证见文末。
 
-等核心闭环稳定再排序：多任务、抖动和优先级；更多类型/数组/结构体；PLCopen XML；3D 设备；受控的外部 I/O；更多原生后端。Windows 桌面封装首版已交付，物理 PLC 部署和设备安全功能不列入当前教学工具验收。
+等核心闭环稳定再排序：多任务、抖动和优先级；PLCopen XML；3D 设备；受控的外部 I/O；更多原生后端。自定义 FB、数组、结构体、比较 / 算术梯形图块、物理 PLC 部署和设备安全功能不列入当前教学工具范围与验收。
 
 ## 首版实现证据（2026-12-30）
 

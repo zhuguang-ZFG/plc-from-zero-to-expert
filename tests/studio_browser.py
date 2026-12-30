@@ -7,6 +7,7 @@ import json
 from playwright.sync_api import sync_playwright, expect
 from canvas_browser import exercise_canvas
 from equipment_browser import exercise_equipment
+from curriculum_browser import exercise_curriculum
 from browser_support import launch_browser
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,7 +131,7 @@ def run():
             page.locator('#compile').click();expect(scan).to_be_enabled();click_ready('#scan')
             expect(value('xMotor',3)).to_have_text('1')
             if not page.locator('#stroke').is_visible():
-                page.locator('.lessons details > summary').click()
+                page.locator('#device-config > summary').click()
             page.locator('#stroke').fill('250')
             page.locator('#save').click();page.reload();expect(scan).to_be_enabled()
             expect(page.locator('#stroke')).to_have_value('250')
@@ -343,7 +344,7 @@ def run():
             expect(page.locator('#ladder-focus')).to_have_attribute('aria-pressed','true')
             expect(page.locator('#compile')).to_have_text('编译梯形图')
             examples=page.get_by_role('combobox',name='梯形图学习示例',exact=True)
-            expect(examples.locator('option')).to_have_count(6)
+            expect(examples.locator('option')).to_have_count(10)
             examples.select_option('series')
             ld.get_by_role('button',name='载入示例（可撤销）',exact=True).click()
             assert page.locator('#source').input_value()==original
@@ -373,16 +374,30 @@ def run():
             expect(ld.locator('.ld-pins')).to_contain_text('delay.ET 10 → 20 ms')
             expect(page.locator('#inputs')).to_contain_text('计时使能')
             expect(ld.locator('.ld-inspector')).to_contain_text('已达到设定时间')
+            examples.select_option('ctu');ld.get_by_role('button',name='载入示例（可撤销）',exact=True).click()
+            ld.get_by_role('button',name='生成并编译',exact=True).click();expect(page.locator('#network-step')).to_be_enabled()
+            page.get_by_role('checkbox',name='xPulse',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('iCount')).to_have_text('1')
+            expect(ld.locator('.ld-pins')).to_contain_text('counter.CV 0 → 1')
             page.screenshot(path=str(shots/'studio-ladder-learning.png'),full_page=True)
             shots=ROOT/'.tmp';shots.mkdir(exist_ok=True)
+            if page.evaluate('document.documentElement.dataset.theme')!='dark':
+                page.locator('#theme').click()
+            expect(page.locator('html')).to_have_attribute('data-theme','dark')
             page.screenshot(path=str(shots/'studio-real-dark.png'),full_page=True)
             page.locator('#theme').click()
+            expect(page.locator('html')).to_have_attribute('data-theme','light')
             page.screenshot(path=str(shots/'studio-real-light.png'),full_page=True)
+            page.reload();expect(page.locator('html')).to_have_attribute('data-theme','light')
+            page.locator('#theme').click();expect(page.locator('html')).to_have_attribute('data-theme','dark')
+            page.reload();expect(page.locator('html')).to_have_attribute('data-theme','dark')
+            page.locator('#theme').click();expect(page.locator('html')).to_have_attribute('data-theme','light')
             for width in (320,390,768,1024,1440):
                 page.set_viewport_size({'width':width,'height':1000})
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), width
             page.set_viewport_size({'width':390,'height':844})
             page.screenshot(path=str(shots/'studio-real-mobile.png'),full_page=True)
+            exercise_curriculum(page, base, scan)
             assert not errors,errors
             browser.close()
             print('PASS: real WASM compiler, scan images, devices, faults, persistence, downloads and responsive layouts')

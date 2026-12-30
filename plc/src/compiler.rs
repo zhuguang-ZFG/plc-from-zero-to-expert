@@ -32,6 +32,8 @@ pub(crate) struct Instruction {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum BlockKind {
     Ton,
+    Tof,
+    Tp,
     Edge,
     Ctu,
 }
@@ -131,6 +133,24 @@ pub fn compile(source: &str) -> Result<Program, Diagnostic> {
                     match declaration.type_name.text.to_ascii_uppercase().as_str() {
                         "TON" => (
                             BlockKind::Ton,
+                            &[
+                                ("IN", Type::Bool),
+                                ("PT", Type::Time),
+                                ("Q", Type::Bool),
+                                ("ET", Type::Time),
+                            ],
+                        ),
+                        "TOF" => (
+                            BlockKind::Tof,
+                            &[
+                                ("IN", Type::Bool),
+                                ("PT", Type::Time),
+                                ("Q", Type::Bool),
+                                ("ET", Type::Time),
+                            ],
+                        ),
+                        "TP" => (
+                            BlockKind::Tp,
                             &[
                                 ("IN", Type::Bool),
                                 ("PT", Type::Time),
@@ -308,7 +328,7 @@ impl Compiler {
                         })?;
                     let block = &self.program.blocks[index];
                     let required: &[&str] = match block.kind {
-                        BlockKind::Ton => &["IN", "PT"],
+                        BlockKind::Ton | BlockKind::Tof | BlockKind::Tp => &["IN", "PT"],
                         BlockKind::Edge => &["CLK"],
                         BlockKind::Ctu => &["CU", "RESET", "PV"],
                     };

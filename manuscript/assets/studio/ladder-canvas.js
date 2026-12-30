@@ -172,7 +172,7 @@
         add('rect',{x:-40,y:-30,width:80,height:60,rx:6,class:'ld-canvas-hit'},undefined,group);
         const shape=d=>add('path',{d,class:'ld-canvas-symbol'},undefined,group);
         if(n.kind==='contact')shape('M-40 0H-12M12 0H40M-12 -14V14M12 -14V14'+(n.nc?'M-16 17L16 -17':''));
-        else if(n.kind==='output'){shape('M-40 0H-18M18 0H40');if(network.kind==='coil')add('circle',{r:18,class:'ld-canvas-symbol'},undefined,group);else{add('rect',{x:-25,y:-18,width:50,height:36,class:'ld-canvas-symbol'},undefined,group);add('text',{y:4,'text-anchor':'middle'},network.kind,group);}}
+        else if(n.kind==='output'){shape('M-40 0H-18M18 0H40');if(['coil','SET','RESET'].includes(network.kind)){add('circle',{r:18,class:'ld-canvas-symbol'},undefined,group);if(network.kind!=='coil')add('text',{y:5,'text-anchor':'middle'},network.kind==='SET'?'S':'R',group);}else{add('rect',{x:-25,y:-18,width:50,height:36,class:'ld-canvas-symbol'},undefined,group);add('text',{y:4,'text-anchor':'middle'},network.kind,group);}}
         else if(n.kind==='junction'){shape('M-40 0H40');add('circle',{r:5,class:'ld-canvas-junction'},undefined,group);}
         else shape('M0 -28V28M-40 0H40');
         const label=n.kind==='contact'?n.name:n.kind==='output'?network.output:n.kind==='left'?'左母线':n.kind==='right'?'右母线':'接线节点';

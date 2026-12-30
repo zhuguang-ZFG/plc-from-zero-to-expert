@@ -57,7 +57,9 @@ function mount(){
  $('configure').before(params);
  const failure=el('label','接触器 / 驱动器失效',{class:'check'});failure.append(el('input',undefined,{id:'drive-failure',type:'checkbox'}));$('sensor').parentElement.after(failure);
  const panel=el('div',undefined,{class:'equipment-status'}),status=el('p',undefined,{id:'equipment-state',role:'status'}),chain=el('dl',undefined,{id:'equipment-chain'}),binding=el('p',undefined,{id:'equipment-binding',class:'hint'}),detail=el('p',undefined,{id:'equipment-detail',class:'hint'});
- panel.append(el('h3','机构与传感器 · 同一虚拟时刻'),status,chain,detail,binding,el('p','教学运动学模型 · 1 ms 固定步长。伺服 / 机械臂含速度斜坡、限位和受阻 1 s 报警；不计算转矩、碰撞、气压或厂商控制算法。步进按输出刷新后的 STEP 沿计步；10 ms 扫描时交替脉冲最高 50 Hz。',{class:'hint'}));
+ const notes=el('details',undefined,{class:'equipment-notes'});
+ notes.append(el('summary','绑定与模型边界'),binding,detail,el('p','教学运动学模型 · 1 ms 固定步长。伺服 / 机械臂含速度斜坡、限位和受阻 1 s 报警；不计算转矩、碰撞、气压或厂商控制算法。步进按输出刷新后的 STEP 沿计步；10 ms 扫描时交替脉冲最高 50 Hz。',{class:'hint'}));
+ panel.append(el('h3','机构与传感器 · 同一虚拟时刻'),status,chain,notes);
  document.querySelector('.plant-explanation').before(panel);
  const motor=svg('g',{id:'motor-scene',hidden:''});motor.append(svg('rect',{x:80,y:115,width:165,height:110,rx:14,fill:'url(#steel)',stroke:'#a6b7ce'}));
  for(let x=95;x<225;x+=18)motor.append(svg('line',{x1:x,x2:x,y1:125,y2:215,stroke:'#18283c','stroke-width':7}));
@@ -74,6 +76,7 @@ function mount(){
  function render(state){
   const p=state.plant,kind=p.kind,lit='#57dbb2',off='#566175';
   for(const [id,show]of [['conveyor',kind==='conveyor'],['cylinder-scene',kind==='cylinder'],['motor-scene',['servo','stepper'].includes(kind)],['arm-scene',kind==='arm']])$(id).toggleAttribute('hidden',!show||!p.enabled);
+  $('scene-empty').toggleAttribute('hidden',kind!=='none');
   $('plant-caption').textContent=p.enabled?names[kind]:'手动输入 · 设备未联动';
   $('command-led').style.fill=p.command||p.reverseCommand?lit:off;$('feedback-led').style.fill=p.feedback?lit:off;
   $('sensor-led').style.fill=p.sensorOutput?lit:off;$('proximity-led').style.fill=p.proximity?lit:off;$('beam').style.opacity=p.rawSensor?'.2':'.9';

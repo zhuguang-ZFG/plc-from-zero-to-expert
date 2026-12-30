@@ -66,7 +66,7 @@ def exercise_equipment(page):
     expect(page.locator('#axis-position-label')).to_have_text('实际 1 / 命令 1 微步')
     bit('xPulse', False)
     step()
-    page.locator('.lessons details > summary').click()
+    page.locator('#device-config > summary').click()
     page.locator('#jam').check()
     ready()
     bit('xPulse')

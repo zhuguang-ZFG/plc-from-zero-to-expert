@@ -13,6 +13,7 @@ from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright, expect
 from canvas_browser import exercise_canvas
+from curriculum_browser import exercise_curriculum
 from equipment_browser import exercise_equipment
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -264,6 +265,8 @@ def run(executable):
             # State is deliberately recompiled/reset when returning from the book.
             expect(value('iCount')).to_have_text('0')
             page.screenshot(path=str(folder / 'windows-native-app.png'), full_page=True)
+            # The packaged app includes the same learning path and real-kernel auto-grading.
+            exercise_curriculum(page, page.url, scan)
             assert not errors, errors
             recovered_source=source+'\n(* desktop recovery *)'
             page.locator('#source').fill(recovered_source)

@@ -4,30 +4,41 @@
   const canvas=typeof module==='object'&&module.exports?require('./ladder-canvas.js'):globalThis.PlcLadderCanvas;
   const clone=value=>JSON.parse(JSON.stringify(value));
   const initial=()=>({version:1,networks:[{id:'N1',kind:'coil',output:'xMotor',branches:[[{name:'xPermit',nc:false},{name:'xStart',nc:false}],[{name:'xPermit',nc:false},{name:'xMotor',nc:false}]]}]});
-  const reserved=new Set('PROGRAM END_PROGRAM FUNCTION_BLOCK END_FUNCTION_BLOCK VAR VAR_INPUT VAR_OUTPUT END_VAR IF THEN ELSE ELSIF END_IF TRUE FALSE BOOL INT TIME AND OR NOT XOR TON R_TRIG CTU'.split(' '));
+  const reserved=new Set('PROGRAM END_PROGRAM FUNCTION_BLOCK END_FUNCTION_BLOCK VAR VAR_INPUT VAR_OUTPUT END_VAR IF THEN ELSE ELSIF END_IF TRUE FALSE BOOL INT TIME AND OR NOT XOR TON TOF TP R_TRIG CTU'.split(' '));
+  const kinds=['coil','SET','RESET','TON','TOF','TP','R_TRIG','CTU'];
   function generate(document,{draft=false}={}){
     if(document?.version!==1||!Array.isArray(document.networks)||document.networks.length<1||document.networks.length>24)throw new Error('需要 1..24 个梯形图网络');
     document=clone(document);
     for(const network of document.networks)if(network.canvas){const paths=canvas.branches(network.canvas,draft);if(paths)network.branches=paths;}
     const outputs=new Map(),inputs=new Map(),blocks=new Map(),ids=new Set(),warnings=[];
     function name(value){if(typeof value!=='string'||!/^[_a-zA-Z][_a-zA-Z0-9]{0,63}$/.test(value)||reserved.has(value.toUpperCase()))throw new Error('变量或实例名称无效：'+String(value));return value.toUpperCase();}
+    const addOutput=(network,raw,type)=>{const key=name(raw);if(outputs.has(key))warnings.push(network.id+' 重复写入 '+raw+'：按网络顺序执行，后写覆盖先写');outputs.set(key,{key,name:raw,type});};
     for(const n of document.networks){
       if(typeof n.id!=='string'||!/^N[0-9]+$/.test(n.id)||ids.has(n.id))throw new Error('网络 ID 缺失或重复');ids.add(n.id);
-      if(!['coil','TON','R_TRIG'].includes(n.kind))throw new Error(n.id+' 元件类型不支持');
-      const output=name(n.output);if(outputs.has(output))warnings.push(n.id+' 重复写入 '+n.output+'：按网络顺序执行，后写覆盖先写');outputs.set(output,n.output);
+      if(!kinds.includes(n.kind))throw new Error(n.id+' 元件类型不支持');
+      addOutput(n,n.output,'BOOL');
       if(!Array.isArray(n.branches)||n.branches.length<1||n.branches.length>6)throw new Error(n.id+' 需要 1..6 个并联支路');
       for(const branch of n.branches){
         if(!Array.isArray(branch)||branch.length<1||branch.length>6)throw new Error(n.id+' 每个支路需要 1..6 个串联触点');
         for(const contact of branch){const key=name(contact.name);if(typeof contact.nc!=='boolean')throw new Error(n.id+' 触点极性无效');inputs.set(key,contact.name);}
       }
-      if(n.kind!=='coil'){
+      if(['TON','TOF','TP','R_TRIG','CTU'].includes(n.kind)){
         const key=name(n.instance);if(blocks.has(key))throw new Error(n.id+' 函数块实例重复');blocks.set(key,n);
-        if(n.kind==='TON'&&(!Number.isInteger(n.pt)||n.pt<0||n.pt>60000))throw new Error(n.id+' PT 需要 0..60000 ms');
+        if(['TON','TOF','TP'].includes(n.kind)&&(!Number.isInteger(n.pt)||n.pt<0||n.pt>60000))throw new Error(n.id+' PT 需要 0..60000 ms');
+      }
+      if(n.kind==='CTU'){
+        if(!Number.isInteger(n.pv)||n.pv<1||n.pv>32767)throw new Error(n.id+' PV 需要 1..32767');
+        const resetKey=n.reset&&n.reset!==''&&n.reset!==null?name(n.reset):null;
+        const countKey=n.count&&n.count!==''&&n.count!==null?name(n.count):null;
+        if(resetKey&&outputs.has(resetKey))throw new Error(n.id+' 复位变量不能与输出同名');
+        if(countKey&&(outputs.has(countKey)||countKey===resetKey))throw new Error(n.id+' 计数值变量不能与其他输出或复位变量同名');
+        if(resetKey)inputs.set(resetKey,n.reset);
+        if(countKey)addOutput(n,n.count,'INT');
       }
     }
     for(const key of outputs.keys())inputs.delete(key);
     for(const key of blocks.keys())if(inputs.has(key)||outputs.has(key))throw new Error('函数块实例与标量变量同名');
-    const lines=['PROGRAM LadderLesson','VAR_INPUT',...Array.from(inputs.values(),name=>'  '+name+' : BOOL;'),'END_VAR','VAR_OUTPUT',...Array.from(outputs.values(),name=>'  '+name+' : BOOL;'),'END_VAR'];
+    const lines=['PROGRAM LadderLesson','VAR_INPUT',...Array.from(inputs.values(),name=>'  '+name+' : BOOL;'),'END_VAR','VAR_OUTPUT',...Array.from(outputs.values(),output=>'  '+output.name+' : '+output.type+';'),'END_VAR'];
     if(blocks.size)lines.push('VAR',...Array.from(blocks.values(),n=>'  '+n.instance+' : '+n.kind+';'),'END_VAR');
     const map={},networks={};
     for(const n of document.networks){
@@ -36,7 +47,16 @@
       function add(line){lines.push(line);map[lines.length]=n.id;}
       const first=lines.length+1;
       if(n.kind==='coil')add(n.output+' := '+expression+';');
-      else{add(n.instance+'('+(n.kind==='TON'?'IN':'CLK')+' := '+expression+(n.kind==='TON'?', PT := T#'+n.pt+'ms':'')+');');add(n.output+' := '+n.instance+'.Q;');}
+      else if(n.kind==='SET')add(n.output+' := ('+expression+') OR '+n.output+';');
+      else if(n.kind==='RESET')add(n.output+' := NOT ('+expression+') AND '+n.output+';');
+      else if(n.kind==='CTU'){
+        add(n.instance+'(CU := '+expression+', RESET := '+(n.reset&&n.reset!==''&&n.reset!==null?n.reset:'FALSE')+', PV := '+n.pv+');');
+        if(n.count&&n.count!=='')add(n.count+' := '+n.instance+'.CV;');
+        add(n.output+' := '+n.instance+'.Q;');
+      }else{
+        add(n.instance+'('+(n.kind==='R_TRIG'?'CLK':'IN')+' := '+expression+(n.kind==='R_TRIG'?'':', PT := T#'+n.pt+'ms')+');');
+        add(n.output+' := '+n.instance+'.Q;');
+      }
       networks[n.id]={first,last:lines.length};
     }
     lines.push('END_PROGRAM');return{source:lines.join('\n'),map,networks,warnings};
@@ -60,7 +80,7 @@
     const outputEvent=events.find(e=>e.line===range.last);
     const output=outputEvent?.writes.find(w=>w.name.toUpperCase()===network.output.toUpperCase())||null;
     const result=branches.some(b=>b.powered===true)?true:branches.some(b=>b.powered===null)?null:false;
-    return{status:output?'done':'partial',branches,result,output,pins:network.kind==='coil'?[]:logic.writes};
+    return{status:output?'done':'partial',branches,result,output,pins:['coil','SET','RESET'].includes(network.kind)?[]:logic.writes};
   }
   // Explain only this instruction's recorded reads, never the live variable table.
   function explainFor(network,evidence,branchIndex=0,contactIndex=0){
@@ -77,7 +97,21 @@
     const branches=evidence.branches.map((b,i)=>'支路 '+(i+1)+'：'+(b.powered===null?'证据不完整':b.powered?'全部串联条件成立 → 导通':'存在断开的串联条件 → 不导通'));
     steps.push('并联：'+(evidence.result===null?'证据不完整，暂不能判断合并结果。':evidence.result?'至少一条支路导通，合并结果为 1。':'所有支路均不导通，合并结果为 0。'));
     const pin=suffix=>evidence.pins?.find(p=>p.name.toUpperCase()===(network.instance+'.'+suffix).toUpperCase());
-    if(network.kind==='TON'){const et=pin('ET'),pt=pin('PT'),q=pin('Q');if(et&&pt&&q&&evidence.result!==null)steps.push('定时器：IN = '+bit(evidence.result)+'，ET = '+et.after+' ms / PT = '+pt.after+' ms，Q = '+bit(q.after)+'。'+(!evidence.result?'使能为 0，计时复位。':q.after?'已达到设定时间。':'持续使能并继续扫描，直到达到设定时间。'));}
+    if(['TON','TOF','TP'].includes(network.kind)){
+      const et=pin('ET'),pt=pin('PT'),q=pin('Q');
+      if(et&&pt&&q&&evidence.result!==null){
+        const text=network.kind==='TON'
+          ?(!evidence.result?'使能为 0，计时复位。':q.after?'已达到设定时间。':'持续使能并继续扫描，直到达到设定时间。')
+          :network.kind==='TOF'
+            ?(evidence.result?'IN 为 1，Q 立即为 1；ET 清零。':q.after?'IN 已断开，Q 在延时窗口内保持 1。':'延时已到，Q 回到 0。')
+            :(evidence.result?'IN 为 1；只有新的上升沿启动一轮脉冲。':q.after?'脉冲输出保持 1，期间不重触发。':'脉冲未运行或已结束。');
+        steps.push((network.kind==='TON'?'定时器':network.kind==='TOF'?'关断延时定时器':'脉冲定时器')+'：IN = '+bit(evidence.result)+'，ET = '+et.after+' ms / PT = '+pt.after+' ms，Q = '+bit(q.after)+'。'+text);
+      }
+    }
+    if(network.kind==='CTU'){
+      const cv=pin('CV'),pv=pin('PV'),q=pin('Q'),cu=pin('CU'),reset=pin('RESET');
+      if(cv&&pv&&q&&cu&&reset&&evidence.result!==null)steps.push('计数器：CU = '+bit(evidence.result)+'，RESET = '+bit(reset.after)+'，PV = '+pv.after+'，CV = '+cv.before+' → '+cv.after+'，Q = '+bit(q.after)+'。'+(evidence.result?'CU 导通；只在 0 → 1 的调用中计数值加 1。':'CU 为 0；保持当前计数值。'));
+    }
     if(network.kind==='R_TRIG'){const m=pin('M'),q=pin('Q');if(m&&q&&evidence.result!==null)steps.push('上升沿：上次调用记忆 M = '+bit(m.before)+'，本次 CLK = '+bit(evidence.result)+'，Q = '+bit(q.after)+'；只有 0 → 1 的调用产生一次脉冲。');}
     const output=evidence.output?'写入：'+network.output+' 从 '+bit(evidence.output.before)+' 变为 '+bit(evidence.output.after)+'。这是本网络当时的程序写入；后续网络仍可覆盖，设备端子在刷新阶段更新。':'函数块已调用，输出赋值尚未执行；继续单步查看写入结果。';
     return{steps,branches,output};
@@ -85,7 +119,7 @@
   function mount(container,onGenerate,onBindingChange=()=>{},options={}){
     let document=initial(),undo=[],redo=[],active=null,sourceMap=null,dragged=null,latest=null,canvases=[];
     const el=(tag,text)=>{const node=window.document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
-    const summary=el('summary','梯形图编辑 · 串并联 / 线圈 / TON / R_TRIG'),hint=el('p','支路之间为 OR，同一支路内为 AND。生成 ST 并编译后，用网络单步观察：读值 → 触点闭合 → 支路导通 → 线圈写入。亮线表示电源能从左母线走到这里；闭合触点也可能被前面的断点阻断。');hint.className='hint';
+    const summary=el('summary','梯形图编辑 · 线圈 / 定时 / 计数 / 置位复位'),hint=el('p','支路之间为 OR，同一支路内为 AND。生成 ST 并编译后，用网络单步观察：读值 → 触点闭合 → 支路导通 → 线圈写入。亮线表示电源能从左母线走到这里；闭合触点也可能被前面的断点阻断。');hint.className='hint';
     const bar=el('div'),list=el('div'),message=el('p'),body=el('fieldset');bar.className='ld-actions';message.className='hint';message.setAttribute('role','status');body.className='ld-body';
     const button=(text,handler)=>{const b=el('button',text);b.type='button';b.onclick=handler;return b;};
     function invalidate(){active=null;sourceMap=null;onBindingChange();}
@@ -132,7 +166,7 @@
     }
     const legend=el('p','读值 → 常开/常闭 → 串并联导通 → 写入程序值 → 刷新端子。实线高亮表示导通，虚线表示未导通；旁边文字说明断点。');legend.className='ld-legend hint';
     const builder=el('div');builder.className='ld-builder-guide';
-    builder.append(el('strong','搭建步骤：拖入元件 → 连接端子 → 设置变量 → 编译运行'),el('p','每个网络都有自由接线画布。从工具栏拖入常开、常闭触点或接线节点，拖动图中元件移动位置，点击输出端子再点击输入端子接线。线条交叉不连接；通过同一端子或接线节点分支、合并。选中后 Delete 删除，Esc 取消接线；也可用按钮放置与键盘移动。输出可选线圈、TON 或上升沿。'));
+    builder.append(el('strong','搭建步骤：拖入元件 → 连接端子 → 设置变量 → 编译运行'),el('p','每个网络都有自由接线画布。从工具栏拖入常开、常闭触点或接线节点，拖动图中元件移动位置，点击输出端子再点击输入端子接线。线条交叉不连接；通过同一端子或接线节点分支、合并。选中后 Delete 删除，Esc 取消接线；也可用按钮放置与键盘移动。输出可选普通线圈、TON / TOF / TP 定时、R_TRIG 上升沿、CTU 计数器或 SET / RESET 置位复位线圈。'));
     builder.append(el('p','快捷键：Ctrl+Z 撤销 · Ctrl+Y / Ctrl+Shift+Z 重做 · Ctrl+A 全选触点与接线节点 · Ctrl+C / X / V 复制、剪切、粘贴整组及内部连线 · Ctrl+D 复制所选 · Delete / Backspace 删除 · 方向键移动，Shift 加速 · Esc 取消接线 · Ctrl+Enter 编译 · Ctrl+S 保存。Shift / Ctrl 点击或空白处框选可多选；空格拖动平移，Ctrl+滚轮缩放。输入框使用系统文本编辑快捷键。'));
     body.append(builder,bar,message,list,library,hint,legend);container.replaceChildren(summary,body);
     function field(value,label,change){const input=el('input');input.value=value;input.setAttribute('aria-label',label);input.onchange=()=>commit(()=>change(input.value.trim()));return input;}
@@ -144,10 +178,19 @@
         const section=el('section');section.className='ld-network';section.dataset.network=n.id;
         const head=el('div');head.className='ld-actions';const handle=el('strong',n.id);handle.draggable=true;handle.tabIndex=0;handle.title='拖动网络编号调整顺序，也可用上移和下移按钮';
         handle.ondragstart=()=>{dragged=index;};section.ondragover=e=>e.preventDefault();section.ondrop=e=>{e.preventDefault();if(dragged!==null&&dragged!==index)commit(()=>{const moved=document.networks.splice(dragged,1)[0];document.networks.splice(index,0,moved);});dragged=null;};head.append(handle);
-        const type=el('select');type.setAttribute('aria-label',n.id+' 元件类型');for(const[value,label]of[['coil','普通线圈'],['TON','TON 延时'],['R_TRIG','R_TRIG 上升沿']]){const option=el('option',label);option.value=value;type.append(option);}type.value=n.kind;
-        type.onchange=()=>commit(()=>{n.kind=type.value;n.instance=n.instance||'fb'+n.id.slice(1);n.pt=n.pt??20;});head.append(type,field(n.output,n.id+' 输出变量',value=>n.output=value));
+        const type=el('select');type.setAttribute('aria-label',n.id+' 元件类型');for(const[value,label]of[['coil','普通线圈'],['SET','SET 置位'],['RESET','RESET 复位'],['TON','TON 延时'],['TOF','TOF 关断延时'],['TP','TP 脉冲'],['R_TRIG','R_TRIG 上升沿'],['CTU','CTU 计数器']]){const option=el('option',label);option.value=value;type.append(option);}type.value=n.kind;
+        type.onchange=()=>commit(()=>{n.kind=type.value;n.instance=n.instance||'fb'+n.id.slice(1);n.pt=n.pt??20;n.pv=n.pv??1;n.reset=n.reset??'';n.count=n.count??'';});head.append(type,field(n.output,n.id+' 输出变量',value=>n.output=value));
         head.append(button('↑',()=>{if(index)commit(()=>{[document.networks[index-1],document.networks[index]]=[n,document.networks[index-1]];});}),button('↓',()=>{if(index<document.networks.length-1)commit(()=>{[document.networks[index+1],document.networks[index]]=[n,document.networks[index+1]];});}),button('删除',()=>commit(()=>document.networks.splice(index,1))));section.append(head);
-        if(n.kind!=='coil'){const config=el('div');config.className='ld-actions';config.append(el('span','实例'),field(n.instance,n.id+' 实例名',value=>n.instance=value));if(n.kind==='TON')config.append(el('span','PT / ms'),field(n.pt,n.id+' 延时毫秒',value=>n.pt=Number(value)));section.append(config);}
+        if(['TON','TOF','TP','R_TRIG','CTU'].includes(n.kind)){
+          const config=el('div');config.className='ld-actions';config.append(el('span','实例'),field(n.instance,n.id+' 实例名',value=>n.instance=value));
+          if(['TON','TOF','TP'].includes(n.kind))config.append(el('span','PT / ms'),field(n.pt,n.id+' 延时毫秒',value=>n.pt=Number(value)));
+          if(n.kind==='CTU'){
+            config.append(el('span','PV'),field(n.pv,n.id+' 预置计数值',value=>n.pv=Number(value)));
+            config.append(el('span','复位变量'),field(n.reset??'',n.id+' 复位变量',value=>n.reset=value));
+            config.append(el('span','计数值输出'),field(n.count??'',n.id+' 计数值变量',value=>n.count=value));
+          }
+          section.append(config);
+        }
         const workspace=el('section');workspace.className='ld-canvas-editor';workspace.append(el('h3','自由拖放与端子接线'));section.append(workspace);
         canvases.push(canvas.mount(workspace,n,commit,()=>body.disabled,canvasStates.get(n.id)));
         if(n.canvas)section.append(button('按当前支路重新自动布线',()=>{try{const paths=canvas.branches(n.canvas);commit(()=>{n.branches=paths;delete n.canvas;});}catch(e){message.textContent='请先修复接线再自动布线：'+e.message;}}));
@@ -230,11 +273,11 @@
             item('text',{x:x+width/2,y:y+42,'text-anchor':'middle'},(isBlocker?'断点 · ':'')+(contact?(contact.powered===null?'未知':contact.powered?'导通':contact.closed?'前级阻断':'此处断开'):'尚无执行证据'));
           }
         }
-        const block=n.kind!=='coil';
+        const block=!['coil','SET','RESET'].includes(n.kind);
         add('path',{d:'M530 '+(44+(n.branches.length-1)*76)+'V44H'+(block?550:568),class:evidence.result?'energized':'wire'});
         add('path',{d:'M'+(block?614:596)+' 44H628',class:evidence.output?.after?'energized':'wire'});
         if(block){const q=evidence.pins?.find(pin=>pin.name.toUpperCase()===(n.instance+'.Q').toUpperCase());add('rect',{x:550,y:27,width:64,height:66,rx:4,class:q?.after?'energized':'wire'});add('text',{x:582,y:47,'text-anchor':'middle'},n.kind);add('text',{x:582,y:68,'text-anchor':'middle'},'Q '+(q?bit(q.before)+' → '+bit(q.after):'?'));}
-        else{add('circle',{cx:582,cy:44,r:14,class:evidence.output?.after?'energized':'wire'});add('text',{x:582,y:75,'text-anchor':'middle'},evidence.output?bit(evidence.output.before)+' → '+bit(evidence.output.after):'?');}
+        else{add('circle',{cx:582,cy:44,r:14,class:evidence.output?.after?'energized':'wire'});if(n.kind!=='coil')add('text',{x:582,y:49,'text-anchor':'middle'},n.kind==='SET'?'S':'R');add('text',{x:582,y:75,'text-anchor':'middle'},evidence.output?bit(evidence.output.before)+' → '+bit(evidence.output.after):'?');}
         const outputLabel=add('text',{x:582,y:20,'text-anchor':'middle','aria-label':n.output},n.output.length>12?n.output.slice(0,11)+'…':n.output);const outputTitle=window.document.createElementNS(ns,'title');outputTitle.textContent=n.output;outputLabel.append(outputTitle);
         if(focused)svg.querySelector('[data-contact="'+focused+'"]')?.focus({preventScroll:true});
       }

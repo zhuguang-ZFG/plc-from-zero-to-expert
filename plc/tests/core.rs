@@ -86,6 +86,52 @@ fn edge_counter_reset_priority() {
 }
 
 #[test]
+fn off_delay_and_pulse_timers_hold_boundaries() {
+    let mut s = sim("PROGRAM T VAR_INPUT x:BOOL; s:BOOL; END_VAR VAR_OUTPUT q:BOOL; p:BOOL; END_VAR VAR off:TOF; pulse:TP; END_VAR off(IN:=x, PT:=T#20ms); q:=off.Q; pulse(IN:=s, PT:=T#30ms); p:=pulse.Q; END_PROGRAM");
+    s.scan_at(0).unwrap();
+    assert_eq!(s.get("q").unwrap(), Value::Bool(false));
+    s.set_input("x", Value::Bool(true)).unwrap();
+    s.scan_at(10).unwrap();
+    assert_eq!(s.get("q").unwrap(), Value::Bool(true));
+    s.set_input("x", Value::Bool(false)).unwrap();
+    s.scan_at(20).unwrap();
+    assert_eq!(s.get("off.ET").unwrap(), Value::Time(0));
+    assert_eq!(s.get("q").unwrap(), Value::Bool(true));
+    s.scan_at(39).unwrap();
+    assert_eq!(s.get("off.ET").unwrap(), Value::Time(19));
+    assert_eq!(s.get("q").unwrap(), Value::Bool(true));
+    s.scan_at(40).unwrap();
+    assert_eq!(s.get("off.ET").unwrap(), Value::Time(20));
+    assert_eq!(s.get("q").unwrap(), Value::Bool(false));
+    s.set_input("s", Value::Bool(true)).unwrap();
+    s.scan_at(50).unwrap();
+    assert_eq!(s.get("p").unwrap(), Value::Bool(true));
+    s.set_input("s", Value::Bool(false)).unwrap();
+    s.scan_at(60).unwrap();
+    assert_eq!(s.get("pulse.ET").unwrap(), Value::Time(10));
+    assert_eq!(s.get("p").unwrap(), Value::Bool(true));
+    s.scan_at(70).unwrap();
+    assert_eq!(s.get("pulse.ET").unwrap(), Value::Time(20));
+    s.scan_at(80).unwrap();
+    assert_eq!(s.get("pulse.ET").unwrap(), Value::Time(30));
+    assert_eq!(s.get("p").unwrap(), Value::Bool(false));
+    s.set_input("s", Value::Bool(true)).unwrap();
+    s.scan_at(90).unwrap();
+    assert_eq!(s.get("p").unwrap(), Value::Bool(true));
+    s.set_input("s", Value::Bool(false)).unwrap();
+    s.scan_at(100).unwrap();
+    s.set_input("s", Value::Bool(true)).unwrap();
+    s.scan_at(110).unwrap();
+    assert_eq!(
+        s.get("p").unwrap(),
+        Value::Bool(true),
+        "TP 不应在脉冲期间重触发"
+    );
+    s.scan_at(120).unwrap();
+    assert_eq!(s.get("p").unwrap(), Value::Bool(false));
+}
+
+#[test]
 fn textbook_original_source() {
     let mut s = sim(include_str!(
         "../../manuscript/assets/examples/ladder/FB_QualifiedBatch.st"

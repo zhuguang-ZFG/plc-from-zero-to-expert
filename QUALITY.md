@@ -46,6 +46,25 @@ Rust/WASM 工作台首版（2026-12-30）另见 [支持矩阵与证据](docs/plc
 
 复现命令、素材生成入口和可选绘图依赖见 [README](README.md)。
 
+## 学习路径与分级自动验收（2026-12-30）
+
+- 新增左侧“学习路径”：入门 3、进阶 6、精通 8 共 17 个单元，把观察实验与 9 个分级练习串成连续路线；观察任务与自动验收进度合并计数，可一键重置。
+- 新增 9 个行为型分级练习：组合逻辑、启保停与停止优先、TON 与 R_TRIG、CTU、稳定计件与批次封顶、互锁与输送带换向、气缸顺序与故障复位、伺服定位与报警复位、六轴机械臂限位保护。`grader.js` 在共享 Rust 内核中编译、配置设备、复位、设置输入、注入故障、批量扫描并核对变量、输出端子与设备字段，不读取源码文本。
+- 失败项显示期望、实际、虚拟时间与扫描次数；编译失败显示行列与诊断码。验收结束重新编译当前工程并可继续单步。查看参考答案、恢复起始代码与练习草稿切换保留；“继续下一关”指向下一未完成单元。
+- 教材 `FB_QualifiedBatch.st` 与稳定计件练习使用同一组场景核对，双方均通过。自动验收仅覆盖列出场景与判据，不是任意程序的等价性证明；该阶段未新增目标 IDE 编译或实机验证。
+
+本轮实际执行的验证：
+
+| 检查 | 结果 |
+| --- | --- |
+| Node：curriculum 6 项（9 个参考答案全通过、9 个起点代码可编译且至少失败一个场景、教材 FB 通过、缺变量 / 编译失败 / 故障隔离） | 通过 |
+| Node：Studio 相关测试合计 49 项（curriculum、studio-core、ladder-canvas、ladder-teaching、studio-platform、equipment） | 通过 |
+| Python unittest | 81 项通过 |
+| `python tools/build_studio.py` | 通过，WASM 199,071 字节 |
+| MkDocs 严格构建与 `python tools/check_site.py` | 通过；51 个 HTML 页面，0 个本地链接 / 资源 / ID 问题 |
+| 实际 WASM 浏览器回归 `tests/studio_browser.py`（含新增 `curriculum_browser.py` 学习路径 / 自动验收 / 持久化 / 草稿 / 编译错误 / 任务联动 / 移动端） | 通过；截图位于 `.tmp/studio-curriculum.png`、`.tmp/studio-curriculum-mobile.png` |
+| Windows 0.1.7 独立 EXE 与 NSIS 安装包构建 | 通过；真实 WebView2 离线回归通过（含学习路径自动验收、原生文件 / 教材 / 恢复），见下方 0.1.7 桌面记录 |
+
 ## PLC Studio 梯形图执行证据（2026-12-30）
 
 新增网络单步，以及由 Rust 执行读写记录投影的触点、串并联支路、线圈与 FB 引脚显示。自保持触点保留执行前值；重复线圈按网络分别展示；故障语句回滚；证据进入快照并受容量限制。教材增加采样、网络、刷新三步推演及常闭、前级阻断、TON、重复写入练习。
@@ -81,3 +100,27 @@ Node 20 项、Python 81 项、MkDocs 严格构建、51 页资源检查与实际 
 Node 20 项、Python 81 项、MkDocs 严格构建、51 页静态资源检查及实际 WASM 浏览器回归通过。新增界面回归涵盖双向选择、同名触点定位、焦点、手机滚动、历史断点变化、导入合成点击拦截及编辑解绑。已检查深/浅色与手机截图，位于 .tmp/studio-contact-reason.png、.tmp/studio-contact-selection-light.png 和 .tmp/studio-contact-selection-mobile.png。
 
 最终 Windows 0.1.3 EXE 与 NSIS 安装包已生成；打包脚本哈希与当前源码一致。真实 WebView2 离线回归通过点图讲解、键盘切换、TON、原生保存/打开/取消/CSV、教材、计件 FB 与重启恢复。0.1.2 提交的两条远程工作流均已成功；0.1.3 以新推送的 CI 结果为准。GitNexus 多次分析仍为 partial/UNKNOWN，旧索引没有映射 Studio 模块，未将零命中视为无影响。
+
+## 配色与布局重构 / 0.1.8（2026-12-30）
+
+- 默认主题改为浅色，可通过顶部按钮切换并保存在本机；顶部栏固定工程选择、教材链接与文件操作；左侧固定学习路径、当前说明与练习 / 任务面板；现场输入、设备参数与故障移入“设备现场”面板，和场景、指标、阶段、机构状态放在一起；监控与波形保留整行宽度。
+- 浅色与深色主题统一令牌：蓝色交互强调、绿色导通 / 完成信号、橙色警告、红色错误；电流 / 导通高亮和真值表使用绿色，选择 / 焦点使用蓝色；设备现场保持深色舞台背景以兼容 SVG 运动与光照图，未绑定设备时显示占位说明。
+- 实际 WASM 浏览器回归 `tests/studio_browser.py` 通过：新增布局下原有实验、画布、导入导出、自动验收与移动端宽度检查通过，并验证深色 → 重载 → 深色与浅色 → 重载 → 浅色持久化；截图位于 `.tmp/studio-real-light.png`、`.tmp/studio-real-dark.png`、`.tmp/studio-curriculum-mobile.png`。
+- 桌面 0.1.8 独立 EXE 与 NSIS 安装包由当前源码构建成功，真实 WebView2 离线回归通过新增布局、主题持久化与学习路径自动验收。
+
+## 学习路径与桌面 0.1.7（2026-12-30）
+
+- 桌面 0.1.7 独立 EXE 与 NSIS 安装包由当前源码构建成功（`PLC-Studio-0.1.7-windows-x64.exe`、`PLC Studio_0.1.7_x64-setup.exe` 7.55 MiB）。真实 WebView2 在断网状态下通过新增的学习路径 / 自动验收流程，以及原有梯形图编译与网络单步、计件 FB、教材离线页、原生保存 / 打开 / 取消 / CSV 与关闭重启恢复回归。
+- 桌面测试通过 `tests/curriculum_browser.py` 复用同一套学习路径验收；网页与桌面截图保存在 `.tmp/`。本轮未重新执行远程 GitHub Actions，远程结果需推送后确认。
+
+## 配色与桌面 0.1.8（2026-12-30）
+
+- 桌面 0.1.8 独立 EXE 与 NSIS 安装包由当前源码构建成功（`PLC-Studio-0.1.8-windows-x64.exe`、`PLC Studio_0.1.8_x64-setup.exe` 7.56 MiB）。真实 WebView2 在断网状态下通过新增浅色 / 深色布局、主题持久化、学习路径与自动验收、设备面板操作，以及原有梯形图、画布、计件 FB、教材离线页、原生保存 / 打开 / 取消 / CSV 与关闭重启恢复回归。
+- 网页与桌面截图保存于 `.tmp/` 与 `.tmp/desktop-test/`；远程 GitHub Actions 未重新执行，推送后以实际工作流结果为准。
+
+## 梯形图进阶元件与桌面 0.1.9（2026-12-30）
+
+- Rust 内核新增 TOF / TP 定时器；梯形图新增 CTU、TOF、TP、SET、RESET 元件与 10 个循序示例；学习路径增至 19 个单元与 11 个自动验收练习（新增 SET/RESET 与 TOF/TP）。
+- CTU 在图形中可输出 Q、CV 与可选复位变量；SET / RESET 生成保持式线圈并按网络顺序决定优先级；TOF / TP 解释显示 IN、ET、PT、Q 的真实引脚记录。
+- 本轮实际执行的验证：Rust 21 项与 fmt/clippy、WASM 201,480 字节、Node 59 项、Python 81 项、518 个计件对照场景、实际 WASM 浏览器回归（含 CTU 示例界面与 19 单元路径）、MkDocs 严格构建与 51 页资源检查、桌面 0.1.9 独立 EXE / NSIS 重新构建与真实 WebView2 离线回归通过。task_verify plan/run 返回 verification-baseline-unavailable / project-or-git-baseline-unavailable，未提供已配置检查证据；远程 GitHub Actions 以推送后的实际工作流结果为准。
+- 范围边界：新增元件只使用现有 BOOL / INT / TIME、IF、TON / TOF / TP / R_TRIG / CTU 与六类设备模型；明确不包含自定义 FB、数组、结构体、比较 / 算术梯形图块或物理设备验证。自动验收覆盖练习列出的场景与判据，不是任意程序的等价性证明；不替代目标 IDE 编译或实机验证；远程 GitHub Actions 未在本地会话执行，推送后以实际工作流结果为准。

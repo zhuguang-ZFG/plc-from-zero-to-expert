@@ -45,7 +45,7 @@
       ['注入机械卡住，验证超时故障锁存。',s=>s.s.plant.jam&&s.v.xFault&&!s.o.xExtend]
     ]
   };
-  function mount(container,lesson){
+  function mount(container,lesson,onChange=()=>{}){
     let current=lesson,completed={},teaching=true;
     try{const value=JSON.parse(localStorage.getItem('plc-studio-progress-v1')||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))completed=value;}catch{}
     const title=document.createElement('h2');title.textContent='观察任务 · 按快照记录';
@@ -55,21 +55,25 @@
     const variation=document.createElement('p');variation.className='hint';
     container.append(title,list,mode,clear,variation);
     mode.onclick=()=>{teaching=!teaching;mode.textContent=teaching?'切换自由练习':'切换教学任务';list.hidden=!teaching;variation.hidden=!teaching;};
-    clear.onclick=()=>{completed={};try{localStorage.removeItem('plc-studio-progress-v1');}catch{}draw();};
+    function clearProgress(){completed={};try{localStorage.removeItem('plc-studio-progress-v1');}catch{}draw();onChange(current);}
+    clear.onclick=clearProgress;
     function draw(){
       const done=Array.isArray(completed[current])?completed[current]:[];
       list.replaceChildren(...(definitions[current]||[]).map(([text],index)=>{const li=document.createElement('li');li.textContent=(done.includes(index)?'✓ ':'○ ')+text;li.classList.toggle('complete',done.includes(index));return li;}));
       variation.textContent={start:'变化题：把 AND 改成 OR，预测停止优先是否还能成立。',count:'变化题：将遮挡和透光确认时间分别改成 30 ms / 10 ms，记录差异。',interlock:'变化题：去掉一个方向的互锁条件，构造双输出同时得电的反例。',cylinder:'变化题：把行程时间改为 2000 ms，观察整个往返的 3 s 看门狗是否足够。',servo:'变化题：修改加减速度，比较定位时间、停止距离和跟随误差。',stepper:'变化题：改变细分数，预测每脉冲转角；比较命令步数与实际步数。',arm:'变化题：只改变一个关节，观察末端坐标与后续连杆的空间关系。',sensors:'变化题：取消金属靶标，比较光电与接近；再增大滤波时间观察短遮挡是否消失。'}[current]||'';
     }
     draw();
-    return{lesson(key){current=key;draw();},observe(state){
+    return{lesson(key){current=key;draw();},clear:clearProgress,isComplete(key){
+      const tasks=definitions[key]||[],done=Array.isArray(completed[key])?completed[key]:[];
+      return tasks.length>0&&tasks.every((_,index)=>done.includes(index));
+    },observe(state){
       if(!state||!['refresh','executed','execute'].includes(state.phase))return;
       const v=Object.fromEntries(state.variables.map(x=>[x.name,x.value])),o=Object.fromEntries(state.variables.filter(x=>x.scope==='output').map(x=>[x.name,x.output]));
       const required={start:['xStart','xPermit','xMotor'],count:['xPhotoBlocked','xArmed','xCountEvent','iCount','xResetEvent','xBatchFull'],interlock:['xForwardStart','xReverseStart','xPermit','xForward','xReverse'],cylinder:['iStep','xExtend','xExtended','xRetracted','xFault']}[current];
       if(required&&required.some(name=>!Object.hasOwn(v,name)))return;
       let changed=false;const done=Array.isArray(completed[current])?completed[current]:[];
       definitions[current].forEach(([,check],index)=>{if(!done.includes(index)&&check({s:state,v,o})){done.push(index);changed=true;}});
-      if(changed){completed[current]=done;try{localStorage.setItem('plc-studio-progress-v1',JSON.stringify(completed));}catch{}draw();}
+      if(changed){completed[current]=done;try{localStorage.setItem('plc-studio-progress-v1',JSON.stringify(completed));}catch{}draw();onChange(current);}
     }};
   }
   root.PlcLessonGuide={mount};
