@@ -97,7 +97,39 @@
     const addButton=(label,action)=>{const b=html('button',label);b.type='button';b.onclick=action;toolbar.append(b);return b;};
     const edit=fn=>{if(isBusy())return;change(()=>{network.canvas=network.canvas||fromNetwork(network);fn(network.canvas);try{network.branches=branches(network.canvas);}catch{}});};
     const kinds=[['contact','常开触点'],['nc','常闭触点'],['junction','接线节点']];
-    for(const[kind,label]of kinds){const b=addButton('拖入'+label,()=>{tool=kind;pending=null;status.textContent='点击画布空白处放置'+label;});b.draggable=true;b.ondragstart=e=>{if(isBusy()){e.preventDefault();return;}e.dataTransfer.setData('application/x-plc-component',kind);e.stopPropagation();};}
+    let draggingKind=null;
+    for(const[kind,label]of kinds){
+      const b=addButton('拖入'+label,()=>{tool=kind;pending=null;status.textContent='点击画布空白处放置'+label;});
+      b.draggable=true;
+      let press=null;
+      const stopPress=()=>{
+        if(!press)return null;
+        const p=press;press=null;
+        window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onCancel);
+        return p;
+      };
+      const onMove=ev=>{if(press&&Math.abs(ev.clientX-press.x)+Math.abs(ev.clientY-press.y)>8)press.moved=true;};
+      const onUp=ev=>{
+        const p=stopPress();if(!p||!p.moved||p.native)return;
+        const rect=viewport.getBoundingClientRect();
+        if(ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom){ev.preventDefault();place(kind,point(ev));}
+      };
+      const onCancel=()=>{stopPress();};
+      b.ondragstart=e=>{
+        if(press)press.native=true;
+        if(isBusy()){e.preventDefault();return;}
+        draggingKind=kind;
+        try{e.dataTransfer.setData('application/x-plc-component',kind);e.dataTransfer.setData('text/plain',kind);e.dataTransfer.effectAllowed='copy';}catch{}
+        e.stopPropagation();
+      };
+      b.ondragend=()=>{draggingKind=null;};
+      b.addEventListener('pointerdown',e=>{
+        if(isBusy()||e.button!==0)return;
+        if(press)stopPress();
+        press={x:e.clientX,y:e.clientY,moved:false,native:false};
+        window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',onUp);window.addEventListener('pointercancel',onCancel);
+      });
+    }
     addButton('删除所选',remove);addButton('取消接线',()=>{pending=null;tool=null;draw();});
     addButton('缩小',()=>setZoom(zoom-.25));addButton('放大',()=>setZoom(zoom+.25));
     addButton('适应窗口',fit);addButton('100%',()=>setZoom(1));
@@ -112,14 +144,24 @@
       viewport.scrollLeft=sx*zoom-x;viewport.scrollTop=sy*zoom-y;
     }
     function fit(){zoom=Math.max(.1,Math.min(1,(viewport.clientWidth-4)/1200));size();viewport.scrollLeft=0;viewport.scrollTop=0;}
-    function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const local=p.matrixTransform(svg.getScreenCTM().inverse());return{x:Math.max(20,Math.min(1160,Math.round(local.x/20)*20)),y:Math.max(40,Math.min(760,Math.round(local.y/20)*20))};}
+    function point(e){
+      let local;
+      try{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=svg.getScreenCTM();if(!matrix)throw new Error('no matrix');local=p.matrixTransform(matrix.inverse());}
+      catch{const rect=svg.getBoundingClientRect();local={x:(e.clientX-rect.left)*1200/Math.max(1,rect.width),y:(e.clientY-rect.top)*800/Math.max(1,rect.height)};}
+      return{x:Math.max(20,Math.min(1160,Math.round(local.x/20)*20)),y:Math.max(40,Math.min(760,Math.round(local.y/20)*20))};
+    }
     function place(kind,p){
       if(!kinds.some(k=>k[0]===kind))return;
       if(graph().nodes.length>=64){status.textContent='每个网络最多 64 个元件';return;}
       edit(g=>{let i=1;while(g.nodes.some(n=>n.id==='c'+i))i++;const id='c'+i;g.nodes.push({id,kind:kind==='nc'?'contact':kind,name:'xInput'+i,nc:kind==='nc',...p});ids=new Set([id]);edgeIndex=null;});
     }
-    viewport.ondragover=e=>{if(e.dataTransfer.types.includes('application/x-plc-component'))e.preventDefault();};
-    viewport.ondrop=e=>{const kind=e.dataTransfer.getData('application/x-plc-component');if(!kind)return;e.preventDefault();e.stopPropagation();place(kind,point(e));};
+    function dragged(e){
+      if(draggingKind)return draggingKind;
+      try{return e.dataTransfer?.getData('application/x-plc-component')||e.dataTransfer?.getData('text/plain')||'';}catch{return '';}
+    }
+    viewport.ondragenter=e=>{if(!isBusy())e.preventDefault();};
+    viewport.ondragover=e=>{if(isBusy())return;e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='copy';};
+    viewport.ondrop=e=>{const kind=dragged(e);if(!kind)return;e.preventDefault();e.stopPropagation();draggingKind=null;place(kind,point(e));};
     function remove(){
       if(isBusy())return;
       const removable=new Set(graph().nodes.filter(n=>ids.has(n.id)&&['contact','junction'].includes(n.kind)).map(n=>n.id));
