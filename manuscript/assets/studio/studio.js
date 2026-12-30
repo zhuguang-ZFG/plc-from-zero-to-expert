@@ -31,13 +31,16 @@
   const exSummary=node('p',undefined,'hint');exSummary.id='exercise-summary';
   const exGoals=node('ul');exGoals.className='exercise-goals';
   const exCases=node('ol');exCases.className='exercise-cases';exCases.setAttribute('aria-label','验收场景');
+  const scopeNote=node('p','自动验收只检查下方“验收场景”的输入、时序与设备字段，不是任意程序的等价性证明。','hint exercise-scope-note');
+  const hintButton=node('button','查看提示');hintButton.id='grade-hint';hintButton.type='button';
+  const hintList=node('ol');hintList.className='exercise-hints';hintList.id='exercise-hints';hintList.hidden=true;hintList.setAttribute('aria-live','polite');hintList.setAttribute('aria-label','逐步提示');
   const gradeButton=node('button','自动验收','primary');gradeButton.id='grade-run';
   const answerButton=node('button','查看参考答案');answerButton.id='grade-answer';
   const restartButton=node('button','恢复起始代码');restartButton.id='grade-restart';
-  const exActions=node('div',undefined,'exercise-actions');exActions.append(gradeButton,answerButton,restartButton);
+  const exActions=node('div',undefined,'exercise-actions');exActions.append(gradeButton,hintButton,answerButton,restartButton);
   const gradeResult=node('div',undefined,'grade-result');gradeResult.id='grade-result';gradeResult.setAttribute('role','status');gradeResult.setAttribute('aria-live','polite');
   const nextButton=node('button','继续下一关 →');nextButton.id='next-unit';nextButton.hidden=true;
-  exercisePanel.append(node('div','GRADED PRACTICE · 自动验收','eyebrow'),exTitle,exSummary,node('h3','学习目标'),exGoals,node('h3','验收场景'),exCases,exActions,gradeResult,nextButton);
+  exercisePanel.append(node('div','GRADED PRACTICE · 自动验收','eyebrow'),exTitle,exSummary,node('h3','学习目标'),exGoals,node('h3','验收场景'),exCases,scopeNote,exActions,hintList,gradeResult,nextButton);
   taskPanel.before(exercisePanel);
   const eventDetails=document.createElement('details'),eventTitle=document.createElement('summary'),eventList=document.createElement('ol');
   eventDetails.className='event-log';eventTitle.textContent='最近事件 · 输入 / 输出 / 故障';eventList.setAttribute('aria-label','最近仿真事件');eventDetails.append(eventTitle,eventList);document.querySelector('.monitor').append(eventDetails);
@@ -125,7 +128,7 @@ END_PROGRAM`}
   {const group=document.createElement('optgroup');group.label='分级练习 · 自动验收';for(const exercise of PlcExercises.list){const option=document.createElement('option');option.value=exercise.lessonId;option.textContent='练习 · '+exercise.title;group.append(option);}$('lesson').append(group);}
   let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
   let reply = null, workerFailed = false, fileBusy = false, projectBusy = false;
-  let grading = false, pathProgress = loadPathProgress(), currentUnitId = null, exerciseDrafts = {}, caseItems = [];
+  let grading = false, pathProgress = loadPathProgress(), currentUnitId = null, exerciseDrafts = {}, caseItems = [], hintIndex = 0;
   let inputSignature = '';
   let commandDone = Promise.resolve();
   const pending = new Map();
@@ -159,6 +162,7 @@ END_PROGRAM`}
     pathReset.disabled=unavailable||workerFailed;
     gradeButton.disabled=unavailable||workerFailed||!exercisePanel.dataset.lesson;
     answerButton.disabled=restartButton.disabled=gradeButton.disabled;
+    hintButton.disabled=gradeButton.disabled||hintIndex>=((lessons[$('lesson').value]?.exercise?.hints)||[]).length;
     if(!nextButton.hidden)nextButton.disabled=unavailable||workerFailed||nextButton.dataset.next==='';
     document.querySelectorAll('#inputs input, #jam, #feedback, #sensor, #drive-failure').forEach(input=>{
       const bound=input.dataset.bound==='true';
@@ -343,6 +347,7 @@ END_PROGRAM`}
     pathReset.disabled=disabled;
     gradeButton.disabled=disabled||!exercisePanel.dataset.lesson;
     answerButton.disabled=restartButton.disabled=gradeButton.disabled;
+    hintButton.disabled=gradeButton.disabled||hintIndex>=((lessons[$('lesson').value]?.exercise?.hints)||[]).length;
   }
   function updateExercise(key){
     const exercise=lessons[key]?.exercise;
@@ -352,7 +357,16 @@ END_PROGRAM`}
     exGoals.replaceChildren(...exercise.objectives.map(text=>node('li',text)));
     caseItems=exercise.tests.map(test=>{const li=node('li');li.append(node('b','○ '+test.name));return li;});
     exCases.replaceChildren(...caseItems);
+    const hints=exercise.hints||[];hintIndex=0;hintList.hidden=true;hintList.replaceChildren();hintButton.textContent='查看提示（共 '+hints.length+' 条）';hintButton.hidden=!hints.length;
     gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','尚未验收：修改程序后点击“自动验收”。','hint'));
+  }
+  function showHint(){
+    if(pathUnavailable())return;
+    const exercise=lessons[$('lesson').value]?.exercise,hints=exercise?.hints||[];
+    if(hintIndex>=hints.length)return;
+    hintList.append(node('li',hints[hintIndex]));hintList.hidden=false;hintIndex++;
+    hintButton.textContent=hintIndex>=hints.length?'提示已全部显示':'再显示一条提示（'+hintIndex+'/'+hints.length+'）';
+    hintButton.disabled=hintIndex>=hints.length||pathUnavailable();
   }
   function renderGrade(result){
     gradeResult.replaceChildren();gradeResult.className='grade-result';
@@ -439,6 +453,7 @@ END_PROGRAM`}
   for(const id of ['jam','feedback','sensor','drive-failure'])$(id).onchange=async()=>{pause();const result=await command(7,['jam','feedback','sensor','drive-failure'].map(key=>Number($(key).checked)).join(','));if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算。');};
   $('lesson').onchange=()=>loadLesson($('lesson').value).catch(e=>setDiagnostic(e.message,true));
   gradeButton.onclick=()=>runGrade();
+  hintButton.onclick=()=>showHint();
   answerButton.onclick=async()=>{
     if(pathUnavailable())return;
     const key=$('lesson').value,lesson=lessons[key];if(!lesson?.exercise)return;

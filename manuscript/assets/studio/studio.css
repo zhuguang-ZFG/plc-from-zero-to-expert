@@ -255,6 +255,10 @@ main{
 .exercise-cases li.case-pass{border-color:var(--signal);border-left-color:var(--signal);background:var(--signal-soft)}
 .exercise-cases li.case-fail{border-color:var(--error);border-left-color:var(--error);background:var(--error-soft)}
 .exercise-cases li b{font-weight:600;font-size:11px;line-height:1.55}
+.exercise-scope-note{margin:8px 0 0;padding:7px 9px;border:1px dashed var(--line-strong);border-radius:8px;background:var(--field);font-size:10.5px;line-height:1.55;color:var(--muted)}
+.exercise-hints{margin:8px 0 0;padding-left:18px;font-size:11px;line-height:1.7;color:var(--text)}
+.exercise-hints li{padding:2px 0;overflow-wrap:anywhere}
+.exercise-hints[hidden]{display:none}
 .grade-detail{margin:4px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
 .grade-result{margin-top:8px;font-size:11px;line-height:1.6}
 .grade-result .hint{margin:0}

@@ -14,6 +14,7 @@
       summary:'现场要求：输出 xLamp 在“xA 且 xB”或“xC 且非 xD”时接通，其余情况断开。',
       mission:'补全 xLamp 的赋值表达式；自动验收会用 6 组输入组合检查真值。',
       objectives:['用 AND / OR / NOT 组合触点条件','理解常闭触点在 ST 中对应 NOT','先预测再扫描，核对输出端子'],
+      hints:['先把需求拆成两条 OR 支路：串联条件用 AND，支路之间用 OR。','第二条支路里的“非 xD”要写成 NOT xD，并用括号保持优先级。'],
       plant:'none', settings:{},
       starter:`PROGRAM BasicLogic
 VAR_INPUT
@@ -58,6 +59,7 @@ END_PROGRAM`,
       summary:'启动请求 xStart 使电机 xMotor 得电并自保持；xStop 或 xPermit=0 时必须停止，同时请求启动与停止也以停止优先。',
       mission:'写出 xMotor 的条件，用 5 个场景检查自保持、停止优先与重新启动。',
       objectives:['用线圈自保持实现启保停','保证停止条件优先于启动','断开允许后不会自动重新启动'],
+      hints:['先让 xStop 和 xPermit 都作为停止条件参与 AND，再考虑 xStart 与 xMotor 的 OR 自保持。','停止优先意味着 xStop=1 或 xPermit=0 时，xMotor 必须为 0，哪怕 xStart=1。'],
       plant:'none', settings:{},
       starter:`PROGRAM StartStopExercise
 VAR_INPUT
@@ -99,6 +101,7 @@ END_PROGRAM`,
       summary:'xSet 置位 xLamp 后保持为 1；xReset 复位后保持为 0。两个条件同时有效时复位优先，输出为 0。',
       mission:'用 IF / ELSIF 实现带复位优先的置位复位逻辑；自动验收会检查保持、复位与同时有效。',
       objectives:['区分普通线圈的每周期覆盖与置位复位的保持','实现复位优先','验证释放输入后的状态保持'],
+      hints:['普通赋值每个扫描都会覆盖旧值；置位/复位需要让输出保留上一扫描值。','将 xReset 放在 IF 的第一分支，xSet 放在 ELSIF，确保同时为 1 时复位优先。'],
       plant:'none', settings:{},
       starter:`PROGRAM SetResetExercise
 VAR_INPUT
@@ -142,6 +145,7 @@ END_PROGRAM`,
       summary:'xEnable 持续为 1 满 30 ms 后 xTimed 才为 1，失能立即复位；xSignal 每次从 0 到 1 时 xPulse 只输出一个扫描周期。',
       mission:'调用 delay : TON（PT=30 ms）和 edge : R_TRIG，自动验收会读取 ET/Q 边界与连续高电平。',
       objectives:['用 TON 实现精确的 30 ms 延时','理解导通不等于立即输出','用 R_TRIG 生成单扫描脉冲'],
+      hints:['TON 的 Q 不会在 IN 变 1 的瞬间立刻为 1；要等 ET 达到 PT。','R_TRIG 需要给 CLK 连续输入，Q 只在 0→1 的那一次调用为 1；持续高电平不会重复触发。'],
       plant:'none', settings:{},
       starter:`PROGRAM TimerEdgeExercise
 VAR_INPUT
@@ -196,6 +200,7 @@ END_PROGRAM`,
       summary:'xOff 用 TOF（PT=30 ms）：IN 为 1 时立即输出，IN 变 0 后 Q 继续保持 30 ms；xPulse 用 TP（PT=40 ms）：xTrigger 上升沿启动 40 ms 定宽脉冲，期间再次上升沿不会延长。',
       mission:'把两个实例分别声明为 TOF 与 TP，不要用 TON 代替；自动验收会检查边界、ET 与非重触发。',
       objectives:['区分 TON、TOF 与 TP 的启动条件','理解 PT 边界与 ET 的含义','验证脉冲期间不重触发'],
+      hints:['TOF 的 Q 在 IN=1 时立即为 1，IN 变 0 后还要等 PT 结束才变 0。','TP 只在 IN 上升沿启动一次；脉冲期间的新上升沿不会延长 PT。把实例声明成 TOF / TP，而不是 TON。'],
       plant:'none', settings:{},
       starter:`PROGRAM TofTpExercise
 VAR_INPUT
@@ -272,6 +277,7 @@ END_PROGRAM`,
       summary:'用 CTU 统计 xPulse 的上升沿：iCount 显示计数值（PV=3），xDone 在达到 3 时置 1 并保持；xReset 清零，保持高电平不重复计数。',
       mission:'把计数器实例接到 xPulse / xReset，并输出 CV 与 Q。注意 CTU 只对上升沿计数，CV 会继续增长而 Q 保持为 1。',
       objectives:['调用 CTU 并读取 CV / Q 引脚','区分电平与上升沿','理解复位优先与 Q 的比较行为'],
+      hints:['CTU 的 CU 只对上升沿计数；持续高电平不会每个扫描都加 1。','RESET 优先于计数：复位为 1 时 CV=0。用 counter.CV / counter.Q 输出，不要自己用 IF 累加。'],
       plant:'none', settings:{},
       starter:`PROGRAM CounterExercise
 VAR_INPUT
@@ -336,6 +342,7 @@ END_PROGRAM`,
       summary:'教材计件逻辑：xPhotoBlocked 持续 20 ms 才确认遮挡并产生一次 xCountEvent；透光持续 20 ms 才允许下一次计数（xArmed）；xEnable 允许接收事件；每批最多 2 件，xResetEvent 清零并要求重新透光确认。',
       mission:'用两个 TON、一个 R_TRIG 与显式的武装/消费顺序实现计件。自动验收覆盖抖动、短透光、满批、复位与禁用。',
       objectives:['用两个 TON 区分“连续遮挡”和“连续透光”','上升沿到达时先检查 xArmed 再消费','复位优先并封顶每批 2 件'],
+      hints:['先做两个 TON：一个确认连续遮挡 20 ms，一个确认连续透光 20 ms；再用 R_TRIG 把确认结果变成一次事件。','事件到达时先判断 xArmed，再消费 xArmed；只有在透光确认后才重新武装。','复位优先并封顶为 2 件；xEnable=0 时不计数，也不能留下可复用的旧事件。'],
       plant:'none', settings:{},
       starter:`PROGRAM QualifiedBatchExercise
 VAR_INPUT
@@ -455,6 +462,7 @@ END_PROGRAM`,
       summary:'正反转互锁：同时请求两个方向时两路输出都关闭；运行时保持原方向，直到 xPermit=0 才停止；停止后单独请求另一方向才能换向。输送带模型由 xForward / xReverse 实际驱动。',
       mission:'实现带旧值记忆的互锁逻辑并接上输送带；自动验收既检查输出端子，也检查设备实际速度与方向。',
       objectives:['互锁防止两路同时得电','保持当前方向直到允许断开','理解命令、端子与机械换向的时序差别'],
+      hints:['互锁需要让正转和反转互相排斥，同时把当前输出作为旧值保持。','同时按下两个方向启动时，两个方向都必须为 0；换向必须等 xPermit=0 让两路都停止后再单独启动。'],
       plant:'conveyor', settings:{},
       starter:`PROGRAM InterlockExercise
 VAR_INPUT
@@ -513,6 +521,7 @@ END_PROGRAM`,
       summary:'单电控气缸顺序：xStart 上升沿进入伸出 iStep=10；xExtended 后转缩回 iStep=20；xRetracted 后回 0。运行超过 3 s 置 xFault 并回到 0；xReset 清故障，但必须等 xStart 新的上升沿才能重启。',
       mission:'完成带 R_TRIG 与 TON 的状态机，接上气缸模型；自动验收覆盖正常往返、卡住超时、复位不重启与重新启动。',
       objectives:['用 iStep 编号管理顺序步骤','用 R_TRIG 只接受新的启动事件','故障锁存并优先于普通步骤'],
+      hints:['用 iStep=0/10/20 表示原位/伸出/缩回；用 R_TRIG 只接受新的启动上升沿。','超时看门狗在 iStep=10 或 20 时计时；超过 3 s 先置 xFault 并回 iStep=0。','xReset 清故障但不能自己启动；清除后仍需要新的 xStart 上升沿。'],
       plant:'cylinder', settings:{travel:400},
       starter:`PROGRAM CylinderSequenceExercise
 VAR_INPUT
@@ -597,6 +606,7 @@ END_PROGRAM`,
       summary:'伺服轴由 xAxisEnable 使能，目标 iTarget（0.1 mm）送到 iTargetPosition；报警时 xAxisFault=1，必须关闭使能并锁存 xAlarm；卡住清除且目标合法后，xReset 才解除锁存并恢复定位。',
       mission:'实现报警锁存（xAlarm），让 xAxisEnable 在报警时关断；自动验收通过真实伺服模型检查位置、到位与卡住报警。',
       objectives:['用状态锁存处理设备报警','区分报警输入、报警锁存与复位使能','在真实运动模型上观察位置与到位反馈'],
+      hints:['报警需要锁存：xAxisFault=1 后即使设备故障消失，xAlarm 仍保持。','报警时 xAxisEnable 必须为 0；复位只有在 xReset=1 且 xAxisFault=0 时才允许清除锁存。'],
       plant:'servo', settings:{targetSpeed:100,acceleration:500,deceleration:500},
       starter:`PROGRAM ServoClosedLoop
 VAR_INPUT
@@ -677,6 +687,7 @@ END_PROGRAM`,
       summary:'PLC 在输出前保护机械臂：将 iJ1…iJ6 按关节限位 ±1800 / ±900 / ±1350 / ±1800 / ±1200 / ±1800（0.1°）钳位后送入 iJoint1…iJoint6；任一输入越界时 xLimitFault=1，但设备继续按安全目标运动且不报警。xGrip 跟随 xCloseGrip 且受 xEnable 约束。',
       mission:'实现 6 个 INT 目标的独立钳位与越界判断；自动验收通过真实六轴模型检查关节位置、到位、限位标记与夹爪反馈。',
       objectives:['用 IF 对 INT 目标逐关节限幅','区分“输入越界”“安全输出”和“设备报警”','在真实关节模型上验证钳位后仍能安全到位'],
+      hints:['先逐个关节把目标复制到输出，再用两个 IF 分别处理上限和下限。','xLimitFault 要根据原始 iJ1..iJ6 判断越界，而输出 iJoint1..iJoint6 使用钳位后的安全值。','安全钳位不触发设备报警；只有越过关节限位的目标才置 xLimitFault。'],
       plant:'arm', settings:{targetSpeed:120,acceleration:400,deceleration:400},
       starter:`PROGRAM ArmLimitExercise
 VAR_INPUT
