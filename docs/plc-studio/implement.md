@@ -16,7 +16,7 @@
   - 桌面 0.1.9：`python tools/build_desktop.py` 重新构建独立 EXE / NSIS 安装包，`python tests/studio_desktop.py dist/PLC-Studio-0.1.9-windows-x64.exe` 真实 WebView2 离线回归通过。CI 首次推送暴露 WebView2 拖放失败后，在 `ladder-canvas.js` 增加原生 / 指针拖放兜底并重新构建桌面，回归通过。
   - 练习提示：Node 59、实际 WASM 浏览器回归与独立 Playwright 检查（逐条展开、按钮禁用、范围说明可见）通过；桌面 0.1.9 重新构建与 WebView2 回归通过。
   - `task_verify plan/run`：unverified（verification-baseline-unavailable / project-or-git-baseline-unavailable），未提供已配置检查证据。
-  - GitHub Actions：提交 9453b64 的 Pages run 52742845993 通过；Windows 桌面 run 52742845891 在画布拖放步骤失败；提交 b853b82 修复后，Pages run 52742867841 与 Windows 桌面 run 52742867870 均通过（含真实 WebView2 回归）。本次提示改动推送后的工作流结果以实际运行为准。
+  - GitHub Actions：提交 9453b64 的 Pages run 52742845993 通过；Windows 桌面 run 52742845891 在画布拖放步骤失败；提交 b853b82 修复后，Pages run 52742867841 与 Windows 桌面 run 52742867870 均通过（含真实 WebView2 回归）。本次提示改动提交 747ab50 的 Pages run 52753202743 与 Windows 桌面 run 52753202606 均通过。
 
 ## 配色与布局重构 / 0.1.8（2026-12-30）
 
