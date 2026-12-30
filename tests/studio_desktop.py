@@ -168,6 +168,10 @@ def run(executable):
             expect(value('xMotor')).to_have_text('1')
             expect(value('xMotor', 3)).to_have_text('0')
             expect(page.locator('.ld-status')).to_contain_text('xMotor：0 → 1')
+            page.locator('.ld-inspector > summary').click()
+            page.get_by_role('combobox',name='N1 详解触点',exact=True).select_option('1:1')
+            expect(page.locator('.ld-inspector')).to_contain_text('xMotor = 0')
+            expect(page.locator('.ld-inspector')).to_contain_text('至少一条支路导通')
             click_ready('#network-step')
             expect(value('xMotor', 3)).to_have_text('1')
 
@@ -200,6 +204,8 @@ def run(executable):
             for _ in range(3):click_ready('#scan')
             expect(value('xTimed',3)).to_have_text('1')
             expect(page.locator('.ld-pins')).to_contain_text('delay.ET 10 → 20 ms')
+            page.locator('.ld-inspector > summary').click()
+            expect(page.locator('.ld-inspector')).to_contain_text('已达到设定时间')
             page.screenshot(path=str(folder/'windows-ladder-learning.png'),full_page=True)
             page.locator('#ladder-focus').click();expect(page.locator('#source')).to_be_visible()
 

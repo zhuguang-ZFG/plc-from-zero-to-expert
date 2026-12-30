@@ -56,7 +56,28 @@
     });
     const outputEvent=events.find(e=>e.line===range.last);
     const output=outputEvent?.writes.find(w=>w.name.toUpperCase()===network.output.toUpperCase())||null;
-    return{status:output?'done':'partial',branches,result:branches.some(b=>b.powered===true),output,pins:network.kind==='coil'?[]:logic.writes};
+    const result=branches.some(b=>b.powered===true)?true:branches.some(b=>b.powered===null)?null:false;
+    return{status:output?'done':'partial',branches,result,output,pins:network.kind==='coil'?[]:logic.writes};
+  }
+  // Explain only this instruction's recorded reads, never the live variable table.
+  function explainFor(network,evidence,branchIndex=0,contactIndex=0){
+    const waiting={unbound:'先生成并编译当前图形，再执行网络单步。',pending:'先执行网络单步；本扫描还没有读取这个网络。',fault:'本网络执行失败，没有已提交的读写证据。请先查看故障位置。',unavailable:'这段执行证据已超出保留窗口，请在新扫描中重新观察。'};
+    if(waiting[evidence.status])return{steps:[waiting[evidence.status]],branches:[],output:'尚不能判断本次导通结果。'};
+    const branch=network.branches[branchIndex],contact=branch?.[contactIndex],observed=evidence.branches?.[branchIndex]?.contacts[contactIndex];
+    if(!contact||!observed||observed.raw===null||observed.powered===null)return{steps:['所选触点的执行证据不完整，不能推断导通。'],branches:[],output:'请重新执行后观察。'};
+    const bit=value=>Number(value),steps=[
+      '读取：本次指令读取 '+contact.name+' = '+bit(observed.raw)+'；这是写入前的读值。',
+      '触点：'+(contact.nc?'常闭对读值取反，0 时闭合、1 时断开':'常开直接使用读值，1 时闭合、0 时断开')+'，所以此处'+(observed.closed?'闭合':'断开')+'。'
+    ];
+    const blocker=branch.slice(0,contactIndex).findIndex((_,i)=>evidence.branches[branchIndex].contacts[i].closed===false);
+    steps.push('串联：'+(observed.powered?'从左母线到此处全部闭合，因此导通。':blocker>=0?'前面的触点 '+branch[blocker].name+'（第 '+(blocker+1)+' 个）断开，电源无法到达此处。':'此触点断开，电源无法通过此处。'));
+    const branches=evidence.branches.map((b,i)=>'支路 '+(i+1)+'：'+(b.powered===null?'证据不完整':b.powered?'全部串联条件成立 → 导通':'存在断开的串联条件 → 不导通'));
+    steps.push('并联：'+(evidence.result===null?'证据不完整，暂不能判断合并结果。':evidence.result?'至少一条支路导通，合并结果为 1。':'所有支路均不导通，合并结果为 0。'));
+    const pin=suffix=>evidence.pins?.find(p=>p.name.toUpperCase()===(network.instance+'.'+suffix).toUpperCase());
+    if(network.kind==='TON'){const et=pin('ET'),pt=pin('PT'),q=pin('Q');if(et&&pt&&q&&evidence.result!==null)steps.push('定时器：IN = '+bit(evidence.result)+'，ET = '+et.after+' ms / PT = '+pt.after+' ms，Q = '+bit(q.after)+'。'+(!evidence.result?'使能为 0，计时复位。':q.after?'已达到设定时间。':'持续使能并继续扫描，直到达到设定时间。'));}
+    if(network.kind==='R_TRIG'){const m=pin('M'),q=pin('Q');if(m&&q&&evidence.result!==null)steps.push('上升沿：上次调用记忆 M = '+bit(m.before)+'，本次 CLK = '+bit(evidence.result)+'，Q = '+bit(q.after)+'；只有 0 → 1 的调用产生一次脉冲。');}
+    const output=evidence.output?'写入：'+network.output+' 从 '+bit(evidence.output.before)+' 变为 '+bit(evidence.output.after)+'。这是本网络当时的程序写入；后续网络仍可覆盖，设备端子在刷新阶段更新。':'函数块已调用，输出赋值尚未执行；继续单步查看写入结果。';
+    return{steps,branches,output};
   }
   function mount(container,onGenerate,onBindingChange=()=>{},options={}){
     let document=initial(),undo=[],redo=[],active=null,sourceMap=null,dragged=null,latest=null;
@@ -120,6 +141,12 @@
         diagram.style.minWidth=Math.max(480,Math.max(...n.branches.map(b=>b.length))*95+140)+'px';
         const viewport=el('div');viewport.className='ld-viewport';viewport.tabIndex=0;viewport.setAttribute('role','region');viewport.setAttribute('aria-label',n.id+' 梯形图，可横向滚动查看');viewport.append(diagram);section.append(viewport);
         const pins=el('p');pins.className='ld-pins hint';section.append(pins);list.append(section);
+        const inspector=el('details');inspector.className='ld-inspector';
+        const inspectTitle=el('summary','为什么导通？逐步看懂本网络'),picker=el('select'),inspectSteps=el('ol'),branchResults=el('ul'),outputReason=el('p');
+        picker.setAttribute('aria-label',n.id+' 详解触点');picker.className='ld-inspect-contact';
+        for(const[bi,branch]of n.branches.entries())for(const[ci,c]of branch.entries()){const option=el('option','支路 '+(bi+1)+' · 触点 '+(ci+1)+' · '+c.name+'（'+(c.nc?'常闭':'常开')+'）');option.value=bi+':'+ci;picker.append(option);}
+        picker.onchange=()=>paint(latest);inspectSteps.className='ld-reason-steps';branchResults.className='ld-branch-results';outputReason.className='ld-output-reason';
+        inspector.append(inspectTitle,picker,inspectSteps,branchResults,outputReason);section.append(inspector);
       }paint(latest);
     }
     function paint(state){
@@ -127,6 +154,10 @@
       for(const n of document.networks){
         const section=list.querySelector('[data-network="'+n.id+'"]'),svg=section.querySelector('svg');svg.replaceChildren();section.classList.toggle('current',Boolean(sourceMap&&sourceMap[state?.line]===n.id));
         const evidence=active?evidenceFor(n,active.networks[n.id],state):{status:'unbound'};
+        const picker=section.querySelector('.ld-inspect-contact'),[bi,ci]=picker.value.split(':').map(Number),explanation=explainFor(n,evidence,bi,ci);
+        section.querySelector('.ld-reason-steps').replaceChildren(...explanation.steps.map(text=>el('li',text)));
+        section.querySelector('.ld-branch-results').replaceChildren(...explanation.branches.map(text=>el('li',text)));
+        section.querySelector('.ld-output-reason').textContent=explanation.output;
         const bit=value=>value===null||value===undefined?'?':Number(value);
         const labels={unbound:'待生成 ST 并编译绑定；图中修改不会自动改变程序。',pending:'本扫描尚未执行',fault:'本网络执行失败；未提交写入',unavailable:'本扫描证据已超出保留窗口',partial:'函数块已调用，输出赋值尚未执行',done:'已执行'};
         section.querySelector('.ld-status').textContent=n.id+' · 扫描 '+(state?.scan||0)+' · '+labels[evidence.status]+(evidence.output?' · '+n.output+'：'+bit(evidence.output.before)+' → '+bit(evidence.output.after)+'（程序值，端子在刷新阶段更新）':'');
@@ -160,5 +191,5 @@
     }
     draw();return{paint,bind,compile:()=>build(true),setBusy(value){body.disabled=value;},example:()=>active?examples.find(example=>JSON.stringify(example.document)===JSON.stringify(document)):null,bound:()=>Boolean(active),endLines:()=>active?Object.values(active.networks).map(n=>n.last):[],clear(){invalidate();paint(latest);},document:()=>clone(document),restore(value){generate(value);document=clone(value);undo=[];redo=[];invalidate();draw();}};
   }
-  return{initial,generate,evidenceFor,mount};
+  return{initial,generate,evidenceFor,explainFor,mount};
 });

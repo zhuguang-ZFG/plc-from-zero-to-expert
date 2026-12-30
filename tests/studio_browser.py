@@ -143,12 +143,23 @@ def run():
             expect(value('xMotor',3)).to_have_text('0')
             expect(ld.locator('.ld-status')).to_contain_text('xMotor：0 → 1')
             expect(ld.locator('svg')).to_contain_text('读 0 / 断开')
+            ld.locator('.ld-inspector > summary').click()
+            inspector=ld.locator('.ld-inspector')
+            picker=ld.get_by_role('combobox',name='N1 详解触点',exact=True)
+            picker.focus();page.keyboard.press('End');page.keyboard.press('Enter')
+            expect(picker).to_have_value('1:1')
+            expect(picker).to_be_focused()
+            expect(inspector).to_contain_text('xMotor = 0')
+            expect(inspector).to_contain_text('至少一条支路导通')
+            expect(inspector).to_contain_text('xMotor 从 0 变为 1')
             click_ready('#network-step')
             expect(value('xMotor',3)).to_have_text('1')
             page.get_by_role('checkbox',name='xPermit',exact=True).uncheck();expect(scan).to_be_enabled()
             click_ready('#scan')
             expect(ld.locator('svg')).to_contain_text('前级阻断')
             expect(ld.locator('.ld-status')).to_contain_text('xMotor：1 → 0')
+            picker.select_option('0:1')
+            expect(inspector).to_contain_text('xPermit（第 1 个）断开')
 
             # Binding survives a matching import, and rejects a different compiled source.
             with page.expect_download() as info:
@@ -207,7 +218,8 @@ def run():
             ld.get_by_label('N1 输出变量',exact=True).press('Tab')
             expect(page.locator('#network-step')).to_be_disabled()
             expect(ld.locator('.ld-status')).to_contain_text('待生成 ST 并编译绑定')
-            ld.locator('summary').click()
+            expect(ld.locator('.ld-output-reason')).to_contain_text('尚不能判断')
+            ld.locator(':scope > summary').click()
 
             # Learning examples preserve the draft, support undo, and compile real graphs.
             page.goto(base+'?lesson=start');expect(scan).to_be_enabled()

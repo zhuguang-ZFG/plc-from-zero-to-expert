@@ -122,6 +122,44 @@ test('ladder evidence preserves self-hold reads and upstream blocking',async()=>
   assert.deepEqual(contact,{raw:false,closed:true,powered:true});
 });
 
+test('contact explanations follow recorded reads, blockers, replay and binding states',async()=>{
+  const send=await session(),doc=ladder.initial(),n=doc.networks[0],g=ladder.generate(doc);
+  send(0,g.source);send(4,'xPermit=1\nxStart=1');send(2);
+  const first=send(2),e=ladder.evidenceFor(n,g.networks.N1,first.state);
+  const explanation=ladder.explainFor(n,e,1,1);
+  assert.match(explanation.steps[0],/xMotor = 0/);
+  assert.match(explanation.steps[3],/至少一条/);
+  assert.match(explanation.output,/xMotor 从 0 变为 1/);
+  assert.match(explanation.output,/后续网络仍可覆盖/);
+  send(2);send(4,'xPermit=0');
+  const stopped=ladder.explainFor(n,ladder.evidenceFor(n,g.networks.N1,send(3).state),0,1);
+  assert.match(stopped.steps[1],/闭合/);assert.match(stopped.steps[2],/xPermit（第 1 个）断开/);
+  assert.match(stopped.steps[3],/所有支路/);
+  const replay=send(6,String(first.cursor));
+  assert.deepEqual(ladder.explainFor(n,ladder.evidenceFor(n,g.networks.N1,replay.state),1,1),explanation);
+  for(const status of ['unbound','pending','fault','unavailable']){
+    const unknown=ladder.explainFor(n,{status});assert.deepEqual(unknown.branches,[]);assert.match(unknown.output,/尚不能判断/);
+  }
+  const incomplete=structuredClone(first.state);incomplete.evidence[0].reads[0].name='wrong';
+  const missing=ladder.evidenceFor(n,g.networks.N1,incomplete);
+  assert.equal(missing.result,null);assert.match(ladder.explainFor(n,missing).steps[0],/不完整/);
+});
+
+test('NC, timer waiting and rising-edge explanations use actual block evidence',async()=>{
+  for(const id of ['nc','ton','edge']){
+    const send=await session(),doc=examples.find(e=>e.id===id).document,n=doc.networks[0],g=ladder.generate(doc);
+    send(0,g.source);send(4,id==='nc'?'xStop=0\nxStart=1':id==='ton'?'xEnable=1':'xSignal=1');
+    const first=ladder.explainFor(n,ladder.evidenceFor(n,g.networks.N1,send(3).state));
+    if(id==='nc')assert.match(first.steps[1],/常闭对读值取反.*此处闭合/);
+    if(id==='ton'){assert.match(first.steps[4],/ET = 0 ms \/ PT = 20 ms.*持续使能/);}
+    if(id==='edge'){
+      assert.match(first.steps[4],/M = 0.*CLK = 1.*Q = 1/);
+      const held=ladder.explainFor(n,ladder.evidenceFor(n,g.networks.N1,send(3).state));
+      assert.match(held.steps[4],/M = 1.*CLK = 1.*Q = 0/);
+    }
+  }
+});
+
 test('duplicate coils retain separate network writes and replay evidence',async()=>{
   const send=await session(),doc={version:1,networks:[
     {id:'N1',kind:'coil',output:'xMotor',branches:[[{name:'xStart',nc:false}]]},
@@ -149,6 +187,7 @@ test('network step groups function-block call and output with exact pin evidence
   send(0,g.source);send(4,'xIn=1');send(10,ends);
   const partial=send(2).state;
   assert.equal(ladder.evidenceFor(doc.networks[0],g.networks.N1,partial).status,'partial');
+  assert.match(ladder.explainFor(doc.networks[0],ladder.evidenceFor(doc.networks[0],g.networks.N1,partial)).output,/输出赋值尚未执行/);
   const done=send(10,ends).state;
   assert.equal(ladder.evidenceFor(doc.networks[0],g.networks.N1,done).status,'done');
   assert.equal(ladder.evidenceFor(doc.networks[1],g.networks.N2,done).status,'pending');
