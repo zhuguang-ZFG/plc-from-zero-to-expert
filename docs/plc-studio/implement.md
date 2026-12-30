@@ -18,7 +18,7 @@
   - 练习提示：Node 59、实际 WASM 浏览器回归与独立 Playwright 检查（逐条展开、按钮禁用、范围说明可见）通过；桌面 0.1.9 重新构建与 WebView2 回归通过。
   - 实时现场操作：独立 Playwright 检查连续运行中切换 xStart / xPermit、注入 jam 后 xFault 置位且运行保持“Ⅱ 暂停”通过；完整浏览器与桌面 WebView2 回归通过。
   - `task_verify plan/run`：unverified（verification-baseline-unavailable / project-or-git-baseline-unavailable），未提供已配置检查证据。
-  - GitHub Actions：提交 9453b64 的 Pages run 52742845993 通过；Windows 桌面 run 52742845891 在画布拖放步骤失败；提交 b853b82 修复后，Pages run 52742867841 与 Windows 桌面 run 52742867870 均通过（含真实 WebView2 回归）。本次提示改动提交 747ab50 的 Pages run 52753202743 与 Windows 桌面 run 52753202606 均通过。本次实时操作改动推送后的工作流结果以实际运行为准。
+  - GitHub Actions：提交 9453b64 的 Pages run 52742845993 通过；Windows 桌面 run 52742845891 在画布拖放步骤失败；提交 b853b82 修复后，Pages run 52742867841 与 Windows 桌面 run 52742867870 均通过（含真实 WebView2 回归）。本次提示改动提交 747ab50 的 Pages run 52753202743 与 Windows 桌面 run 52753202606 均通过。本次实时操作改动提交 7141cbf 的 Pages run 52757022740 与 Windows 桌面 run 52757022845 均通过。
 
 ## 配色与布局重构 / 0.1.8（2026-12-30）
 
