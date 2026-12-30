@@ -15,6 +15,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  rust:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test native Rust compiler
+        run: cargo test --manifest-path plc/Cargo.toml --offline
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path plc/Cargo.toml -- --check
+      - name: Check Rust diagnostics
+        run: cargo clippy --manifest-path plc/Cargo.toml --all-targets --offline -- -D warnings
   build:
     runs-on: ubuntu-latest
     steps:
@@ -27,6 +40,14 @@ jobs:
           cache: pip
       - name: Install pinned dependencies
         run: python -m pip install -r requirements.txt
+      - name: Install WASM target
+        run: rustup target add wasm32-unknown-unknown
+      - name: Build Rust browser core
+        run: python tools/build_studio.py
+      - name: Compare textbook ST against independent model
+        run: python tools/check_plc_core.py
+      - name: Test native and WASM parity
+        run: node --test tests/studio-core.test.cjs
       - name: Test PLC scan model
         run: node --test tests/workbench.test.cjs tests/pulse-lab.test.cjs tests/state-lab.test.cjs tests/book-examples.test.cjs tests/ladder-teaching.test.cjs
       - name: Test documentation hooks
@@ -49,6 +70,7 @@ jobs:
           python tests/media_browser.py
           python tests/hardware_browser.py
           python tests/ladder_browser.py
+          python tests/studio_browser.py
       - name: Preserve browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,7 +86,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [build, rust]
     runs-on: ubuntu-latest
     permissions:
       pages: write

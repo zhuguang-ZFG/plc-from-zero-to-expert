@@ -1,0 +1,156 @@
+"""Actual WASM compilation, scan images, plants, persistence and responsive UI."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import json
+from playwright.sync_api import sync_playwright, expect
+from browser_support import launch_browser
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def run():
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT / 'site')))
+    Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            browser = launch_browser(pw)
+            page = browser.new_page(viewport={'width':1440,'height':1100}, reduced_motion='reduce')
+            errors=[]
+            def page_error(error):
+                errors.append(str(error))
+                print('PAGE ERROR:', error, flush=True)
+            page.on('pageerror', page_error)
+            base=f'http://127.0.0.1:{server.server_port}/assets/studio/index.html'
+            page.goto(base)
+            scan=page.locator('#scan')
+            expect(scan).to_be_enabled()
+
+            def click_ready(selector):
+                page.locator(selector).click()
+                expect(scan).to_be_enabled()
+
+            def value(name, column=2):
+                return page.locator('#variables tr').filter(has=page.locator('td:first-child',has_text=name)).first.locator('td').nth(column)
+
+            page.get_by_role('checkbox',name='xStart',exact=True).focus()
+            page.keyboard.press('Space')
+            expect(scan).to_be_enabled()
+            expect(page.get_by_role('checkbox',name='xStart',exact=True)).to_be_focused()
+            expect(value('xStart',1)).to_have_text('1')
+            expect(value('xStart')).to_have_text('0')
+            click_ready('#step')
+            expect(value('xStart')).to_have_text('1')
+            click_ready('#step')
+            expect(value('xMotor')).to_have_text('1')
+            expect(value('xMotor',3)).to_have_text('0')
+            click_ready('#step')
+            expect(value('xMotor',3)).to_have_text('1')
+            page.get_by_role('checkbox',name='xStart',exact=True).uncheck()
+            expect(scan).to_be_enabled()
+            click_ready('#scan')
+            expect(value('xMotor',3)).to_have_text('1')
+            click_ready('#scan');click_ready('#scan')
+            expect(page.locator('#feedback-led')).to_have_css('fill','rgb(87, 219, 178)')
+            page.get_by_role('checkbox',name='xPermit',exact=True).uncheck()
+            expect(scan).to_be_enabled();click_ready('#scan')
+            expect(value('xMotor',3)).to_have_text('0')
+            assert page.locator('.task-list .complete').count()>=3
+
+            original=page.locator('#source').input_value()
+            page.locator('#source').fill('PROGRAM Broken q := TRUE; END_PROGRAM')
+            expect(scan).to_be_disabled();page.locator('#compile').click()
+            expect(page.locator('#diagnostic')).to_contain_text('E_NAME')
+            expect(scan).to_be_disabled()
+            page.locator('#source').fill(original.replace('xPermit AND (xStart OR xMotor)','TRUE'))
+            page.locator('#compile').click();expect(scan).to_be_enabled();click_ready('#scan')
+            expect(value('xMotor',3)).to_have_text('1')
+            page.locator('#save').click();page.reload();expect(scan).to_be_enabled()
+            assert 'xMotor := TRUE' in page.locator('#source').input_value()
+            with page.expect_download() as info:
+                page.locator('#export').click()
+            assert info.value.suggested_filename=='plc-studio.json'
+            exported=Path(info.value.path()).read_bytes()
+            data=json.loads(exported)
+            assert data['format']=='plc-studio' and data['version']==1 and 'ladder' in data
+            page.locator('#source').fill('PROGRAM Empty END_PROGRAM')
+            page.locator('#import').set_input_files({'name':'restored.json','mimeType':'application/json','buffer':exported})
+            expect(scan).to_be_enabled()
+            assert 'xMotor := TRUE' in page.locator('#source').input_value()
+            with page.expect_download() as info:
+                page.locator('#report').click()
+            assert info.value.suggested_filename=='plc-experiment.json'
+            with page.expect_download() as info:
+                page.locator('#csv').click()
+            assert 'xMotor@terminal' in Path(info.value.path()).read_text(encoding='utf-8')
+            click_ready('#scan');click_ready('#scan')
+            page.locator('#history').fill('1');page.locator('#history').dispatch_event('change');expect(scan).to_be_enabled()
+            expect(page.locator('#time')).to_contain_text('0')
+
+            page.goto(base+'?lesson=count');expect(scan).to_be_enabled()
+            assert 'FUNCTION_BLOCK FB_QualifiedBatch' in page.locator('#source').input_value()
+            page.get_by_role('checkbox',name='xEnable',exact=True).check();expect(scan).to_be_enabled()
+            for _ in range(3):click_ready('#scan')
+            page.get_by_role('checkbox',name='xPhotoBlocked',exact=True).check();expect(scan).to_be_enabled()
+            for _ in range(3):click_ready('#scan')
+            expect(value('iCount')).to_have_text('1')
+
+            page.goto(base+'?lesson=cylinder');expect(scan).to_be_enabled()
+            page.get_by_role('checkbox',name='xStart',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan');expect(value('iStep')).to_have_text('10')
+            page.locator('#speed').select_option('20');page.locator('#run').click()
+            expect(value('iStep')).to_have_text('0',timeout=15000)
+            page.locator('#run').click();expect(scan).to_be_enabled()
+            expect(value('xFault')).to_have_text('0')
+            click_ready('#reset')
+            page.get_by_role('checkbox',name='xStart',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#scan')
+            page.get_by_text('设备参数与故障',exact=True).click()
+            page.locator('#jam').check();expect(scan).to_be_enabled()
+            page.locator('#run').click()
+            expect(value('xFault')).to_have_text('1',timeout=15000)
+            page.locator('#run').click();expect(scan).to_be_enabled()
+
+            page.goto(base+'?lesson=start');expect(scan).to_be_enabled()
+            page.locator('.ld > summary').click()
+            ld=page.locator('.ld')
+            ld.get_by_role('button',name='+ 网络',exact=True).click()
+            expect(ld.locator('.ld-network')).to_have_count(2)
+            ld.get_by_role('button',name='撤销',exact=True).click()
+            expect(ld.locator('.ld-network')).to_have_count(1)
+            ld.get_by_role('button',name='重做',exact=True).click()
+            expect(ld.locator('.ld-network')).to_have_count(2)
+            ld.get_by_role('button',name='撤销',exact=True).click()
+            ld.get_by_role('button',name='生成 ST',exact=True).click()
+            expect(scan).to_be_disabled()
+            page.locator('#compile').click();expect(scan).to_be_enabled()
+            page.get_by_role('checkbox',name='xPermit',exact=True).check();expect(scan).to_be_enabled()
+            page.get_by_role('checkbox',name='xStart',exact=True).check();expect(scan).to_be_enabled()
+            click_ready('#step');click_ready('#step')
+            expect(ld.locator('.ld-network.current')).to_have_count(1)
+            expect(value('xMotor')).to_have_text('1')
+            ld.locator('summary').click()
+            shots=ROOT/'.tmp';shots.mkdir(exist_ok=True)
+            page.screenshot(path=str(shots/'studio-real-dark.png'),full_page=True)
+            page.locator('#theme').click()
+            page.screenshot(path=str(shots/'studio-real-light.png'),full_page=True)
+            for width in (320,390,768,1024,1440):
+                page.set_viewport_size({'width':width,'height':1000})
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), width
+            page.set_viewport_size({'width':390,'height':844})
+            page.screenshot(path=str(shots/'studio-real-mobile.png'),full_page=True)
+            assert not errors,errors
+            browser.close()
+            print('PASS: real WASM compiler, scan images, devices, faults, persistence, downloads and responsive layouts')
+    finally:
+        server.shutdown()
+
+
+if __name__=='__main__':
+    run()

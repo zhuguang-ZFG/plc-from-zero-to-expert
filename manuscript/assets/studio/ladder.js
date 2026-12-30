@@ -1,0 +1,99 @@
+/* Semantic ladder document -> bounded ST -> shared Rust compiler. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.PlcLadder=api;})(globalThis,()=>{
+  'use strict';
+  const clone=value=>JSON.parse(JSON.stringify(value));
+  const initial=()=>({version:1,networks:[{id:'N1',kind:'coil',output:'xMotor',branches:[[{name:'xPermit',nc:false},{name:'xStart',nc:false}],[{name:'xPermit',nc:false},{name:'xMotor',nc:false}]]}]});
+  const reserved=new Set('PROGRAM END_PROGRAM FUNCTION_BLOCK END_FUNCTION_BLOCK VAR VAR_INPUT VAR_OUTPUT END_VAR IF THEN ELSE ELSIF END_IF TRUE FALSE BOOL INT TIME AND OR NOT XOR TON R_TRIG CTU'.split(' '));
+  function generate(document){
+    if(document?.version!==1||!Array.isArray(document.networks)||document.networks.length<1||document.networks.length>24)throw new Error('需要 1..24 个梯形图网络');
+    const outputs=new Map(),inputs=new Map(),blocks=new Map(),ids=new Set(),warnings=[];
+    function name(value){if(typeof value!=='string'||!/^[_a-zA-Z][_a-zA-Z0-9]{0,63}$/.test(value)||reserved.has(value.toUpperCase()))throw new Error('变量或实例名称无效：'+String(value));return value.toUpperCase();}
+    for(const n of document.networks){
+      if(typeof n.id!=='string'||!/^N[0-9]+$/.test(n.id)||ids.has(n.id))throw new Error('网络 ID 缺失或重复');ids.add(n.id);
+      if(!['coil','TON','R_TRIG'].includes(n.kind))throw new Error(n.id+' 元件类型不支持');
+      const output=name(n.output);if(outputs.has(output))warnings.push(n.id+' 重复写入 '+n.output+'：按网络顺序执行，后写覆盖先写');outputs.set(output,n.output);
+      if(!Array.isArray(n.branches)||n.branches.length<1||n.branches.length>6)throw new Error(n.id+' 需要 1..6 个并联支路');
+      for(const branch of n.branches){
+        if(!Array.isArray(branch)||branch.length<1||branch.length>6)throw new Error(n.id+' 每个支路需要 1..6 个串联触点');
+        for(const contact of branch){const key=name(contact.name);if(typeof contact.nc!=='boolean')throw new Error(n.id+' 触点极性无效');inputs.set(key,contact.name);}
+      }
+      if(n.kind!=='coil'){
+        const key=name(n.instance);if(blocks.has(key))throw new Error(n.id+' 函数块实例重复');blocks.set(key,n);
+        if(n.kind==='TON'&&(!Number.isInteger(n.pt)||n.pt<0||n.pt>60000))throw new Error(n.id+' PT 需要 0..60000 ms');
+      }
+    }
+    for(const key of outputs.keys())inputs.delete(key);
+    for(const key of blocks.keys())if(inputs.has(key)||outputs.has(key))throw new Error('函数块实例与标量变量同名');
+    const lines=['PROGRAM LadderLesson','VAR_INPUT',...Array.from(inputs.values(),name=>'  '+name+' : BOOL;'),'END_VAR','VAR_OUTPUT',...Array.from(outputs.values(),name=>'  '+name+' : BOOL;'),'END_VAR'];
+    if(blocks.size)lines.push('VAR',...Array.from(blocks.values(),n=>'  '+n.instance+' : '+n.kind+';'),'END_VAR');
+    const map={};
+    for(const n of document.networks){
+      lines.push('(* '+n.id+' *)');
+      const expression=n.branches.map(branch=>'('+branch.map(c=>(c.nc?'NOT ':'')+c.name).join(' AND ')+')').join(' OR ');
+      function add(line){lines.push(line);map[lines.length]=n.id;}
+      if(n.kind==='coil')add(n.output+' := '+expression+';');
+      else{add(n.instance+'('+(n.kind==='TON'?'IN':'CLK')+' := '+expression+(n.kind==='TON'?', PT := T#'+n.pt+'ms':'')+');');add(n.output+' := '+n.instance+'.Q;');}
+    }
+    lines.push('END_PROGRAM');return{source:lines.join('\n'),map,warnings};
+  }
+  function mount(container,onGenerate){
+    let document=initial(),undo=[],redo=[],active=null,sourceMap=null,dragged=null,latest=null;
+    const el=(tag,text)=>{const node=window.document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
+    const summary=el('summary','梯形图编辑 · 串并联 / 线圈 / TON / R_TRIG'),hint=el('p','支路之间为 OR，同一支路内为 AND。可增加、删除、移动网络，编辑变量与极性，再生成 ST 编译。着色显示当前快照变量，执行网络按源码行定位。');hint.className='hint';
+    const bar=el('div'),list=el('div'),message=el('p');bar.className='ld-actions';message.className='hint';
+    const button=(text,handler)=>{const b=el('button',text);b.type='button';b.onclick=handler;return b;};
+    function commit(change){undo.push(clone(document));if(undo.length>64)undo.shift();redo=[];change();active=null;sourceMap=null;draw();}
+    const back=button('撤销',()=>{if(!undo.length)return;redo.push(clone(document));document=undo.pop();active=null;sourceMap=null;draw();});
+    const forward=button('重做',()=>{if(!redo.length)return;undo.push(clone(document));document=redo.pop();active=null;sourceMap=null;draw();});
+    const addNetwork=button('+ 网络',()=>{
+      if(document.networks.length>=24)return;
+      commit(()=>{
+        const id='N'+(Math.max(0,...document.networks.map(n=>Number(n.id.slice(1))))+1);
+        document.networks.push({id,kind:'coil',output:'xOut'+id.slice(1),branches:[[{name:'xInput',nc:false}]]});
+      });
+    });
+    bar.append(addNetwork,back,forward,
+      button('生成 ST',()=>{try{const result=generate(document);onGenerate(result.source);sourceMap=result.map;active=clone(document);paint(latest);message.textContent=result.warnings.join('；')||'已生成 ST。按网络顺序执行；修改后重新编译。';}catch(e){message.textContent=e.message;}}));
+    container.replaceChildren(summary,hint,bar,list,message);
+    function field(value,label,change){const input=el('input');input.value=value;input.setAttribute('aria-label',label);input.onchange=()=>commit(()=>change(input.value.trim()));return input;}
+    function draw(){
+      list.replaceChildren();back.disabled=!undo.length;forward.disabled=!redo.length;
+      for(const[index,n]of document.networks.entries()){
+        const section=el('section');section.className='ld-network';section.dataset.network=n.id;
+        const head=el('div');head.className='ld-actions';const handle=el('strong',n.id);handle.draggable=true;handle.tabIndex=0;handle.title='拖动网络编号调整顺序，也可用上移和下移按钮';
+        handle.ondragstart=()=>{dragged=index;};section.ondragover=e=>e.preventDefault();section.ondrop=e=>{e.preventDefault();if(dragged!==null&&dragged!==index)commit(()=>{const moved=document.networks.splice(dragged,1)[0];document.networks.splice(index,0,moved);});dragged=null;};head.append(handle);
+        const type=el('select');type.setAttribute('aria-label',n.id+' 元件类型');for(const[value,label]of[['coil','普通线圈'],['TON','TON 延时'],['R_TRIG','R_TRIG 上升沿']]){const option=el('option',label);option.value=value;type.append(option);}type.value=n.kind;
+        type.onchange=()=>commit(()=>{n.kind=type.value;n.instance=n.instance||'fb'+n.id.slice(1);n.pt=n.pt??20;});head.append(type,field(n.output,n.id+' 输出变量',value=>n.output=value));
+        head.append(button('↑',()=>{if(index)commit(()=>{[document.networks[index-1],document.networks[index]]=[n,document.networks[index-1]];});}),button('↓',()=>{if(index<document.networks.length-1)commit(()=>{[document.networks[index+1],document.networks[index]]=[n,document.networks[index+1]];});}),button('删除',()=>commit(()=>document.networks.splice(index,1))));section.append(head);
+        if(n.kind!=='coil'){const config=el('div');config.className='ld-actions';config.append(el('span','实例'),field(n.instance,n.id+' 实例名',value=>n.instance=value));if(n.kind==='TON')config.append(el('span','PT / ms'),field(n.pt,n.id+' 延时毫秒',value=>n.pt=Number(value)));section.append(config);}
+        for(const[bi,branch]of n.branches.entries()){
+          const row=el('div');row.className='ld-branch';row.append(el('span',bi?'OR':'IF'));
+          for(const[ci,c]of branch.entries()){
+            const contact=el('div');contact.className='ld-contact';const polarity=button(c.nc?'|/|':'| |',()=>commit(()=>c.nc=!c.nc));polarity.setAttribute('aria-label',n.id+' 支路'+(bi+1)+' 触点'+(ci+1)+' 切换常开常闭');contact.append(polarity,field(c.name,n.id+' 支路'+(bi+1)+' 触点'+(ci+1),value=>c.name=value),button('×',()=>commit(()=>branch.splice(ci,1))));row.append(contact);
+          }
+          row.append(button('+ 触点',()=>{if(branch.length<6)commit(()=>branch.push({name:'xInput',nc:false}));}),button('删支路',()=>commit(()=>n.branches.splice(bi,1))));section.append(row);
+        }
+        section.append(button('+ 并联支路',()=>{if(n.branches.length<6)commit(()=>n.branches.push([{name:'xInput',nc:false}]));}));
+        const diagram=window.document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.classList.add('ld-diagram');diagram.setAttribute('viewBox','0 0 640 '+(n.branches.length*56+36));diagram.setAttribute('role','img');diagram.setAttribute('aria-label',n.id+' 梯形图与当前变量观察值');section.append(diagram);list.append(section);
+      }paint(latest);
+    }
+    function paint(state){
+      latest=state;const values=new Map((state?.variables||[]).map(v=>[v.name.toUpperCase(),v.value]));
+      for(const n of document.networks){
+        const section=list.querySelector('[data-network="'+n.id+'"]'),svg=section.querySelector('svg');svg.replaceChildren();section.classList.toggle('current',Boolean(sourceMap&&sourceMap[state?.line]===n.id));
+        const ns='http://www.w3.org/2000/svg',add=(tag,attrs,text)=>{const node=window.document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;svg.append(node);};
+        const height=n.branches.length*56+36;add('path',{d:'M12 15V'+(height-10)+'M628 15V'+(height-10),class:'rail'});
+        for(const[bi,branch]of n.branches.entries()){
+          const y=44+bi*56;add('path',{d:'M12 '+y+'H35M510 '+y+'H530V44H568M596 44H628',class:'wire'});
+          for(const[ci,c]of branch.entries()){
+            const x=35+ci*475/Math.max(1,branch.length),width=475/Math.max(1,branch.length),raw=values.get(c.name.toUpperCase()),on=raw===undefined?false:(c.nc?!raw:!!raw),cls=active&&on?'energized':'wire';
+            add('path',{d:'M'+x+' '+y+'H'+(x+width*.35)+'M'+(x+width*.65)+' '+y+'H'+(x+width)+'M'+(x+width*.35)+' '+(y-11)+'V'+(y+11)+'M'+(x+width*.65)+' '+(y-11)+'V'+(y+11)+(c.nc?'M'+(x+width*.3)+' '+(y+13)+'L'+(x+width*.7)+' '+(y-13):''),class:cls});add('text',{x:x+width/2,y:y-17,'text-anchor':'middle'},c.name);
+          }
+        }
+        add('circle',{cx:582,cy:44,r:14,class:active&&values.get(n.output.toUpperCase())?'energized':'wire'});add('text',{x:582,y:20,'text-anchor':'middle'},n.output);if(n.kind!=='coil')add('text',{x:582,y:75,'text-anchor':'middle'},n.kind);
+      }
+    }
+    draw();return{paint,clear(){active=null;sourceMap=null;paint(latest);},document:()=>clone(document),restore(value){generate(value);document=clone(value);undo=[];redo=[];active=null;sourceMap=null;draw();}};
+  }
+  return{initial,generate,mount};
+});

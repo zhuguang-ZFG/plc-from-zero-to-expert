@@ -3,3 +3,5 @@ site/
 __pycache__/
 *.py[cod]
 .tmp/
+plc/target/
+manuscript/assets/studio/plc_lesson.wasm

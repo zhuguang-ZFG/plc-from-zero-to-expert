@@ -1,0 +1,22 @@
+[package]
+name = "plc-lesson"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+license = "CC-BY-SA-4.0"
+description = "Typed teaching ST compiler and deterministic PLC simulator"
+
+[lib]
+name = "plc_lesson_core"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "plc-lesson"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+[dependencies]

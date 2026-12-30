@@ -21,6 +21,20 @@
 
 ## 本地预览
 
+新增 [PLC Studio](manuscript/studio.md)：Rust ST 编译器、确定性仿真内核与 WASM 浏览器工作台。支持源码编辑/诊断、扫描单步、快照回看、串并联梯形图编辑、输送带和气缸，以及启保停、计件、互锁和气缸四个实验。范围与后续门槛见 [设计和验收记录](docs/plc-studio/README.md)。
+
+预览仿真实验室前，安装 Rust 并运行：
+
+```sh
+rustup target add wasm32-unknown-unknown
+python tools/build_studio.py
+cargo test --manifest-path plc/Cargo.toml --offline
+python tools/check_plc_core.py
+node --test tests/studio-core.test.cjs
+```
+
+生成的 WASM 不入库；GitHub Actions 会在构建站点前从源码编译。普通教材预览仍可按下列命令启动，但未构建 WASM 时新仿真工作台会提示内核加载失败。
+
 ```bash
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1

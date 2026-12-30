@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>PLC Studio · 编译与仿真工作台设计原型</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到工作区</a>
+<header class="topbar">
+  <a class="brand" href="prototype.html" aria-label="PLC Studio 设计原型首页"><span class="brand-icon">P<span>↗</span></span><strong>PLC<span>STUDIO</span></strong><span class="edition">LAB</span></a>
+  <div class="breadcrumb">我的实验 <span>/</span> 输送带启保停 <span class="saved">● 预设工程</span></div>
+  <div class="top-actions"><a href="prd.md">设计方案 ↗</a><button id="theme" class="icon-button" aria-label="切换到浅色主题" title="切换主题">◐</button></div>
+</header>
+<div class="notice"><span class="notice-label">交互设计原型</span><span>当前回放内置演示数据，尚未接入 Rust 编译器与设备模型。</span><a href="implement.md">查看实施计划 →</a></div>
+<div class="toolbar" aria-label="回放工具栏">
+  <div class="tool-group"><button class="compile" disabled title="真实源码编译在 M2 接入">◇ 编译 <small>规划中</small></button><span class="divider"></span><button id="play" class="primary">▶ 播放回放</button><button id="pause" disabled>Ⅱ 暂停</button></div>
+  <div class="tool-group"><button id="previous" title="上一帧（左方向键）">⏮ <span>上一帧</span></button><button id="next" title="下一步（右方向键）">⏭ <span>下一步</span></button><button id="reset" title="重置回放">↺ <span>重置</span></button></div>
+  <div class="tool-group speed-group"><label for="speed">回放速度</label><select id="speed"><option value="1800">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option></select></div>
+  <span id="playback-status" class="playback-status">● 已暂停</span>
+</div>
+<div class="app-layout">
+  <aside class="activity" aria-label="工作区导航"><span class="activity-item selected" title="工程">▧</span><span class="activity-item" title="元件库（规划）">⊞</span><span class="activity-item" title="实验（规划）">⚗</span><span class="activity-item" title="设置（规划）">⚙</span><span class="activity-bottom">01</span></aside>
+  <aside class="explorer">
+    <div class="panel-title">工程资源 <span>⌄</span></div>
+    <div class="project-name"><span class="project-square">▣</span><div><strong>输送带启保停</strong><small>BOOK / CHAPTER 08</small></div></div>
+    <div class="tree-label">⌄ 程序</div><div class="tree-file active"><span class="file-icon">LD</span> Main.ld <span class="dot"></span></div><div class="tree-file"><span class="file-icon st">ST</span> 概念对照.st</div>
+    <div class="tree-label">⌄ 场景与信号</div><div class="tree-file indent">◈ 输送带场景</div><div class="tree-file indent">≋ 输入 / 输出映像</div><div class="tree-file indent">◷ 演示事件时间轴</div>
+    <div class="tree-label second-label">实验路线</div><div class="lesson current"><span>01</span><div>启保停与扫描周期<small>当前设计演示</small></div></div><div class="lesson muted"><span>02</span><div>稳定计件<small>后续接入教材源码</small></div></div><div class="lesson muted"><span>03</span><div>互锁与反馈<small>后续实现</small></div></div>
+    <div class="explorer-note"><span>↳</span><strong>看清每一次变化</strong><p>采样、执行、刷新分别观察。线圈命令与机械反馈分开显示。</p></div>
+  </aside>
+  <main id="workspace" class="workspace" tabindex="-1">
+    <div class="workspace-heading"><div><span class="eyebrow">VIRTUAL AUTOMATION LAB</span><h1>从一条横档，到设备动作<span>。</span></h1></div><span class="project-badge">启保停 · 引导实验</span></div>
+    <nav class="mobile-nav" aria-label="工作面板"><button data-mobile="program" aria-pressed="true">程序</button><button data-mobile="scene" aria-pressed="false">设备</button><button data-mobile="monitor" aria-pressed="false">监视</button></nav>
+    <div class="main-grid" data-mobile-panel="program">
+      <section class="panel editor-panel" aria-label="程序视图">
+        <div class="panel-tabs" role="tablist" aria-label="程序语言"><button id="tab-ld" role="tab" aria-selected="true" aria-controls="view-ld" tabindex="0"><span class="file-icon">LD</span>Main.ld</button><button id="tab-st" role="tab" aria-selected="false" aria-controls="view-st" tabindex="-1"><span class="file-icon st">ST</span>概念对照</button><span class="readonly">只读演示</span></div>
+        <div class="editor-meta"><span>主程序 <b>/</b> Network 01</span><span>扫描周期 <strong>10 ms</strong></span></div>
+        <div id="view-ld" class="ladder-view" role="tabpanel" aria-labelledby="tab-ld">
+          <div class="network-header"><span class="network-number">01</span><div><strong>启保停 · 停止优先</strong><p>释放启动后自保持，停止条件使运行位归零。</p></div><span id="network-state" class="state-tag">运行位 1</span></div>
+          <svg class="ladder" viewBox="0 0 680 300" role="img" aria-labelledby="ladder-title ladder-desc">
+            <title id="ladder-title">启保停逻辑梯形图</title><desc id="ladder-desc">启动触点与运行自保持触点并联，再串联对停止请求取反的触点，写入运行位线圈。颜色表示求值，端子输出在刷新阶段提交。</desc>
+            <g class="grid-lines"><path d="M30 40H650M30 80H650M30 120H650M30 160H650M30 200H650M30 240H650M70 25V265M110 25V265M150 25V265M190 25V265M230 25V265M270 25V265M310 25V265M350 25V265M390 25V265M430 25V265M470 25V265M510 25V265M550 25V265M590 25V265M630 25V265"/></g>
+            <g class="rail"><path d="M40 55V250M640 55V250"/></g>
+            <g id="rung-start" class="logic-branch"><path d="M40 110H150M170 110H285M150 90V130M170 90V130"/><text x="160" y="65" text-anchor="middle">xStart</text><text id="start-bit" x="160" y="155" text-anchor="middle" class="bit-label">0</text></g>
+            <g id="rung-hold" class="logic-branch is-on"><path d="M90 110V210H150M170 210H285V110M150 190V230M170 190V230"/><text id="hold-value" x="185" y="255" text-anchor="middle">xRun · 读取 1</text></g>
+            <g id="rung-stop" class="logic-branch is-on"><path d="M285 110H355M375 110H465M355 90V130M375 90V130M348 128L382 92"/><text x="365" y="65" text-anchor="middle">xStop</text><text id="stop-bit" x="365" y="155" text-anchor="middle" class="bit-label">0 · 取反为真</text></g>
+            <g id="rung-coil" class="logic-branch is-on"><path d="M465 110H510M542 110H640M520 90C506 100 506 120 520 130M532 90C546 100 546 120 532 130"/><text x="526" y="65" text-anchor="middle">xRun</text><text id="run-bit" x="526" y="155" text-anchor="middle" class="bit-label">写入 1</text></g>
+            <g class="junctions"><circle cx="90" cy="110" r="4"/><circle cx="285" cy="110" r="4"/></g>
+          </svg>
+          <div class="logic-legend"><span><i class="green-dot"></i>条件为真</span><span><i></i>条件为假</span><span>逐元件结果 · 非电流显示</span></div>
+        </div>
+        <div id="view-st" class="source-view" role="tabpanel" aria-labelledby="tab-st" hidden>
+          <div class="source-caption">ST 概念对照 · xRun 映射至 Q0.0 · 原型不执行此文本</div>
+          <pre aria-label="只读 ST 示例"><code><span data-line="1"><i>01</i><b>PROGRAM</b> Main</span><span data-line="2"><i>02</i><b>VAR_INPUT</b></span><span data-line="3"><i>03</i>    xStart, xStop : <em>BOOL</em>;</span><span data-line="4"><i>04</i><b>END_VAR</b></span><span data-line="5"><i>05</i><b>VAR_OUTPUT</b></span><span data-line="6"><i>06</i>    xRun : <em>BOOL</em> := <b>FALSE</b>;</span><span data-line="7"><i>07</i><b>END_VAR</b></span><span data-line="8"><i>08</i></span><span data-line="9"><i>09</i><small>// 停止优先，启动释放后自保持</small></span><span data-line="10"><i>10</i>xRun := (xStart <b>OR</b> xRun) <b>AND NOT</b> xStop;</span><span data-line="11"><i>11</i><b>END_PROGRAM</b></span></code></pre>
+        </div>
+        <div class="phase-section"><div class="section-heading"><strong>扫描过程</strong><span id="frame-number">5 / 10</span></div><div class="scan-phases"><span data-phase="sample"><i>1</i> 输入采样</span><b>→</b><span data-phase="execute"><i>2</i> 程序执行</span><b>→</b><span data-phase="refresh"><i>3</i> 输出刷新</span></div><div class="explanation"><span>↳</span><p id="explanation" aria-live="polite"></p></div></div>
+      </section>
+      <section class="panel scene-panel" aria-label="虚拟设备视图">
+        <div class="scene-heading"><div><span class="live-dot"></span><strong>虚拟设备</strong><span class="small-label">2D 场景</span></div><span class="scene-coordinate">mm · 示例尺寸</span></div>
+        <div class="scene-canvas">
+          <div class="scene-overlay"><span class="scene-tag">CONVEYOR / 01</span><span id="device-state" class="device-state">运行反馈</span></div>
+          <svg class="plant" viewBox="0 0 660 355" role="img" aria-labelledby="plant-title plant-desc">
+            <title id="plant-title">输送带与控制设备的设计示意</title><desc id="plant-desc">PLC 输出指示、接触器命令、运行反馈与输送带上的物料分开显示。演示画面按预设快照切换，不是实际物理仿真。</desc>
+            <defs>
+              <linearGradient id="belt" x2="0" y2="1"><stop stop-color="#566c7a"/><stop offset="1" stop-color="#263644"/></linearGradient>
+              <linearGradient id="steel" x2="0.4" y2="1"><stop stop-color="#cad7df"/><stop offset=".5" stop-color="#7e939f"/><stop offset="1" stop-color="#536977"/></linearGradient>
+              <linearGradient id="carton" x2=".8" y2="1"><stop stop-color="#e8bd7f"/><stop offset="1" stop-color="#b7864c"/></linearGradient>
+              <linearGradient id="plc-case" x2="0.7" y2="1"><stop stop-color="#d5e0e6"/><stop offset="1" stop-color="#8fa3af"/></linearGradient>
+              <pattern id="floor" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-width=".6"/></pattern>
+            </defs>
+            <rect x="0" y="0" width="660" height="355" fill="url(#floor)" class="floor-grid"/>
+            <ellipse cx="340" cy="285" rx="260" ry="23" fill="#040c16" opacity=".16"/>
+            <g transform="translate(35 64)"><rect width="104" height="104" rx="7" fill="#172a38" stroke="#69818e"/><rect x="7" y="7" width="90" height="20" rx="2" fill="#2d4656"/><text x="15" y="21" fill="#d5e4ea" font-size="11" font-family="monospace">PLC / SIM</text><rect x="10" y="36" width="60" height="51" rx="2" fill="url(#plc-case)"/><path d="M17 41V79M24 41V79M31 41V79M38 41V79M45 41V79" stroke="#718895" stroke-width="2"/><circle cx="84" cy="43" r="4" fill="#51d6a0"/><text x="76" y="61" fill="#a9bdcb" font-size="8">RUN</text><circle id="plc-out" cx="84" cy="77" r="4" fill="#51d6a0"/><text x="74" y="96" fill="#a9bdcb" font-size="8">Q0.0</text><text x="4" y="125" class="scene-label">输出端子</text></g>
+            <path id="command-wire" d="M139 141H170V104H196" fill="none" stroke="#3bcb9a" stroke-width="2" stroke-dasharray="5 5"/>
+            <g transform="translate(196 65)"><rect width="59" height="78" rx="4" fill="url(#plc-case)" stroke="#637c8a"/><rect x="8" y="12" width="43" height="38" rx="2" fill="#213749"/><circle id="contactor-led" cx="29" cy="31" r="7" fill="#51d6a0"/><path d="M12 0V8M29 0V8M46 0V8M12 69V78M29 69V78M46 69V78" stroke="#627885" stroke-width="5"/><text x="7" y="65" fill="#243c4a" font-size="11" font-family="monospace">KM1</text><text x="-5" y="99" class="scene-label">接触器</text></g>
+            <g transform="translate(110 181)"><path d="M25 49V104H38V49M398 49V104H411V49" fill="url(#steel)"/><path d="M25 85H411" stroke="#65818d" stroke-width="7"/><rect x="0" y="-1" width="449" height="63" rx="31" fill="url(#steel)"/><rect x="5" y="-6" width="438" height="49" rx="24" fill="url(#belt)" stroke="#859ba6" stroke-width="2"/><path d="M28 3H420M28 34H420" stroke="#8ea6ae" opacity=".45"/><g id="rollers" fill="#253c4b" stroke="#839ba7" stroke-width="3"><circle cx="30" cy="19" r="16"/><circle cx="90" cy="19" r="16"/><circle cx="150" cy="19" r="16"/><circle cx="210" cy="19" r="16"/><circle cx="270" cy="19" r="16"/><circle cx="330" cy="19" r="16"/><circle cx="390" cy="19" r="16"/></g><path id="belt-direction" d="M173 54H268M258 48L268 54L258 60" fill="none" stroke="#50dba9" stroke-width="2"/>
+            <g id="parcel" transform="translate(180 -46)"><path d="M0 8L16 0H66L52 8Z" fill="#efcc98"/><path d="M0 8H52V49H0Z" fill="url(#carton)"/><path d="M52 8L66 0V40L52 49Z" fill="#9d713c"/><path d="M20 8L35 0H43L29 8V49H20Z" fill="#f2d4a5" opacity=".75"/><rect x="6" y="25" width="10" height="12" rx="1" fill="#f1e7cf"/></g></g>
+            <g transform="translate(501 242)"><rect x="-8" y="-3" width="78" height="11" rx="3" fill="#4b6270"/><rect x="0" y="-40" width="54" height="40" rx="9" fill="#728fa4" stroke="#9db5c6"/><path d="M10 -36V-5M18 -36V-5M26 -36V-5M34 -36V-5" stroke="#3b586d" stroke-width="3"/><circle cx="57" cy="-20" r="19" fill="#253e50" stroke="#9eb4c0" stroke-width="3"/><circle id="motor-feedback" cx="57" cy="-20" r="6" fill="#51d6a0"/><text x="3" y="32" class="scene-label">M1 · 电机反馈</text></g>
+            <g transform="translate(406 124)"><path d="M9 25V57" stroke="#7d97a6" stroke-width="7"/><rect width="20" height="30" rx="4" fill="#1a3345" stroke="#83a1b6"/><circle cx="10" cy="11" r="4" fill="#ef8b54"/><path d="M10 30V70" stroke="#ed8960" stroke-width="1.5" stroke-dasharray="4 4"/><text x="30" y="15" class="scene-label">B1 光电</text></g>
+            <g class="dimension-lines"><path d="M135 317H549M135 312V322M549 312V322"/><text x="310" y="336">800 mm</text></g>
+          </svg>
+          <div class="scene-bottom"><span>原创设备示意 · 快照回放</span><span id="motion-state">反馈有效</span></div>
+        </div>
+        <div class="io-strip"><div><span>运行位</span><strong id="io-run">1</strong></div><div><span>输出映像</span><strong id="io-image">1</strong></div><div><span>端子 Q0.0</span><strong id="io-output">1</strong></div><div><span>运行反馈</span><strong id="io-feedback">1</strong></div></div>
+        <div class="scene-detail"><span class="detail-icon">◷</span><p><strong>命令 ≠ 反馈</strong><br>演示设定吸合反馈延迟 20 ms、释放延迟 30 ms。</p><span class="units">示例参数</span></div>
+      </section>
+      <section class="panel monitor-panel" aria-label="信号监视与波形">
+        <div class="monitor-heading"><strong><span class="chart-icon">≋</span> 信号监视</strong><span>事件序列 <b>·</b> 非等比例时间轴</span><span id="cursor-time">t = 30 ms</span></div>
+        <div class="monitor-grid"><div class="variables"><table><caption class="sr-only">当前快照变量值</caption><thead><tr><th>变量 / 信号</th><th>当前值</th></tr></thead><tbody><tr><td><i class="signal-dot cyan"></i>外部启动</td><td id="v-raw-start">0</td></tr><tr><td><i class="signal-dot orange"></i>外部停止</td><td id="v-raw-stop">0</td></tr><tr><td><i class="signal-dot purple"></i>采样停止</td><td id="v-stop">0</td></tr><tr><td><i class="signal-dot green"></i>输出端子</td><td id="v-output">1</td></tr><tr><td><i class="signal-dot blue"></i>运行反馈</td><td id="v-feedback">1</td></tr></tbody></table></div><div class="waveform-container"><svg id="waveform" viewBox="0 0 760 220" role="img" aria-label="五路信号在预设事件序列中的数字波形"></svg></div></div>
+        <div class="timeline-control"><label for="timeline">回看事件</label><input id="timeline" type="range" min="0" max="9" value="4" aria-label="回看演示事件"><span id="event-counter">05 / 10</span></div>
+      </section>
+    </div>
+    <footer class="workspace-footer"><span><i class="green-dot"></i> 本地设计原型</span><span>预设数据回放 · Rust / WASM 尚未接入</span><span id="footer-phase">设备响应</span></footer>
+  </main>
+</div>
+<noscript><p class="noscript">本页为交互设计原型，需要 JavaScript 回放。需求和实施文档可直接阅读。</p></noscript>
+</body>
+</html>

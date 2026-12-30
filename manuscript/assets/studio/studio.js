@@ -1,0 +1,311 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const source = $('source');
+  const ladder = PlcLadder.mount(document.querySelector('.ld'),text=>{source.value=text;dirty(false);});
+  const taskPanel=document.createElement('section');taskPanel.className='task-panel';$('guide').after(taskPanel);
+  const tasks=PlcLessonGuide.mount(taskPanel,'start');
+  const eventDetails=document.createElement('details'),eventTitle=document.createElement('summary'),eventList=document.createElement('ol');
+  eventDetails.className='event-log';eventTitle.textContent='最近事件 · 输入 / 输出 / 故障';eventList.setAttribute('aria-label','最近仿真事件');eventDetails.append(eventTitle,eventList);document.querySelector('.monitor').append(eventDetails);
+  const layoutBar=document.createElement('div');layoutBar.className='layout-tools';
+  const splitLabel=document.createElement('label'),splitRange=document.createElement('input');splitLabel.textContent='编辑区宽度 ';splitRange.type='range';splitRange.min='30';splitRange.max='70';splitRange.value='48';splitRange.setAttribute('aria-label','编辑区宽度百分比');splitLabel.append(splitRange);
+  splitRange.oninput=()=>document.querySelector('.split').style.setProperty('--editor-ratio',splitRange.value+'%');
+  const fullScreen=document.createElement('button');fullScreen.textContent='⛶ 全屏工作台';fullScreen.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{setDiagnostic('当前浏览器不支持全屏，请使用浏览器的全屏快捷键。');}};
+  layoutBar.append(splitLabel,fullScreen);document.querySelector('.toolbar').after(layoutBar);
+  const lessons = {
+    start: {title:'启保停与输出刷新', chapter:'ch08', plant:'conveyor', guide:'先把启动置 1，扫描一次，再释放启动。电机应保持；断开允许条件，输出应停止。用指令单步区分程序值与输出端子。', source:
+`PROGRAM StartStop
+VAR_INPUT
+  xStart : BOOL;
+  xPermit : BOOL := TRUE;
+  xFeedback : BOOL;
+END_VAR
+VAR_OUTPUT
+  xMotor : BOOL;
+END_VAR
+
+(* 允许条件为 FALSE 时，停止优先 *)
+xMotor := xPermit AND (xStart OR xMotor);
+END_PROGRAM`},
+    count: {title:'光电消抖与合格计件', chapter:'ch11', plant:'none', guide:'教材原版 FB。先保持透光至少 20 ms，再遮挡至少 20 ms。短暂透光不足以重新武装；同件反复抖动不能重复计件。xEnable 控制是否接收事件，满批后计数封顶为 2。'},
+    interlock: {title:'正反转互锁', chapter:'ch08', plant:'none', guide:'先启动正转，随后请求反转，应保持正转。断开允许条件后，两路都停止；同时请求正反转时，两路均不启动。此实验用输出变量检查互锁，无双向机械模型。', source:
+`PROGRAM Interlock
+VAR_INPUT
+  xForwardStart : BOOL;
+  xReverseStart : BOOL;
+  xPermit : BOOL := TRUE;
+END_VAR
+VAR_OUTPUT
+  xForward : BOOL;
+  xReverse : BOOL;
+END_VAR
+VAR
+  oldForward : BOOL;
+  oldReverse : BOOL;
+END_VAR
+oldForward := xForward;
+oldReverse := xReverse;
+xForward := xPermit AND NOT oldReverse
+  AND ((xForwardStart AND NOT xReverseStart) OR oldForward);
+xReverse := xPermit AND NOT oldForward
+  AND ((xReverseStart AND NOT xForwardStart) OR oldReverse);
+END_PROGRAM`},
+    cylinder: {title:'气缸往返与超时', chapter:'ch21', plant:'cylinder', guide:'给启动一个上升沿：原位 → 伸出 → 到位 → 缩回。运行中注入“机械卡住”，3 s 后超时故障锁存。清除卡住并置 xReset，重新给启动上升沿。模型为 100 mm 单电控气缸。', source:
+`PROGRAM Cylinder
+VAR_INPUT
+  xStart : BOOL;
+  xReset : BOOL;
+  xExtended : BOOL;
+  xRetracted : BOOL := TRUE;
+END_VAR
+VAR_OUTPUT
+  xExtend : BOOL;
+  xFault : BOOL;
+  iStep : INT;
+END_VAR
+VAR
+  edge : R_TRIG;
+  timeout : TON;
+END_VAR
+edge(CLK := xStart);
+timeout(IN := iStep = 10 OR iStep = 20, PT := T#3s);
+IF xReset THEN
+  iStep := 0;
+  xFault := FALSE;
+ELSIF timeout.Q THEN
+  xFault := TRUE;
+  iStep := 0;
+ELSIF NOT xFault THEN
+  IF iStep = 0 AND edge.Q AND xRetracted THEN
+    iStep := 10;
+  ELSIF iStep = 10 AND xExtended THEN
+    iStep := 20;
+  ELSIF iStep = 20 AND xRetracted THEN
+    iStep := 0;
+  END_IF;
+END_IF;
+xExtend := iStep = 10 AND NOT xFault;
+END_PROGRAM`}
+  };
+  let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
+  let reply = null, workerFailed = false;
+  const pending = new Map();
+  const worker = new Worker('worker.js');
+  const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
+  function pause() { if (timer !== null) clearInterval(timer); timer = null; $('run').textContent = '▶ 运行'; }
+  function controls() {
+    const runnable = !busy && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
+    document.querySelectorAll('[data-exec]').forEach(button => { button.disabled = !runnable; });
+    $('reset').disabled = busy || compiledVersion !== version || !reply?.state;
+    $('compile').disabled = busy || workerFailed;
+    $('history').disabled = busy || timer !== null || compiledVersion !== version || !reply?.history?.length;
+    $('configure').disabled = busy || compiledVersion !== version || !reply?.state;
+    $('lesson').disabled = busy;
+    $('import').disabled = busy;
+    document.querySelectorAll('#inputs input, #jam, #feedback, #sensor').forEach(input=>{
+      const bound=input.dataset.bound==='true';
+      input.disabled=busy||compiledVersion!==version||!reply?.state||bound;
+    });
+    $('csv').disabled = $('report').disabled = compiledVersion !== version || !reply?.state;
+    $('build-state').textContent = compiledVersion === version ? 'Rust 内核 · 已编译' : '源码已变更 · 待编译';
+  }
+  function dirty(clearLadder=true) { pause(); version++; compiledVersion = -1; if(clearLadder)ladder.clear(); controls(); setDiagnostic('源码已修改，请重新编译后运行。旧轨迹暂留供参考。'); }
+  worker.onmessage = ({data}) => { const task = pending.get(data.id); if (task) { pending.delete(data.id); task.resolve(data); } };
+  worker.onerror = event => {
+    workerFailed = true; pause(); busy = false;
+    for (const task of pending.values()) task.reject(new Error(event.message || 'Worker 加载失败'));
+    pending.clear(); controls(); setDiagnostic('运行内核加载失败，请刷新页面。', true);
+  };
+  async function command(operation, payload = '') {
+    if (busy || workerFailed) return null;
+    const focusInput=document.activeElement?.closest('#inputs') ? document.activeElement.getAttribute('aria-label') : null;
+    busy = true; controls();
+    const sentVersion = version;
+    try {
+      const data = await new Promise((resolve, reject) => {
+        const id = ++sequence; pending.set(id, {resolve, reject});
+        worker.postMessage({id, version: sentVersion, operation, payload});
+      });
+      if (data.version !== version) return null;
+      const result = data.result;
+      if (operation === 0) compiledVersion = result.ok ? version : -1;
+      reply = result;
+      if (!result.ok) {
+        pause(); const e = result.error;
+        setDiagnostic((e.line ? '第 ' + e.line + ' 行，第 ' + e.column + ' 列 · ' : '') + e.code + ' · ' + e.message, true);
+        if (operation === 0 && e.line) selectLine(e.line);
+      } else if (operation === 0) setDiagnostic('编译成功。运行结果来自 Rust/WASM；可用指令单步观察扫描阶段。');
+      else if ([2,3,9].includes(operation)) {
+        const s=result.state;
+        const explanation={sample:'现场输入已复制到输入映像；本扫描按这些采样值执行。',execute:'正在执行第 '+s.line+' 行；输出端子保留上次刷新值。',executed:'语句已执行完毕；再单步一次提交输出端子。',refresh:'输出已刷新；机械反馈随后按设备延迟响应。'};
+        setDiagnostic('t = '+s.time+' ms · '+(explanation[s.phase]||s.phase));
+      }
+      if (result.state) render();
+      if(result.ok&&[2,3,9].includes(operation))for(const state of result.history||[])tasks.observe(state);
+      return result;
+    } catch (error) { pause(); setDiagnostic(error.message, true); return null; }
+    finally {
+      busy = false; controls();
+      if(focusInput&&document.activeElement===document.body)document.querySelector('#inputs [aria-label="'+focusInput+'"]')?.focus();
+    }
+  }
+  function selectLine(line) {
+    const lines = source.value.split('\n'), start = lines.slice(0,line-1).reduce((n,s) => n+s.length+1,0);
+    source.focus(); source.setSelectionRange(start,start+(lines[line-1]?.length || 0));
+    source.scrollTop = Math.max(0,(line-4)*23.4);
+  }
+  async function compileSource() {
+    pause(); const result = await command(0,source.value);
+    if (result?.ok) await configure();
+  }
+  async function configure() {
+    const kind = $('plant').value;
+    await command(8,[kind,kind === 'none' ? 0 : 1,$('on-delay').value,$('off-delay').value,$('travel').value,200].join(','));
+  }
+  const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求'};
+  function inputBound(name, plant) {
+    return plant.enabled && (name === 'xFeedback' || (plant.kind === 'conveyor' && name === 'xPhotoBlocked') || (plant.kind === 'cylinder' && ['xExtended','xRetracted'].includes(name)));
+  }
+  function node(tag, text, cls) { const element=document.createElement(tag); if (text !== undefined) element.textContent=text; if(cls)element.className=cls; return element; }
+  function render() {
+    const state = reply.state, plant = state.plant;
+    $('time').replaceChildren(document.createTextNode(state.time+' '),node('em','ms'));
+    $('scans').textContent = state.scan;
+    $('velocity').textContent = plant.kind === 'cylinder' ? (plant.position/10).toFixed(1)+' mm' : plant.speed+' mm/s';
+    $('source-location').textContent = state.line ? '当前指令 · 第 '+state.line+' 行 / 第 '+state.column+' 列' : ({ready:'准备就绪',sample:'输入已采样',refresh:'输出已刷新',fault:'执行故障'}[state.phase] || '扫描中');
+    const phase = state.phase === 'executed' ? 'execute' : state.phase;
+    document.querySelectorAll('[data-phase]').forEach(item => item.classList.toggle('active',item.dataset.phase===phase));
+    $('inputs').replaceChildren();
+    for (const variable of state.variables.filter(v => v.scope === 'input')) {
+      const label = node('label',undefined,'check'), text = node('span',labels[variable.name] || variable.name);
+      text.append(node('br'),node('strong',variable.name)); label.append(text);
+      const input = document.createElement('input');
+      input.type = variable.type === 'BOOL' ? 'checkbox' : 'number';
+      input.setAttribute('aria-label',variable.name);
+      if(input.type === 'checkbox') input.checked = variable.external; else input.value=variable.external;
+      input.disabled = inputBound(variable.name,plant);
+      input.dataset.bound=String(input.disabled);
+      input.addEventListener('change', async () => {
+        pause(); const value = input.type==='checkbox' ? Number(input.checked) : input.value;
+        const result=await command(4,variable.name+'='+value);
+        if(result?.ok) setDiagnostic(variable.name+' 的现场输入已更改，等待下一次采样。');
+      }); label.append(input); $('inputs').append(label);
+    }
+    $('variables').replaceChildren(...state.variables.map(v => {
+      const tr = document.createElement('tr'), name = node('td',v.name); name.append(node('small',v.type)); tr.append(name);
+      for(const value of [v.external,v.value,v.output]) tr.append(node('td',value === null ? '—' : typeof value==='boolean' ? Number(value).toString() : value.toString(),value === true ? 'true' : ''));
+      return tr;
+    }));
+    $('history').max=Math.max(0,reply.history.length-1); $('history').value=reply.cursor;
+    $('history-label').textContent=(reply.cursor+1)+' / '+reply.history.length;
+    ['jam','feedback','sensor'].forEach((id,index) => { $(id).checked=[plant.jam,plant.feedbackFailure,plant.sensorStuck][index]; });
+    $('plant-caption').textContent=plant.enabled ? (plant.kind==='cylinder' ? '100 mm · 单电控气缸' : '850 mm · 输送带') : '手动输入 · 设备未联动';
+    $('conveyor').toggleAttribute('hidden',plant.kind === 'cylinder');
+    $('cylinder-scene').toggleAttribute('hidden',plant.kind !== 'cylinder');
+    const lit='#57dbb2', off='#566175';
+    $('command-led').style.fill=plant.command ? lit : off;
+    $('feedback-led').style.fill=plant.feedback ? lit : off;
+    $('sensor-led').style.fill=plant.sensor ? '#ff6577' : lit;
+    $('beam').style.opacity=plant.sensor ? '.2' : '.9';
+    const namespace='http://www.w3.org/2000/svg';
+    $('parcels').replaceChildren(...plant.parcels.map(position => {
+      const g=document.createElementNS(namespace,'g'), x=58+position/8500*584, rect=document.createElementNS(namespace,'rect'), path=document.createElementNS(namespace,'path');
+      for(const [key,value] of Object.entries({x,y:137,width:41,height:44,rx:3,fill:'#c49960',stroke:'#f0c589','stroke-width':1.5}))rect.setAttribute(key,value);
+      path.setAttribute('d','M'+(x+20)+' 137V181M'+x+' 148H'+(x+41)); path.setAttribute('stroke','#85633c'); path.setAttribute('fill','none'); g.append(rect,path); return g;
+    }));
+    $('piston').setAttribute('width',50+plant.position/1000*220);
+    $('piston-head').setAttribute('x',385+plant.position/1000*220);
+    drawWaves();
+    ladder.paint(state);
+    const events=[];
+    const history=reply.history.slice(0,reply.cursor+1);
+    for(let i=1;i<history.length;i++){
+      const before=history[i-1],after=history[i],changes=[];
+      after.variables.forEach((v,index)=>{
+        const old=before.variables[index];
+        if(v.scope==='input'&&old.external!==v.external)changes.push(v.name+' 现场 '+Number(old.external)+' → '+Number(v.external));
+        if(v.scope==='output'&&old.output!==v.output)changes.push(v.name+' 端子 '+Number(old.output)+' → '+Number(v.output));
+      });
+      for(const [key,label]of[['jam','机械卡住'],['feedbackFailure','反馈失效'],['sensorStuck','传感器故障']])if(before.plant[key]!==after.plant[key])changes.push(label+(after.plant[key]?' 注入':' 恢复'));
+      if(after.fault&&!before.fault)changes.push(after.fault.code+' '+after.fault.message);
+      if(changes.length)events.push(after.time+' ms · '+changes.join('；'));
+    }
+    eventList.replaceChildren(...events.slice(-20).reverse().map(text=>node('li',text)));
+    if(!events.length)eventList.append(node('li','尚无输入、输出或故障变化。记录范围为当前保留的快照窗口。'));
+  }
+  function drawWaves() {
+    const svg=$('waves'), ns='http://www.w3.org/2000/svg', frames=reply.history.slice(0,reply.cursor+1).slice(-60);
+    const signals=reply.state.variables.filter(v => v.type==='BOOL' && v.scope!=='pin').slice(0,6);
+    svg.replaceChildren();
+    const add=(tag,attrs,text) => { const e=document.createElementNS(ns,tag); for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value); if(text!==undefined)e.textContent=text; svg.append(e); };
+    signals.forEach((signal,index) => {
+      const y=25+index*31; add('text',{x:0,y:y+4},signal.name); add('line',{x1:170,x2:630,y1:y+10,y2:y+10});
+      let d=''; frames.forEach((frame,i) => { const x=175+i/Math.max(1,frames.length-1)*450, value=frame.variables.find(v=>v.name===signal.name)?.value, level=y+(value ? -5 : 10); d+=(i ? 'H'+x+'V'+level : 'M'+x+' '+level); }); add('path',{d});
+    });
+    add('text',{x:175,y:232},(frames[0]?.time||0)+' ms'); add('text',{x:630,y:232,'text-anchor':'end'},(frames.at(-1)?.time||0)+' ms');
+  }
+  async function loadLesson(key, override) {
+    pause(); if(busy)return;
+    const lesson=lessons[key]; $('lesson').value=key; $('guide').textContent=lesson.guide; $('chapter').href='../../'+lesson.chapter+'/';
+    tasks.lesson(key);
+    if (!lesson.source) { const result=await fetch('../examples/ladder/FB_QualifiedBatch.st'); if(!result.ok)throw new Error('教材源码加载失败'); lesson.source=await result.text(); }
+    source.value=override ?? lesson.source; $('plant').value=lesson.plant; dirty(); await compileSource();
+  }
+  $('compile').onclick=compileSource;
+  $('source-location').tabIndex=0;
+  $('source-location').setAttribute('role','button');
+  $('source-location').title='跳转到当前指令';
+  $('source-location').onclick=()=>{if(reply?.state?.line)selectLine(reply.state.line);};
+  $('source-location').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();$('source-location').click();}};
+  source.addEventListener('input',dirty);
+  source.addEventListener('keydown',event => {
+    if((event.ctrlKey||event.metaKey)&&event.key==='Enter') {event.preventDefault(); compileSource();}
+    if(event.key==='Tab') {event.preventDefault();source.setRangeText('  ',source.selectionStart,source.selectionEnd,'end');dirty();}
+  });
+  $('run').onclick=() => {
+    if(timer!==null){pause();controls();return;}
+    timer=setInterval(async () => {if(!busy)await command(9,String(10*Number($('speed').value)));},100);
+    $('run').textContent='Ⅱ 暂停';controls();
+  };
+  $('step').onclick=async()=>{pause();await command(2);};
+  $('scan').onclick=async()=>{pause();await command(3);};
+  $('reset').onclick=async()=>{pause();const result=await command(5);if(result?.ok)setDiagnostic('已复位：变量、定时器、边沿记忆、设备和虚拟时间恢复初值。');};
+  $('history').onchange=async()=>{pause();await command(6,$('history').value);};
+  $('configure').onclick=async()=>{pause();await configure();};
+  for(const id of ['jam','feedback','sensor'])$(id).onchange=async()=>{pause();const result=await command(7,['jam','feedback','sensor'].map(key=>Number($(key).checked)).join(','));if(result?.ok)setDiagnostic('故障状态已更新，将按虚拟时间参与设备模型运算。');};
+  $('lesson').onchange=()=>loadLesson($('lesson').value).catch(e=>setDiagnostic(e.message,true));
+  $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';};
+  function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value)};}
+  function download(name,text,type='application/json') {const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  $('save').onclick=()=>{try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));$('storage').textContent='工程已保存在此浏览器；下次打开自动恢复。';}catch{$('storage').textContent='浏览器保存不可用，请导出工程。';}};
+  $('export').onclick=()=>download('plc-studio.json',JSON.stringify(project(),null,2));
+  async function importProject(data) {
+    if(data?.format!=='plc-studio'||data.version!==1||!Object.hasOwn(lessons,data.lesson)||typeof data.source!=='string'||data.source.length>262144||!['none','conveyor','cylinder'].includes(data.plant)||![data.onDelay,data.offDelay,data.travel].every(Number.isInteger)||data.onDelay<0||data.onDelay>10000||data.offDelay<0||data.offDelay>10000||data.travel<1||data.travel>60000)throw new Error('工程格式或参数不受支持');
+    if(data.ladder)PlcLadder.generate(data.ladder);
+    $('on-delay').value=data.onDelay;$('off-delay').value=data.offDelay;$('travel').value=data.travel;
+    await loadLesson(data.lesson,data.source);$('plant').value=data.plant;await configure();
+    if(data.ladder)ladder.restore(data.ladder);
+  }
+  $('import').onchange=async()=>{pause();try{const file=$('import').files[0];if(!file)return;if(file.size>1048576)throw new Error('工程文件不能超过 1 MB');await importProject(JSON.parse(await file.text()));$('storage').textContent='工程已导入；仿真从初始状态开始。';}catch(e){setDiagnostic('导入失败：'+e.message,true);}finally{$('import').value='';}};
+  function csv() {
+    const fields=reply.state.variables.flatMap((v,index)=>{
+      const name=v.name+(v.type==='TIME'?'_ms':'');
+      const result=[{index,key:'value',name}];
+      if(v.scope==='input')result.push({index,key:'external',name:name+'@external'});
+      if(v.scope==='output')result.push({index,key:'output',name:name+'@terminal'});
+      return result;
+    });
+    return ['time_ms,scan,phase,'+fields.map(f=>f.name).join(','),...reply.history.slice(0,reply.cursor+1).map(s=>[s.time,s.scan,s.phase,...fields.map(f=>Number(s.variables[f.index][f.key]))].join(','))].join('\n');
+  }
+  $('csv').onclick=()=>download('plc-trace.csv',csv(),'text/csv;charset=utf-8');
+  $('report').onclick=()=>download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,trace:reply.history.slice(0,reply.cursor+1)},null,2));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();controls();}});
+  window.addEventListener('beforeunload',()=>worker.terminate());
+  (async()=>{
+    const requested=new URLSearchParams(location.search).get('lesson');
+    if(requested&&Object.hasOwn(lessons,requested))return loadLesson(requested);
+    let saved;try{saved=localStorage.getItem('plc-studio-v1');}catch{}
+    if(saved){try{await importProject(JSON.parse(saved));$('storage').textContent='已恢复此浏览器保存的工程。';return;}catch{$('storage').textContent='保存的工程不可用，已打开默认实验。';}}
+    await loadLesson('start');
+  })().catch(e=>setDiagnostic(e.message,true));
+})();
