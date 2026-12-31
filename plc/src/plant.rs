@@ -5,6 +5,7 @@ use crate::sensor::{SensorChannel, SensorConfig};
 pub enum PlantKind {
     None,
     Conveyor,
+    Line,
     Cylinder,
     Servo,
     Stepper,
@@ -15,6 +16,7 @@ impl PlantKind {
         match self {
             Self::None => "none",
             Self::Conveyor => "conveyor",
+            Self::Line => "line",
             Self::Cylinder => "cylinder",
             Self::Servo => "servo",
             Self::Stepper => "stepper",
@@ -55,6 +57,8 @@ pub struct MotorConfig {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Plant {
     pub kind: PlantKind,
+    pusher: Option<Box<Plant>>,
+    pub sorted: u64,
     pub enabled: bool,
     pub jam: bool,
     pub feedback_failure: bool,
@@ -118,6 +122,8 @@ impl Default for Plant {
     fn default() -> Self {
         Self {
             kind: PlantKind::None,
+            pusher: None,
+            sorted: 0,
             enabled: false,
             jam: false,
             feedback_failure: false,
@@ -184,6 +190,7 @@ impl Plant {
         Self {
             kind,
             enabled: kind != PlantKind::None,
+            pusher: (kind == PlantKind::Line).then(|| Box::new(Self::new(PlantKind::Cylinder))),
             ..Self::default()
         }
     }
@@ -356,7 +363,7 @@ impl Plant {
     }
     fn signals(&mut self, now: u64) {
         match self.kind {
-            PlantKind::Conveyor => {
+            PlantKind::Conveyor | PlantKind::Line => {
                 let length = self.parcel_length as i32 * 10;
                 let gap = |mm: u32, radius: i32| {
                     let center = mm as i32 * 10;
@@ -414,7 +421,46 @@ impl Plant {
             _ => (),
         }
     }
+    pub(crate) fn stopped(&self) -> bool {
+        self.precise_velocity == 0 && self.drive_direction == 0
+    }
+    pub(crate) fn push_command(&mut self, extend: bool, now: u64) {
+        if let Some(pusher) = &mut self.pusher {
+            pusher.commit(extend, false, now);
+        }
+    }
+    fn advance_pusher(&mut self) {
+        let stopped = self.stopped();
+        let Some(pusher) = &mut self.pusher else {
+            return;
+        };
+        pusher.jam = self.jam;
+        let was_extended = pusher.extended;
+        pusher.advance(self.last_time);
+        self.position = pusher.position;
+        self.extended = pusher.extended;
+        self.retracted = pusher.retracted;
+        // A stroke removes at most one parcel, independent of sensor faults.
+        if !was_extended && self.extended && stopped {
+            let beam = self.sensors.photo_mm as i32 * 10;
+            let length = self.parcel_length as i32 * 10;
+            if let Some(i) = self
+                .parcels
+                .iter()
+                .position(|&x| x <= beam && beam <= x + length)
+            {
+                self.parcels.remove(i);
+                self.sorted += 1;
+            }
+        }
+    }
     pub(crate) fn advance(&mut self, now: u64) {
+        if let Some(pusher) = &mut self.pusher {
+            pusher.travel_ms = self.travel_ms;
+            pusher.stroke = self.stroke;
+            pusher.on_delay = self.on_delay;
+            pusher.off_delay = self.off_delay;
+        }
         self.process_pending(self.last_time);
         self.signals(self.last_time);
         while self.last_time < now {
@@ -426,7 +472,7 @@ impl Plant {
                 continue;
             }
             match self.kind {
-                PlantKind::Conveyor => {
+                PlantKind::Conveyor | PlantKind::Line => {
                     let requested =
                         i64::from(self.drive_direction) * i64::from(self.target_speed) * 1000;
                     let target = if requested.signum() != self.precise_velocity.signum()
@@ -494,9 +540,16 @@ impl Plant {
                     self.position = self.motion.axes[0].position;
                     self.velocity = self.motion.axes[0].velocity;
                 }
-                PlantKind::None | PlantKind::Stepper => (),
+                PlantKind::Stepper => {
+                    self.motion
+                        .pulse_tick(self.feedback, self.drive_failure, self.jam)
+                }
+                PlantKind::None => (),
             }
             self.process_pending(self.last_time);
+            if self.kind == PlantKind::Line {
+                self.advance_pusher();
+            }
             self.signals(self.last_time);
         }
         if self.kind == PlantKind::Cylinder {
@@ -545,6 +598,11 @@ impl Plant {
         }
         field!("position", self.position);
         field!("beltTravel", self.belt_travel);
+        if let Some(pusher) = &self.pusher {
+            field!("sorted", self.sorted);
+            field!("stopped", self.stopped());
+            field!("pushCommand", pusher.command);
+        }
         if let Some(m) = self.motor {
             field!("motorEnabled", true);
             field!("torqueMnm", self.torque_unm as f64 / 1000.0);
@@ -555,7 +613,7 @@ impl Plant {
             field!("overload", self.overload);
         }
         field!("rawSensor", self.raw_sensor);
-        if self.kind == PlantKind::Conveyor {
+        if matches!(self.kind, PlantKind::Conveyor | PlantKind::Line) {
             field!("photoMm", self.sensors.photo_mm);
             field!("photoEdges", self.photo_edges);
             field!("proximityMm", self.sensors.proximity_mm);
@@ -590,6 +648,18 @@ impl Plant {
         field!("axisAlarm", self.motion.alarm);
         field!("inPosition", self.motion.in_position);
         field!("gripperClosed", self.motion.gripper_closed);
+        if self.kind == PlantKind::Stepper {
+            let train = &self.motion.pto;
+            field!("ptoBusy", train.busy);
+            field!("ptoDone", train.done);
+            field!("ptoError", train.error);
+            field!("ptoHz", train.hz);
+            field!("ptoSent", train.sent);
+            field!("ptoTarget", train.target);
+            field!("ptoForward", self.motion.direction);
+            field!("hsc", self.motion.hsc);
+            field!("hscOverflow", i16::try_from(self.motion.hsc).is_err());
+        }
         field!("pulseCount", self.motion.pulse_count);
         field!("actualSteps", self.motion.actual_steps);
         field!("missedSteps", self.motion.missed_steps);

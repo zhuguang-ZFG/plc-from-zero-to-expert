@@ -35,5 +35,42 @@
       steps:['把 xSet 置 1，扫描后 xLamp=1；释放 xSet 再扫描，xLamp 保持 1。','把 xReset 置 1，扫描后 xLamp=0；释放 xReset 不改变结果。','同时给 xSet 和 xReset，按网络顺序 RESET 优先，xLamp=0。'],
       document:{version:1,networks:[{id:'N1',kind:'SET',output:'xLamp',branches:[[{name:'xSet',nc:false}]]},{id:'N2',kind:'RESET',output:'xLamp',branches:[[{name:'xReset',nc:false}]]}]}}
   ];
-  return{list};
+  list.push({id:'weight',title:'11 ADD / GE · 重量补偿与达标判断',
+    concept:'N1 给秤读数加 2 g，N2 读取本拍补偿值，达到 100 g 时点亮合格灯。',
+    steps:['闭合 xWeigh，输入 iRaw = 97，按网络单步观察 99 g 未达标。','改为 98，确认 N1 写入 100 后 N2 在同一扫描置位 xPass。','断开 xWeigh 并改变读数，观察重量保持、合格灯熄灭。'],
+    document:{version:1,networks:[
+      {id:'N1',kind:'ADD',left:'iRaw',right:'2',output:'iWeight',branches:[[no('xWeigh')]]},
+      {id:'N2',kind:'GE',left:'iWeight',right:'100',output:'xPass',branches:[[no('xWeigh')]]}
+    ]}});
+  const repairs={
+    'basic-logic':{
+      prompt:'故障图中 xC 和 xD 都用常开触点。只有 xC=1，其余输入为 0，第一拍 xLamp 是多少？',
+      prediction:0,
+      reason:'上支路的 xA、xB 都断开。下支路的 xD 读到 0，常开触点阻断能流。检查第 2 支路的触点极性。',
+      document:diagram([[no('xA'),no('xB')],[no('xC'),no('xD')]])
+    },
+    'timer-edge':{
+      prompt:'故障图的 TON 预设为 10 ms。每 10 ms 扫描一次，从首拍起 xEnable=1，第 2 拍 xTimed 是多少？',
+      prediction:1,
+      reason:'第 1 拍 ET=0，第 2 拍 ET=10 ms，已经达到图中的 PT。对照 30 ms 的要求，检查 N1 的预设时间。',
+      document:{version:1,networks:[
+        {id:'N1',kind:'TON',instance:'delay',pt:10,output:'xTimed',branches:[[no('xEnable')]]},
+        {id:'N2',kind:'R_TRIG',instance:'edge',output:'xPulse',branches:[[no('xSignal')]]}
+      ]}
+    },
+    interlock:{
+      prompt:'初始静止，允许运行。反转启动请求在正转启动支路中误用了常开触点。两个启动请求同时为 1，第一拍 xForward 是多少？',
+      prediction:1,
+      reason:'N1 读到旧的 xReverse=0，两个启动请求又同时接通，正转误启动。检查 N1 的启动支路，再验证单独正转和反转。',
+      document:{version:1,networks:[
+        {id:'N1',kind:'coil',output:'xForward',branches:[
+          [no('xPermit'),nc('xReverse'),no('xForwardStart'),no('xReverseStart')],
+          [no('xPermit'),nc('xReverse'),no('xForward')]]},
+        {id:'N2',kind:'coil',output:'xReverse',branches:[
+          [no('xPermit'),nc('xForward'),no('xReverseStart'),nc('xForwardStart')],
+          [no('xPermit'),nc('xForward'),no('xReverse')]]}
+      ]}
+    }
+  };
+  return{list,repairs};
 });

@@ -99,23 +99,28 @@
             if(!reply?.ok){fail('设置故障失败：'+(reply?.error?.message||'未知错误'));break;}
             state=reply.state;
           }
-          if(step.scans){
-            let remaining=step.scans;
-            while(remaining>0){
-              const count=Math.min(1000,remaining);
+          let remaining=step.scans||0, mismatch=false;
+          // Finish the interval after the first mismatch to preserve later steps' timing.
+          do{
+            if(remaining>0){
+              const count=step.everyScan&&!mismatch?1:Math.min(1000,remaining);
               reply=await send(9,String(count));
-              if(reply?.state)state=reply.state;
               if(!reply?.ok){fail('运行中止：'+(reply?.error?.message||'未知错误'));break;}
+              state=reply.state;
               remaining-=count;
             }
-            if(aborted)break;
-          }
-          for(const check of step.expect||[]){
-            if(!state){entry.ok=false;entry.checks.push({ok:false,text:'没有可检查的模拟快照'});aborted=true;break;}
-            const evaluated=evaluate(state,check);
-            entry.checks.push(evaluated);
-            if(!evaluated.ok)entry.ok=false;
-          }
+            if(mismatch||(!step.everyScan&&remaining>0))continue;
+            if(!state){fail('没有可检查的模拟快照');break;}
+            for(const check of step.expect||[]){
+              const evaluated=evaluate(state,check);
+              if(!evaluated.ok){
+                mismatch=true;
+                entry.ok=false;
+                if(step.everyScan)evaluated.text='本段第 '+(step.scans-remaining)+' 拍首次不符 · '+evaluated.text;
+              }
+              entry.checks.push(evaluated);
+            }
+          }while(remaining>0);
           if(aborted)break;
         }
       }catch(error){fail('执行异常：'+error.message);}

@@ -6,6 +6,7 @@ mod motion;
 mod parser;
 mod plant;
 mod runtime;
+mod scheduler;
 mod sensor;
 pub mod session;
 #[cfg(target_arch = "wasm32")]

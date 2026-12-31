@@ -34,3 +34,7 @@
 .ladder-entry button{flex-shrink:0}.ld-builder-guide{padding:12px;background:var(--field);border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:1.8}
 .ld-builder-guide p{margin:6px 0 0;color:var(--muted)}
 @media(max-width:620px){.ladder-entry{align-items:stretch;flex-direction:column}.ladder-entry button{width:100%}.editor-panel>.panel-heading{flex-wrap:wrap}}
+
+.ld-network .ld-teaching{margin:0 0 8px;padding:8px 10px;background:var(--field);border-left:3px solid var(--accent);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.ld-network .ld-notes{display:grid;width:100%;gap:4px;color:var(--muted);font-size:11px}
+.ld-network .ld-notes textarea{box-sizing:border-box;width:100%;min-width:0;height:auto;min-height:50px;padding:7px 9px;font-size:12px;line-height:1.5;font-family:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:6px;resize:vertical}

@@ -6,6 +6,31 @@
   else root.PlcExercises=api;
 })(globalThis,()=>{
   'use strict';
+  const lineHeader=`PROGRAM SortingLine
+VAR_INPUT
+  xStart : BOOL;
+  xReset : BOOL;
+  xPhotoBlocked : BOOL;
+  xStopped : BOOL;
+  xExtended : BOOL;
+  xRetracted : BOOL;
+  iSorted : INT;
+END_VAR
+VAR_OUTPUT
+  xMotor : BOOL;
+  xExtend : BOOL;
+  xFault : BOOL;
+  iCount : INT;
+  iStep : INT;
+END_VAR
+VAR
+  startEdge : R_TRIG;
+  feedTimer : TON;
+  pushTimer : TON;
+  previous : INT;
+END_VAR
+startEdge(CLK := xStart);
+`;
   const list=[
     {
       id:'basic-logic', level:'beginner', chapter:'ch08',
@@ -40,6 +65,7 @@ END_VAR
 VAR_OUTPUT
   xLamp : BOOL;
 END_VAR
+// 两条支路分别求值。第一条要求 A、B 同时接通，第二条要求 C 接通、D 断开。
 
 xLamp := (xA AND xB) OR (xC AND NOT xD);
 END_PROGRAM`,
@@ -83,15 +109,16 @@ END_VAR
 VAR_OUTPUT
   xMotor : BOOL;
 END_VAR
+// 停止条件放在自保持支路外，按住启动也不能绕过停止。
 
 xMotor := xPermit AND NOT xStop AND (xStart OR xMotor);
 END_PROGRAM`,
       tests:[
         {name:'按下启动：输出得电',steps:[{set:{xStart:1,xStop:0,xPermit:1},scans:1,expect:[{var:'xMotor',scope:'output',eq:true}]}]},
-        {name:'释放启动后自保持',steps:[{set:{xStart:1,xStop:0,xPermit:1},scans:1},{set:{xStart:0},scans:2,expect:[{var:'xMotor',scope:'output',eq:true,label:'释放启动后 xMotor 仍保持 1'}]}]},
+        {name:'释放启动后自保持',steps:[{set:{xStart:1,xStop:0,xPermit:1},scans:1},{set:{xStart:0},scans:2,everyScan:true,expect:[{var:'xMotor',scope:'output',eq:true,label:'释放启动后 xMotor 仍保持 1'}]}]},
         {name:'停止优先：启动与停止同时为 1',steps:[{set:{xStart:1,xStop:1,xPermit:1},scans:1,expect:[{var:'xMotor',scope:'output',eq:false}]}]},
         {name:'运行中按下停止',steps:[{set:{xStart:1,xStop:0,xPermit:1},scans:1},{set:{xStart:0,xStop:1},scans:1,expect:[{var:'xMotor',scope:'output',eq:false}]}]},
-        {name:'断开运行允许后不会自动重启',steps:[{set:{xStart:1,xStop:0,xPermit:1},scans:1},{set:{xStart:0,xPermit:0},scans:1,expect:[{var:'xMotor',scope:'output',eq:false}]},{set:{xPermit:1},scans:2,expect:[{var:'xMotor',scope:'output',eq:false,label:'恢复允许但无启动请求时 xMotor 保持 0'}]}]}
+        {name:'断开运行允许后不会自动重启',steps:[{set:{xStart:1,xStop:0,xPermit:1},scans:1},{set:{xStart:0,xPermit:0},scans:1,expect:[{var:'xMotor',scope:'output',eq:false}]},{set:{xPermit:1},scans:2,everyScan:true,expect:[{var:'xMotor',scope:'output',eq:false,label:'恢复允许但无启动请求时 xMotor 保持 0'}]}]}
       ]
     },
     {
@@ -123,6 +150,7 @@ END_VAR
 VAR_OUTPUT
   xLamp : BOOL;
 END_VAR
+// 先检查复位。两者都不动作时没有赋值，灯保持上次状态。
 
 IF xReset THEN
   xLamp := FALSE;
@@ -131,8 +159,8 @@ ELSIF xSet THEN
 END_IF;
 END_PROGRAM`,
       tests:[
-        {name:'置位后释放仍保持',steps:[{set:{xSet:1,xReset:0},scans:1,expect:[{var:'xLamp',scope:'output',eq:true}]},{set:{xSet:0},scans:3,expect:[{var:'xLamp',scope:'output',eq:true,label:'释放 xSet 后 xLamp 保持 1'}]}]},
-        {name:'复位后释放仍保持关闭',steps:[{set:{xSet:1,xReset:0},scans:1},{set:{xSet:0,xReset:1},scans:1,expect:[{var:'xLamp',scope:'output',eq:false}]},{set:{xReset:0},scans:3,expect:[{var:'xLamp',scope:'output',eq:false,label:'释放 xReset 后 xLamp 保持 0'}]}]},
+        {name:'置位后释放仍保持',steps:[{set:{xSet:1,xReset:0},scans:1,expect:[{var:'xLamp',scope:'output',eq:true}]},{set:{xSet:0},scans:3,everyScan:true,expect:[{var:'xLamp',scope:'output',eq:true,label:'释放 xSet 后 xLamp 保持 1'}]}]},
+        {name:'复位后释放仍保持关闭',steps:[{set:{xSet:1,xReset:0},scans:1},{set:{xSet:0,xReset:1},scans:1,expect:[{var:'xLamp',scope:'output',eq:false}]},{set:{xReset:0},scans:3,everyScan:true,expect:[{var:'xLamp',scope:'output',eq:false,label:'释放 xReset 后 xLamp 保持 0'}]}]},
         {name:'同时置位复位：复位优先',steps:[{set:{xSet:1,xReset:1},scans:1,expect:[{var:'xLamp',scope:'output',eq:false}]}]},
         {name:'复位释放后可再次置位',steps:[{set:{xSet:1,xReset:0},scans:1},{set:{xSet:0,xReset:1},scans:1},{set:{xSet:1,xReset:0},scans:1,expect:[{var:'xLamp',scope:'output',eq:true}]}]},
         {name:'输出已为 1 时同时置位复位仍清除',steps:[{set:{xSet:1,xReset:0},scans:1},{set:{xSet:1,xReset:1},scans:1,expect:[{var:'xLamp',scope:'output',eq:false,label:'已有 1 在复位优先时被清 0'}]}]}
@@ -179,17 +207,19 @@ VAR
   delay : TON;
   edge : R_TRIG;
 END_VAR
+// 持续使能 30 ms 才到时，提前断开会清零。
 
 delay(IN := xEnable, PT := T#30ms);
 xTimed := delay.Q;
+// 边沿实例记住上次电平，持续为真时只在第一轮发出脉冲。
 edge(CLK := xSignal);
 xPulse := edge.Q;
 END_PROGRAM`,
       tests:[
-        {name:'30 ms 之前输出保持 0',steps:[{set:{xEnable:1,xSignal:0},scans:3,expect:[{var:'xTimed',scope:'output',eq:false,label:'t=20 ms 时 xTimed 仍为 0'}]}]},
+        {name:'30 ms 之前输出保持 0',steps:[{set:{xEnable:1,xSignal:0},scans:3,everyScan:true,expect:[{var:'xTimed',scope:'output',eq:false,label:'到时前 xTimed 应保持 0'}]}]},
         {name:'持续使能满 30 ms 后输出',steps:[{set:{xEnable:1,xSignal:0},scans:3},{scans:1,expect:[{var:'xTimed',scope:'output',eq:true,label:'t=30 ms 时 xTimed 为 1'}]}]},
         {name:'断开使能立即复位',steps:[{set:{xEnable:1,xSignal:0},scans:4},{set:{xEnable:0},scans:1,expect:[{var:'xTimed',scope:'output',eq:false}]}]},
-        {name:'上升沿只输出一个扫描周期',steps:[{set:{xEnable:0,xSignal:0},scans:1},{set:{xSignal:1},scans:1,expect:[{var:'xPulse',scope:'output',eq:true}]},{scans:2,expect:[{var:'xPulse',scope:'output',eq:false,label:'保持 xSignal=1 后 xPulse 回到 0'}]}]},
+        {name:'上升沿只输出一个扫描周期',steps:[{set:{xEnable:0,xSignal:0},scans:1},{set:{xSignal:1},scans:1,expect:[{var:'xPulse',scope:'output',eq:true}]},{scans:2,everyScan:true,expect:[{var:'xPulse',scope:'output',eq:false,label:'保持 xSignal=1 后 xPulse 回到 0'}]}]},
         {name:'下降沿之后再次产生脉冲',steps:[{set:{xEnable:0,xSignal:1},scans:1},{scans:1},{set:{xSignal:0},scans:1},{set:{xSignal:1},scans:1,expect:[{var:'xPulse',scope:'output',eq:true}]}]}
       ]
     },
@@ -235,9 +265,11 @@ VAR
   off : TOF;
   pulse : TP;
 END_VAR
+// 关断延时从输入变为假时开始，期间重新接通会取消关断。
 
 off(IN := xEnable, PT := T#30ms);
 xOff := off.Q;
+// 上升沿启动 40 ms 脉冲，触发信号提前消失也不缩短脉冲。
 pulse(IN := xTrigger, PT := T#40ms);
 xPulse := pulse.Q;
 END_PROGRAM`,
@@ -246,7 +278,7 @@ END_PROGRAM`,
         {name:'TOF：IN 变 0 后保持 30 ms 再关断',steps:[
           {set:{xEnable:1,xTrigger:0},scans:1},
           {set:{xEnable:0},scans:1,expect:[{var:'xOff',scope:'output',eq:true,label:'IN 刚断开时 xOff 仍为 1'}]},
-          {scans:2,expect:[{var:'xOff',scope:'output',eq:true,label:'断开 20 ms 内 xOff 保持 1'}]},
+          {scans:2,everyScan:true,expect:[{var:'xOff',scope:'output',eq:true,label:'断开 20 ms 内 xOff 保持 1'}]},
           {scans:1,expect:[{var:'xOff',scope:'output',eq:false,label:'断开满 30 ms 后 xOff 回到 0'}]}
         ]},
         {name:'TOF：重新使能立即恢复输出',steps:[
@@ -257,7 +289,7 @@ END_PROGRAM`,
         {name:'TP：上升沿启动 40 ms 脉冲',steps:[
           {set:{xEnable:0,xTrigger:0},scans:1},
           {set:{xTrigger:1},scans:1,expect:[{var:'xPulse',scope:'output',eq:true,label:'上升沿当次扫描 xPulse 为 1'}]},
-          {set:{xTrigger:0},scans:3,expect:[{var:'xPulse',scope:'output',eq:true,label:'触发后 30 ms 内 xPulse 保持 1'}]},
+          {set:{xTrigger:0},scans:3,everyScan:true,expect:[{var:'xPulse',scope:'output',eq:true,label:'触发后 30 ms 内 xPulse 保持 1'}]},
           {scans:1,expect:[{var:'xPulse',scope:'output',eq:false,label:'触发满 40 ms 后 xPulse 回到 0'}]}
         ]},
         {name:'TP：脉冲期间再次上升沿不会延长',steps:[
@@ -309,8 +341,10 @@ END_VAR
 VAR
   counter : CTU;
 END_VAR
+// CTU 在上升沿计数。保持高电平不会连加，复位与上升沿同时出现时复位优先。
 
 counter(CU := xPulse, RESET := xReset, PV := 3);
+// CV 是当前次数，Q 表示次数已达到预设值。
 iCount := counter.CV;
 xDone := counter.Q;
 END_PROGRAM`,
@@ -323,7 +357,7 @@ END_PROGRAM`,
           {set:{xPulse:0},scans:1},
           {set:{xPulse:1},scans:1,expect:[{var:'iCount',eq:3},{var:'xDone',scope:'output',eq:true}]}
         ]},
-        {name:'持续高电平只计一次',steps:[{set:{xPulse:1,xReset:0},scans:3,expect:[{var:'iCount',eq:1,label:'xPulse 保持 3 个扫描，iCount 只增加 1'}]}]},
+        {name:'持续高电平只计一次',steps:[{set:{xPulse:1,xReset:0},scans:3,everyScan:true,expect:[{var:'iCount',eq:1,label:'xPulse 保持 3 个扫描，iCount 只增加 1'}]}]},
         {name:'复位清零',steps:[{set:{xPulse:1,xReset:0},scans:1},{set:{xPulse:0,xReset:1},scans:1,expect:[{var:'iCount',eq:0},{var:'xDone',scope:'output',eq:false}]}]},
         {name:'复位时保持高电平不立即重计',steps:[{set:{xPulse:1,xReset:0},scans:1},{set:{xReset:1},scans:1,expect:[{var:'iCount',eq:0}]},{scans:2,expect:[{var:'iCount',eq:0,label:'高电平保持且复位期间不产生新上升沿'}]}]},
         {name:'达到设定值后继续计数且完成保持',steps:[
@@ -387,19 +421,23 @@ VAR
   tonClear : TON;
   rtBlocked : R_TRIG;
 END_VAR
+// 分别确认稳定遮挡和稳定透光，防止短暂抖动被当作新物料。
 
 tonBlocked(IN := xPhotoBlocked, PT := T#20ms);
 tonClear(IN := NOT xPhotoBlocked, PT := T#20ms);
 rtBlocked(CLK := tonBlocked.Q);
 
+// 稳定透光后重新允许计件，复位优先。
 IF xResetEvent THEN
   xArmed := FALSE;
 ELSIF tonClear.Q THEN
   xArmed := TRUE;
 END_IF;
 
+// 边沿产生后才检查使能，避免中途开启使能造成重复计件。
 xCountEvent := rtBlocked.Q AND xArmed AND xEnable AND NOT xResetEvent;
 
+// 即使本次未计数，也要等下一次稳定透光。
 IF rtBlocked.Q THEN
   xArmed := FALSE;
 END_IF;
@@ -493,19 +531,21 @@ VAR
   oldForward : BOOL;
   oldReverse : BOOL;
 END_VAR
+// 先保存两个方向的旧状态，让两条互锁逻辑读到相同的起点。
 
 oldForward := xForward;
 oldReverse := xReverse;
+// 互锁检查对向旧状态，自保持使用本方向旧状态。
 xForward := xPermit AND NOT oldReverse
   AND ((xForwardStart AND NOT xReverseStart) OR oldForward);
 xReverse := xPermit AND NOT oldForward
   AND ((xReverseStart AND NOT xForwardStart) OR oldReverse);
 END_PROGRAM`,
       tests:[
-        {name:'同时请求两个方向：两路输出均关闭',steps:[{set:{xForwardStart:1,xReverseStart:1,xPermit:1},scans:1,expect:[{var:'xForward',scope:'output',eq:false},{var:'xReverse',scope:'output',eq:false}]}]},
-        {name:'单独请求正转并保持',steps:[{set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:1,expect:[{var:'xForward',scope:'output',eq:true},{var:'xReverse',scope:'output',eq:false}]},{set:{xForwardStart:0},scans:2,expect:[{var:'xForward',scope:'output',eq:true,label:'释放请求后 xForward 保持 1'},{var:'xReverse',scope:'output',eq:false}]}]},
-        {name:'正转运行中请求反转仍保持正转',steps:[{set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:2},{set:{xForwardStart:0,xReverseStart:1},scans:3,expect:[{var:'xForward',scope:'output',eq:true},{var:'xReverse',scope:'output',eq:false,label:'未断开允许前 xReverse 保持 0'}]}]},
-        {name:'断开运行允许后两路关闭且不自动重启',steps:[{set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:2},{set:{xForwardStart:0,xPermit:0},scans:1,expect:[{var:'xForward',scope:'output',eq:false},{var:'xReverse',scope:'output',eq:false}]},{set:{xPermit:1},scans:2,expect:[{var:'xForward',scope:'output',eq:false,label:'恢复允许但无新请求时 xForward 保持 0'},{var:'xReverse',scope:'output',eq:false}]}]},
+        {name:'同时请求两个方向：两路输出均关闭',steps:[{set:{xForwardStart:1,xReverseStart:1,xPermit:1},scans:3,everyScan:true,expect:[{var:'xForward',scope:'output',eq:false},{var:'xReverse',scope:'output',eq:false}]}]},
+        {name:'单独请求正转并保持',steps:[{set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:1,expect:[{var:'xForward',scope:'output',eq:true},{var:'xReverse',scope:'output',eq:false}]},{set:{xForwardStart:0},scans:2,everyScan:true,expect:[{var:'xForward',scope:'output',eq:true,label:'释放请求后 xForward 保持 1'},{var:'xReverse',scope:'output',eq:false}]}]},
+        {name:'正转运行中请求反转仍保持正转',steps:[{set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:2},{set:{xForwardStart:0,xReverseStart:1},scans:3,everyScan:true,expect:[{var:'xForward',scope:'output',eq:true},{var:'xReverse',scope:'output',eq:false,label:'未断开允许前 xReverse 保持 0'}]}]},
+        {name:'断开运行允许后两路关闭且不自动重启',steps:[{set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:2},{set:{xForwardStart:0,xPermit:0},scans:1,expect:[{var:'xForward',scope:'output',eq:false},{var:'xReverse',scope:'output',eq:false}]},{set:{xPermit:1},scans:2,everyScan:true,expect:[{var:'xForward',scope:'output',eq:false,label:'恢复允许但无新请求时 xForward 保持 0'},{var:'xReverse',scope:'output',eq:false}]}]},
         {name:'停止后单独请求反转',steps:[{set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:2},{set:{xForwardStart:0,xPermit:0},scans:2},{set:{xPermit:1,xReverseStart:1},scans:1,expect:[{var:'xForward',scope:'output',eq:false},{var:'xReverse',scope:'output',eq:true}]}]},
         {name:'输送带实际正转、停止与反转',steps:[
           {set:{xForwardStart:1,xReverseStart:0,xPermit:1},scans:80,expect:[{plant:'driveDirection',eq:1},{plant:'speed',gte:100,label:'正转后输送带速度应不小于 100 mm/s'},{plant:'feedback',eq:true}]},
@@ -557,8 +597,10 @@ VAR
   edge : R_TRIG;
   timeout : TON;
 END_VAR
+// 启动只认上升沿，长按不会在返回原位后再次启动。
 
 edge(CLK := xStart);
+// 伸出和缩回共用一次计时。3 秒内未完成往返就锁存故障。
 timeout(IN := iStep = 10 OR iStep = 20, PT := T#3s);
 IF xReset THEN
   iStep := 0;
@@ -575,6 +617,7 @@ ELSIF NOT xFault THEN
     iStep := 0;
   END_IF;
 END_IF;
+// 步骤 10 以外均断开阀线圈，包括回程和故障状态。
 xExtend := iStep = 10 AND NOT xFault;
 END_PROGRAM`,
       tests:[
@@ -644,10 +687,12 @@ END_VAR
 VAR
   latched : BOOL;
 END_VAR
+// 用内部变量记住报警，即使现场信号消失也不会自动重启。
 
 IF xAxisFault THEN
   latched := TRUE;
 END_IF;
+// 只有现场故障已消除，复位请求才能解除锁存。
 IF xReset AND NOT xAxisFault THEN
   latched := FALSE;
 END_IF;
@@ -664,7 +709,7 @@ END_PROGRAM`,
         {name:'卡住报警：关闭使能并锁存',steps:[
           {set:{xEnable:1,xReset:0,iTarget:500},scans:5},
           {faults:{jam:true},scans:120,expect:[{plant:'axisAlarm',eq:true,label:'卡住超过 1 s 后设备报警'},{var:'xAlarm',scope:'output',eq:true},{var:'xAxisEnable',scope:'output',eq:false,label:'报警后 xAxisEnable 必须关断'}]},
-          {faults:{jam:false},scans:10,expect:[{var:'xAlarm',scope:'output',eq:true,label:'解除卡住但未复位时 xAlarm 保持锁存'},{var:'xAxisEnable',scope:'output',eq:false}]}
+          {faults:{jam:false},scans:10,everyScan:true,expect:[{var:'xAlarm',scope:'output',eq:true,label:'解除卡住但未复位时 xAlarm 保持锁存'},{var:'xAxisEnable',scope:'output',eq:false}]}
         ]},
         {name:'清除卡住并复位后重新定位',steps:[
           {set:{xEnable:1,xReset:0,iTarget:500},scans:5},
@@ -750,6 +795,7 @@ VAR_OUTPUT
   iJoint5 : INT;
   iJoint6 : INT;
 END_VAR
+// 先复制目标再逐轴限幅。单位是 0.1°，第一轴的 1800 代表 180°。
 
 iJoint1 := iJ1;
 IF iJoint1 > 1800 THEN iJoint1 := 1800; END_IF;
@@ -770,6 +816,7 @@ iJoint6 := iJ6;
 IF iJoint6 > 1800 THEN iJoint6 := 1800; END_IF;
 IF iJoint6 < -1800 THEN iJoint6 := -1800; END_IF;
 
+// 用原始目标判断越界。若用限幅后的值，越界信息就丢失了。
 xLimitFault := (iJ1 > 1800) OR (iJ1 < -1800)
   OR (iJ2 > 900) OR (iJ2 < -900)
   OR (iJ3 > 1350) OR (iJ3 < -1350)
@@ -778,6 +825,7 @@ xLimitFault := (iJ1 > 1800) OR (iJ1 < -1800)
   OR (iJ6 > 1800) OR (iJ6 < -1800);
 xAxisEnable := xEnable;
 xAxisReset := xReset;
+// 夹爪闭合还需要使能，失去使能时撤销闭合命令。
 xGrip := xCloseGrip AND xEnable;
 END_PROGRAM`,
       tests:[
@@ -832,10 +880,85 @@ END_PROGRAM`,
         {name:'夹爪随使能控制',steps:[
           {set:{xEnable:1,xReset:0,xCloseGrip:1,iJ1:100,iJ2:0,iJ3:0,iJ4:0,iJ5:0,iJ6:0},scans:25,expect:[{var:'xGrip',scope:'output',eq:true},{plant:'gripperClosed',eq:true}]},
           {set:{xCloseGrip:0},scans:25,expect:[{var:'xGrip',scope:'output',eq:false},{plant:'gripperClosed',eq:false}]},
-          {set:{xEnable:0,xCloseGrip:1},scans:25,expect:[{var:'xGrip',scope:'output',eq:false,label:'未使能时 xGrip 保持 0'}]}
+          {set:{xEnable:0,xCloseGrip:1},scans:25,everyScan:true,expect:[{var:'xGrip',scope:'output',eq:false,label:'未使能时 xGrip 保持 0'}]}
         ]}
       ]
-    }
+    },
+    {
+      id:'sorting',level:'mastery',chapter:'ch15',plant:'line',
+      title:'综合实训：两件一批自动分拣线',brief:'送料、停稳、推料、回原位与批次计数',
+      summary:'启动上升沿开始一批。光电遮挡后停带，确认停稳再推料。每次实际移出一件才计数，回原位再送料。满两件停机，保持启动不能再开一批。',
+      mission:'送料限时 4 s，等待停稳至回原位共限时 2 s。超时或空推锁存故障。复位停止动作并清零，重新启动需要新上升沿。',
+      objectives:['停稳才伸出，原位才送料','区分光电遮挡、气缸到位和设备累计移出数 iSorted','超时或空推关断两个命令，复位不自启'],
+      hints:['iStep 用 0、10、20、30、40 表示待机、送料、等停稳、推料、回程。','开始推料时保存 iSorted，到位后比较它是否变化。','每拍调用启动边沿和两个 TON。故障时保持两路输出为 0。'],
+      settings:{travel:400,targetSpeed:150,deceleration:1000},
+      starter:lineHeader+`// TODO 补全批次状态机、停稳条件、实际计数与故障锁存。
+xMotor := xStart AND NOT xPhotoBlocked;
+xExtend := FALSE;
+END_PROGRAM`,
+      solution:lineHeader+`feedTimer(IN := iStep = 10, PT := T#4s);
+pushTimer(IN := iStep >= 20, PT := T#2s);
+IF xReset THEN
+  iStep := 0;
+  iCount := 0;
+  xFault := FALSE;
+ELSIF feedTimer.Q OR pushTimer.Q THEN
+  xFault := TRUE;
+ELSIF NOT xFault THEN
+  IF iStep = 0 AND startEdge.Q AND xRetracted AND xStopped THEN
+    iCount := 0;
+    iStep := 10;
+  ELSIF iStep = 10 AND xPhotoBlocked THEN
+    iStep := 20;
+  ELSIF iStep = 20 AND xStopped THEN
+    previous := iSorted;
+    iStep := 30;
+  ELSIF iStep = 30 AND xExtended THEN
+    // 到位并不保证推到了工件。
+    IF iSorted <> previous THEN
+      iCount := iCount + 1;
+      iStep := 40;
+    ELSE
+      xFault := TRUE;
+    END_IF;
+  ELSIF iStep = 40 AND xRetracted THEN
+    IF iCount >= 2 THEN
+      iStep := 0;
+    ELSE
+      iStep := 10;
+    END_IF;
+  END_IF;
+END_IF;
+IF xFault THEN
+  iStep := 0;
+END_IF;
+xMotor := iStep = 10 AND xRetracted AND NOT xPhotoBlocked;
+xExtend := iStep = 30 AND xStopped;
+END_PROGRAM`,
+      tests:[
+        {name:'启动后送料，第一件推料时带已停稳',steps:[
+          {set:{xStart:1},scans:10,expect:[{var:'xMotor',scope:'output',eq:true},{var:'xExtend',scope:'output',eq:false}]},
+          {set:{xStart:0},scans:70,expect:[{plant:'stopped',eq:true},{plant:'pushCommand',eq:true},{var:'iCount',eq:0}]},
+          {scans:40,expect:[{plant:'sorted',eq:1},{var:'iCount',eq:1},{var:'xMotor',scope:'output',eq:false}]}
+        ]},
+        {name:'长按启动只完成一批，回原位后停机',steps:[
+          {set:{xStart:1},scans:650,expect:[{plant:'sorted',eq:2},{plant:'retracted',eq:true},{var:'iCount',eq:2},{var:'xFault',eq:false}]},
+          {scans:5,everyScan:true,expect:[{var:'xMotor',scope:'output',eq:false},{var:'xExtend',scope:'output',eq:false}]}
+        ]},
+        {name:'送料卡住超时，解除卡住仍锁存，复位后需重新启动',steps:[
+          {set:{xStart:1},faults:{jam:true},scans:420,expect:[{var:'xFault',eq:true},{var:'iCount',eq:0}]},
+          {faults:{jam:false},scans:30,expect:[{var:'xFault',eq:true},{var:'xMotor',scope:'output',eq:false},{var:'xExtend',scope:'output',eq:false}]},
+          {set:{xReset:1},scans:1,expect:[{var:'xFault',eq:false}]},
+          {set:{xReset:0},scans:3,everyScan:true,expect:[{var:'xMotor',scope:'output',eq:false}]},
+          {set:{xStart:0},scans:1},{set:{xStart:1},scans:5,expect:[{var:'xMotor',scope:'output',eq:true}]}
+        ]},
+        {name:'推料中卡住，2 s 超时后关阀且不计件',steps:[
+          {set:{xStart:1},scans:80},{faults:{jam:true},scans:215,expect:[{var:'xFault',eq:true},{plant:'pushCommand',eq:false},{plant:'sorted',eq:0},{var:'iCount',eq:0}]}
+        ]},
+        {name:'光电常通造成空推，到位也不能计件',steps:[
+          {faults:{sensor:true},scans:5},{set:{xStart:1},scans:100,expect:[{var:'xFault',eq:true},{plant:'sorted',eq:0},{var:'iCount',eq:0}]}
+        ]}
+      ]}
   ];
   const byId=Object.fromEntries(list.map(exercise=>[exercise.id,exercise]));
   const lessons={};

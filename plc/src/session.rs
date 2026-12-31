@@ -10,6 +10,18 @@ pub struct Session {
 }
 impl Session {
     pub fn dispatch(&mut self, operation: u32, payload: &str) -> String {
+        if operation == 21 {
+            return crate::scheduler::dispatch(payload);
+        }
+        // Line controllers consume one input image and only need the current scan.
+        if operation == 20 {
+            let result = self.apply(4, payload).and_then(|_| self.apply(3, ""));
+            if let Err(error) = result {
+                return format!(r#"{{"ok":false,"error":{}}}"#, error.json());
+            }
+            let state = self.simulator.as_ref().unwrap().json();
+            return format!(r#"{{"ok":true,"state":{state}}}"#);
+        }
         let result = self.apply(operation, payload);
         self.reply(result)
     }
@@ -26,7 +38,7 @@ impl Session {
             .collect::<Vec<_>>()
             .join(",");
         format!(
-            r#"{{"ok":{},"error":{},"state":{},"cursor":{},"history":[{}]}}"#,
+            r#"{{"ok":{},"error":{},"state":{},"cursor":{},"overrun":{},"history":[{}]}}"#,
             result.is_ok(),
             result
                 .err()
@@ -34,6 +46,10 @@ impl Session {
                 .unwrap_or_else(|| "null".into()),
             state,
             self.cursor,
+            self.simulator
+                .as_ref()
+                .and_then(Simulator::overrun_json)
+                .unwrap_or_else(|| "null".into()),
             history
         )
     }
@@ -155,6 +171,7 @@ impl Session {
                 let kind = match fields[0] {
                     "none" => PlantKind::None,
                     "conveyor" => PlantKind::Conveyor,
+                    "line" => PlantKind::Line,
                     "cylinder" => PlantKind::Cylinder,
                     "servo" => PlantKind::Servo,
                     "stepper" => PlantKind::Stepper,
@@ -253,7 +270,7 @@ impl Session {
                         .map(str::parse::<u32>)
                         .collect::<Result<Vec<_>, _>>()
                         .map_err(|_| Self::error("开关检测参数需要非负整数"))?;
-                    if kind != PlantKind::Conveyor
+                    if !matches!(kind, PlantKind::Conveyor | PlantKind::Line)
                         || values.len() != 8
                         || !(400..=600).contains(&values[0])
                         || !(500..=700).contains(&values[1])

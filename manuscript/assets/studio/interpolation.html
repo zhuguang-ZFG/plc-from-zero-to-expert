@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双轴直线与圆弧插补</title><link rel="stylesheet" href="studio.css">
+<style>
+body{display:block;max-width:960px;margin:auto;padding:12px;height:auto;overflow:auto;line-height:1.6}
+h1{font-size:21px;margin:0}p{color:var(--muted);margin:8px 0}
+form,section{padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+form,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{flex:1 1 120px;font-size:13px;min-width:0}
+input[type=number],input[type=range]{display:block;width:100%;min-width:0;box-sizing:border-box}input[type=range]{accent-color:var(--accent);margin:14px 0}
+svg{width:100%;display:block;background:var(--field);border-radius:8px}svg text{fill:var(--text);font:15px var(--font-mono)}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:10px}#summary{color:var(--accent)}#values{font-variant-numeric:tabular-nums;white-space:pre-line}
+@media(max-width:660px){.plots{grid-template-columns:1fr}body{padding:6px}}
+[hidden]{display:none!important}
+#editor{flex-basis:100%}textarea{display:block;width:100%;box-sizing:border-box;background:var(--field);color:var(--text);padding:8px;border:1px solid var(--line);border-radius:6px;font:15px/1.5 var(--font-mono)}
+</style>
+<script src="motion-progress.js" defer></script>
+<script src="interpolation.js" defer></script><script src="path-motion.js" defer></script>
+<script src="path-motion-ui.js" defer></script><script src="interpolation-ui.js" defer></script></head>
+<body><h1>双轴直线与圆弧插补</h1>
+<p>从 (0, 0) 静止出发。沿斜线以 50 mm/s 匀速运动时，X、Y 轴各有多快？</p>
+<label>轨迹示例 <select id="mode"><option value="line">单段直线</option><option value="ccw">逆时针圆弧</option><option value="cw">顺时针圆弧</option><option value="blend">直线 → 圆弧 → 直线</option><option value="corner">直角转弯</option></select></label>
+<form id="params">
+<div id="editor" hidden>
+<label>轨迹段（每行一段，绝对坐标，单位 mm）<textarea id="commands" rows="3" spellcheck="false"></textarea></label>
+<p>从原点开始。L 后填终点 X Y。CW（顺时针）或 CCW（逆时针）后填终点 X Y 和圆心 X Y。圆弧起终点重合表示整圆。最多 32 段。</p>
+<label>衔接方式 <select id="join"><option value="blend">相切连续，尖角停车</option><option value="stop">逐段停车</option></select></label>
+</div>
+<label>终点 X (mm)<input type="number" required min="-10000" max="10000" step="0.01" value="60"></label>
+<label>终点 Y (mm)<input type="number" required min="-10000" max="10000" step="0.01" value="80"></label>
+<label>进给 (mm/s)<input type="number" required min="1" max="1000" step="1" value="50"></label>
+<label>切向加速度 (mm/s²)<input type="number" required min="1" max="10000" step="1" value="100"></label>
+<label>周期 (ms)<input type="number" required min="1" max="1000" step="1" value="10"></label>
+<button class="primary">重新规划</button></form>
+<section><strong id="summary" role="status"></strong>
+<div id="result"><p id="values"></p>
+<div class="plots">
+<svg viewBox="0 0 400 220" role="img" aria-label="等比例 XY 轨迹，虚线为剩余路径">
+<path id="axes" stroke="var(--muted)" opacity=".55"/><text id="xlabel" x="376">X</text><text id="ylabel" y="23">Y</text>
+<path id="target" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="2"/>
+<path id="travel" fill="none" pathLength="1" stroke="var(--accent)" stroke-width="4"/><circle id="point" r="6" fill="var(--signal)"/>
+<g id="feedback-marker" visibility="hidden" stroke="#d97706" stroke-width="2" fill="none">
+<line id="deviation"/><rect id="encoder" width="16" height="16"/></g>
+<text x="12" y="210">XY / mm</text></svg>
+<svg viewBox="0 0 400 220" role="img" aria-label="合速度随时间变化，竖线为当前拍">
+<path d="M24 40V184H380" fill="none" stroke="var(--muted)"/><text x="12" y="24">合速度 / (mm/s)</text><text x="318" y="207">t / ms</text>
+<path id="profile" fill="none" stroke="var(--accent)" stroke-width="3"/><path id="marker" stroke="var(--signal)" stroke-width="2"/><circle id="speed" r="5" fill="var(--signal)"/></svg></div>
+<input type="range" id="tick" min="0" value="0" aria-label="插补拍号">
+<div class="controls"><button id="start">起点</button><button id="back">上一拍</button><button id="next">下一拍</button><button id="end">终点</button></div></div></section>
+<section id="motion">
+<strong>ST 程序驱动 · FB_MovePath</strong>
+<p>先编译，再发启动脉冲。单扫或连续执行可推进轨迹。暂停只冻结仿真，中止锁存拍号。图中速度为规划值。</p>
+<label><input type="checkbox" id="training"> 回零与限位训练（编译前选择）</label>
+<div id="interlocks" hidden>
+<p>初始位置 (4, 6) mm。双轴回零后单扫或连续执行，完成后再启动。软限位为每轴 ±90 mm。解除模拟故障 → 复位 → 回零 → 重新启动。复位保留位置。</p>
+<div class="controls">
+<button id="home-motion" disabled>双轴回零</button>
+<label>模拟硬限位 <select id="hard-limit" disabled><option value="">无</option><option>X+</option><option>X−</option><option>Y+</option><option>Y−</option></select></label>
+<button id="estop-motion" disabled aria-pressed="false" style="background:#b42318;color:white">模拟急停</button>
+</div>
+<p id="home-state" role="status"></p>
+<p>仅供离线训练。急停在模型中冻结位置，硬限位为独立开关输入，不模拟真实制动或安全回路。</p>
+</div>
+<div class="controls">
+<button id="compile-motion" class="primary" disabled>编译并接管</button>
+<button id="trigger-motion" disabled>启动脉冲</button><button id="step-motion" disabled>单扫 10 ms</button>
+<button id="play-motion" disabled>连续执行</button><button id="pause-motion" disabled>暂停</button>
+<button id="abort-motion" disabled>中止</button><button id="reset-motion" disabled>复位</button>
+<button id="exit-motion" disabled>返回手动</button></div>
+<p id="motion-state" role="status">加载示例中…</p>
+<label>模拟故障 <select id="jam"><option value="none">无卡轴</option><option value="X">X 轴卡住</option><option value="Y">Y 轴卡住</option></select></label>
+<p id="feedback" style="white-space:pre-line;font-variant-numeric:tabular-nums"></p>
+<p>圆点为指令，橙色方框为模拟反馈。任一轴误差连续 3 拍超过 2 mm 触发报警。先解除卡轴再复位。指令结束后，两轴误差连续 3 拍均不超过 0.02 mm，下一拍确认到位。等待 100 拍仍未稳定则报警。</p>
+<div id="assessment">
+<strong>运动控制综合实训 · 100 分</strong>
+<p>切换到练习稿，修正注释标出的 4 处逻辑。可在上方编译试跑，再用当前编辑器源码评分。10 个固定场景各 10 分，全部通过完成实训。评分独立运行，不改变现场状态。</p>
+<div class="controls">
+<button id="draft-motion" disabled>切换到练习稿</button>
+<button id="grade-motion" class="primary" disabled>自动评分</button>
+<button id="retry-motion" disabled>错题复练</button>
+<button id="export-motion" disabled>导出实验报告</button>
+</div>
+<p id="motion-history"></p>
+<p>练习稿全量评分满分计入学习路径。错题复练仅重跑上次全量评分未通过的场景。导出报告包含当次评分源码和各项结果。</p>
+<p id="grade-status" role="status">当前为示例稿。切换前请退出接管。</p>
+<ol id="grade-results" style="padding-left:24px;overflow-wrap:anywhere"></ol></div>
+<details id="motion-editor"><summary>编辑 ST 功能块和主程序</summary>
+<textarea id="motion-source" aria-label="轨迹控制 ST 程序" rows="16" spellcheck="false" disabled></textarea>
+<a href="../examples/PathMotion.st" download>下载原始示例</a></details></section>
+<p>直线两轴共享路程比例。默认路径长 100 mm，匀速时 X 为 30 mm/s，Y 为 40 mm/s。把终点改为 (−6, 8)，观察短行程为何没有匀速段。</p>
+<p>圆弧上的分速度沿切线变化。切向加速度只约束速率变化，未限制向心加速度或各轴负载。曲线表示连续规划。ST 模式使用简化位置闭环，不含脉冲量化或实机限位。</p></body></html>

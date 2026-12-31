@@ -53,7 +53,7 @@
     return Array.from(mapping.values());
   }
   function monitoring(graph,evidence){
-    const nodes=Object.create(null),edges={},usable=['done','partial'].includes(evidence?.status),result=()=>({nodes:Object.fromEntries(Object.entries(nodes)),edges});
+    const nodes=Object.create(null),edges={},usable=['done','partial','skipped'].includes(evidence?.status),result=()=>({nodes:Object.fromEntries(Object.entries(nodes)),edges});
     if(!usable)return result();
     // Path order is the same DFS order used by branches() and the generated ST.
     try{branches(graph);}catch{return result();}
@@ -73,8 +73,10 @@
           }
           edges[step.edge]=merge(edges[step.edge],power);
         }
-        nodes[id]={powered:evidence.output?.after??null};
-        for(const edge of next.get(id))edges[edge.index]=evidence.output?.after??null;
+        const after=evidence.output?.after;
+        const powered=typeof after==='number'?true:evidence.status==='skipped'?false:after??null;
+        nodes[id]={powered};
+        for(const edge of next.get(id))edges[edge.index]=powered;
         return;
       }
       for(const edge of next.get(id))path(edge.to,[...steps,{id,edge:edge.index}]);
@@ -255,7 +257,7 @@
       for(const group of svg.querySelectorAll('[data-node]')){
         const value=Object.hasOwn(values.nodes,group.dataset.node)?values.nodes[group.dataset.node]:undefined;group.classList.toggle('ld-powered',value?.powered===true);group.classList.toggle('ld-closed',value?.closed===true);
         const reading=group.querySelector('.ld-canvas-reading');if(!reading)continue;
-        reading.textContent=!value?'尚无执行证据':value.raw!==undefined?'读 '+(value.raw===null?'?':Number(value.raw))+' / '+(value.closed===null?'未知':value.closed?'闭合':'断开')+' / '+(value.powered===null?'未知':value.powered?'导通':'阻断'):'写 '+(value.powered===null?'?':Number(value.powered));
+        reading.textContent=!value?'尚无执行证据':value.raw!==undefined?'读 '+(value.raw===null?'?':Number(value.raw))+' / '+(value.closed===null?'未知':value.closed?'闭合':'断开')+' / '+(value.powered===null?'未知':value.powered?'导通':'阻断'):evidence.status==='skipped'?'保持原值':'写 '+(evidence.output?Number(evidence.output.after):'?');
       }
       for(const path of svg.querySelectorAll('[data-edge]')){const value=values.edges[path.dataset.edge];path.classList.toggle('ld-powered',value===true);path.dataset.power=value===true?'on':value===false?'off':'unknown';}
     }

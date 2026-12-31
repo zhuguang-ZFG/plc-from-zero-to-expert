@@ -54,6 +54,31 @@
   const nextButton=node('button','继续下一关 →');nextButton.id='next-unit';nextButton.hidden=true;
   exercisePanel.append(node('div','GRADED PRACTICE · 自动验收','eyebrow'),exTitle,exSummary,node('h3','学习目标'),exGoals,node('h3','验收场景'),exCases,scopeNote,exActions,hintList,gradeResult,nextButton);
   taskPanel.before(exercisePanel);
+  const repair=node('details',undefined,'repair-panel');
+  exercisePanel.insertBefore(repair,exActions);
+  function showRepair(exercise){
+    const task=PlcLadderLessons.repairs[exercise.id];
+    repair.open=false;repair.hidden=!task;repair.replaceChildren();
+    if(!task)return;
+    const actions=node('fieldset',undefined,'exercise-actions');
+    const feedback=node('p','先预测原故障图的实际输出，再对照验收要求修图。','hint');
+    feedback.setAttribute('role','status');
+    const load=node('button','载入故障图（可撤销）');
+    const check=node('button','验收当前梯形图','primary');
+    load.type=check.type='button';
+    load.onclick=()=>{pause();ladder.loadDraft(task.document);editorView(true);};
+    check.onclick=()=>runGrade(true);
+    for(const bit of [0,1]){
+      const predict=node('button','预测 '+bit);predict.type='button';
+      predict.onclick=()=>{
+        feedback.textContent=(bit===task.prediction?'预测正确。':'再看一次，实际为 '+task.prediction+'。')+task.reason;
+      };
+      actions.append(predict);
+    }
+    actions.append(load,check);
+    repair.append(node('summary','梯形图排错 · 预测与修复'),node('p',task.prompt),actions,feedback,
+      node('p','图纸验收临时编译当前接线，保留编辑区 ST。要单步观察图纸，请先生成并编译。','hint'));
+  }
   const eventDetails=document.createElement('details'),eventTitle=document.createElement('summary'),eventList=document.createElement('ol');
   eventDetails.className='event-log';eventTitle.textContent='最近事件 · 输入 / 输出 / 故障';eventList.setAttribute('aria-label','最近仿真事件');eventDetails.append(eventTitle,eventList);document.querySelector('.monitor').append(eventDetails);
   const layoutBar=document.createElement('div');layoutBar.className='layout-tools';
@@ -65,15 +90,16 @@
     start: {title:'启保停与输出刷新', chapter:'ch08', plant:'conveyor', guide:'先把启动置 1，扫描一次，再释放启动。电机应保持；断开允许条件，输出应停止。用指令单步区分程序值与输出端子。', source:
 `PROGRAM StartStop
 VAR_INPUT
-  xStart : BOOL;
-  xPermit : BOOL := TRUE;
-  xFeedback : BOOL;
+  xStart : BOOL;        // 点按启动，下一次扫描就可以松开
+  xPermit : BOOL := TRUE; // 断开允许时，启动也不能使电机运行
+  xFeedback : BOOL;     // 接触器反馈可能滞后，本例只观察它
 END_VAR
 VAR_OUTPUT
   xMotor : BOOL;
 END_VAR
 
-(* 允许条件为 FALSE 时，停止优先 *)
+// 右侧先读上次的 xMotor，松开启动后靠它保持运行。
+// xPermit 断开就停止。单步时先看程序值，再看刷新后的端子。
 xMotor := xPermit AND (xStart OR xMotor);
 END_PROGRAM`},
     count: {title:'光电消抖与合格计件', chapter:'ch11', plant:'none', guide:'教材原版 FB。先保持透光至少 20 ms，再遮挡至少 20 ms。短暂透光不足以重新武装；同件反复抖动不能重复计件。xEnable 控制是否接收事件，满批后计数封顶为 2。'},
@@ -92,10 +118,13 @@ VAR
   oldForward : BOOL;
   oldReverse : BOOL;
 END_VAR
+// 先保存两个方向的旧值，避免后写的方向读到本轮刚改的结果。
 oldForward := xForward;
 oldReverse := xReverse;
+// 上轮反转时禁止正转。静止时两个启动同时按下也不会起动。
 xForward := xPermit AND NOT oldReverse
   AND ((xForwardStart AND NOT xReverseStart) OR oldForward);
+// 反转同理。先断开允许，再尝试换向。
 xReverse := xPermit AND NOT oldForward
   AND ((xReverseStart AND NOT xForwardStart) OR oldReverse);
 END_PROGRAM`},
@@ -116,8 +145,11 @@ VAR
   edge : R_TRIG;
   timeout : TON;
 END_VAR
+// 按住启动只产生一次上升沿，回到原位后不会自动再走一轮。
 edge(CLK := xStart);
+// 伸出和缩回共用 3 秒。步骤 10 切到 20 时计时不中断。
 timeout(IN := iStep = 10 OR iStep = 20, PT := T#3s);
+// 先处理复位，其次处理超时，最后才允许推进动作。
 IF xReset THEN
   iStep := 0;
   xFault := FALSE;
@@ -125,6 +157,7 @@ ELSIF timeout.Q THEN
   xFault := TRUE;
   iStep := 0;
 ELSIF NOT xFault THEN
+  // 0 等待原位启动，10 伸出，20 缩回。每次扫描最多走一步。
   IF iStep = 0 AND edge.Q AND xRetracted THEN
     iStep := 10;
   ELSIF iStep = 10 AND xExtended THEN
@@ -133,6 +166,7 @@ ELSIF NOT xFault THEN
     iStep := 0;
   END_IF;
 END_IF;
+// 只有伸出时线圈得电，切到 20 后单电控阀失电回程。
 xExtend := iStep = 10 AND NOT xFault;
 END_PROGRAM`}
   };
@@ -147,6 +181,7 @@ END_PROGRAM`}
   const worker = PlcPlatform.createTransport();
   const setDiagnostic = (message, error = false) => { $('diagnostic').textContent = message; $('diagnostic').classList.toggle('error', error); };
   function pause() { clearInterval(timer); timer = null; runBaseWall = 0; $('run').textContent = '▶ 运行'; }
+  $('hmi').ontoggle=()=>controls();
   function controls() {
     const unavailable=busy||fileBusy||projectBusy||grading;
     ladder.setBusy(unavailable||workerFailed);source.readOnly=fileBusy||projectBusy||grading;
@@ -160,6 +195,7 @@ END_PROGRAM`}
     if(timer!==null)$('run').disabled=false;
     $('network-step').disabled = !runnable || !ladder.bound();
     $('reset').disabled = unavailable || compiledVersion !== version || !reply?.state;
+    $('toggle-comment').disabled=source.readOnly;
     $('compile').disabled = unavailable || workerFailed;
     $('new-ladder').disabled = unavailable || workerFailed;
     $('history').disabled = unavailable || timer !== null || compiledVersion !== version || !reply?.history?.length;
@@ -173,6 +209,8 @@ END_PROGRAM`}
     for(const button of pathPanel.querySelectorAll('.path-unit'))button.disabled=unavailable||workerFailed;
     pathReset.disabled=unavailable||workerFailed;
     gradeButton.disabled=unavailable||workerFailed||!exercisePanel.dataset.lesson;
+    const repairActions=repair.querySelector('fieldset');
+    if(repairActions)repairActions.disabled=gradeButton.disabled;
     answerButton.disabled=restartButton.disabled=gradeButton.disabled;
     hintButton.disabled=gradeButton.disabled||hintIndex>=((lessons[$('lesson').value]?.exercise?.hints)||[]).length;
     if(!nextButton.hidden)nextButton.disabled=unavailable||workerFailed||nextButton.dataset.next==='';
@@ -182,9 +220,10 @@ END_PROGRAM`}
       input.disabled=fieldUnavailable||compiledVersion!==version||!reply?.state||bound;
     });
     $('csv').disabled = $('report').disabled = unavailable || compiledVersion !== version || !reply?.state;
+    PlcHmi.update(compiledVersion===version?reply?.state:null,!!timer);
     $('build-state').textContent = compiledVersion === version ? (PlcPlatform.desktop?'Windows · Rust 原生内核':'Rust 内核 · 已编译') : '源码已变更 · 待编译';
   }
-  function dirty(clearLadder=true) { pause(); version++; compiledVersion = -1; if(clearLadder)ladder.clear(); controls(); setDiagnostic('源码已修改，请重新编译后运行。旧轨迹暂留供参考。'); }
+  function dirty(clearLadder=true) { $('step-note').hidden=true; pause(); version++; compiledVersion = -1; if(clearLadder)ladder.clear(); controls(); setDiagnostic('源码已修改，请重新编译后运行。旧轨迹暂留供参考。'); }
   worker.onmessage = ({data}) => { const task = pending.get(data.id); if (task) { pending.delete(data.id); task.resolve(data); } };
   worker.onerror = event => {
     workerFailed = true; pause(); busy = false;
@@ -254,7 +293,7 @@ END_PROGRAM`}
       const settings=[kind,kind==='none'?0:1,$('on-delay').value,$('off-delay').value,$('travel').value,p.targetSpeed,p.acceleration,p.deceleration,p.sensorResponse,p.inputFilter,p.stroke,p.parcelLength,Number(p.metalTarget),p.stepsPerRev,p.microsteps];
       if(kind==='cylinder')settings.push(p.pressureKpa,p.boreMm,p.rodMm,p.resistanceN,p.extendFlow,p.retractFlow);
       if(kind==='conveyor'&&p.motorEnabled)settings.push(p.massKg,p.radiusMm,p.frictionN,p.staticN,p.ratedMnm,p.peakMnm,p.tripMs);
-      const sensors=kind==='conveyor'?'|sensors,'+[p.photoMm,p.proximityMm,p.hysteresisTenths,p.bounceMs,p.falsePerMille,p.missPerMille,p.windowMs,p.noiseSeed].join(','):'';
+      const sensors=['conveyor','line'].includes(kind)?'|sensors,'+[p.photoMm,p.proximityMm,p.hysteresisTenths,p.bounceMs,p.falsePerMille,p.missPerMille,p.windowMs,p.noiseSeed].join(','):'';
       const timing=readTiming();
       return await command(8,settings.join(',')+sensors+'|timing,'+timingIds.map(id=>timing[id]).join(','));
     } catch(error) {setDiagnostic(error.message,true);}
@@ -262,9 +301,44 @@ END_PROGRAM`}
   const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoPulse:'光电脉冲捕获',iPhotoCount:'光电累计上升沿',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求',xA:'条件 A',xB:'条件 B',xC:'条件 C',xD:'条件 D',xStop:'停止请求',xSignal:'边沿输入',xPulse:'脉冲输入',xCloseGrip:'夹爪闭合',iTarget:'目标位置 0.1 mm',iJ1:'J1 目标 0.1°',iJ2:'J2 目标 0.1°',iJ3:'J3 目标 0.1°',iJ4:'J4 目标 0.1°',iJ5:'J5 目标 0.1°',iJ6:'J6 目标 0.1°'};
   function inputBound(name, plant) {
     if(plant.enabled&&plant.motorEnabled&&name.toLowerCase()==='xoverload')return true;
-    return plant.enabled && (['xFeedback','xProximity'].includes(name) || (plant.kind==='conveyor'&&['xphotoblocked','xphotopulse','iphotocount'].includes(name.toLowerCase())) || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
+    return plant.enabled && ((plant.kind==='stepper'&&['xptobusy','xptodone','xptoerror','xhscoverflow','iactualhz','iptosent','ihsccount'].includes(name.toLowerCase())) || ['xFeedback','xProximity'].includes(name) || (plant.kind==='line'&&['xstopped','isorted','xextended','xretracted'].includes(name.toLowerCase())) || (['line','conveyor'].includes(plant.kind)&&['xphotoblocked','xphotopulse','iphotocount'].includes(name.toLowerCase())) || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
   }
   function node(tag, text, cls) { const element=document.createElement(tag); if (text !== undefined) element.textContent=text; if(cls)element.className=cls; return element; }
+  function showOverrun(event){
+    const panel=$('overrun-detail');
+    panel.hidden=!event;
+    if(!event){panel.open=false;return;}
+    if(!panel.open)return;
+    const {scan,start,planned,elapsedUs,inputUs,executionUs,outputUs,io}=event;
+    $('overrun-time').textContent='第 '+scan+' 次扫描 · 起点 '+start+' ms · 超出 '+(elapsedUs-planned*1000)+' µs';
+    const rows=items=>items.flatMap(([label,value])=>[node('dt',label),node('dd',String(value))]);
+    $('overrun-cost').replaceChildren(...rows([
+      ['计划 / 耗时',planned*1000+' / '+elapsedUs+' µs'],
+      ['输入传输',inputUs+' µs'],['指令执行',executionUs+' µs'],['输出传输',outputUs+' µs']
+    ]));
+    const budget=planned*1000-inputUs-outputUs;
+    $('overrun-guide').textContent=budget<0?
+      '仅输入和输出传输就比计划多用 '+(-budget)+' µs。试着缩短模块延迟，或延长扫描周期。':
+      '扣除输入和输出传输后，留给指令 '+budget+' µs，实际用了 '+executionUs+' µs。试着降低每条指令耗时，再比较结果。';
+    $('overrun-io').replaceChildren(...rows(io.length?io.map(v=>[
+      (v.scope==='input'?'输入 ':'输出 ')+v.name, Number(v.value)
+    ]):[['无输入输出变量','—']]));
+  }
+  $('overrun-detail').ontoggle=()=>showOverrun(reply?.overrun);
+  // Use the compiled source line, so notes also follow edits and restored projects.
+  function showStepNote(line){
+    const note=$('step-note');
+    note.hidden=true;
+    if(!line||compiledVersion!==version)return;
+    const lines=source.value.split('\n');
+    const notes=[];
+    for(let i=line-2;i>=0&&lines[i].trimStart().startsWith('//');i--){
+      notes.unshift(lines[i].trimStart().slice(2).trim());
+    }
+    if(!notes.length)return;
+    note.textContent='第 '+line+' 行 · '+notes.join(' ');
+    note.hidden=false;
+  }
   function render() {
     const state = reply.state, plant = state.plant;
     $('time').replaceChildren(document.createTextNode(state.time+' '),node('em','ms'));
@@ -274,6 +348,12 @@ END_PROGRAM`}
       ' · 本次计划 '+t.planned+' ms · 上次间隔 '+(state.scan>1?t.interval+' ms':'—')+' · 已耗时 '+t.elapsedUs+' µs'+(t.elapsedUs>t.planned*1000?' · 扫描超期':''):'')+
       (state.fault?.code==='R_WATCHDOG'?' · 看门狗超时':'');
     $('source-location').textContent = state.line ? '当前指令 · 第 '+state.line+' 行 / 第 '+state.column+' 列' : ({ready:'准备就绪',sample:'输入已采样',refresh:'输出已刷新',fault:'执行故障'}[state.phase] || '扫描中');
+    showStepNote(state.line);
+    showOverrun(reply.overrun);
+    const stats=$('scan-stats');
+    stats.hidden=!t.completed;
+    stats.textContent='已完成 '+t.completed+' 次 · 最长 '+t.peakUs+' µs · 超期 '+t.overruns+' 次'+
+      (t.overruns?' · 最多超出 '+t.worstLateUs+' µs · 最近在第 '+t.lastOverrun+' 次扫描':'');
     const phase = state.phase === 'executed' ? 'execute' : state.phase;
     document.querySelectorAll('[data-phase]').forEach(item => item.classList.toggle('active',item.dataset.phase===phase));
     const inputVariables=state.variables.filter(v=>v.scope==='input');
@@ -336,11 +416,23 @@ END_PROGRAM`}
     if(!events.length)eventList.append(node('li','尚无输入、输出或故障变化。记录范围为当前保留的快照窗口。'));
   }
   function drawWaves() {
-    const svg=$('waves'), ns='http://www.w3.org/2000/svg', frames=reply.history.slice(0,reply.cursor+1).slice(-60);
+    const pto=reply.state.plant.kind==='stepper'&&reply.state.variables.some(v=>v.scope==='output'&&v.name.toLowerCase()==='xptostart');
+    const svg=$('waves'), ns='http://www.w3.org/2000/svg', frames=reply.history.slice(0,reply.cursor+1).slice(pto?-160:-60);
     const signals=reply.state.variables.filter(v => v.type==='BOOL' && v.scope!=='pin').slice(0,6);
     svg.replaceChildren();
     const add=(tag,attrs,text) => { const e=document.createElementNS(ns,tag); for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value); if(text!==undefined)e.textContent=text; svg.append(e); };
-    signals.forEach((signal,index) => {
+    svg.setAttribute('aria-label',pto?'脉冲频率和模拟编码器计数随时间变化':'最近快照的布尔信号波形');
+    if(pto){
+      for(const [key,label,top] of [['ptoHz','脉冲频率 Hz',16],['hsc','高速计数 HSC',126]]){
+        const values=frames.map(f=>f.plant[key]??0),lo=Math.min(0,...values),hi=Math.max(0,...values);
+        const y=v=>top+80-80*(v-lo)/Math.max(1,hi-lo);
+        add('text',{x:0,y:top+12},label);add('text',{x:0,y:top+41},String(values.at(-1)??0));
+        add('text',{x:163,y:top+6,'text-anchor':'end'},String(hi));add('text',{x:163,y:top+83,'text-anchor':'end'},String(lo));
+        add('line',{x1:175,x2:625,y1:y(0),y2:y(0)});
+        const d=frames.map((f,i)=>(i?'L':'M')+(175+450*(f.time-frames[0].time)/Math.max(1,frames.at(-1).time-frames[0].time))+' '+y(values[i])).join(' ');
+        if(d)add('path',{d,'data-series':key});
+      }
+    }else signals.forEach((signal,index) => {
       const y=25+index*31; add('text',{x:0,y:y+4},signal.name); add('line',{x1:170,x2:630,y1:y+10,y2:y+10});
       let d=''; frames.forEach((frame,i) => { const x=175+(frame.time-frames[0].time)/Math.max(1,frames.at(-1).time-frames[0].time)*450, value=frame.variables.find(v=>v.name===signal.name)?.value, level=y+(value ? -5 : 10); d+=(i ? 'H'+x+'V'+level : 'M'+x+' '+level); }); add('path',{d});
     });
@@ -348,7 +440,19 @@ END_PROGRAM`}
   }
   function loadPathProgress(){try{const data=JSON.parse(localStorage.getItem('plc-studio-path-v1')||'{}');if(data&&typeof data==='object'&&!Array.isArray(data)&&data.completed&&typeof data.completed==='object'&&!Array.isArray(data.completed))return{completed:data.completed};}catch{}return{completed:{}};}
   function savePathProgress(){try{localStorage.setItem('plc-studio-path-v1',JSON.stringify(pathProgress));}catch{}}
-  function isUnitDone(unit){return Boolean(pathProgress.completed[unit.id])||(unit.kind==='lesson'&&tasks.isComplete(unit.lesson));}
+  let motionResult=PlcMotionProgress.read();
+  const motionFrame=$('interpolation-dialog').querySelector('iframe');
+  window.addEventListener('motion-assessed',event=>{
+    motionResult=event.detail;
+    renderPath();
+  });
+  window.addEventListener('storage',event=>{
+    if(event.key===PlcMotionProgress.key||event.key===null){motionResult=PlcMotionProgress.read();renderPath();}
+  });
+  function isUnitDone(unit){
+    if(unit.kind==='lab')return motionResult?.best===100;
+    return Boolean(pathProgress.completed[unit.id])||(unit.kind==='lesson'&&tasks.isComplete(unit.lesson));
+  }
   function doneSet(){const set=new Set();for(const unit of PlcCurriculum.units)if(isUnitDone(unit))set.add(unit.id);return set;}
   function pathUnavailable(){return busy||fileBusy||projectBusy||grading||workerFailed;}
   function renderPath(){
@@ -366,9 +470,10 @@ END_PROGRAM`}
         const complete=done.has(unit.id),current=unit.id===currentUnitId;
         const button=node('button',undefined,'path-unit'+(complete?' done':'')+(current?' current':''));button.type='button';button.dataset.unit=unit.id;
         if(current)button.setAttribute('aria-current','true');
-        button.disabled=disabled||!Object.hasOwn(lessons,unit.lesson);
+        button.disabled=disabled||(unit.kind!=='lab'&&!Object.hasOwn(lessons,unit.lesson));
         const mark=node('span',complete?'✓':'○','path-mark');mark.setAttribute('aria-hidden','true');
-        const text=node('span',undefined,'path-unit-text');text.append(node('b',unit.title),node('small',(unit.kind==='exercise'?'自动验收':'观察实验')+' · '+unit.brief));
+        const label=unit.kind==='lab'?(motionResult?'最高 '+motionResult.best+' 分':'综合实训'):unit.kind==='exercise'?'自动验收':'观察实验';
+        const text=node('span',undefined,'path-unit-text');text.append(node('b',unit.title),node('small',label+' · '+unit.brief));
         button.append(mark,text);button.onclick=()=>selectUnit(unit.id).catch(error=>setDiagnostic(error.message,true));
         const li=node('li');li.append(button);list.append(li);
       }
@@ -389,9 +494,16 @@ END_PROGRAM`}
     const exercise=lessons[key]?.exercise;
     if(!exercise){exercisePanel.hidden=true;exercisePanel.dataset.lesson='';caseItems=[];nextButton.hidden=true;nextButton.dataset.next='';return;}
     exercisePanel.hidden=ladder.example()?true:false;exercisePanel.dataset.lesson=key;
+    showRepair(exercise);
     exTitle.textContent=exercise.title;exSummary.textContent=exercise.summary;
     exGoals.replaceChildren(...exercise.objectives.map(text=>node('li',text)));
-    caseItems=exercise.tests.map(test=>{const li=node('li');li.append(node('b','○ '+test.name));return li;});
+    caseItems=exercise.tests.map(test=>{
+      const li=node('li');
+      const spans=test.steps.filter(step=>step.everyScan).map(step=>step.scans+' 拍');
+      li.dataset.title=test.name+(spans.length?'（逐拍检查 '+spans.join('、')+'）':'');
+      li.append(node('b','○ '+li.dataset.title));
+      return li;
+    });
     exCases.replaceChildren(...caseItems);
     const hints=exercise.hints||[];hintIndex=0;hintList.hidden=true;hintList.replaceChildren();hintButton.textContent='查看提示（共 '+hints.length+' 条）';hintButton.hidden=!hints.length;
     gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','尚未验收：修改程序后点击“自动验收”。','hint'));
@@ -414,7 +526,7 @@ END_PROGRAM`}
     cases.forEach((entry,index)=>{
       const li=caseItems[index];if(!li)return;
       li.className=entry.ok?'case-pass':'case-fail';
-      li.replaceChildren(node('b',(entry.ok?'✓ ':'✗ ')+entry.name));
+      li.replaceChildren(node('b',(entry.ok?'✓ ':'✗ ')+li.dataset.title));
       if(entry.error)li.append(node('p',entry.error,'grade-detail'));
       for(const check of (entry.checks||[]).filter(item=>!item.ok))li.append(node('p',check.text,'grade-detail'));
     });
@@ -423,27 +535,44 @@ END_PROGRAM`}
     const data=await new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject});worker.postMessage({id,version,operation,payload});});
     return data.result;
   }
-  async function runGrade(){
+  async function runGrade(fromDiagram=false){
     if(pathUnavailable())return;
     const key=$('lesson').value,lesson=lessons[key],exercise=lesson?.exercise;
     if(!exercise)return;
+    let submission=source.value;
+    if(fromDiagram){
+      try{submission=PlcLadder.generate(ladder.document()).source;}
+      catch(error){
+        for(const li of caseItems){li.className='';li.replaceChildren(node('b','○ '+li.dataset.title));}
+        renderGrade({error:'梯形图无法生成 ST：'+error.message});
+        return;
+      }
+    }
     pause();grading=true;controls();
     gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','正在用 Rust 内核运行 '+exercise.tests.length+' 个验收场景…','grade-summary'));
     caseItems.forEach((li,index)=>{li.className='';li.replaceChildren(node('b','… '+exercise.tests[index].name));});
     let result;
-    try{result=await PlcGrader.grade(exercise,source.value,rawCommand);}
+    try{result=await PlcGrader.grade(exercise,submission,rawCommand);}
     catch(error){result={ok:false,error:'验收执行失败：'+error.message,compileError:null,cases:[]};}
     renderGrade(result);
+    if(fromDiagram)gradeResult.prepend(node('b','本次验收对象 · 梯形图'));
     const unit=PlcCurriculum.unitForLesson(key);
     if(result.ok&&unit){pathProgress.completed[unit.id]={at:new Date().toISOString(),cases:result.cases.length};savePathProgress();}
     grading=false;controls();
     await compileSource();
-    if(result.ok)setDiagnostic('自动验收通过：'+result.cases.length+' 个场景全部符合预期。当前程序已重新编译，可继续单步观察。');
+    if(result.ok&&fromDiagram&&compiledVersion===version)setDiagnostic('梯形图验收通过。已恢复编辑区 ST，单步观察图纸前请生成并编译。');
+    else if(result.ok&&!fromDiagram)setDiagnostic('自动验收通过：'+result.cases.length+' 个场景全部符合预期。当前程序已重新编译，可继续单步观察。');
     renderPath();
   }
   async function selectUnit(unitId){
     if(pathUnavailable())return;
     const unit=PlcCurriculum.units.find(item=>item.id===unitId);
+    if(unit?.kind==='lab'){
+      motionFrame.dataset.practice='1';
+      $('open-interpolation').click();
+      motionFrame.contentWindow?.openMotionPractice?.();
+      return;
+    }
     if(!unit||!Object.hasOwn(lessons,unit.lesson))return;
     if(unit.id===currentUnitId&&unit.lesson===$('lesson').value)return;
     await loadLesson(unit.lesson);
@@ -460,6 +589,7 @@ END_PROGRAM`}
     applyTiming(saved?.timing??timingSettings());
     equipment.apply(saved?.equipment??lesson.settings);
     $('travel').value=saved?.travel??lesson.settings?.travel??1000;
+    if(!saved&&lesson.plant==='line'){ $('on-delay').value=20; $('off-delay').value=30; }
     if(saved){
       $('on-delay').value=saved.onDelay;
       $('off-delay').value=saved.offDelay;
@@ -474,9 +604,31 @@ END_PROGRAM`}
   $('source-location').title='跳转到当前指令';
   $('source-location').onclick=()=>{if(reply?.state?.line)selectLine(reply.state.line);};
   $('source-location').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();$('source-location').click();}};
+  function toggleComment(){
+    if(source.readOnly)return;
+    const text=source.value, a=source.selectionStart, b=source.selectionEnd;
+    const start=text.slice(0,a).lastIndexOf('\n')+1;
+    const next=text.indexOf('\n',b>a?b-1:b);
+    const end=next<0?text.length:next;
+    const lines=text.slice(start,end).split('\n');
+    const nonempty=lines.filter(line=>line.trim());
+    const uncomment=nonempty.length>0&&nonempty.every(line=>line.trimStart().startsWith('//'));
+    const updated=lines.map(line=>{
+      if(lines.length>1&&!line.trim())return line;
+      return uncomment?line.replace(/^(\s*)\/\/ ?/,'$1'):line.replace(/^(\s*)/,'$1// ');
+    }).join('\n');
+    source.setRangeText(updated,start,end,'select');
+    if(a===b){
+      const pos=Math.max(start,Math.min(start+updated.length,a+updated.length-(end-start)));
+      source.setSelectionRange(pos,pos);
+    }
+    source.focus();source.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  $('toggle-comment').onclick=toggleComment;
   source.addEventListener('input',dirty);
   source.addEventListener('keydown',event => {
     if(fileBusy||projectBusy)return;
+    if((event.ctrlKey||event.metaKey)&&event.key==='/'){event.preventDefault();toggleComment();return;}
     if((event.ctrlKey||event.metaKey)&&event.key==='Enter') {event.preventDefault();if(!busy&&!fileBusy&&!projectBusy)compileSource();}
     if(event.key==='Tab') {event.preventDefault();source.setRangeText('  ',source.selectionStart,source.selectionEnd,'end');dirty();}
   });
@@ -522,7 +674,15 @@ END_PROGRAM`}
     await compileSource();renderPath();
   };
   nextButton.onclick=()=>{if(pathUnavailable())return;const next=PlcCurriculum.nextUnit(doneSet(),currentUnitId);if(next)selectUnit(next.id).catch(error=>setDiagnostic(error.message,true));};
-  pathReset.onclick=()=>{if(pathUnavailable())return;pathProgress={completed:{}};savePathProgress();tasks.clear();renderPath();setDiagnostic('已重置学习路径与观察任务进度。');};
+  pathReset.onclick=()=>{
+    if(pathUnavailable())return;
+    pathProgress={completed:{}};savePathProgress();tasks.clear();
+    motionResult=null;
+    const saved=PlcMotionProgress.save(null);
+    motionFrame.contentWindow?.resetMotionProgress?.();
+    renderPath();
+    setDiagnostic(saved?'已重置学习路径、观察任务和运动实训成绩。':'运动实训本地记录清除失败。',!saved);
+  };
   function applyTheme(theme){
     const value=theme==='dark'?'dark':'light';
     document.documentElement.dataset.theme=value;
@@ -603,12 +763,14 @@ END_PROGRAM`}
       return result;
     });
     const deviceFields=[['speed','device_velocity_'+(reply.state.plant.kind==='arm'?'deg_s':'mm_s')],['position','device_position_'+(reply.state.plant.kind==='arm'?'0_1deg':'0_1mm')],['driveDirection','device_drive_direction'],['rawSensor','photo_geometry'],['sensorOutput','photo_output'],['sensor','photo_filtered'],['photoEdges','photo_edges'],['proximity','proximity_input'],['axisAlarm','axis_alarm'],['inPosition','axis_in_position'],['pulseCount','step_command_count'],['actualSteps','step_actual_count'],['missedSteps','step_lost_count']];
+    if(reply.state.plant.kind==='stepper')deviceFields.push(['ptoHz','pto_frequency_hz'],['ptoForward','pto_forward'],['ptoSent','pto_sent'],['ptoTarget','pto_target'],['ptoBusy','pto_busy'],['ptoDone','pto_done'],['ptoError','pto_error'],['hsc','hsc_count'],['hscOverflow','hsc_overflow']);
+    if(reply.state.plant.kind==='line')deviceFields.push(['sorted','sorted_total'],['stopped','belt_stopped'],['pushCommand','push_command']);
     const units=reply.state.plant.kind==='servo'?'0_1mm':'0_1deg';
     const axisFields=reply.state.plant.kind==='arm'?6:['servo','stepper'].includes(reply.state.plant.kind)?1:0;
-    return ['time_ms,scan,phase,scan_start_ms,interval_ms,planned_ms,elapsed_us,'+[...fields.map(f=>f.name),...deviceFields.map(f=>f[1]),...Array.from({length:axisFields},(_,i)=>'axis'+(i+1)+'_position_'+units)].join(','),...reply.history.slice(0,reply.cursor+1).map(s=>[s.time,s.scan,s.phase,s.task.start,s.task.interval,s.task.planned,s.task.elapsedUs,...fields.map(f=>Number(s.variables[f.index][f.key])),...deviceFields.map(([key])=>s.plant[key]==null?'':Number(s.plant[key])),...s.plant.axes.slice(0,axisFields).map(a=>a.position)].join(','))].join('\n');
+    return ['time_ms,scan,phase,scan_start_ms,interval_ms,planned_ms,elapsed_us,completed_scans,overruns,peak_us,worst_late_us,last_overrun_scan,'+[...fields.map(f=>f.name),...deviceFields.map(f=>f[1]),...Array.from({length:axisFields},(_,i)=>'axis'+(i+1)+'_position_'+units)].join(','),...reply.history.slice(0,reply.cursor+1).map(s=>[s.time,s.scan,s.phase,s.task.start,s.task.interval,s.task.planned,s.task.elapsedUs,s.task.completed,s.task.overruns,s.task.peakUs,s.task.worstLateUs,s.task.lastOverrun,...fields.map(f=>Number(s.variables[f.index][f.key])),...deviceFields.map(([key])=>s.plant[key]==null?'':Number(s.plant[key])),...s.plant.axes.slice(0,axisFields).map(a=>a.position)].join(','))].join('\n');
   }
   $('csv').onclick=()=>download('plc-trace.csv',csv(),'text/csv;charset=utf-8');
-  $('report').onclick=()=>{try{return download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,trace:reply.history.slice(0,reply.cursor+1)},null,2));}catch(error){setDiagnostic(error.message,true);}};
+  $('report').onclick=()=>{try{return download('plc-experiment.json',JSON.stringify({format:'plc-studio-report',version:1,project:project(),scope:'最近最多 256 个状态；不是完整运行日志',final:reply.state,overrun:reply.overrun,trace:reply.history.slice(0,reply.cursor+1)},null,2));}catch(error){setDiagnostic(error.message,true);}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();controls();}});
   window.addEventListener('beforeunload',()=>{
     if(PlcPlatform.desktop&&!projectBusy)try{localStorage.setItem('plc-studio-v1',JSON.stringify(project()));}catch{}

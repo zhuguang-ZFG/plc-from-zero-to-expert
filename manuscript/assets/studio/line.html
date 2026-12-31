@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modbus 通讯与整线实训</title>
+<link rel="stylesheet" href="studio.css">
+<style>
+body{padding:14px;max-width:1260px;margin:auto}h1{font-size:21px;margin:0}h2{font-size:16px;margin-bottom:10px}
+.row,.fields{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fields{margin:10px 0;align-items:end}
+label{display:grid;gap:4px;min-width:0}input,select{max-width:100%}input[type=number]{width:84px}
+.grid,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}article,.metrics div{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+strong{display:block;font:600 22px var(--font-mono);color:var(--accent);overflow-wrap:anywhere}p,small{color:var(--muted)}
+pre{font:12px/1.75 var(--font-mono);overflow:auto;background:var(--field);padding:10px;border-radius:8px;max-height:260px;margin-bottom:0}
+canvas{width:100%;height:138px;margin-top:12px}#status{color:var(--warn);font-weight:bold}#status.ok{color:var(--signal)}
+#result{white-space:pre-line;color:var(--text)}.wide{grid-column:1/-1}summary{cursor:pointer;color:var(--accent);margin-top:10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:6px}article{padding:10px}}
+</style></head><body>
+<h1>通讯与整线实训 · 恒温包装线</h1>
+<p>离线模型 · 每步 200 ms。先快进 20 秒，观察升温与交接，再注入故障，对照报文和趋势。解除故障后下次采样自动恢复。</p>
+<div class="fields">
+<label>主站<select id="mode"><option>RTU</option><option>TCP</option></select></label>
+<label>故障注入<select id="fault"><option value="none">正常</option><option value="offline">总线断开</option><option value="late">应答迟到</option><option value="wire">AI 断线</option><option value="trip">变频器跳闸</option><option value="blocked">包装站未就绪</option></select></label>
+<button id="runLine" class="primary" disabled>连续运行</button><button id="pause">暂停</button><button id="one" disabled>单步</button><button id="fast" disabled>快进 20 秒</button><button id="restart" disabled>重置现场</button>
+</div>
+<div class="row"><b id="time"></b><span id="status" role="status">正在加载 PLC 内核…</span></div>
+<div class="metrics"><div>温控表 · °C<strong id="pv"></strong></div><div>加热 · %<strong id="heat"></strong></div><div>变频器 · Hz<strong id="speed"></strong></div><div>已包装 · 件<strong id="count"></strong></div></div>
+<div class="grid">
+<article><h2>01　Modbus 主从轮询</h2>
+<p id="format"></p><p>03 读两个保持寄存器，06 写偏移 1。超时 30 ms，重试一次，迟到帧丢弃。时间戳为采样时刻。</p>
+<pre id="frames"></pre></article>
+<article><h2>02　设备与接线</h2>
+<p>AI0 接 4–20 mA 变送器，DI0 接运行许可，DO0 接包装确认灯。地址从 0 起，40001 只读，40002 可写。</p>
+<pre id="registers"></pre>
+<div class="fields"><label>AI0 量程上限 °C<input id="span" type="number" min="50" max="200" value="100"></label>
+<label>DI0 接线<select id="permit"><option value="1">闭合</option><option value="0">断开</option></select></label></div>
+<p>工程量 = (μA − 4000) × 上限 ÷ 16000。传感器实际量程 0–100°C。</p></article>
+<article><h2>03　PID 温控</h2>
+<div class="fields"><label>Kp<input id="kp" type="number" min="0" max="20" step="0.1" value="3"></label><label>Ki<input id="ki" type="number" min="0" max="10" step="0.1" value="0.8"></label><label>Kd<input id="kd" type="number" min="0" max="10" step="0.1" value="0.1"></label></div>
+<p>最近 20 秒 · 蓝线温度 °C，橙线加热 %，绿线电流 mA × 5。纵轴 0–100，失效采样留空。</p>
+<canvas id="plot" width="880" height="276" aria-label="温度、加热与电流趋势"></canvas>
+<details><summary>逐拍数据</summary><pre id="samples"></pre></details></article>
+<article><h2>04　HMI 组态</h2>
+<p>绑定数值显示和写入目标。写入后在下次轮询发送 06，核对设备回读。通讯失效时禁写。</p>
+<div class="fields"><label>显示名称<input id="alias" maxlength="20" value="加热区"></label><label>读地址<select id="tag"><option>1 · 40001 / μA</option><option>1 · 40002 / 0.1°C</option><option>2 · 40001 / 0.01 Hz</option><option>2 · 40002 / 0.01 Hz</option><option>3 · 40001 / DI</option><option>3 · 40002 / DO</option></select></label></div>
+<strong id="display"></strong>
+<div class="fields"><label>写地址<select id="target"><option value="sp">1 · 40002 / °C</option><option value="hz">2 · 40002 / Hz</option></select></label><label>工程值<input id="command" type="number" min="0" max="100" step="0.1" value="60"></label><button id="send" disabled>写入</button></div>
+<p id="pending"></p></article>
+<article><h2>05　双 PLC 交接 · ST</h2>
+<p>温差 ≤ 2°C 且给定和反馈均 ≥ 5 Hz 时就绪。两站读取上拍对方信号，确认上升沿计一件。连续等待 5 拍报警。</p>
+<div class="fields"><label>供料站 A · xRequest :=<input id="feed" size="32"></label><label>包装站 B · xAck :=<input id="pack" size="32"></label></div>
+<button id="compileLine" disabled>编译两站并重置</button><pre id="handshake"></pre></article>
+<article><h2>06　工程考核</h2>
+<p>用当前程序与参数独立复测。目标为 60°C、30 Hz，检查稳态、交接、异常停机与恢复。另有随机故障诊断题。</p>
+<div class="fields"><button id="grade" disabled>运行验收</button><button id="challenge" disabled>抽取故障</button></div>
+<div id="quiz" hidden><p>观察当前现场和报文，选择故障原因。</p><div class="fields"><select aria-label="诊断答案" id="answer"></select><button id="submit">提交诊断</button></div></div>
+<p id="result" role="status"></p></article></div>
+<p>仅用于离线训练。虚拟报文不连接真实网络或串口，现场复位和安全联锁需另行设计。关闭本页后实验数据不保存。</p>
+<script src="modbus.js"></script><script src="line.js"></script><script src="line-ui.js"></script></body></html>

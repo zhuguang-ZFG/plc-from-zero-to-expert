@@ -12,12 +12,15 @@ rustup target add wasm32-unknown-unknown
 python tools/build_desktop.py
 ```
 
-输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.11-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
+输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.14-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
 
 开发运行：在 `desktop/` 执行 `npm ci`，再执行 `npm run dev`。CLI 使用固定版本，Rust 使用提交的 Cargo.lock；新增依赖后核对锁文件。`cargo-platform` 锁定为 0.3.2，以兼容 Rust 1.95，避免新版的 1.97 要求。
 
 ## 使用
 
+- 0.1.14 学习路径扩展至 22 个单元。运动控制综合实训支持本机成绩与源码保存、错题复练和 JSON 报告导出。只有练习稿全量评分达到 100 分才计入学习进度。
+- 0.1.13 新增最近超期详情，保留分阶段耗时、输入映像和输出端子值，支持实验报告导出。
+- 0.1.12 记录已完成扫描的耗时峰值、超期次数、最大超期量和最近超期扫描序号，可随历史回退和 CSV 导出。
 - 0.1.11 减少逐指令复制和历史记录开销，构建时只复制本版安装包。
 - 0.1.10 支持扫描周期、抖动、指令与模块耗时、看门狗和光电脉冲捕获。
 - 0.1.9 梯形图新增 TOF / TP / CTU / SET / RESET 元件与 10 个循序示例；ST 内核新增 TOF / TP 定时器；学习路径增至 19 个单元与 11 个自动验收练习（新增 SET / RESET 与 TOF / TP）。CTU 可输出 Q、CV 与可选复位变量；TOF / TP 解释显示真实引脚记录。自动验收只覆盖练习列出的场景，不是任意程序的等价性证明；不包含自定义 FB、数组、结构体、比较 / 算术梯形图块或物理设备验证。
@@ -47,7 +50,7 @@ cargo test --manifest-path desktop/src-tauri/Cargo.toml --locked
 cargo clippy --manifest-path desktop/src-tauri/Cargo.toml --locked --all-targets -- -D warnings
 node --test tests/studio-platform.test.cjs
 python -m pip install -r requirements-browser.txt
-python tests/studio_desktop.py dist/PLC-Studio-0.1.11-windows-x64.exe
+python tests/studio_desktop.py dist/PLC-Studio-0.1.14-windows-x64.exe
 ```
 
 离线站点暂存于 `.tmp/desktop-site/`；App 图标由 `tools/build_desktop.py` 生成，构建产物与依赖缓存不提交。桌面依赖采用各自许可证，Rust 核心仍保持无第三方依赖。桌面版本没有改变 PLC 支持范围和教学语义。

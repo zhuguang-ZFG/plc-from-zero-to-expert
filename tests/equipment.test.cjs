@@ -20,6 +20,17 @@ for(const [id,lesson]of Object.entries(equipment.lessons))test('actual WASM comp
   let result=send(9,'600');assert.equal(result.ok,true);assert.equal(result.state.plant.inPosition,true);
   if(id==='servo')assert.equal(result.state.plant.position,800);
   else {assert.equal(result.state.plant.axes[2].position,650);assert.equal(result.state.plant.joints.length,7);}
+ }else if(id==='pto'){
+  assert.equal(lesson.source,fs.readFileSync('manuscript/assets/examples/PulsePosition.st','utf8').replace(/\r/g,'').trim());
+  send(4,'xStart=1');
+  const atPeak=send(9,'23').state.plant;
+  assert.equal(atPeak.ptoHz,4000);assert.equal(atPeak.hsc,400);
+  assert.equal(send(3).state.plant.hsc,440);
+  const end=send(9,'39').state;
+  assert.equal(end.plant.ptoDone,true);assert.equal(end.plant.hsc,1600);
+  assert.equal(end.variables.find(v=>v.name==='xVerified').output,true);
+  send(4,'xStart=0\nxForward=0');send(3);send(4,'xStart=1');
+  assert.equal(send(9,'61').state.plant.hsc,0);
  }else if(id==='stepper'){
   send(9,'4');send(4,'xPulse=1');assert.equal(send(3).state.plant.actualSteps,1);
   assert.equal(send(9,'10').state.plant.actualSteps,1);
@@ -160,4 +171,46 @@ test('jitter and sensor latch replay identically across playback batches',async(
  send(6,String(start.cursor));assert.deepEqual(send(3).state,second);
  for(let t=1000;t<=10000;t+=1000)send(11,String(t));
  assert.deepEqual(send(1).state,final);
+});
+
+test('completed scan statistics survive history eviction and restore the selected branch',async()=>{
+ const send=await session();send(0,equipment.lessons.sensors.source);
+ assert.ok(send(8,belt+'5,0,2,500,2,0').ok);
+ const batch=send(9,'300');assert.ok(batch.history.length<300);
+ const t=batch.state.task;
+ assert.deepEqual([t.completed,t.overruns,t.peakUs,t.worstLateUs,t.lastOverrun],[300,300,5500,500,300]);
+ const branch=send(6,'1').state;
+ assert.equal(branch.task.overruns,branch.scan);
+ assert.equal(send(2).state.task.completed,branch.scan);
+ assert.deepEqual(send(3).state,batch.history[2]);
+ assert.equal(send(5).state.task.peakUs,0);
+ send(8,belt+'5,0,2,500,2,5');
+ const trip=send(3).state.task;
+ assert.deepEqual([trip.completed,trip.overruns,trip.lastOverrun],[0,0,0]);
+});
+test('scan statistics compare exact costs against each jittered deadline',async()=>{
+ const send=await session();send(0,equipment.lessons.sensors.source);
+ send(8,belt+'5,1,1,1000,1,0');
+ const result=send(11,'200');
+ const scans=result.history.filter(s=>s.phase==='refresh');
+ const late=scans.filter(s=>s.task.planned===4);
+ assert.ok(late.length>0&&scans.some(s=>s.task.planned===5));
+ const t=result.state.task;
+ assert.equal(t.overruns,late.length);assert.equal(t.lastOverrun,late.at(-1).scan);
+ assert.equal(t.completed,scans.length);assert.equal(t.worstLateUs,1000);
+});
+
+test('last overrun is a frozen I/O image even beyond the trace window',async()=>{
+ const send=await session();
+ assert.ok(send(0,'PROGRAM P VAR_INPUT slow:BOOL; END_VAR VAR_OUTPUT q:BOOL; END_VAR q:=slow; IF slow THEN q:=TRUE; END_IF; END_PROGRAM').ok);
+ assert.ok(send(8,'none,0,0,0,1000,200|timing,4,0,1,1000,1,0').ok);
+ send(4,'slow=1');const first=send(3);
+ // The taken branch executes assignment, branch, assignment and exit jump.
+ assert.deepEqual(first.overrun,{scan:1,start:0,planned:4,elapsedUs:6000,inputUs:1000,executionUs:4000,outputUs:1000,
+  io:[{name:'slow',scope:'input',value:true},{name:'q',scope:'output',value:true}]});
+ send(4,'slow=0');const later=send(9,'300');
+ assert.ok(later.history[0].scan>1);assert.deepEqual(later.overrun,first.overrun);
+ send(4,'slow=1');assert.equal(send(3).overrun.scan,302);
+ assert.deepEqual(send(6,'0').overrun,first.overrun);
+ assert.equal(send(5).overrun,null);
 });

@@ -68,6 +68,69 @@ impl Axis {
         self.precise_position == i64::from(self.target) * 1000 && self.precise_velocity == 0
     }
 }
+/// Relative move captured at the rising edge. Time advances only when ready.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) struct PulseCommand {
+    pub start: bool,
+    pub stop: bool,
+    pub forward: bool,
+    pub steps: i16,
+    pub hz: i16,
+    pub accel: i16,
+    pub decel: i16,
+}
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct PulseTrain {
+    command: PulseCommand,
+    previous_start: bool,
+    elapsed_ms: u32,
+    pub busy: bool,
+    pub done: bool,
+    pub error: bool,
+    pub sent: i32,
+    pub hz: i32,
+    pub target: i64,
+}
+impl PulseTrain {
+    fn abort(&mut self) {
+        self.busy = false;
+        self.done = false;
+        self.hz = 0;
+    }
+    // Integrate the continuous triangular/trapezoidal velocity profile at integer
+    // millisecond boundaries. Quantize cumulative distance, never per-tick speed.
+    fn tick(&mut self) -> i64 {
+        self.elapsed_ms += 1;
+        let c = self.command;
+        let (a, d, n) = (f64::from(c.accel), f64::from(c.decel), f64::from(c.steps));
+        let peak = f64::from(c.hz).min((2.0 * n * a * d / (a + d)).sqrt());
+        let up = peak / a;
+        let down = peak / d;
+        let duration = n / peak + (up + down) * 0.5;
+        let t = f64::from(self.elapsed_ms) / 1000.0;
+        let (speed, distance) = if t + 1e-10 >= duration {
+            self.busy = false;
+            self.done = true;
+            (0.0, n)
+        } else if t < up {
+            (a * t, 0.5 * a * t * t)
+        } else if t < duration - down {
+            (peak, peak * (t - up * 0.5))
+        } else {
+            let left = duration - t;
+            (d * left, n - 0.5 * d * left * left)
+        };
+        self.hz = speed.round() as i32;
+        let next = if self.done {
+            i32::from(c.steps)
+        } else {
+            ((distance + 1e-9).floor() as i32).clamp(self.sent, i32::from(c.steps) - 1)
+        };
+        let delta = next - self.sent;
+        self.sent = next;
+        i64::from(delta)
+    }
+}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Motion {
     pub axes: [Axis; 6],
@@ -75,6 +138,9 @@ pub struct Motion {
     pub in_position: bool,
     pub gripper_command: bool,
     pub gripper_closed: bool,
+    pub pto: PulseTrain,
+    pub hsc: i64,
+    hsc_reset_held: bool,
     pub pulse_count: i64,
     pub actual_steps: i64,
     pub missed_steps: u64,
@@ -93,6 +159,9 @@ impl Default for Motion {
             in_position: true,
             gripper_command: false,
             gripper_closed: false,
+            pto: PulseTrain::default(),
+            hsc: 0,
+            hsc_reset_held: false,
             pulse_count: 0,
             actual_steps: 0,
             missed_steps: 0,
@@ -131,15 +200,64 @@ impl Motion {
     pub(crate) fn pulse(&mut self, enabled: bool, pulse: bool, direction: bool, jam: bool) {
         self.direction = direction;
         if pulse && !self.previous_pulse && enabled {
-            let delta = if direction { 1 } else { -1 };
-            self.pulse_count += delta;
-            if jam {
-                self.missed_steps += 1;
-            } else {
-                self.actual_steps += delta;
-            }
+            self.emit_steps(1, jam);
         }
         self.previous_pulse = pulse;
+    }
+    pub(crate) fn reset_counter(&mut self, reset: bool) {
+        if reset && !self.hsc_reset_held {
+            self.hsc = 0;
+        }
+        self.hsc_reset_held = reset;
+    }
+    pub(crate) fn position_command(&mut self, c: PulseCommand, enabled: bool) {
+        let rising = c.start && !self.pto.previous_start;
+        self.pto.previous_start = c.start;
+        if !enabled || c.stop {
+            self.pto.abort();
+            self.pto.error = false;
+            self.in_position = false;
+        } else if rising && !self.pto.busy {
+            self.pto.abort();
+            self.pto.sent = 0;
+            self.in_position = false;
+            self.pto.error = [c.steps, c.hz, c.accel, c.decel].iter().any(|&v| v <= 0);
+            if self.pto.error {
+                return;
+            }
+            self.direction = c.forward;
+            let count = i64::from(c.steps);
+            self.pto.target = self.pulse_count + if c.forward { count } else { -count };
+            self.pto.command = c;
+            self.pto.elapsed_ms = 0;
+            self.pto.busy = true;
+        }
+    }
+    pub(crate) fn pulse_tick(&mut self, ready: bool, failed: bool, jam: bool) {
+        if !self.pto.busy {
+            return;
+        }
+        if failed {
+            self.pto.abort();
+            self.pto.error = true;
+            return;
+        }
+        if !ready {
+            return;
+        }
+        let count = self.pto.tick();
+        self.emit_steps(count, jam);
+        self.in_position = self.pto.done && self.actual_steps == self.pto.target;
+    }
+    fn emit_steps(&mut self, count: i64, jam: bool) {
+        let delta = if self.direction { count } else { -count };
+        self.pulse_count += delta;
+        if jam {
+            self.missed_steps += count as u64;
+        } else {
+            self.actual_steps += delta;
+            self.hsc += delta;
+        }
         self.axes[0].position = (self.actual_steps * 3600
             / i64::from(self.steps_per_rev * self.microsteps))
         .clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32;

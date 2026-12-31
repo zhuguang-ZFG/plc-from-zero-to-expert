@@ -11,12 +11,14 @@ pub(crate) enum Scope {
 pub(crate) struct Declaration {
     pub names: Vec<Token>,
     pub type_name: Token,
+    pub bounds: Option<(i16, i16)>,
     pub initial: Option<Expr>,
     pub scope: Scope,
 }
 #[derive(Debug)]
 pub(crate) struct Unit {
-    pub name: String,
+    pub name: Token,
+    pub main: bool,
     pub declarations: Vec<Declaration>,
     pub body: Vec<Statement>,
 }
@@ -28,6 +30,7 @@ pub(crate) struct Expr {
 #[derive(Debug)]
 pub(crate) enum ExprKind {
     Atom(String),
+    Index(String, Box<Expr>),
     Unary(String, Box<Expr>),
     Binary(String, Box<Expr>, Box<Expr>),
 }
@@ -38,17 +41,99 @@ pub(crate) struct Statement {
 }
 #[derive(Debug)]
 pub(crate) enum StatementKind {
-    Assign(String, Expr),
+    Assign(String, Option<Expr>, Expr),
     Call(String, Vec<(Token, Expr)>),
     If(Vec<(Expr, Vec<Statement>)>, Vec<Statement>),
 }
-pub(crate) fn parse(source: &str) -> Result<Unit, Diagnostic> {
+pub(crate) struct Record {
+    pub name: Token,
+    pub fields: Vec<Declaration>,
+}
+pub(crate) struct Source {
+    pub units: Vec<Unit>,
+    pub records: Vec<Record>,
+}
+fn parse_declarations(
+    p: &mut Parser,
+    scope: Scope,
+    end: &str,
+) -> Result<Vec<Declaration>, Diagnostic> {
+    let mut declarations = Vec::new();
+    while !p.is(end) {
+        let mut names = vec![p.identifier()?];
+        while p.eat(",") {
+            names.push(p.identifier()?);
+        }
+        p.expect(":")?;
+        let bounds = if p.eat("ARRAY") {
+            p.expect("[")?;
+            let low = p.bound()?;
+            p.expect("..")?;
+            let at = p.token().at;
+            let high = p.bound()?;
+            if low > high {
+                return Err(Diagnostic::new("E_BOUNDS", at, "数组上界不能小于下界"));
+            }
+            p.expect("]")?;
+            p.expect("OF")?;
+            Some((low, high))
+        } else {
+            None
+        };
+        let type_name = if matches!(p.upper().as_str(), "BOOL" | "INT" | "TIME") {
+            p.take()
+        } else {
+            p.identifier()?
+        };
+        let initial = if p.eat(":=") { Some(p.expr()?) } else { None };
+        p.expect(";")?;
+        declarations.push(Declaration {
+            names,
+            type_name,
+            bounds,
+            initial,
+            scope,
+        });
+    }
+    Ok(declarations)
+}
+pub(crate) fn parse(source: &str) -> Result<Source, Diagnostic> {
     let mut p = Parser {
         tokens: lex(source)?,
         index: 0,
         depth: 0,
         expression_nodes: 0,
     };
+    let mut units = Vec::new();
+    let mut records = Vec::new();
+    while !p.is("") {
+        if p.eat("TYPE") {
+            loop {
+                let name = p.identifier()?;
+                p.expect(":")?;
+                p.expect("STRUCT")?;
+                let fields = parse_declarations(&mut p, Scope::Local, "END_STRUCT")?;
+                if fields.is_empty() {
+                    return Err(p.error("结构体至少需要一个字段"));
+                }
+                p.expect("END_STRUCT")?;
+                p.eat(";");
+                records.push(Record { name, fields });
+                if p.eat("END_TYPE") {
+                    p.eat(";");
+                    break;
+                }
+            }
+        } else {
+            units.push(parse_unit(&mut p)?);
+        }
+    }
+    if units.is_empty() {
+        return Err(p.error("需要 PROGRAM 或 FUNCTION_BLOCK 入口"));
+    }
+    Ok(Source { units, records })
+}
+fn parse_unit(p: &mut Parser) -> Result<Unit, Diagnostic> {
     let opening = p.take();
     let end = match opening.text.to_ascii_uppercase().as_str() {
         "FUNCTION_BLOCK" => "END_FUNCTION_BLOCK",
@@ -61,7 +146,7 @@ pub(crate) fn parse(source: &str) -> Result<Unit, Diagnostic> {
             ))
         }
     };
-    let name = p.identifier()?.text;
+    let name = p.identifier()?;
     let mut declarations = Vec::new();
     while matches!(p.upper().as_str(), "VAR" | "VAR_INPUT" | "VAR_OUTPUT") {
         let scope = match p.take().text.to_ascii_uppercase().as_str() {
@@ -69,40 +154,13 @@ pub(crate) fn parse(source: &str) -> Result<Unit, Diagnostic> {
             "VAR_OUTPUT" => Scope::Output,
             _ => Scope::Local,
         };
-        while !p.is("END_VAR") {
-            let mut names = vec![p.identifier()?];
-            while p.eat(",") {
-                names.push(p.identifier()?);
-            }
-            p.expect(":")?;
-            let type_name = p.take();
-            if !["BOOL", "INT", "TIME", "TON", "TOF", "TP", "R_TRIG", "CTU"]
-                .iter()
-                .any(|s| type_name.text.eq_ignore_ascii_case(s))
-            {
-                return Err(Diagnostic::new(
-                    "E_TYPE",
-                    type_name.at,
-                    format!("不支持的类型 {}", type_name.text),
-                ));
-            }
-            let initial = if p.eat(":=") { Some(p.expr()?) } else { None };
-            p.expect(";")?;
-            declarations.push(Declaration {
-                names,
-                type_name,
-                initial,
-                scope,
-            });
-        }
+        declarations.extend(parse_declarations(p, scope, "END_VAR")?);
         p.expect("END_VAR")?;
     }
     let body = p.statements(&[end])?;
     p.expect(end)?;
-    if !p.is("") {
-        return Err(p.error("只支持单个程序单元；末尾存在未解析内容"));
-    }
     Ok(Unit {
+        main: end == "END_PROGRAM",
         name,
         declarations,
         body,
@@ -173,6 +231,11 @@ impl Parser {
             "NOT",
             "CASE",
             "OF",
+            "ARRAY",
+            "TYPE",
+            "END_TYPE",
+            "STRUCT",
+            "END_STRUCT",
             "END_CASE",
             "FOR",
             "WHILE",
@@ -198,13 +261,46 @@ impl Parser {
             Err(self.error("需要标识符；该语法可能尚未支持"))
         }
     }
-    fn path(&mut self) -> Result<String, Diagnostic> {
-        let mut s = self.identifier()?.text;
-        if self.eat(".") {
-            s.push('.');
-            s.push_str(&self.identifier()?.text);
+    fn bound(&mut self) -> Result<i16, Diagnostic> {
+        let at = self.token().at;
+        let sign = if self.eat("-") {
+            "-"
+        } else {
+            self.eat("+");
+            ""
+        };
+        let digits = self.take();
+        if digits.text.bytes().all(|c| c.is_ascii_digit()) {
+            if let Ok(n) = format!("{sign}{}", digits.text).parse() {
+                return Ok(n);
+            }
         }
-        Ok(s)
+        Err(Diagnostic::new(
+            "E_BOUNDS",
+            at,
+            "数组边界需要 -32768..32767 的整数常量",
+        ))
+    }
+    // Keep the index position in the path so a[i].b and a.b[i] stay distinct.
+    fn path(&mut self) -> Result<(String, Option<Expr>), Diagnostic> {
+        let mut name = self.identifier()?.text;
+        let mut index = None;
+        loop {
+            if self.eat(".") {
+                name.push('.');
+                name.push_str(&self.identifier()?.text);
+            } else if self.eat("[") {
+                if index.is_some() {
+                    return Err(self.error("同一路径只支持一维数组"));
+                }
+                index = Some(self.expression(0)?);
+                self.expect("]")?;
+                name.push_str("[]");
+            } else {
+                break;
+            }
+        }
+        Ok((name, index))
     }
     fn enter(&mut self) -> Result<(), Diagnostic> {
         self.depth += 1;
@@ -247,10 +343,13 @@ impl Parser {
                 at: token.at,
             }
         } else {
-            Expr {
-                kind: ExprKind::Atom(self.path()?),
-                at: token.at,
-            }
+            let (name, index) = self.path()?;
+            let kind = if let Some(index) = index {
+                ExprKind::Index(name, Box::new(index))
+            } else {
+                ExprKind::Atom(name)
+            };
+            Expr { kind, at: token.at }
         };
         loop {
             let op = self.upper();
@@ -304,9 +403,11 @@ impl Parser {
                 self.expect("END_IF")?;
                 StatementKind::If(branches, other)
             } else {
-                let name = self.path()?;
-                if self.eat(":=") {
-                    StatementKind::Assign(name, self.expr()?)
+                self.expression_nodes = 0;
+                let (name, index) = self.path()?;
+                if index.is_some() || self.is(":=") {
+                    self.expect(":=")?;
+                    StatementKind::Assign(name, index, self.expr()?)
                 } else {
                     self.expect("(")?;
                     let mut args = Vec::new();

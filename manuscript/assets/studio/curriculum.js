@@ -32,8 +32,11 @@
     {id:'lesson-servo',level:'mastery',kind:'lesson',lesson:'servo',title:'伺服定位与到位',brief:'速度斜坡、位置环与跟随报警',chapter:'ch13'},
     {id:'ex-servo',level:'mastery',kind:'exercise',lesson:'ex-servo',title:'伺服定位与报警复位',brief:'目标直通、报警锁存与复位恢复',chapter:'ch13'},
     {id:'lesson-stepper',level:'mastery',kind:'lesson',lesson:'stepper',title:'步进脉冲与丢步',brief:'STEP / DIR 沿、细分与卡住丢步',chapter:'ch13'},
+    {id:'lesson-pto',level:'mastery',kind:'lesson',lesson:'pto',title:'高速脉冲定位与计数',brief:'频率曲线、相对定位与模拟编码器计数',chapter:'ch13'},
     {id:'lesson-arm',level:'mastery',kind:'lesson',lesson:'arm',title:'六轴机械臂与夹爪',brief:'关节限位、正向运动学与夹爪',chapter:'ch13'},
-    {id:'ex-arm',level:'mastery',kind:'exercise',lesson:'ex-arm',title:'机械臂限位保护',brief:'六关节目标钳位、越界标记与夹爪',chapter:'ch13'}
+    {id:'ex-arm',level:'mastery',kind:'exercise',lesson:'ex-arm',title:'机械臂限位保护',brief:'六关节目标钳位、越界标记与夹爪',chapter:'ch13'},
+    {id:'ex-sorting',level:'mastery',kind:'exercise',lesson:'ex-sorting',title:'两件一批自动分拣线',brief:'送料、停稳、推料、计数与故障恢复',chapter:'ch15'},
+    {id:'lab-motion',level:'mastery',kind:'lab',lesson:'lab-motion',title:'运动控制综合实训',brief:'回零、插补与故障恢复 · 10 项评分',chapter:'ch13'}
   ];
   const has=(done,id)=>done instanceof Set?done.has(id):Array.isArray(done)?done.includes(id):Boolean(done&&done[id]);
   function unitForLesson(lessonId){return units.find(unit=>unit.lesson===lessonId)||null;}

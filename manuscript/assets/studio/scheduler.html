@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多任务调度与扫描周期分析</title>
+<link rel="stylesheet" href="studio.css">
+<style>
+body{display:block;box-sizing:border-box;max-width:1260px;margin:auto;padding:16px;height:auto;overflow:auto}
+h1{font-size:21px;margin:0}h2{font-size:16px;margin:0}p{margin:7px 0;color:var(--muted);line-height:1.6}
+.row,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.controls{margin:12px 0}.row{justify-content:space-between}
+section,article{min-width:0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+#editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article{border-top:3px solid var(--task)}
+.params{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}label{display:grid;gap:4px;font-size:13px}input[type=number]{width:100%;min-width:0;box-sizing:border-box}
+textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:144px;font:13px/1.5 var(--font-mono);padding:10px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:8px}
+.scroll{overflow:auto}#chart{display:block;width:100%;min-width:640px}#chart text{font:13px var(--font-mono);fill:var(--text)}#chart .inside{fill:white;font-size:12px}
+#status{font-weight:600;color:var(--signal)}#status.warn{color:var(--warn)}#status.error{color:var(--error)}
+#duration{width:80px}#cursor{width:100%;accent-color:var(--accent)}table{white-space:nowrap;width:100%;font-size:13px}td,th{padding:7px 10px;text-align:right}th:first-child,td:first-child{text-align:left}
+#events{max-height:230px;overflow:auto;font:13px/1.7 var(--font-mono);white-space:pre-wrap}summary{cursor:pointer;color:var(--accent)}
+@media(max-width:750px){body{padding:7px}#editors{grid-template-columns:minmax(0,1fr);gap:0}.params{grid-template-columns:1fr 1fr}article,section{padding:10px}}
+</style>
+<script src="platform.js" defer></script><script src="scheduler.js" defer></script>
+</head><body>
+<h1>多任务调度与扫描周期分析</h1>
+<p>单核 · 固定优先级 · 数字越小优先级越高。先观察 5 ms 时谁获得 CPU，再切换到超期或看门狗实验。</p>
+<div class="controls">
+<label>实验场景<select id="preset"><option value="normal">抢占与恢复</option><option value="late">周期超期</option><option value="watchdog">看门狗中止</option><option value="equal">同优先级排队</option></select></label>
+<label>窗口 ms<input type="number" id="duration" min="1" max="500" value="40" required></label>
+<button id="run" class="primary">从零运行</button><button id="step">前进 1 ms</button><button id="reset">回到起点</button><button id="add">添加任务</button>
+</div>
+<section><div class="row"><h2>CPU 时间线</h2><b id="usage"></b></div>
+<p id="status" role="status" aria-live="polite">正在加载调度器…</p>
+<div class="scroll"><svg id="chart" role="img" aria-label="各任务的 CPU 执行时段，空白表示未执行"></svg></div>
+<label>回看至 <output id="stamp">0 ms</output><input id="cursor" type="range" min="0" max="40" value="0"></label>
+<p>色块表示占用 CPU，↪ 表示恢复，竖线标出周期起点。拖动滑块从零重放到所选时刻。时间单位为 ms。</p>
+<div class="scroll"><table><thead><tr><th>任务</th><th>完成</th><th>CPU 总耗时</th><th>采样间隔范围</th><th>最长等待</th><th>最长响应</th><th>被抢占</th><th>超期</th><th>跳过</th><th>已提交输出</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p id="active"></p><p>采样间隔取相邻两次开始执行的时间差。最长等待和响应只统计完成的扫描。响应从周期起点算到提交，等待包含排队和被抢占的时间。超期时保留当前扫描，跳过重叠的新周期。</p>
+<details><summary>调度事件与时间戳</summary><pre id="events"></pre></details></section>
+<h2>任务程序与参数</h2><p>每个任务有独立的 ST 变量和功能块。同名同类型的输出与输入自动连接，首次获得 CPU 时采样，完成扫描时提交。看门狗按响应时间计，0 表示关闭。修改后点“从零运行”。切换场景会重设前两个任务的参数并保留源码。</p>
+<div id="editors"></div>
+<template id="task-template"><article><div class="row"><h2></h2><button class="remove">移除任务</button></div>
+<div class="params"><label>周期 ms<input type="number" min="1" max="1000" required></label><label>优先级<input type="number" min="1" max="32" required></label><label>每条指令 µs<input type="number" min="100" max="10000" required></label><label>看门狗 ms<input type="number" min="0" max="1000" required></label></div>
+<textarea spellcheck="false" rows="9"></textarea></article></template>
+</body></html>

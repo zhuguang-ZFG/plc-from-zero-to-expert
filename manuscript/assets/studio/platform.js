@@ -26,7 +26,7 @@
       }
     });
     root.document.addEventListener('DOMContentLoaded',()=>{
-      if(root.document.getElementById('source'))return;
+      if(root.parent!==root||root.document.getElementById('source'))return;
       const back=root.document.createElement('a');back.href='/assets/studio/index.html';back.textContent='返回仿真课堂';
       back.title='恢复上次编辑的工程；仿真从初始状态开始';
       back.style.cssText='position:fixed;bottom:20px;right:20px;z-index:999;background:#087b5d;color:white;padding:10px 16px;border-radius:8px;font:14px sans-serif;text-decoration:none';

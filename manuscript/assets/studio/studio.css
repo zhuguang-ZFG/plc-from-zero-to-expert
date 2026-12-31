@@ -266,6 +266,10 @@ main{
 .grade-result.pass .grade-summary{color:var(--signal)}
 .grade-result.fail .grade-summary{color:var(--error)}
 .exercise-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.repair-panel{margin:10px 0;padding:9px;border:1px solid var(--line);border-radius:9px;font-size:12px}
+.repair-panel summary{font-weight:600;cursor:pointer}
+.repair-panel p{margin:7px 0 0;line-height:1.6}
+.repair-panel fieldset{min-width:0;padding:0;border:0;margin-inline:0}
 .exercise-actions button{font-size:11px;padding:6px 9px;min-height:31px;border-radius:8px}
 #next-unit{width:100%;margin-top:8px;border-radius:9px}
 
@@ -342,7 +346,10 @@ main{
 .ladder-entry p{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
 .ladder-entry strong{font-size:12px;color:var(--text)}
 .ladder-entry button{flex-shrink:0;font-size:11px;min-height:32px;padding:6px 10px;border-radius:8px}
-.editor-caption{display:flex;justify-content:space-between;gap:10px;padding:8px 15px;color:var(--muted);font-size:10px;letter-spacing:.1px}
+#toggle-comment{padding:2px 6px;min-height:24px;font-size:11px}
+#step-note{margin:0 14px 8px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--field);color:var(--text);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.editor-panel.ladder-focus>#step-note{display:none}
+.editor-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 15px;color:var(--muted);font-size:10px;letter-spacing:.1px}
 #source{
   display:block;
   width:100%;
@@ -427,7 +434,9 @@ main{
 .equipment-status h3{font-size:12px;margin:0 0 8px;color:var(--text)}
 .equipment-status>p{margin:6px 0;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
 .equipment-status dl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5px 10px;margin:0;font-size:11px}
-.equipment-status dt{color:var(--muted)}
+.equipment-status dt{color:var(--muted);overflow-wrap:anywhere}
+#overrun-io{max-height:200px;overflow:auto}
+#overrun-time{color:var(--error);font-weight:600}
 .equipment-status dd{margin:0;font-family:var(--font-mono);overflow-wrap:anywhere}
 .equipment-alarm{color:var(--error);font-weight:600}
 .equipment-notes{margin:8px 0 0;border-top:1px solid var(--line);padding-top:6px}
@@ -524,3 +533,16 @@ footer{padding:4px 24px 26px;color:var(--muted);font-size:10.5px;text-align:cent
   .ladder-entry button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+#hmi summary{font-weight:600;font-size:13px;cursor:pointer}
+#hmi-status{font:12px/1.6 var(--font-mono);color:var(--text)}
+#hmi-status.alarm{color:var(--error)}
+.hmi-bar,.hmi-grid{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr))}
+#hmi button{min-height:46px;touch-action:manipulation;white-space:normal;font-size:12px}
+#hmi .hmi-tag{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px;overflow-wrap:anywhere;text-align:left}
+#hmi .hmi-tag small{font:11px/1.5 var(--font-mono);color:var(--muted)}
+#hmi .hmi-tag.on{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+#hmi .hmi-tag.on strong{color:var(--accent)}
+#hmi-settings{margin-top:10px}#hmi-settings summary{font-size:11px;color:var(--muted)}
+#hmi-tags label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px;align-items:center;margin:5px 0;font-size:12px;overflow-wrap:anywhere}
+#hmi-tags input{width:100%;min-width:0;min-height:40px}

@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright, expect
 from canvas_browser import exercise_canvas
 from curriculum_browser import exercise_curriculum
 from equipment_browser import exercise_equipment
+from scheduler_browser import exercise_scheduler
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -243,6 +244,7 @@ def run(executable):
             expect(page.locator('#network-step')).to_be_enabled()
 
             # Original textbook FB must also load with networking disabled.
+            exercise_scheduler(page)
             exercise_equipment(page)
             page.locator('#lesson').select_option('count')
             expect(scan).to_be_enabled()
@@ -267,6 +269,25 @@ def run(executable):
             page.screenshot(path=str(folder / 'windows-native-app.png'), full_page=True)
             # The packaged app includes the same learning path and real-kernel auto-grading.
             exercise_curriculum(page, page.url, scan)
+            page.locator('#open-interpolation').click()
+            lab = page.frame_locator('#interpolation-dialog iframe')
+            expect(lab.locator('#draft-motion')).to_be_enabled()
+            editor = lab.locator('#motion-source')
+            example = editor.input_value()
+            lab.locator('#draft-motion').click()
+            editor.fill(example)
+            lab.locator('#grade-motion').click()
+            expect(lab.locator('#grade-status')).to_contain_text('实训完成', timeout=15000)
+            report_path = folder / f'motion-{time.time_ns()}.json'
+            lab.locator('#export-motion').evaluate('button => button.click()')
+            dialog(report_path)
+            deadline = time.monotonic() + 10
+            while not report_path.exists() and time.monotonic() < deadline:
+                time.sleep(0.1)
+            report = json.loads(report_path.read_text(encoding='utf-8'))
+            assert report['score'] == 100 and report['source'] == example
+            assert report['mode'] == 'full' and len(report['checks']) == 10
+            page.locator('#interpolation-dialog button').click()
             assert not errors, errors
             recovered_source=source+'\n(* desktop recovery *)'
             page.locator('#source').fill(recovered_source)

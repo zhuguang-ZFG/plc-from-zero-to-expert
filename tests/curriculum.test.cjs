@@ -26,7 +26,8 @@ test('curriculum maps every unit to an observation lesson or graded exercise acr
   const lessonKeys=new Set(['start','count','interlock','cylinder',...Object.keys(equipment.lessons)]);
   assert.ok(curriculum.units.length>=15);
   for(const unit of curriculum.units){
-    assert.ok(lessonKeys.has(unit.lesson)||Object.hasOwn(exercises.lessons,unit.lesson),unit.id);
+    if(unit.kind==='lab') assert.equal(unit.lesson,'lab-motion');
+    else assert.ok(lessonKeys.has(unit.lesson)||Object.hasOwn(exercises.lessons,unit.lesson),unit.id);
     assert.equal(curriculum.unitForLesson(unit.lesson).id,unit.id);
     assert.ok(curriculum.levels.some(level=>level.id===unit.level),unit.id);
   }
@@ -50,7 +51,8 @@ test('progression helpers count levels, order units and wrap past the current un
   assert.equal(summary.levels.find(level=>level.id==='mastery').done,0);
   assert.equal(curriculum.nextUnit(done,'ex-basic-logic').id,'ex-start-hold');
   assert.equal(curriculum.nextUnit(done,'lesson-start').id,'ex-start-hold');
-  assert.equal(curriculum.nextUnit(done,'ex-arm').id,'ex-start-hold');
+  assert.equal(curriculum.nextUnit(done,'ex-sorting').id,'lab-motion');
+  assert.equal(curriculum.nextUnit(done,'lab-motion').id,'ex-start-hold');
   assert.equal(curriculum.nextUnit([],undefined).id,curriculum.units[0].id);
   assert.equal(curriculum.nextUnit(new Set(curriculum.units.map(unit=>unit.id)),'lesson-start'),null);
   assert.equal(curriculum.unitForLesson('missing-lesson'),null);
@@ -66,6 +68,40 @@ test('every exercise solution passes all scenarios and every starter fails at le
     assert.equal(starter.compileError,null,exercise.id+' starter should compile');
     assert.equal(starter.ok,false,exercise.id+' starter unexpectedly passed every scenario');
   }
+});
+
+test('fault predictions match kernel outputs and repaired diagrams pass the full exercise',async()=>{
+  const {repairs}=require('../manuscript/assets/studio/ladder-lessons.js');
+  const cases=[
+    ['basic-logic','xC=1',1,'xLamp',n=>{n.branches[1][1].nc=true;}],
+    ['timer-edge','xEnable=1',2,'xTimed',n=>{n.pt=30;}],
+    ['interlock','xPermit=1\nxForwardStart=1\nxReverseStart=1',1,'xForward',n=>{n.branches[0][3].nc=true;}]
+  ];
+  for(const [id,inputs,scans,output,fix] of cases){
+    const task=repairs[id],exercise=exercises.byId[id],send=await session();
+    const doc=structuredClone(task.document),source=ladder.generate(doc).source;
+    assert.equal(send(0,source).ok,true,id);
+    assert.equal(send(4,inputs).ok,true,id);
+    const state=send(9,String(scans)).state;
+    assert.equal(Number(state.variables.find(v=>v.name===output).output),task.prediction,id);
+    const faulty=await grader.grade(exercise,source,send);
+    assert.ok(faulty.cases.some(c=>c.checks.some(check=>!check.ok)),id);
+    fix(doc.networks[0]);
+    const result=await grader.grade(exercise,ladder.generate(doc).source,send);
+    assert.equal(result.ok,true,JSON.stringify(result.cases.filter(c=>!c.ok)));
+  }
+});
+
+test('a transient timer output fails even when the last scan is correct',async()=>{
+  const exercise=exercises.byId['timer-edge'];
+  const source=exercise.solution.replace('xTimed := delay.Q;',
+    'xTimed := delay.Q OR (delay.ET = T#10ms);');
+  const result=await grader.grade(exercise,source,await session());
+  assert.equal(result.compileError,null);
+  assert.equal(result.ok,false);
+  const failures=result.cases[0].checks.filter(check=>!check.ok);
+  assert.equal(failures.length,1);
+  assert.match(failures[0].text,/第 2 拍首次不符.*实际为 true.*第 2 次扫描/);
 });
 
 test('textbook FB_QualifiedBatch satisfies the counting exercise behavior',async()=>{
@@ -102,7 +138,7 @@ test('grader reports compile errors, missing variables and observable mismatches
 });
 
 test('ladder examples cover CTU, TOF, TP, SET and RESET and all compile',async()=>{
-  assert.equal(ladderLessons.length,10);
+  assert.equal(ladderLessons.length,11);
   for(const example of ladderLessons){
     const generated=ladder.generate(example.document);
     const send=await session();

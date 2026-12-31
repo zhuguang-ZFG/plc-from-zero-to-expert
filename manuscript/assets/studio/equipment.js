@@ -50,17 +50,49 @@ function normalized(data){
 }
 const lessons={
  servo:{title:'伺服定位与到位',chapter:'ch13',plant:'servo',settings:{targetSpeed:50},guide:'使能伺服，修改 iTarget（0.1 mm，800 = 80 mm）。观察加减速、编码器位置与到位。卡住超过 1 s 触发跟随报警；清除卡住后用 xReset 复位。',source:[
- 'PROGRAM ServoPosition','VAR_INPUT','  xEnable : BOOL;','  xReset : BOOL;','  iTarget : INT := 800;','  xAxisReady : BOOL;','  xInPosition : BOOL;','  xAxisFault : BOOL;','  iActualPosition : INT;','  xProximity : BOOL;','END_VAR','VAR_OUTPUT','  xAxisEnable : BOOL;','  xAxisReset : BOOL;','  iTargetPosition : INT;','END_VAR','xAxisEnable := xEnable;','xAxisReset := xReset;','iTargetPosition := iTarget;','END_PROGRAM'].join('\n')},
+ 'PROGRAM ServoPosition','VAR_INPUT','  xEnable : BOOL;','  xReset : BOOL;','// 单位是 0.1 mm，800 表示 80 mm。','  iTarget : INT := 800;','  xAxisReady : BOOL;','// 目标写入后先观察实际位置，进入容差范围才会到位。','  xInPosition : BOOL;','  xAxisFault : BOOL;','  iActualPosition : INT;','  xProximity : BOOL;','END_VAR','VAR_OUTPUT','  xAxisEnable : BOOL;','  xAxisReset : BOOL;','  iTargetPosition : INT;','END_VAR','xAxisEnable := xEnable;','xAxisReset := xReset;','// 刷新时送出目标，下一次采样才读到新的位置反馈。','iTargetPosition := iTarget;','END_PROGRAM'].join('\n')},
  stepper:{title:'步进脉冲与丢步',chapter:'ch13',plant:'stepper',guide:'使能就绪后，每次把 xPulse 从 0 改到 1 并完成扫描，产生一个 STEP 上升沿；保持 1 不重复走步。xForward 改变方向。卡住时命令脉冲累计，实际转角不变；恢复不会自动补步。默认 200 整步 × 16 细分 / 转。',source:[
- 'PROGRAM StepDirection','VAR_INPUT','  xEnable : BOOL;','  xPulse : BOOL;','  xForward : BOOL := TRUE;','  xAxisReady : BOOL;','  iActualPosition : INT;','  xProximity : BOOL;','END_VAR','VAR_OUTPUT','  xStepEnable : BOOL;','  xStep : BOOL;','  xDirection : BOOL;','END_VAR','xStepEnable := xEnable;','xStep := xPulse;','xDirection := xForward;','END_PROGRAM'].join('\n')},
+ 'PROGRAM StepDirection','VAR_INPUT','  xEnable : BOOL;','  xPulse : BOOL;','  xForward : BOOL := TRUE;','  xAxisReady : BOOL;','  iActualPosition : INT;','  xProximity : BOOL;','END_VAR','VAR_OUTPUT','  xStepEnable : BOOL;','  xStep : BOOL;','  xDirection : BOOL;','END_VAR','// 等轴就绪再发脉冲，过早发送可能丢步。','xStepEnable := xEnable;','// 只有 0 变 1 才走一步。再走一步前，先让 0 刷新一次。','xStep := xPulse;','// 改变方向本身不会产生脉冲。','xDirection := xForward;','END_PROGRAM'].join('\n')},
  arm:{title:'六轴机械臂与夹爪',chapter:'ch13',plant:'arm',settings:{targetSpeed:30,acceleration:90,deceleration:90},guide:'使能后六个关节分别前往目标角度（0.1°）。修改 iJ1…iJ6，用 xCloseGrip 控制夹爪。越过关节限位会报警；修正目标并用 xReset 复位。末端坐标由实际关节角正向运动学计算。',source:[
- 'PROGRAM SixAxisArm','VAR_INPUT','  xEnable : BOOL;','  xReset : BOOL;','  xCloseGrip : BOOL;','  iJ1 : INT := 300;','  iJ2 : INT := -350;','  iJ3 : INT := 650;','  iJ4 : INT;','  iJ5 : INT := -300;','  iJ6 : INT;','  xAxisReady : BOOL;','  xInPosition : BOOL;','  xAxisFault : BOOL;','  xGripperClosed : BOOL;','  iActualJoint1 : INT;','  iActualJoint2 : INT;','  iActualJoint3 : INT;','  iActualJoint4 : INT;','  iActualJoint5 : INT;','  iActualJoint6 : INT;','END_VAR','VAR_OUTPUT','  xAxisEnable : BOOL;','  xAxisReset : BOOL;','  xGrip : BOOL;','  iJoint1 : INT;','  iJoint2 : INT;','  iJoint3 : INT;','  iJoint4 : INT;','  iJoint5 : INT;','  iJoint6 : INT;','END_VAR','xAxisEnable := xEnable;','xAxisReset := xReset;','xGrip := xCloseGrip;','iJoint1 := iJ1;','iJoint2 := iJ2;','iJoint3 := iJ3;','iJoint4 := iJ4;','iJoint5 := iJ5;','iJoint6 := iJ6;','END_PROGRAM'].join('\n')},
+ 'PROGRAM SixAxisArm','VAR_INPUT','  xEnable : BOOL;','  xReset : BOOL;','  xCloseGrip : BOOL;','// 六个关节都用 0.1°，300 表示正向 30°。','  iJ1 : INT := 300;','  iJ2 : INT := -350;','  iJ3 : INT := 650;','  iJ4 : INT;','  iJ5 : INT := -300;','  iJ6 : INT;','  xAxisReady : BOOL;','// 目标写入后先观察实际位置，进入容差范围才会到位。','  xInPosition : BOOL;','  xAxisFault : BOOL;','  xGripperClosed : BOOL;','// 对照目标与实际角度，观察关节逐渐靠近目标。','  iActualJoint1 : INT;','  iActualJoint2 : INT;','  iActualJoint3 : INT;','  iActualJoint4 : INT;','  iActualJoint5 : INT;','  iActualJoint6 : INT;','END_VAR','VAR_OUTPUT','  xAxisEnable : BOOL;','  xAxisReset : BOOL;','  xGrip : BOOL;','  iJoint1 : INT;','  iJoint2 : INT;','  iJoint3 : INT;','  iJoint4 : INT;','  iJoint5 : INT;','  iJoint6 : INT;','END_VAR','xAxisEnable := xEnable;','xAxisReset := xReset;','// 这是夹爪命令，闭合结果要看 xGripperClosed。','xGrip := xCloseGrip;','// 本例直接下发六轴目标。越限后先修正目标再复位。','iJoint1 := iJ1;','iJoint2 := iJ2;','iJoint3 := iJ3;','iJoint4 := iJ4;','iJoint5 := iJ5;','iJoint6 := iJ6;','END_PROGRAM'].join('\n')},
  sensors:{title:'光电与接近开关',chapter:'ch03',plant:'conveyor',guide:'开启输送带，比较 500 mm 处光电与 600 mm 处电感接近开关。去掉金属靶标再重置应用参数：光电仍有遮挡，接近开关不动作。监视几何遮挡 → 传感器响应 → 输入滤波 → PLC 采样。',source:[
- 'PROGRAM SensorLab','VAR_INPUT','  xEnable : BOOL;','  xPhotoBlocked : BOOL;','  xPhotoPulse : BOOL;','  iPhotoCount : INT;','  xProximity : BOOL;','  xFeedback : BOOL;','END_VAR','VAR_OUTPUT','  xMotor : BOOL;','  xPhotoLamp : BOOL;','  xMetalLamp : BOOL;','END_VAR','xMotor := xEnable;','xPhotoLamp := xPhotoBlocked;','xMetalLamp := xProximity;','END_PROGRAM'].join('\n')}
+ 'PROGRAM SensorLab','VAR_INPUT','  xEnable : BOOL;','// 输入模块滤波后的电平，短遮挡可能在采样前结束。','  xPhotoBlocked : BOOL;','// 两次采样间有上升沿就为真，多个沿也只显示一个真值。','  xPhotoPulse : BOOL;','// 滤波前逐沿计数，32767 后回到 0，干扰也可能被计入。','  iPhotoCount : INT;','  xProximity : BOOL;','  xFeedback : BOOL;','END_VAR','VAR_OUTPUT','  xMotor : BOOL;','  xPhotoLamp : BOOL;','  xMetalLamp : BOOL;','END_VAR','xMotor := xEnable;','// 比较灯和脉冲捕获值，试着把扫描周期调长。','xPhotoLamp := xPhotoBlocked;','// 去掉金属靶标后，光电仍能检测物料，接近开关不能。','xMetalLamp := xProximity;','END_PROGRAM'].join('\n')},
+ pto:{title:'高速脉冲定位与计数',chapter:'ch13',plant:'stepper',guide:'打开 xEnable 和 xStart，连续运行约 1 秒。观察频率曲线和 iHscCount。默认 1600 脉冲转半圈。关闭 xStart 扫描一次，再切换 xForward 并重新启动。试着注入卡住，对比发完和到位。',source:`PROGRAM PulsePosition
+VAR_INPUT
+    xEnable, xStart, xStop, xZero : BOOL;
+    xForward : BOOL := TRUE;
+    iDistance : INT := 1600;
+    iFrequency : INT := 4000;
+    iAccel, iDecel : INT := 20000;
+    // 设备反馈，每次采样更新一次。
+    xAxisReady, xPtoBusy, xPtoDone, xPtoError : BOOL;
+    xInPosition, xHscOverflow : BOOL;
+    iActualHz, iPtoSent, iHscCount : INT;
+END_VAR
+VAR_OUTPUT
+    xStepEnable, xDirection, xPtoStart, xPtoStop, xHscReset : BOOL;
+    iPtoSteps, iPtoHz, iPtoAccel, iPtoDecel : INT;
+    xVerified : BOOL;
+END_VAR
+
+// 启动上升沿锁存本次相对位移、方向和频率参数。
+xStepEnable := xEnable;
+xDirection := xForward;
+xPtoStart := xStart;
+xPtoStop := xStop;
+xHscReset := xZero;
+iPtoSteps := iDistance;
+iPtoHz := iFrequency;
+iPtoAccel := iAccel;
+iPtoDecel := iDecel;
+// 命令脉冲已发完，还要核对模拟轴的位置。
+xVerified := xPtoDone AND xInPosition;
+END_PROGRAM`}
 };
-const names={none:'手动输入',conveyor:'输送带 + 光电 / 接近',cylinder:'单电控气缸',servo:'伺服定位轴',stepper:'步进电机 · STEP / DIR',arm:'六轴机械臂 + 夹爪'};
+const names={line:'自动分拣线 · 输送带与推杆',none:'手动输入',conveyor:'输送带 + 光电 / 接近',cylinder:'单电控气缸',servo:'伺服定位轴',stepper:'步进电机 · STEP / DIR',arm:'六轴机械臂 + 夹爪'};
 const bindings={
  none:'选择设备后，约定名称的程序输入与输出自动绑定虚拟端子。',
+ line:'xMotor 送料，xStopped 确认停稳，xExtend 推料。iSorted 为设备累计移出数。',
  conveyor:'输出 xForward / xMotor / xRun → 正转，xReverse → 反转；输入 xFeedback、xPhotoBlocked、xPhotoPulse、iPhotoCount、xProximity。双命令同时得电时电气互锁阻止驱动。',
  cylinder:'输出 xExtend → 单电控阀；输入 xExtended、xRetracted、xProximity。失电回缩；行程与动作时间可调。',
  servo:'输出 xAxisEnable、xAxisReset、iTargetPosition（0.1 mm）；输入 xAxisReady、xInPosition、xAxisFault、iActualPosition（0.1 mm）和两端限位。',
@@ -107,18 +139,32 @@ function mount(){
  photo.append(bracket,housing,beam,$('sensor-led'),svg('text',{x:-25,y:65,class:'svg-label'},'B1 光电'));
  const near=svg('g',{id:'proximity-switch'});
  near.append(svg('rect',{x:-9,y:239,width:18,height:25,rx:3,fill:'#38536d',stroke:'#9ab0c9'}),svg('circle',{id:'proximity-led',cx:0,cy:248,r:4}),svg('text',{x:-30,y:285,class:'svg-label'},'B2 接近'));
- $('conveyor').append(photo,near);
+ const pusher=svg('g',{id:'line-pusher'});
+ pusher.append(svg('rect',{x:-13,y:242,width:26,height:48,rx:5,fill:'url(#steel)'}),
+  svg('rect',{id:'line-rod',x:-5,y:225,width:10,height:17,fill:'#94a3b8'}),
+  svg('rect',{id:'line-head',x:-18,y:218,width:36,height:8,rx:2,fill:'#eaa745'}),
+  svg('text',{id:'line-count',x:0,y:320,'text-anchor':'middle',class:'svg-label'}));
+ $('conveyor').append(photo,near,pusher);
  const bit=v=>v?'1 · 有效':'0 · 无效';
  function read(){const result={};for(const [key,spec]of Object.entries(parameters)){const input=$(spec.id);if(!input.checkValidity())throw new Error(spec.label+' 超出范围');result[key]=input.type==='checkbox'?input.checked:Number(input.value);}return normalized(result);}
  function apply(data){for(const [key,value]of Object.entries(normalized(data))){const input=$(parameters[key].id);if(input.type==='checkbox')input.checked=value;else input.value=value;}}
  function render(state){
   const p=state.plant,kind=p.kind,lit='#57dbb2',off='#566175';
-  for(const [id,show]of [['conveyor',kind==='conveyor'],['cylinder-scene',kind==='cylinder'],['motor-scene',['servo','stepper'].includes(kind)],['arm-scene',kind==='arm']])$(id).toggleAttribute('hidden',!show||!p.enabled);
+  for(const [id,show]of [['conveyor',['conveyor','line'].includes(kind)],['cylinder-scene',kind==='cylinder'],['motor-scene',['servo','stepper'].includes(kind)],['arm-scene',kind==='arm']])$(id).toggleAttribute('hidden',!show||!p.enabled);
+  pusher.toggleAttribute('hidden',kind!=='line');
+  if(kind==='line'){
+   const rise=72*p.position/(p.stroke*10);
+   pusher.setAttribute('transform','translate('+(58+p.photoMm/850*584)+' 0)');
+   $('line-head').setAttribute('y',218-rise);
+   $('line-rod').setAttribute('y',225-rise);
+   $('line-rod').setAttribute('height',17+rise);
+   $('line-count').textContent='Y1 推杆 · 已移出 '+p.sorted+' 件';
+  }
   $('scene-empty').toggleAttribute('hidden',kind!=='none');
   $('plant-caption').textContent=p.enabled?names[kind]:'手动输入 · 设备未联动';
   $('command-led').style.fill=p.command||p.reverseCommand?lit:off;$('feedback-led').style.fill=p.feedback?lit:off;
   $('sensor-led').style.fill=p.sensorOutput?lit:off;$('proximity-led').style.fill=p.proximity?lit:off;$('beam').style.opacity=p.rawSensor?'.2':'.9';
-  if(kind==='conveyor'){
+  if(['conveyor','line'].includes(kind)){
    photo.setAttribute('transform','translate('+(58+p.photoMm/850*584)+' 0)');
    near.setAttribute('transform','translate('+(58+p.proximityMm/850*584)+' 0)');
    $('proximity-led').style.fill=p.proximityOutput?lit:off;
@@ -142,14 +188,14 @@ function mount(){
   const finger=sign=>{const start=[end[0]+sign*gap*(ty[0]-end[0]),end[1]+sign*gap*(ty[1]-end[1])],tip=[start[0]+tx[0]-end[0],start[1]+tx[1]-end[1]];return'M'+start[0]+' '+start[1]+'L'+tip[0]+' '+tip[1];};
   $('arm-grip').setAttribute('d',finger(-1)+finger(1));
   const tool=p.joints.at(-1);$('arm-tool-label').textContent='TCP X '+(tool[0]/10).toFixed(1)+'  Y '+(tool[1]/10).toFixed(1)+'  Z '+(tool[2]/10).toFixed(1)+' mm';
-  const moving=kind==='arm'?p.axes.some(a=>a.velocity!==0):kind==='stepper'?false:p.speed!==0;
+  const moving=kind==='arm'?p.axes.some(a=>a.velocity!==0):kind==='stepper'?p.ptoHz>0:p.speed!==0;
   const extending=p.driveDirection!==0;
   const stalled=kind==='cylinder'&&p.stalled;
   const reason=stalled?(p.forceN<=p.resistanceN?'气缸出力不足 · 检查供气和阻力':'节流关闭 · 检查'+(extending?'伸出':'回缩')+'流量'):'';
   status.textContent=!p.enabled?'设备未联动':p.interlock?'双向命令冲突 · 电气互锁已阻止驱动':p.axisAlarm?'轴报警 · 修正目标 / 清除卡住后复位':p.driveFailure?'驱动器 / 接触器失效':p.jam?'机械受阻 / 物料卡住':reason?reason:moving?'机构运动中':p.feedback?'驱动已就绪 · 静止':'驱动未就绪 / 已释放';
   status.classList.toggle('equipment-alarm',stalled||p.interlock||p.axisAlarm||p.driveFailure||p.jam);binding.textContent=bindings[kind];
   const sample=name=>{const v=state.variables.find(v=>v.name===name);return v?bit(v.value):'未声明 / 未绑定';};let rows=[];
-  if(kind==='conveyor'){
+  if(['conveyor','line'].includes(kind)){
    const causes={stuck:'强制常通',miss:'漏检',false:'误触发',bounce:'抖动',hold:'迟滞保持'};
    const signal=(value,cause)=>bit(value)+(cause?' · '+causes[cause]:'');
    rows=[['驱动方向',p.driveDirection===1?'正转':p.driveDirection===-1?'反转':'释放'],['实际带速',p.speed+' mm/s'],
@@ -160,6 +206,16 @@ function mount(){
   else if(kind==='servo')rows=[['驱动就绪',bit(p.feedback)],['目标 / 实际',(p.axes[0].target/10).toFixed(1)+' / '+(p.position/10).toFixed(1)+' mm'],['实际速度',p.speed+' mm/s'],['定位完成',bit(p.inPosition)],['跟随误差',((p.axes[0].target-p.position)/10).toFixed(1)+' mm'],['原位 / 到位',Number(p.retracted)+' / '+Number(p.extended)]];
   else if(kind==='stepper')rows=[['命令微步累计',p.pulseCount],['实际微步累计',p.actualSteps],['丢失微步',p.missedSteps],['实际角度',(p.axes[0].position/10).toFixed(1)+'°'],['零位接近开关',bit(p.proximity)]];
   else if(kind==='arm')rows=p.axes.map((a,i)=>['J'+(i+1)+' 实际 / 目标',(a.position/10).toFixed(1)+' / '+(a.target/10).toFixed(1)+'°']).concat([['全部到位',bit(p.inPosition)],['夹爪闭合',bit(p.gripperClosed)]]);
+  if(kind==='stepper'&&state.variables.some(v=>v.scope==='output'&&v.name.toLowerCase()==='xptostart')){
+   binding.textContent='PTO · 启动上升沿锁存方向、脉冲数、频率和加减速度。HSC 按模拟轴实际微步正反计数，xZero 上升沿清零。';
+   rows.unshift(['脉冲频率',p.ptoHz+' Hz'],['本次已发',p.ptoSent+' 脉冲'],['目标位置',p.ptoTarget+' 微步'],['高速计数 HSC',p.hsc+(p.hscOverflow?' · 超出 INT':'')],['发完 / 到位',Number(p.ptoDone)+' / '+Number(p.inPosition)]);
+   if(p.ptoError){status.textContent=p.driveFailure?'驱动失效 · 已中止':'定位错误 · 检查驱动及四个正整数参数，重新触发启动';status.classList.add('equipment-alarm');}
+   else if(!p.jam&&!p.driveFailure&&p.enabled){
+    if(p.ptoBusy)status.textContent=!p.feedback?'等待驱动就绪':(p.ptoForward?'正向':'反向')+'定位中';
+    if(p.ptoDone)status.textContent=p.inPosition?'脉冲发完 · 已到位':'脉冲发完 · 未到位';
+   }
+  }
+  if(kind==='line')rows.unshift(['输送带停稳',bit(p.stopped)],['推杆命令',bit(p.pushCommand)],['推杆位置',(p.position/10).toFixed(1)+' mm'],['原位 / 到位',Number(p.retracted)+' / '+Number(p.extended)],['实际移出',p.sorted+' 件']);
   if(p.motorEnabled){
    rows.splice(2,0,['滚筒转矩 / 额定',Number(p.torqueMnm.toFixed(3))+' / '+p.ratedMnm+' mN·m'],['连续过载',p.overloadMs+' / '+p.tripMs+' ms'],['过载跳闸',bit(p.overload)]);
    binding.textContent+=' 过载输入 xOverload，撤销正反转命令并等待接触器释放后，输出 xMotorReset 上升沿复位。';
@@ -168,7 +224,7 @@ function mount(){
    else if(!p.driveDirection&&moving)status.textContent+=' · 断电滑行';
   }
   chain.replaceChildren(...rows.flatMap(([label,value])=>[el('dt',label),el('dd',value)]));
-  detail.textContent=kind==='conveyor'?'光电 '+p.photoMm+' mm，接近 '+p.proximityMm+' mm ±5 mm。释放迟滞 '+p.hysteresisTenths/10+' mm。响应 '+p.sensorResponse+' ms + 输入滤波 '+p.inputFilter+' ms，随后由 PLC 采样。':kind==='cylinder'?'额定全行程 '+p.stroke+' mm / '+p.travelMs+' ms。伸出 / 回缩流量 '+p.extendFlow+'% / '+p.retractFlow+'%。两端限位区各 1 mm。':kind==='stepper'?'每脉冲 '+(360/(p.stepsPerRev*p.microsteps)).toFixed(4)+'°；没有脉冲沿就不走步。':kind==='arm'?'六轴独立关节定位；等轴投影。当前支持关节空间运动，不含直线插补和碰撞检测。':'实际状态来自 Rust；暂停和历史回看恢复对应快照。';
+  detail.textContent=['conveyor','line'].includes(kind)?'光电 '+p.photoMm+' mm，接近 '+p.proximityMm+' mm ±5 mm。释放迟滞 '+p.hysteresisTenths/10+' mm。响应 '+p.sensorResponse+' ms + 输入滤波 '+p.inputFilter+' ms，随后由 PLC 采样。':kind==='cylinder'?'额定全行程 '+p.stroke+' mm / '+p.travelMs+' ms。伸出 / 回缩流量 '+p.extendFlow+'% / '+p.retractFlow+'%。两端限位区各 1 mm。':kind==='stepper'?'每脉冲 '+(360/(p.stepsPerRev*p.microsteps)).toFixed(4)+'°；没有脉冲沿就不走步。':kind==='arm'?'六轴独立关节定位；等轴投影。当前支持关节空间运动，不含直线插补和碰撞检测。':'实际状态来自 Rust；暂停和历史回看恢复对应快照。';
  }
  return{read,apply,render,parameterIds:Object.values(parameters).map(p=>p.id)};
 }

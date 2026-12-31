@@ -73,10 +73,10 @@ pub(crate) fn lex(source: &str) -> Result<Vec<Token>, Diagnostic> {
             }
         } else if matches!(
             (c, chars.get(i + 1)),
-            (':', Some('=')) | ('<', Some('=' | '>')) | ('>', Some('='))
+            ('.', Some('.')) | (':', Some('=')) | ('<', Some('=' | '>')) | ('>', Some('='))
         ) {
             i += 2;
-        } else if "():;,=<>+-*/.".contains(c) {
+        } else if "[]():;,=<>+-*/.".contains(c) {
             i += 1;
         } else {
             return Err(Diagnostic::new("E_LEX", at, format!("不支持的字符 {c:?}")));

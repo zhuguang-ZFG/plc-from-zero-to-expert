@@ -1,4 +1,4 @@
-use crate::compiler::{evaluate, BlockKind, ExprOp, Op, Program};
+use crate::compiler::{evaluate, BlockKind, Op, Program, Target};
 use crate::{Diagnostic, Location, Plant, PlantKind, Value};
 use std::collections::VecDeque;
 use std::sync::Arc;
@@ -53,6 +53,17 @@ pub struct ScanTiming {
     pub watchdog_ms: u32,
 }
 
+// Keep the latest completed overrun even after its history entry is evicted.
+// Snapshots share the immutable I/O image until another deadline is missed.
+#[derive(Debug, PartialEq, Eq)]
+struct Overrun {
+    scan: u64,
+    start: u64,
+    planned: u32,
+    elapsed_us: u64,
+    io: Vec<(usize, Value)>,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 struct ScanClock {
     timing: ScanTiming,
@@ -62,9 +73,44 @@ struct ScanClock {
     elapsed_us: u64,
     random: u32,
     sampled_edges: u64,
+    completed: u64,
+    overruns: u64,
+    peak_us: u64,
+    worst_late_us: u64,
+    last_overrun: Option<Arc<Overrun>>,
 }
 
 impl ScanClock {
+    // Only a successful terminal refresh closes a scan. Faults and partial
+    // instruction steps must not affect the completed-scan statistics.
+    fn finish_cycle(&mut self, scan: u64, program: &Program, memory: &[Value], outputs: &[Value]) {
+        self.completed += 1;
+        self.peak_us = self.peak_us.max(self.elapsed_us);
+        let late = self
+            .elapsed_us
+            .saturating_sub(u64::from(self.planned) * 1000);
+        if late > 0 {
+            self.overruns += 1;
+            let io = program
+                .variables
+                .iter()
+                .enumerate()
+                .filter_map(|(i, v)| match v.scope {
+                    "input" => Some((i, memory[i])),
+                    "output" => Some((i, outputs[i])),
+                    _ => None,
+                })
+                .collect();
+            self.last_overrun = Some(Arc::new(Overrun {
+                scan,
+                start: self.start,
+                planned: self.planned,
+                elapsed_us: self.elapsed_us,
+                io,
+            }));
+            self.worst_late_us = self.worst_late_us.max(late);
+        }
+    }
     fn start_cycle(&mut self, now: u64, period: u32, first: bool) {
         self.interval = if first { 0 } else { now - self.start };
         self.start = now;
@@ -353,7 +399,7 @@ impl Simulator {
                 plant.kind,
             );
             self.bind_input("xFeedback", feedback);
-            if kind == PlantKind::Conveyor {
+            if matches!(kind, PlantKind::Conveyor | PlantKind::Line) {
                 self.bind_input("xPhotoBlocked", sensor);
                 let edges = self.state.plant.photo_edges;
                 self.bind_input("xPhotoPulse", edges != self.state.clock.sampled_edges);
@@ -363,7 +409,11 @@ impl Simulator {
                     self.bind_input("xOverload", self.state.plant.overload);
                 }
             }
-            if kind == PlantKind::Cylinder {
+            if kind == PlantKind::Line {
+                self.bind_input("xStopped", self.state.plant.stopped());
+                self.bind_number("iSorted", (self.state.plant.sorted % 32768) as i32);
+            }
+            if matches!(kind, PlantKind::Cylinder | PlantKind::Line) {
                 self.bind_input("xExtended", extended);
                 self.bind_input("xRetracted", retracted);
             }
@@ -391,6 +441,24 @@ impl Simulator {
                         self.bind_number(&format!("iActualJoint{}", index + 1), *position);
                     }
                 }
+            }
+            if kind == PlantKind::Stepper {
+                let motion = &self.state.plant.motion;
+                let (busy, done, error, hz, sent, hsc) = (
+                    motion.pto.busy,
+                    motion.pto.done,
+                    motion.pto.error,
+                    motion.pto.hz,
+                    motion.pto.sent,
+                    motion.hsc,
+                );
+                self.bind_input("xPtoBusy", busy);
+                self.bind_input("xPtoDone", done);
+                self.bind_input("xPtoError", error);
+                self.bind_number("iActualHz", hz);
+                self.bind_number("iPtoSent", sent);
+                self.bind_input("xHscOverflow", i16::try_from(hsc).is_err());
+                self.bind_number("iHscCount", hsc.clamp(-32768, 32767) as i32);
             }
             if kind == PlantKind::Servo {
                 self.bind_input("xExtended", extended);
@@ -432,8 +500,27 @@ impl Simulator {
         let reverse = kind == PlantKind::Conveyor && bool_output("xReverse");
         let reset = bool_output("xAxisReset");
         let motor_reset = bool_output("xMotorReset");
+        let extend = bool_output("xExtend");
         let pulse = bool_output("xStep");
         let direction = bool_output("xDirection");
+        let hsc_reset = bool_output("xHscReset");
+        let number = |name| match self.terminal(name) {
+            Some(Value::Int(v)) => v,
+            _ => 0,
+        };
+        let train = if kind == PlantKind::Stepper && self.terminal("xPtoStart").is_some() {
+            Some(crate::motion::PulseCommand {
+                start: bool_output("xPtoStart"),
+                stop: bool_output("xPtoStop"),
+                forward: direction,
+                steps: number("iPtoSteps"),
+                hz: number("iPtoHz"),
+                accel: number("iPtoAccel"),
+                decel: number("iPtoDecel"),
+            })
+        } else {
+            None
+        };
         let grip = bool_output("xGrip");
         let targets: Vec<_> = (0..if kind == PlantKind::Arm { 6 } else { 1 })
             .map(|index| {
@@ -454,6 +541,7 @@ impl Simulator {
         }
         plant.commit(command, reverse, self.state.now);
         if plant.enabled {
+            plant.push_command(extend, self.state.now);
             if matches!(kind, PlantKind::Servo | PlantKind::Arm) {
                 plant
                     .motion
@@ -461,17 +549,60 @@ impl Simulator {
                 plant.motion.grip(grip, self.state.now);
             }
             if kind == PlantKind::Stepper {
-                plant.motion.pulse(
-                    command && plant.feedback && !plant.drive_failure,
-                    pulse,
-                    direction,
-                    plant.jam,
-                );
+                plant.motion.reset_counter(hsc_reset);
+                if let Some(c) = train {
+                    plant.motion.position_command(c, command);
+                } else {
+                    plant.motion.pulse(
+                        command && plant.feedback && !plant.drive_failure,
+                        pulse,
+                        direction,
+                        plant.jam,
+                    );
+                }
             }
         }
+        self.state.clock.finish_cycle(
+            self.state.scans,
+            &self.program,
+            &self.state.memory,
+            &self.state.outputs,
+        );
         self.state.phase = Phase::Refresh;
         self.state.at = Location::default();
         Ok(())
+    }
+    // Serialize once per reply, never once per history entry.
+    pub(crate) fn overrun_json(&self) -> Option<String> {
+        let clock = &self.state.clock;
+        let event = clock.last_overrun.as_ref()?;
+        let io = event
+            .io
+            .iter()
+            .map(|&(slot, value)| {
+                let v = &self.program.variables[slot];
+                format!(
+                    r#"{{"name":{},"scope":{},"value":{}}}"#,
+                    crate::quote(&v.name),
+                    crate::quote(v.scope),
+                    value.json()
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(",");
+        let input_us = u64::from(clock.timing.input_ms) * 1000;
+        let output_us = u64::from(clock.timing.output_ms) * 1000;
+        Some(format!(
+            r#"{{"scan":{},"start":{},"planned":{},"elapsedUs":{},"inputUs":{},"executionUs":{},"outputUs":{},"io":[{}]}}"#,
+            event.scan,
+            event.start,
+            event.planned,
+            event.elapsed_us,
+            input_us,
+            event.elapsed_us - input_us - output_us,
+            output_us,
+            io
+        ))
     }
     pub(crate) fn next_start(&self) -> Result<u64, Diagnostic> {
         if self.state.phase != Phase::Refresh {
@@ -483,6 +614,21 @@ impl Simulator {
             .checked_add(u64::from(self.state.clock.planned))
             .map(|t| t.max(self.state.now))
             .ok_or_else(|| Diagnostic::new("E_TIME", self.state.at, "虚拟时间超出范围"))
+    }
+    // The scheduler owns elapsed CPU time. Its isolated VMs use zero scan costs
+    // and observe the virtual wall clock when each instruction completes.
+    pub(crate) fn task_sample(&mut self, ms: u32) -> Result<(), Diagnostic> {
+        self.sample(u64::from(ms))
+    }
+    pub(crate) fn pending_location(&self) -> Location {
+        self.program
+            .code
+            .get(self.state.pc)
+            .map_or_else(Location::default, |i| i.at)
+    }
+    pub(crate) fn task_instruction(&mut self, ms: u32) -> Result<(), Diagnostic> {
+        self.state.now = u64::from(ms);
+        self.step()
     }
     pub fn step(&mut self) -> Result<(), Diagnostic> {
         if let Some(fault) = &self.state.fault {
@@ -503,35 +649,8 @@ impl Simulator {
                     reads: Vec::new(),
                     writes: Vec::new(),
                 };
-                let mut read = |code: &[ExprOp]| {
-                    for op in code {
-                        if let ExprOp::Load(slot) = op {
-                            evidence.reads.push((*slot, self.state.memory[*slot]));
-                        }
-                    }
-                };
-                let mut track_write = |slot: usize| {
-                    let old = self.state.memory[slot];
-                    evidence.writes.push((slot, old, old));
-                };
-                match &instruction.op {
-                    Op::Store(slot, code) => {
-                        read(code);
-                        track_write(*slot);
-                    }
-                    Op::Branch(code, _) => read(code),
-                    Op::Call(index, args) => {
-                        for (_, code) in args {
-                            read(code);
-                        }
-                        for slot in self.program.blocks[*index].pins.values() {
-                            track_write(*slot);
-                        }
-                    }
-                    Op::Jump(_) => (),
-                }
                 self.state.pc += 1;
-                if let Err(error) = self.execute(instruction.op) {
+                if let Err(error) = self.execute(instruction.op, &mut evidence) {
                     self.state.pc -= 1;
                     self.state.at = error.location;
                     self.state.phase = Phase::Fault;
@@ -560,11 +679,23 @@ impl Simulator {
     }
     // Evaluate all fallible expressions before committing any writes, including
     // every argument of a block. On failure the caller only restores the PC.
-    fn execute(&mut self, op: Op) -> Result<(), Diagnostic> {
+    fn execute(&mut self, op: Op, evidence: &mut Evidence) -> Result<(), Diagnostic> {
         match op {
-            Op::Store(slot, code) => self.state.memory[slot] = evaluate(&code, &self.state.memory)?,
+            Op::Store(target, code) => {
+                let slot = match target {
+                    Target::Direct(i) => i,
+                    Target::Indexed(access, index) => access.slot(
+                        evaluate(&index, &self.state.memory, &mut evidence.reads)?,
+                        "R_BOUNDS",
+                    )?,
+                };
+                let value = evaluate(&code, &self.state.memory, &mut evidence.reads)?;
+                let old = self.state.memory[slot];
+                evidence.writes.push((slot, old, value));
+                self.state.memory[slot] = value;
+            }
             Op::Branch(code, target) => {
-                if !evaluate(&code, &self.state.memory)?.boolean() {
+                if !evaluate(&code, &self.state.memory, &mut evidence.reads)?.boolean() {
                     self.state.pc = target;
                 }
             }
@@ -572,8 +703,17 @@ impl Simulator {
             Op::Call(index, args) => {
                 let args: Vec<_> = args
                     .iter()
-                    .map(|(slot, code)| Ok((*slot, evaluate(code, &self.state.memory)?)))
+                    .map(|(slot, code)| {
+                        Ok((
+                            *slot,
+                            evaluate(code, &self.state.memory, &mut evidence.reads)?,
+                        ))
+                    })
                     .collect::<Result<_, Diagnostic>>()?;
+                for &slot in self.program.blocks[index].pins.values() {
+                    let old = self.state.memory[slot];
+                    evidence.writes.push((slot, old, old));
+                }
                 for (slot, value) in args {
                     self.state.memory[slot] = value;
                 }
@@ -583,6 +723,7 @@ impl Simulator {
                 let state = &mut self.state.blocks[index];
                 state.calls += 1;
                 match block.kind {
+                    BlockKind::Custom => {} // The body follows this input transfer.
                     BlockKind::Ton => {
                         let level = memory[pins["IN"]].boolean();
                         let Value::Time(pt) = memory[pins["PT"]] else {
@@ -843,11 +984,16 @@ fn state_json(program: &Program, state: &State) -> String {
     let clock = &state.clock;
     let timing = clock.timing;
     let task = format!(
-        r#"{{"start":{},"interval":{},"planned":{},"elapsedUs":{},"watchdogMs":{},"jitterMs":{},"instructionUs":{},"inputMs":{},"outputMs":{}}}"#,
+        r#"{{"start":{},"interval":{},"planned":{},"elapsedUs":{},"completed":{},"overruns":{},"peakUs":{},"worstLateUs":{},"lastOverrun":{},"watchdogMs":{},"jitterMs":{},"instructionUs":{},"inputMs":{},"outputMs":{}}}"#,
         clock.start,
         clock.interval,
         clock.planned,
         clock.elapsed_us,
+        clock.completed,
+        clock.overruns,
+        clock.peak_us,
+        clock.worst_late_us,
+        clock.last_overrun.as_ref().map_or(0, |event| event.scan),
         timing.watchdog_ms,
         timing.jitter_ms,
         timing.instruction_us,

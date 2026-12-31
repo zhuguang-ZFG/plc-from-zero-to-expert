@@ -486,3 +486,30 @@ fn short_geometric_photo_pulse_is_rejected_before_sampling() {
     assert!(!s.plant().sensor_output);
     assert!(!s.plant().sensor);
 }
+
+#[test]
+fn sorting_line_replays_one_stroke_and_resets_both_devices() {
+    let mut s = sim("PROGRAM P VAR_INPUT push:BOOL; iSorted:INT; xExtended:BOOL; END_VAR VAR_OUTPUT xExtend:BOOL; END_VAR xExtend:=push; END_PROGRAM", PlantKind::Line);
+    let mut plant = Plant::new(PlantKind::Line);
+    plant.parcels = vec![4700, 1200];
+    plant.travel_ms = 400;
+    s.set_plant(plant).unwrap();
+    input(&mut s, "push", true);
+    s.scan().unwrap();
+    s.scan_at(200).unwrap();
+    assert!(s.plant().position > 0 && !s.plant().extended);
+    let halfway = s.snapshot();
+    s.scan_at(600).unwrap();
+    assert_eq!(s.get("iSorted").unwrap(), Value::Int(1));
+    assert_eq!(s.plant().parcels, vec![1200]);
+    let expected = s.json();
+    s.restore(&halfway).unwrap();
+    s.scan_at(600).unwrap();
+    assert_eq!(s.json(), expected);
+    s.scan_at(900).unwrap();
+    assert_eq!(s.plant().sorted, 1);
+    s.reset();
+    assert_eq!(s.plant().sorted, 0);
+    assert_eq!(s.plant().position, 0);
+    assert!(s.plant().retracted);
+}

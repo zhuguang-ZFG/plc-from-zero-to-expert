@@ -15,7 +15,7 @@ def exercise_equipment(page):
 
     def lesson(key):
         page.locator('#lesson').select_option(key)
-        expect(page.locator('#plant')).to_have_value('conveyor' if key == 'sensors' else key)
+        expect(page.locator('#plant')).to_have_value({'sensors': 'conveyor', 'pto': 'stepper'}.get(key, key))
         ready()
 
     def bit(name, state=True):
@@ -78,6 +78,15 @@ def exercise_equipment(page):
     step()
     expect(page.locator('#axis-position-label')).to_have_text('实际 1 / 命令 2 微步')
 
+    lesson('pto')
+    expect(page.get_by_role('spinbutton', name='iHscCount', exact=True)).to_be_disabled()
+    bit('xEnable')
+    bit('xStart')
+    run_until('xVerified', '1')
+    expect(value('iHscCount')).to_have_text('1600')
+    expect(page.locator('#waves [data-series="ptoHz"]')).to_have_count(1)
+    expect(page.locator('#equipment-chain')).to_contain_text('发完 / 到位1 / 1')
+
     lesson('arm')
     expect(page.locator('#arm-scene')).to_be_visible()
     bit('xEnable')
@@ -112,13 +121,25 @@ def exercise_equipment(page):
     ready()
     step(2)
     expect(page.locator('#scan-status')).to_contain_text('6 ms · 已耗时 5500 µs · 扫描超期')
+    stats = page.locator('#scan-stats')
+    expect(stats).to_be_visible()
+    expect(stats).to_contain_text('超期 2 次 · 最多超出 500 µs · 最近在第 2 次扫描')
+    cursor = page.locator('#history').input_value()
+    page.locator('#overrun-detail > summary').click()
+    expect(page.locator('#overrun-time')).to_contain_text('第 2 次扫描 · 起点 6 ms · 超出 500 µs')
+    expect(page.locator('#overrun-guide')).to_contain_text('留给指令 1000 µs，实际用了 1500 µs')
+    expect(page.locator('#overrun-io')).to_contain_text('输出 xMotor')
+    assert page.locator('#history').input_value() == cursor
     page.locator('#reset').click()
     ready()
+    expect(stats).to_be_hidden()
+    expect(page.locator('#overrun-detail')).to_be_hidden()
     page.locator('#watchdogMs').fill('5')
     page.locator('#configure').click()
     ready()
     page.locator('#run').click()
     expect(page.locator('#diagnostic')).to_contain_text('R_WATCHDOG')
+    expect(stats).to_be_hidden()
     expect(scan).to_be_disabled()
     page.locator('#reset').click()
     ready()
@@ -173,3 +194,22 @@ def exercise_equipment(page):
     page.locator('#lesson').select_option('start')
     expect(page.locator('#source')).to_have_value(__import__('re').compile('PROGRAM StartStop'))
     ready()
+
+    # Commenting the selected lines must not swallow the next line.
+    source = page.locator('#source')
+    original = source.input_value()
+    assert '自保持' in original or '松开启动后' in original
+    source.evaluate("el => el.setSelectionRange(0, el.value.indexOf('  xStart'))")
+    page.locator('#toggle-comment').click()
+    assert source.input_value().startswith('// PROGRAM StartStop\n// VAR_INPUT\n  xStart')
+    source.press('Control+/')
+    assert source.input_value() == original
+    page.locator('#compile').click()
+    ready()
+    for _ in range(2):
+        page.locator('#step').click()
+        ready()
+    expect(page.locator('#step-note')).to_contain_text('松开启动后')
+    page.locator('#reset').click()
+    ready()
+    expect(page.locator('#step-note')).to_be_hidden()
