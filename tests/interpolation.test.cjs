@@ -8,6 +8,34 @@ const sourceST = readFileSync(require.resolve('../manuscript/assets/examples/Pat
 const practiceST = readFileSync(require.resolve('../manuscript/assets/examples/PathMotionPractice.st'),'utf8');
 const {gradeMotion} = require('../manuscript/assets/studio/motion-grade.js');
 const progress = require('../manuscript/assets/studio/motion-progress.js');
+const {revise} = require('../manuscript/assets/studio/library.js');
+
+test('named project revisions are bounded, flat and reversible',()=>{
+  let list=[{name:'A',at:'old',data:{source:'0'}}];
+  list=revise(list,'B',{source:'other'});
+  for (let i=1;i<=12;i++) list=revise(list,'A',{source:String(i)});
+  const history=list[0].history;
+  assert.equal(history.length,10);
+  assert.equal(history.at(-1).data.source,'2');
+  assert.ok(history.every(v=>!v.history));
+  const restored=revise(list,'A',history[3].data);
+  assert.equal(restored[0].data.source,'8');
+  assert.equal(restored[0].history[0].data.source,'12');
+  assert.equal(restored[1].data.source,'other');
+});
+
+test('trend migrates only known scores and retains the latest 20 full attempts',()=>{
+  const legacy={score:80,last:{at:'old'},attempts:4,best:90};
+  assert.deepEqual(progress.trend(legacy),[{score:80,at:'old'}]);
+  const report={draft:'练习稿',mode:'full',checks:Array.from({length:10},()=>({pass:true}))};
+  let state=legacy;
+  for(let i=1;i<=24;i++) state=progress.record(state,{...report,at:String(i)});
+  assert.equal(state.trend.length,20);
+  assert.deepEqual(state.trend[0],{at:'5',score:100});
+  assert.equal(state.attempts,28);
+  assert.equal(progress.record(state,{...report,mode:'retry'}),state);
+  assert.equal(progress.record(state,{...report,draft:'示例稿'}),state);
+});
 
 test('only full practice scores update attempts and the personal best',()=>{
   const checks = Array.from({length:10},(_,i)=>({name:String(i),pass:true}));
@@ -21,6 +49,19 @@ test('only full practice scores update attempts and the personal best',()=>{
   assert.equal(revised.score,90);
   assert.equal(revised.best,100);
   assert.equal(revised.attempts,2);
+});
+
+test('best report survives lower full scores without inventing legacy source',()=>{
+  const full = (score,source)=>({mode:'full',draft:'练习稿',score,source,
+    checks:Array.from({length:10},(_,i)=>({name:String(i),pass:i*10<score}))});
+  const first = progress.record(null,full(90,'original'));
+  const lower = progress.record(first,full(70,'revised'));
+  const again = progress.record(JSON.parse(JSON.stringify(lower)),full(80,'another'));
+  assert.equal(progress.bestReport(again).source,'original');
+  assert.equal(again.last.source,'another');
+  assert.equal(progress.bestReport({...again,bestReport:undefined}),null);
+  assert.equal(progress.bestReport(progress.record(again,full(90,'tie'))).source,'tie');
+  assert.equal(progress.bestReport(progress.record(again,full(100,'perfect'))).source,'perfect');
 });
 
 test('retry runs exactly the selected cases against the edited source',()=>{

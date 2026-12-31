@@ -288,6 +288,24 @@ def run(executable):
             assert report['score'] == 100 and report['source'] == example
             assert report['mode'] == 'full' and len(report['checks']) == 10
             page.locator('#interpolation-dialog button').click()
+            page.locator('#open-library').click()
+            page.locator('#print-best').click()
+            preview = page.locator('#motion-preview')
+            expect(preview.locator('li')).to_have_count(10)
+            preview.get_by_role('checkbox').check()
+            assert preview.locator('pre').text_content() == example
+            preview.get_by_text('关闭预览').click()
+            for target in ('progress', 'best'):
+                path = folder / f'{target}-{time.time_ns()}.json'
+                page.locator('#export-' + target).evaluate('button => button.click()')
+                dialog(path)
+                expect(page.locator('#storage')).to_contain_text(str(path), timeout=15000)
+                data = json.loads(path.read_text(encoding='utf-8'))
+                if target == 'best':
+                    assert data == report
+                else:
+                    assert data['total'] == 22 and data['motion']['best'] == 100
+            page.locator('#close-library').click()
             assert not errors, errors
             recovered_source=source+'\n(* desktop recovery *)'
             page.locator('#source').fill(recovered_source)

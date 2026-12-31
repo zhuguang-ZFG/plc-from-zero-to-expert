@@ -204,6 +204,7 @@ END_PROGRAM`}
     $('import').disabled = unavailable;
     if($('desktop-open'))$('desktop-open').disabled=unavailable;
     $('save').disabled=$('export').disabled=unavailable;
+    $('open-library').disabled=unavailable;
     for(const id of ['plant','on-delay','off-delay','travel',...equipment.parameterIds,...timingIds])$(id).disabled=unavailable;
     if(isExercise)$('plant').disabled=true;
     for(const button of pathPanel.querySelectorAll('.path-unit'))button.disabled=unavailable||workerFailed;
@@ -703,6 +704,8 @@ END_PROGRAM`}
     }
     const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;
   }
+  PlcLibrary.mount({node,project,importProject,download,doneSet,motion:()=>motionResult,
+    pause:()=>{pause();controls();},unavailable:pathUnavailable});
   $('save').onclick=async()=>{
     try{
       const data=project();
@@ -717,7 +720,7 @@ END_PROGRAM`}
       event.preventDefault();if(!fileBusy&&!projectBusy){document.activeElement?.blur();await commandDone;if(!busy&&!fileBusy&&!projectBusy)$('save').click();}
     }
   });
-  async function importProject(data) {
+  async function importProject(data,afterValidation) {
     if(projectBusy)throw new Error('工程正在载入，请稍候');
     pause();projectBusy=true;controls();
     try{
@@ -726,6 +729,7 @@ END_PROGRAM`}
       const timing=timingSettings(data.timing);
       const equipmentData=PlcEquipment.normalized(data.equipment);
       if(data.ladder)PlcLadder.generate(data.ladder,{draft:true});
+      afterValidation?.();
       await loadLesson(data.lesson,{...data,timing,equipment:equipmentData});
       if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
     }finally{projectBusy=false;controls();}

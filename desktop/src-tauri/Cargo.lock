@@ -2353,7 +2353,7 @@ version = "0.1.0"
 
 [[package]]
 name = "plc-studio"
-version = "0.1.14"
+version = "0.1.15"
 dependencies = [
  "plc-lesson",
  "tauri",

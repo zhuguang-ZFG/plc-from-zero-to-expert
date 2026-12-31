@@ -29,7 +29,7 @@ const motionPanel = (() => {
     el('draft').disabled = !!scan || !drafts.ready;
     el('grade').disabled = !wasm || !!grader;
     el('retry').disabled = !wasm || !!grader || draft!=='练习稿' || !missed().length;
-    el('export').disabled = !!grader || !report;
+    el('print').disabled = el('export').disabled = !!grader || !report;
     const blocked = training.checked && (estop || !!limit.value);
     el('compile').disabled = !wasm || !active || !!timer || (training.checked && !!scan);
     el('estop').disabled = limit.disabled = !scan;
@@ -194,6 +194,7 @@ const motionPanel = (() => {
       worker.postMessage({wasm,source:source.value,selected});
     } catch (err) { finishGrade(err.message); }
   }
+  el('print').onclick = () => previewMotionReport(report);
   el('export').onclick = async () => {
     const text = JSON.stringify(report,null,2);
     try {

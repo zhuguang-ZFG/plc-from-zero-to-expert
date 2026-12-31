@@ -8,7 +8,10 @@ pub const MAX_EXPORT: usize = 16_777_216;
 
 pub fn export_extension(name: &str) -> Result<&'static str, String> {
     match name {
-        "plc-studio.json" | "plc-experiment.json" => Ok("json"),
+        "plc-studio.json"
+        | "plc-experiment.json"
+        | "plc-progress.json"
+        | "plc-motion-best.json" => Ok("json"),
         "plc-trace.csv" => Ok("csv"),
         _ => Err("不支持的导出文件类型".into()),
     }
@@ -66,6 +69,8 @@ mod tests {
         write_document(&path, "{\"name\":\"梯形图\"}").unwrap();
         assert_eq!(read_project(&path).unwrap(), "{\"name\":\"梯形图\"}");
         assert!(export_extension("../outside.json").is_err());
+        assert_eq!(export_extension("plc-progress.json").unwrap(), "json");
+        assert_eq!(export_extension("plc-motion-best.json").unwrap(), "json");
         fs::write(&path, vec![b' '; MAX_PROJECT as usize + 1]).unwrap();
         assert!(read_project(&path).is_err());
         fs::write(&path, [255]).unwrap();

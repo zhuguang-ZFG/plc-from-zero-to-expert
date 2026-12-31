@@ -38,6 +38,61 @@ def run():
             expect(scan).to_be_enabled()
             exercise_line(page)
             exercise_scheduler(page)
+            initial = page.locator('#source').input_value()
+            page.locator('#open-library').click()
+            expect(page.locator('#export-best')).to_be_disabled()
+            for title in ('原始工程', '备份 <A>'):
+                page.locator('#snapshot-name').fill(title)
+                page.locator('#snapshot-form button').click()
+            rows = page.locator('#snapshots .library-row')
+            expect(rows).to_have_count(2)
+            page.locator('#snapshot-name').fill('原始工程')
+            page.once('dialog', lambda d: d.dismiss())
+            page.locator('#snapshot-form button').click()
+            expect(rows.first).to_contain_text('备份 <A>')
+            page.reload()
+            expect(scan).to_be_enabled()
+            page.locator('#source').fill('PROGRAM Changed')
+            page.locator('#open-library').click()
+            page.once('dialog', lambda d: d.accept())
+            rows.first.get_by_text('删除').click()
+            expect(rows).to_have_count(1)
+            page.locator('#snapshot-name').fill('原始工程')
+            page.once('dialog', lambda d: d.accept())
+            page.locator('#snapshot-form button').click()
+            page.reload()
+            expect(scan).to_be_enabled()
+            page.locator('#open-library').click()
+            page.locator('.version-list summary').click()
+            # A failed write must leave both the saved head and the current editor intact.
+            history_key = 'plc-studio-library-v1'
+            before = page.evaluate('key => localStorage.getItem(key)', history_key)
+            page.evaluate("""() => {
+                window.originalSetItem = Storage.prototype.setItem;
+                Storage.prototype.setItem = () => { throw new Error('quota') };
+            }""")
+            try:
+                page.once('dialog', lambda d: d.accept())
+                page.locator('.version-list button').first.click()
+                expect(page.locator('#library-status')).to_contain_text('空间不足')
+                assert page.evaluate('key => localStorage.getItem(key)', history_key) == before
+                expect(page.locator('#source')).to_have_value(initial)
+            finally:
+                page.evaluate('() => { Storage.prototype.setItem = window.originalSetItem; delete window.originalSetItem }')
+            page.once('dialog', lambda d: d.accept())
+            page.locator('.version-list button').first.click()
+            expect(page.locator('#library')).to_be_hidden()
+            expect(scan).to_be_enabled()
+            expect(page.locator('#source')).to_have_value(initial)
+            entry = page.evaluate("JSON.parse(localStorage.getItem('plc-studio-library-v1'))[0]")
+            assert entry['data']['source'] == initial
+            assert entry['history'][0]['data']['source'] == 'PROGRAM Changed'
+            page.locator('#open-library').click()
+            page.once('dialog', lambda d: d.accept())
+            rows.first.get_by_text('载入').click()
+            expect(page.locator('#library')).to_be_hidden()
+            expect(scan).to_be_enabled()
+            expect(page.locator('#source')).to_have_value(initial)
             original = page.locator('#source').input_value()
             page.locator('#open-interpolation').click()
             lab = page.frame_locator('#interpolation-dialog iframe')
@@ -144,6 +199,11 @@ def run():
             source.fill(example)
             lab.locator('#retry-motion').click()
             expect(lab.locator('#grade-status')).to_contain_text('错题复练 · 1 / 1 项通过')
+            lab.locator('#print-motion').click()
+            preview = page.locator('#motion-preview')
+            expect(preview).to_contain_text('错题复练（不计分）')
+            expect(preview.locator('li')).to_have_count(1)
+            preview.get_by_text('关闭预览').click()
             expect(lab.locator('#grade-results li')).to_have_count(1)
             expect(lab.locator('#grade-results')).to_contain_text('中止锁存')
             expect(page.locator('[data-unit="lab-motion"]')).to_contain_text('最高 90 分')
@@ -171,8 +231,39 @@ def run():
             expect(lab.locator('#motion-history')).to_contain_text('最高 100 分')
             expect(lab.locator('#grade-status')).to_contain_text('练习稿 · 100 / 100 分')
             page.locator('#interpolation-dialog button').click()
+            page.locator('#open-library').click()
+            expect(page.locator('#level-summary progress')).to_have_count(3)
+            assert page.locator('.score-bars small').all_text_contents() == ['0', '90', '100']
+            page.locator('#print-best').click()
+            expect(preview.locator('li')).to_have_count(10)
+            expect(preview.locator('pre')).to_have_count(0)
+            preview.get_by_role('checkbox').check()
+            assert preview.locator('pre').text_content() == example
+            page.emulate_media(media='print')
+            expect(page.locator('#library')).to_be_hidden()
+            expect(preview.locator('article')).to_be_visible()
+            page.emulate_media(media='screen')
+            preview.get_by_text('关闭预览').click()
+            for target in ['progress', 'best']:
+                with page.expect_download() as saved:
+                    page.locator('#export-' + target).click()
+                data = json.loads(saved.value.path().read_text(encoding='utf8'))
+                if target == 'best':
+                    assert data == motion_report
+                else:
+                    assert data['total'] == len(data['units']) == 22
+                    assert data['motion']['best'] == 100 and data['motion']['attempts'] == 3
+                    assert [p['score'] for p in data['motion']['trend']] == [0, 90, 100]
+                    assert 'source' not in json.dumps(data)
+                    assert data['done'] == sum(unit['done'] for unit in data['units'])
+            page.locator('#close-library').click()
             page.locator('.path-reset').click()
+            page.locator('#open-library').click()
+            expect(page.locator('#export-best')).to_be_disabled()
+            expect(rows).to_have_count(1)
+            page.locator('#close-library').click()
             expect(page.locator('.path-unit.done[data-unit="lab-motion"]')).to_have_count(0)
+            expect(page.locator('#score-trend')).to_be_empty()
             expect(lab.locator('#motion-history')).to_contain_text('暂无全量成绩')
             assert page.evaluate("localStorage.getItem('plc-motion-assessment-v1')") is None
             exercise_equipment(page)

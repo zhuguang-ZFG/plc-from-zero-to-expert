@@ -22,11 +22,25 @@
   </div>
   <div class="header-actions">
     <button id="theme" aria-label="切换深浅主题" type="button">◐ 主题</button>
+    <button id="open-library" type="button">我的学习</button>
     <button id="save" type="button">保存工程</button>
     <button id="export" type="button">导出</button>
     <label class="button">导入<input id="import" type="file" accept=".json" hidden></label>
   </div>
 </header>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="library-row"><h2 id="library-title">我的学习</h2><button id="close-library">关闭</button></div>
+  <div id="level-summary"></div>
+  <p id="motion-summary"></p>
+  <div id="score-trend"></div>
+  <div class="library-row"><button id="export-progress">导出学习统计</button><button id="export-best">导出最高分报告（含源码）</button><button id="print-best">打印最高分报告</button></div>
+  <hr>
+  <h2>本机工程库</h2>
+  <p class="hint">同名保存保留最近 10 个旧版本。载入或回滚会重置仿真，重要工程请另行导出。</p>
+  <form id="snapshot-form" class="library-row"><input id="snapshot-name" aria-label="工程名称" required maxlength="60" placeholder="输入工程名称"><button class="primary">保存当前工程</button></form>
+  <p id="library-status" role="status"></p>
+  <div id="snapshots"></div>
+</dialog>
 <main>
   <aside class="lessons panel" aria-label="学习路径与当前说明">
     <button type="button" id="open-line">Modbus 通讯与整线实训 ↗</button>
@@ -162,6 +176,8 @@
 <script src="grader.js" defer></script>
 <script src="curriculum.js" defer></script>
 <script src="motion-progress.js" defer></script>
+<script src="motion-print.js" defer></script>
+<script src="library.js" defer></script>
 <script src="hmi.js" defer></script>
 <script src="studio.js" defer></script>
 </body>

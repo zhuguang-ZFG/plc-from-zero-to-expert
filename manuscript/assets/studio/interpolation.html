@@ -15,6 +15,7 @@ svg{width:100%;display:block;background:var(--field);border-radius:8px}svg text{
 #editor{flex-basis:100%}textarea{display:block;width:100%;box-sizing:border-box;background:var(--field);color:var(--text);padding:8px;border:1px solid var(--line);border-radius:6px;font:15px/1.5 var(--font-mono)}
 </style>
 <script src="motion-progress.js" defer></script>
+<script src="motion-print.js" defer></script>
 <script src="interpolation.js" defer></script><script src="path-motion.js" defer></script>
 <script src="path-motion-ui.js" defer></script><script src="interpolation-ui.js" defer></script></head>
 <body><h1>双轴直线与圆弧插补</h1>
@@ -79,6 +80,7 @@ svg{width:100%;display:block;background:var(--field);border-radius:8px}svg text{
 <button id="grade-motion" class="primary" disabled>自动评分</button>
 <button id="retry-motion" disabled>错题复练</button>
 <button id="export-motion" disabled>导出实验报告</button>
+<button id="print-motion" disabled>打印实验报告</button>
 </div>
 <p id="motion-history"></p>
 <p>练习稿全量评分满分计入学习路径。错题复练仅重跑上次全量评分未通过的场景。导出报告包含当次评分源码和各项结果。</p>
