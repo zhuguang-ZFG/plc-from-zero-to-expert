@@ -378,9 +378,9 @@ impl ArmCell {
                     } else {
                         -0.22 * v.0[i]
                     };
-                    for j in 0..3 {
+                    for (j, velocity) in v.0.iter_mut().enumerate() {
                         if j != i {
-                            v.0[j] *= 0.86;
+                            *velocity *= 0.86;
                         }
                     }
                 }
