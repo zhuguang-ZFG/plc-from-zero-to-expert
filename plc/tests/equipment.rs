@@ -249,10 +249,12 @@ fn six_axis_arm_joint_limits_gripper_and_forward_kinematics() {
     let mut s=sim("PROGRAM P VAR_INPUT enable:BOOL; j:INT:=300; grip:BOOL; END_VAR VAR_OUTPUT xAxisEnable:BOOL; iJoint1:INT; iJoint2:INT; iJoint3:INT; iJoint4:INT; iJoint5:INT; iJoint6:INT; xGrip:BOOL; END_VAR xAxisEnable:=enable;iJoint1:=j;iJoint2:=-350;iJoint3:=650;iJoint4:=0;iJoint5:=-300;iJoint6:=100;xGrip:=grip;END_PROGRAM",PlantKind::Arm);
     let initial = s.plant().motion.joints();
     input(&mut s, "enable", true);
-    input(&mut s, "grip", true);
     s.scan_at(0).unwrap();
     s.scan_at(3000).unwrap();
-    assert!(s.plant().motion.in_position);
+    assert!(s.plant().motion.in_position, "{:?}", s.plant().motion);
+    input(&mut s, "grip", true);
+    s.scan_at(3010).unwrap();
+    s.scan_at(3120).unwrap();
     assert!(s.plant().motion.gripper_closed);
     assert_eq!(s.plant().motion.axes[5].position, 100);
     assert_ne!(s.plant().motion.joints(), initial);
@@ -269,7 +271,7 @@ fn six_axis_arm_joint_limits_gripper_and_forward_kinematics() {
         assert!((length - [120.0, 180.0, 160.0, 60.0, 50.0, 70.0][index]).abs() < 0.3);
     }
     s.set_input("j", Value::Int(1801)).unwrap();
-    s.scan_at(3010).unwrap();
+    s.scan_at(3130).unwrap();
     assert!(s.plant().motion.alarm);
 }
 #[test]

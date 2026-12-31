@@ -648,6 +648,9 @@ impl Plant {
         field!("axisAlarm", self.motion.alarm);
         field!("inPosition", self.motion.in_position);
         field!("gripperClosed", self.motion.gripper_closed);
+        if self.kind == PlantKind::Arm {
+            field!("armCell", self.motion.cell.json(self.motion.gripper_closed));
+        }
         if self.kind == PlantKind::Stepper {
             let train = &self.motion.pto;
             field!("ptoBusy", train.busy);

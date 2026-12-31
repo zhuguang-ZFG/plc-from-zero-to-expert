@@ -1,5 +1,8 @@
 //! Kinematic teaching models. Positions are thousandths of a displayed 0.1 unit;
 //! time is integer milliseconds. No torque, electrical or pneumatic solver.
+use crate::arm_cell::{ArmCell, Pose};
+
+const ARM_SWEEP_STEP: i64 = 1_000;
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Axis {
     pub position: i32,
@@ -138,6 +141,7 @@ pub struct Motion {
     pub in_position: bool,
     pub gripper_command: bool,
     pub gripper_closed: bool,
+    pub(crate) cell: ArmCell,
     pub pto: PulseTrain,
     pub hsc: i64,
     hsc_reset_held: bool,
@@ -159,6 +163,7 @@ impl Default for Motion {
             in_position: true,
             gripper_command: false,
             gripper_closed: false,
+            cell: ArmCell::default(),
             pto: PulseTrain::default(),
             hsc: 0,
             hsc_reset_held: false,
@@ -186,6 +191,7 @@ impl Motion {
         });
         if reset && !invalid {
             self.alarm = false;
+            self.cell.clear_contact();
             self.blocked_since = None;
         }
         if invalid {
@@ -195,7 +201,7 @@ impl Motion {
         for (axis, &target) in self.axes.iter_mut().zip(targets) {
             axis.target = target;
         }
-        self.in_position = self.axes[..targets.len()].iter().all(Axis::settled);
+        self.in_position = !self.alarm && self.axes[..targets.len()].iter().all(Axis::settled);
     }
     pub(crate) fn pulse(&mut self, enabled: bool, pulse: bool, direction: bool, jam: bool) {
         self.direction = direction;
@@ -287,8 +293,15 @@ impl Motion {
         } else {
             self.blocked_since = None;
         }
+        let before = arm.then(|| self.axes.clone());
         for (index, axis) in self.axes[..count].iter_mut().enumerate() {
-            axis.tick(enabled && !self.alarm, jam, speed, accel, decel);
+            axis.tick(
+                enabled && !self.alarm,
+                jam || (arm && self.alarm),
+                speed,
+                accel,
+                decel,
+            );
             let (low, high) = if arm {
                 (-JOINT_LIMITS[index], JOINT_LIMITS[index])
             } else {
@@ -301,19 +314,78 @@ impl Motion {
                 self.alarm = true;
             }
         }
-        self.in_position = !self.alarm && self.axes[..count].iter().all(Axis::settled);
-        if self.grip_due.is_some_and(|due| now >= due) && !jam {
+        if let Some(before) = before {
+            let mut pose = self.pose();
+            if self
+                .axes
+                .iter()
+                .zip(&before)
+                .any(|(a, b)| a.precise_position != b.precise_position)
+            {
+                let after = self.axes.clone();
+                let max_delta = before
+                    .iter()
+                    .zip(&after)
+                    .map(|(start, end)| (end.precise_position - start.precise_position).abs())
+                    .max()
+                    .unwrap_or(0);
+                let steps =
+                    (max_delta / ARM_SWEEP_STEP + (max_delta % ARM_SWEEP_STEP != 0) as i64).max(1);
+                let mut hit = None;
+                for step in 1..=steps {
+                    for (axis, (start, end)) in self.axes.iter_mut().zip(before.iter().zip(&after))
+                    {
+                        let delta = end.precise_position - start.precise_position;
+                        axis.precise_position = start.precise_position + delta * step / steps;
+                    }
+                    let next_pose = self.pose();
+                    if let Some(contact) = self.cell.collision(&next_pose, self.gripper_closed) {
+                        hit = Some(contact);
+                        break;
+                    }
+                }
+                if let Some(contact) = hit {
+                    self.cell.latch_contact(contact);
+                    self.alarm = true;
+                    self.axes = before;
+                    for axis in &mut self.axes {
+                        axis.tick(false, true, speed, accel, decel);
+                    }
+                    pose = self.pose();
+                } else {
+                    self.axes = after;
+                    pose = self.pose();
+                }
+            }
+            if self.grip_due.is_some_and(|due| now >= due) && !jam {
+                let mut next = self.cell.clone();
+                next.grip(&pose, self.gripper_command);
+                if let Some(contact) = next.collision(&pose, self.gripper_command) {
+                    self.cell.latch_contact(contact);
+                    self.alarm = true;
+                } else {
+                    self.cell = next;
+                    self.gripper_closed = self.gripper_command;
+                }
+                self.grip_due = None;
+            }
+            self.cell.tick(&pose, self.gripper_closed);
+        } else if self.grip_due.is_some_and(|due| now >= due) && !jam {
             self.gripper_closed = self.gripper_command;
             self.grip_due = None;
         }
+        self.in_position = !self.alarm && self.axes[..count].iter().all(Axis::settled);
     }
     /// Six revolute joints, local axes Z/Y/Y/X/Y/X; millimetre link dimensions.
     pub fn joints(&self) -> Vec<[i32; 3]> {
-        self.kinematics().0
+        self.kinematics()
+            .0
+            .map(|p| p.map(|v| (v * 10.0).round() as i32))
+            .to_vec()
     }
     pub fn tool_frame(&self) -> Vec<[i32; 3]> {
         let (joints, rotation) = self.kinematics();
-        let origin = *joints.last().expect("tool point");
+        let origin = joints[6].map(|v| (v * 10.0).round() as i32);
         let mut frame = vec![origin];
         for (column, _) in rotation[0].iter().enumerate() {
             frame.push(std::array::from_fn(|row| {
@@ -322,12 +394,16 @@ impl Motion {
         }
         frame
     }
-    fn kinematics(&self) -> (Vec<[i32; 3]>, [[f64; 3]; 3]) {
-        let mut result = vec![[0, 0, 0]];
+    fn pose(&self) -> Pose {
+        let (points, rotation) = self.kinematics();
+        Pose::new(points, rotation)
+    }
+    fn kinematics(&self) -> ([[f64; 3]; 7], [[f64; 3]; 3]) {
+        let mut result = [[0.0; 3]; 7];
         let mut rotation = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
         let mut p = [0.0; 3];
         for (index, axis) in self.axes.iter().enumerate() {
-            let angle = f64::from(axis.position) / 10.0 * std::f64::consts::PI / 180.0;
+            let angle = (axis.precise_position as f64 / 10_000.0).to_radians();
             let (s, c) = angle.sin_cos();
             let local = match index {
                 0 => [[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]],
@@ -347,7 +423,7 @@ impl Motion {
             for i in 0..3 {
                 p[i] += rotation[i][if index == 0 { 2 } else { 0 }] * length;
             }
-            result.push(p.map(|v| (v * 10.0).round() as i32));
+            result[index + 1] = p;
         }
         (result, rotation)
     }

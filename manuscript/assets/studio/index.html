@@ -71,7 +71,10 @@
         <details class="ld" id="ladder-editor"><summary>梯形图编辑器</summary><p>需要启用 JavaScript。</p></details>
       </section>
       <section class="panel plant-panel">
-        <div class="panel-heading"><h2>设备现场</h2><span id="plant-caption" class="mono">虚拟设备</span></div>
+        <div class="panel-heading"><h2>设备现场</h2><span id="plant-caption" class="mono">虚拟设备</span><select hidden aria-label="机械臂视角" id="arm-camera"><option value="oblique">斜视</option><option value="side">侧视</option><option value="top">俯视</option></select><button id="zoom-machine" type="button">放大现场</button></div>
+        <dialog id="machine-view" aria-label="放大设备现场">
+          <div class="toolbar"><button id="close-machine" type="button">返回工作台</button></div>
+        </dialog>
         <details id="hmi" class="equipment-status">
           <summary>HMI 触摸屏 · 输入与输出</summary>
           <p id="hmi-status"></p>
@@ -82,12 +85,25 @@
           <div class="hmi-grid" id="hmi-outputs"></div>
           <details id="hmi-settings"><summary>编辑触摸屏标签</summary><div id="hmi-tags"></div></details>
         </details>
-        <div class="scene-frame"><p id="scene-empty" class="scene-empty" hidden>未绑定虚拟设备 · 展开下方“设备参数与故障”选择模型</p><svg id="scene" viewBox="0 0 700 390" role="img" aria-label="输送带与气缸设备仿真"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#a9b8c9"/><stop offset=".4" stop-color="#526278"/><stop offset="1" stop-color="#27384e"/></linearGradient><linearGradient id="belt" x2="0" y2="1"><stop stop-color="#536174"/><stop offset="1" stop-color="#142439"/></linearGradient><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#718096" stroke-opacity=".13"/></pattern></defs><rect width="700" height="350" fill="url(#grid)"/><g id="conveyor"><path d="M110 220V290M565 220V290" stroke="url(#steel)" stroke-width="18"/><rect x="50" y="176" width="600" height="65" rx="32" fill="url(#steel)"/><rect x="58" y="183" width="584" height="49" rx="24" fill="url(#belt)"/><g id="rollers" stroke="#90a4ba" stroke-width="3"><circle cx="85" cy="208" r="17"/><circle cx="615" cy="208" r="17"/><path d="M85 191V225M68 208H102M615 191V225M598 208H632"/></g><g id="parcels"></g><path d="M370 175V80H405" stroke="url(#steel)" stroke-width="10" fill="none"/><rect x="385" y="75" width="35" height="28" rx="5" fill="#213650" stroke="#9eb1c9"/><path id="beam" d="M402 104V178" stroke="#ff6577" stroke-width="3" stroke-dasharray="5 5"/><circle id="sensor-led" cx="411" cy="83" r="4" fill="#566175"/><rect x="80" y="255" width="96" height="52" rx="8" fill="url(#steel)"/><path d="M90 264H165M90 275H165M90 286H165" stroke="#152439" stroke-width="4"/><text x="195" y="283" class="svg-label">M1 · 驱动电机</text></g><g id="cylinder-scene" hidden><rect x="95" y="145" width="250" height="65" rx="8" fill="url(#steel)"/><path d="M110 130V230M330 130V230" stroke="#93a5bb" stroke-width="9"/><rect id="piston" x="345" y="166" width="100" height="22" fill="url(#steel)"/><rect id="piston-head" x="435" y="145" width="20" height="65" rx="4" fill="#f0b65b"/><path d="M105 215V270H155M320 215V270H270" stroke="#6399c1" stroke-width="5" fill="none"/><rect x="150" y="250" width="125" height="40" rx="6" fill="#33475f" stroke="#9ab0c9"/><text x="210" y="278" text-anchor="middle" class="svg-label">Y1 · 单电控阀</text><text x="100" y="110" class="svg-label">B0 原位</text><text x="505" y="110" class="svg-label">B1 到位</text></g><g transform="translate(515 20)"><rect width="160" height="90" rx="8" fill="#1b2b40" stroke="#526780"/><text x="14" y="24" class="svg-label">PLC 输出 / 机械反馈</text><circle id="command-led" cx="20" cy="48" r="6"/><text x="36" y="53" class="svg-label">输出端子</text><circle id="feedback-led" cx="20" cy="72" r="6"/><text x="36" y="77" class="svg-label">设备反馈</text></g></svg></div>
+        <div class="scene-frame"><p id="scene-empty" class="scene-empty" hidden>未绑定虚拟设备 · 展开下方“设备参数与故障”选择模型</p><svg id="scene" viewBox="0 0 700 390" role="img" aria-label="输送带与气缸设备仿真"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#a9b8c9"/><stop offset=".4" stop-color="#526278"/><stop offset="1" stop-color="#27384e"/></linearGradient><linearGradient id="belt" x2="0" y2="1"><stop stop-color="#536174"/><stop offset="1" stop-color="#142439"/></linearGradient><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#718096" stroke-opacity=".13"/></pattern></defs><rect width="700" height="350" fill="url(#grid)"/><g id="conveyor" fill="#e3eef9" font-size="16"></g>
+          <g id="cylinder-scene" fill="#e3eef9" font-size="16" hidden></g>
+          <g id="scene-output" transform="translate(515 20)"><rect width="160" height="90" rx="8" fill="#1b2b40" stroke="#526780"/><text x="14" y="24" class="svg-label">PLC 输出 / 机械反馈</text><circle id="command-led" cx="20" cy="48" r="6"/><text x="36" y="53" class="svg-label">输出端子</text><circle id="feedback-led" cx="20" cy="72" r="6"/><text x="36" y="77" class="svg-label">设备反馈</text></g></svg></div>
+        <details class="equipment-status" id="io-cabinet">
+          <summary>电气控制柜 · I/O 端子</summary>
+          <output></output>
+          <div class="io-rack">
+            <section><h3>DI 输入　现场 → 采样</h3><div class="io-bank" data-bank="input"></div></section>
+            <section><h3>DO 输出　程序 → 端子</h3><div class="io-bank" data-bank="output"></div></section>
+          </div>
+          <p>橙色行表示两侧读数不同。用指令单步观察输入采样和输出刷新。仅显示 BOOL 输入和输出。</p>
+        </details>
         <div class="metrics"><div><small>虚拟时间</small><strong id="time">0 <em>ms</em></strong></div><div><small>扫描次数</small><strong id="scans">0</strong></div><div><small>速度 / 行程</small><strong id="velocity">0</strong></div></div>
         <ol id="phases" class="phases"><li data-phase="sample">1 采样</li><li data-phase="execute">2 执行</li><li data-phase="refresh">3 刷新</li></ol>
         <div class="plant-controls">
           <div class="control-heading"><div><div class="eyebrow">FIELD I/O</div><h3>现场操作</h3></div><p class="hint">开关改变现场输入；下次采样才进入程序。连续运行时也可以直接改变现场输入或注入故障，不必先暂停。</p></div>
           <div id="inputs"></div>
+          <p id="arm-quick-guide" hidden>到取料位后闭合夹爪，输入 −300 到放料位，再松开夹爪。</p>
+          <details id="arm-more-inputs" hidden><summary>更多轴和反馈</summary><div id="arm-extra-inputs"></div></details>
         </div>
         <details class="device-config" id="device-config">
           <summary>设备参数与故障</summary>
@@ -171,6 +187,9 @@
 <script src="ladder-canvas.js" defer></script>
 <script src="ladder.js" defer></script>
 <script src="lesson-guide.js" defer></script>
+<script src="arm-renderer.js" defer></script>
+<script src="axis-scene.js" defer></script>
+<script src="machine-scene.js" defer></script>
 <script src="equipment.js" defer></script>
 <script src="exercises.js" defer></script>
 <script src="grader.js" defer></script>

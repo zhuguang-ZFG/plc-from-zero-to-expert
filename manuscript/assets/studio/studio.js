@@ -258,8 +258,8 @@ END_PROGRAM`}
         setDiagnostic('t = '+s.time+' ms · '+(explanation[s.phase]||s.phase));
       }
       if(operation===6&&result.ok)applyTiming({...result.state.task,periodMs:result.state.period});
-      if (result.state) render();
-      if(result.ok&&[2,3,9,10,11].includes(operation))for(const state of result.history||[])tasks.observe(state);
+      if(result.state) render();
+      if(result.ok&&[2,3,9,10,11].includes(operation))for(const state of result.history||[])tasks.observe(state,result.history,result.cursor);
       return result;
     } catch (error) { pause(); setDiagnostic(error.message, true); return null; }
     finally {
@@ -358,8 +358,22 @@ END_PROGRAM`}
     const phase = state.phase === 'executed' ? 'execute' : state.phase;
     document.querySelectorAll('[data-phase]').forEach(item => item.classList.toggle('active',item.dataset.phase===phase));
     const inputVariables=state.variables.filter(v=>v.scope==='input');
-    const signature=JSON.stringify(inputVariables.map(v=>[v.name,v.type]));
-    if(signature!==inputSignature){$('inputs').replaceChildren();inputSignature=signature;}
+    const simpleArm=state.plant.kind==='arm'&&state.plant.enabled;
+    const mainArm={xenable:'启用',xclosegrip:'夹爪闭合',xreset:'故障复位',ij1:'J1 目标（0.1°）'};
+    const signature=JSON.stringify([simpleArm,inputVariables.map(v=>[v.name,v.type])]);
+    if(signature!==inputSignature){
+      $('inputs').replaceChildren();$('arm-extra-inputs').replaceChildren();
+      $('arm-more-inputs').open=false;inputSignature=signature;
+    }
+    $('arm-more-inputs').hidden=!simpleArm;
+    $('arm-quick-guide').hidden=!simpleArm||$('lesson').value!=='arm';
+    const plantPanel=document.querySelector('.plant-panel');
+    if(simpleArm!==plantPanel.classList.contains('arm-simple')){
+      const config=$('device-config');
+      if(simpleArm){previousDeviceConfigOpen=config.open;config.open=false;}
+      else config.open=previousDeviceConfigOpen;
+    }
+    plantPanel.classList.toggle('arm-simple',simpleArm);
     for (const [inputIndex,variable] of inputVariables.entries()) {
       const existing=$('studio-input-'+inputIndex);
       if(existing){
@@ -370,8 +384,10 @@ END_PROGRAM`}
         continue;
       }
       const exampleLabels=ladder.example()?{xA:'条件 A',xB:'条件 B',xStop:'停止请求',xEnable:'计时使能',xSignal:'触发输入'}:{};
-      const label = node('label',undefined,'check'), text = node('span',exampleLabels[variable.name] || labels[variable.name] || variable.name);
-      text.append(node('br'),node('strong',variable.name)); label.append(text);
+      const mainLabel=simpleArm&&mainArm[variable.name.toLowerCase()];
+      const label = node('label',undefined,'check'), text = node('span',mainLabel || exampleLabels[variable.name] || labels[variable.name] || variable.name);
+      if(!mainLabel)text.append(node('br'),node('strong',variable.name));
+      label.append(text);
       const input = document.createElement('input');
       input.id='studio-input-'+inputIndex;
       input.type = variable.type === 'BOOL' ? 'checkbox' : 'number';
@@ -386,7 +402,7 @@ END_PROGRAM`}
         liveInputs.delete(variable.name);
         if(result?.ok) setDiagnostic(variable.name+' 的现场输入已更改，'+(timer!==null?'将在下一扫描生效；仿真继续运行。':'等待下一次采样。'));
         else if(reply?.state)render();
-      }); label.append(input); $('inputs').append(label);
+      }); label.append(input); $(simpleArm&&!mainLabel?'arm-extra-inputs':'inputs').append(label);
     }
     $('variables').replaceChildren(...state.variables.map(v => {
       const tr = document.createElement('tr'), name = node('td',v.name); name.append(node('small',v.type)); tr.append(name);
@@ -397,7 +413,8 @@ END_PROGRAM`}
     $('history-label').textContent=(reply.cursor+1)+' / '+reply.history.length;
     ['jam','feedback','sensor'].forEach((id,index) => { $(id).checked=liveFaults[id]!==undefined?liveFaults[id]:[plant.jam,plant.feedbackFailure,plant.sensorStuck][index]; });
     $('drive-failure').checked=liveFaults['drive-failure']!==undefined?liveFaults['drive-failure']:plant.driveFailure;
-    equipment.render(state);
+    equipment.render(state,reply.history,reply.cursor);
+    if(reply.cursor<reply.history.length-1)tasks.observe(state,reply.history,reply.cursor,true);
     drawWaves();
     ladder.paint(state);
     const events=[];
@@ -587,7 +604,7 @@ END_PROGRAM`}
     tasks.lesson(key);
     const unit=PlcCurriculum.unitForLesson(key);currentUnitId=unit?unit.id:null;
     updateExercise(key);
-    applyTiming(saved?.timing??timingSettings());
+    applyTiming(saved?.timing??lesson.timing??timingSettings());
     equipment.apply(saved?.equipment??lesson.settings);
     $('travel').value=saved?.travel??lesson.settings?.travel??1000;
     if(!saved&&lesson.plant==='line'){ $('on-delay').value=20; $('off-delay').value=30; }

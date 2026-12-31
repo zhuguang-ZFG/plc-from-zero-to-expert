@@ -423,6 +423,8 @@ impl Simulator {
             let in_position = plant.motion.in_position;
             let alarm = plant.motion.alarm;
             let gripped = plant.motion.gripper_closed;
+            let workpiece_held = plant.motion.cell.holding();
+            let collision = !plant.motion.cell.contact.is_empty();
             let position = if kind == PlantKind::Stepper {
                 plant.motion.axes[0].position
             } else {
@@ -437,6 +439,8 @@ impl Simulator {
                 self.bind_number("iActualPosition", position);
                 if kind == PlantKind::Arm {
                     self.bind_input("xGripperClosed", gripped);
+                    self.bind_input("xWorkpieceHeld", workpiece_held);
+                    self.bind_input("xArmCollision", collision);
                     for (index, position) in joints.iter().enumerate() {
                         self.bind_number(&format!("iActualJoint{}", index + 1), *position);
                     }

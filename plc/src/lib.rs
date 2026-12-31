@@ -1,5 +1,6 @@
 //! Bounded ST compiler and deterministic teaching simulator. No hardware I/O.
 #![deny(unsafe_code)]
+mod arm_cell;
 mod compiler;
 mod lexer;
 mod motion;
