@@ -532,7 +532,7 @@ END_PROGRAM`}
     const simpleArm=state.plant.kind==='arm'&&state.plant.enabled;
     const exampleLabels=ladder.example()?.labels||{};
     const mainArm={xenable:'启用',xclosegrip:'夹爪闭合',xreset:'故障复位',ij1:'J1 目标（0.1°）'};
-    const signature=JSON.stringify([simpleArm,inputVariables.map(v=>[v.name,v.type,simpleArm?null:exampleLabels[v.name]||labels[v.name]||null])]);
+    const signature=JSON.stringify([simpleArm,inputVariables.map(v=>[v.name,v.type])]);
     if(signature!==inputSignature){
       $('inputs').replaceChildren();$('arm-extra-inputs').replaceChildren();
       $('arm-more-inputs').open=false;inputSignature=signature;
@@ -553,6 +553,12 @@ END_PROGRAM`}
         if(existing.type==='checkbox')existing.checked=pending!==undefined?Boolean(pending):variable.external;
         else if(document.activeElement!==existing&&pending===undefined)existing.value=variable.external;
         existing.dataset.bound=String(inputBound(variable.name,plant));
+        const text=existing.closest('label')?.querySelector('span');
+        if(text){
+          const mainLabel=simpleArm&&mainArm[variable.name.toLowerCase()];
+          text.textContent=mainLabel||exampleLabels[variable.name]||labels[variable.name]||variable.name;
+          if(!mainLabel)text.append(node('br'),node('strong',variable.name));
+        }
         continue;
       }
       const mainLabel=simpleArm&&mainArm[variable.name.toLowerCase()];
@@ -627,7 +633,7 @@ END_PROGRAM`}
     else if(state.phase==='refresh'){
       if(example?.id==='series'){
         const open=inputs.find(v=>!v.value);
-        feedback=open?open.name+' 断开，这条支路没有导通。试着勾选它，再扫描。':'两个常开触点都闭合，灯亮了。取消任意一个输入再扫描，灯还会亮吗？';
+        feedback=open?(labelMap[open.name]||open.name)+'（'+open.name+'）没打开，这条支路不通。打开它，再点“扫描单步”。':'两个常开触点都闭合，灯亮了。关掉任意一个再扫描，灯还会亮吗？';
       }else{
         feedback='当前结果：'+(describe(inputs,'value').join('、')||'无输入')+' → '+(describe(outputs,'output').join('、')||'无输出')+'。';
       }

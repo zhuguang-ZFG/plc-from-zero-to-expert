@@ -317,7 +317,9 @@
         const section=list.querySelector('[data-network="'+n.id+'"]'),svg=section.querySelector('svg.ld-diagram');
         const focused=svg.contains(window.document.activeElement)?window.document.activeElement.dataset.contact:null;
         svg.replaceChildren();section.classList.toggle('current',Boolean(sourceMap&&sourceMap[state?.line]===n.id));
+        const practice=window.document.body.classList.contains('practice');
         const evidence=active?evidenceFor(n,active.networks[n.id],state):{status:'unbound'};
+        const emptyContact=practice?(evidence.status==='unbound'?'等待编译':state?.scan?'本拍还没执行':'还没扫描'):'尚无执行证据';
         canvases.find(editor=>editor.id===n.id)?.paint(evidence);
         const picker=section.querySelector('.ld-inspect-contact'),[selectedBranch,selectedContact]=picker.value.split(':').map(Number),explanation=explainFor(n,evidence,selectedBranch,selectedContact);
         const inspecting=section.querySelector('.ld-inspector').open;
@@ -330,8 +332,27 @@
         const labels={unbound:'待生成 ST 并编译绑定；图中修改不会自动改变程序。',pending:'本扫描尚未执行',fault:'本网络执行失败；未提交写入',unavailable:'本扫描证据已超出保留窗口',partial:'函数块已调用，输出赋值尚未执行',done:'已执行'};
         labels.skipped='使能断开，跳过计算，保留原值';
         if(numeric(n.kind))labels.partial='已读取使能，等待运算';
-        section.querySelector('.ld-status').textContent=n.id+' · 扫描 '+(state?.scan||0)+' · '+labels[evidence.status]+(evidence.calculation?' · '+evidence.calculation:'')+(evidence.output?' · '+n.output+'：'+bit(evidence.output.before)+' → '+bit(evidence.output.after)+'（程序值，端子在刷新阶段更新）':'');
-        section.querySelector('.ld-pins').textContent=(evidence.pins||[]).map(pin=>pin.name+' '+Number(pin.before)+' → '+Number(pin.after)+(pin.name.toUpperCase().endsWith('.ET')||pin.name.toUpperCase().endsWith('.PT')?' ms':'')).join('；');
+        const outputText=evidence.output?n.output+'：'+bit(evidence.output.before)+' → '+bit(evidence.output.after):'';
+        const status=section.querySelector('.ld-status');
+        if(practice){
+          const scan=state?.scan||0;
+          const simple={unbound:'等待编译',pending:'还没扫描到这一条',fault:'这一条执行出错',unavailable:'记录已过期，请重新扫描',done:'已执行',skipped:'条件没满足，保持原值',partial:numeric(n.kind)?'已读取，等待运算':'已调用，等待写入结果'}[evidence.status];
+          const result=evidence.status==='unbound'?'等待编译':!scan?'还没扫描':outputText?((evidence.calculation?evidence.calculation+' → ':'')+outputText):simple;
+          status.textContent=n.id+' · '+(evidence.status==='unbound'||!scan?'':'第 '+scan+' 次扫描 · ')+result;
+        }else{
+          status.textContent=n.id+' · 扫描 '+(state?.scan||0)+' · '+labels[evidence.status]+(evidence.calculation?' · '+evidence.calculation:'')+(evidence.output?' · '+outputText+'（程序值，端子在刷新阶段更新）':'');
+        }
+        const pinsNode=section.querySelector('.ld-pins');
+        if(practice){
+          const pin=suffix=>evidence.pins?.find(item=>item.name.toUpperCase()===(n.instance+'.'+suffix).toUpperCase());
+          let summary='';
+          if(['TON','TOF','TP'].includes(n.kind)&&pin('ET')&&pin('PT'))summary='已计时 '+Number(pin('ET').after)+' ms / 设定 '+Number(pin('PT').after)+' ms';
+          else if(n.kind==='CTU'&&pin('CV')&&pin('PV'))summary='计数值 '+Number(pin('CV').after)+' / 目标 '+Number(pin('PV').after);
+          pinsNode.textContent=summary;pinsNode.hidden=!summary;
+        }else{
+          pinsNode.hidden=false;
+          pinsNode.textContent=(evidence.pins||[]).map(pin=>pin.name+' '+Number(pin.before)+' → '+Number(pin.after)+(pin.name.toUpperCase().endsWith('.ET')||pin.name.toUpperCase().endsWith('.PT')?' ms':'')).join('；');
+        }
         const ns='http://www.w3.org/2000/svg',add=(tag,attrs,text,parent=svg)=>{const node=window.document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;parent.append(node);return node;};
         const height=n.branches.length*96+44;add('path',{d:'M12 15V'+(height-10)+'M628 15V'+(height-10),class:'rail'});
         for(const[bi,branch]of n.branches.entries()){
@@ -347,7 +368,7 @@
             const label=item('text',{x:x+width/2,y:y-17,'text-anchor':'middle'},c.name.length>Math.floor(width/7)?c.name.slice(0,Math.max(3,Math.floor(width/7)-1))+'…':c.name);
             const title=window.document.createElementNS(ns,'title');title.textContent=c.name+' · '+(c.nc?'常闭':'常开');label.append(title);
             item('text',{x:x+width/2,y:y+27,'text-anchor':'middle'},contact?'读 '+bit(contact.raw)+' / '+(contact.closed===null?'未知':contact.closed?'闭合':'断开'):'读 ?');
-            item('text',{x:x+width/2,y:y+42,'text-anchor':'middle'},(isBlocker?'断点 · ':'')+(contact?(contact.powered===null?'未知':contact.powered?'导通':contact.closed?'前级阻断':'此处断开'):'尚无执行证据'));
+            item('text',{x:x+width/2,y:y+42,'text-anchor':'middle'},(isBlocker?'断点 · ':'')+(contact?(contact.powered===null?'未知':contact.powered?'导通':contact.closed?'前级阻断':'此处断开'):emptyContact));
           }
         }
         const block=!['coil','SET','RESET'].includes(n.kind);
