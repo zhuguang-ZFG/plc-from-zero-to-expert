@@ -788,8 +788,8 @@ body:not(.practice,.repair-mode) :is(#practice-input,#practice-result),
 .practice-lamp.on:before{background:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 18%,transparent),0 0 12px color-mix(in srgb,var(--signal) 55%,transparent)}
 .practice-lamp small{font:500 12px var(--font-sans);color:var(--muted);margin-left:auto;white-space:nowrap}
 .practice-lamp.has-icon:before{display:none}
-.practice-icon{width:18px;height:18px;flex:none;color:var(--line-strong);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.practice-lamp.on .practice-icon{color:var(--signal);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--signal) 45%,transparent))}
+.practice-icon{width:20px;height:20px;padding:5px;box-sizing:content-box;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--field);color:var(--muted);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.practice-lamp.on .practice-icon{border-color:color-mix(in srgb,var(--signal) 55%,var(--line));background:var(--signal-soft);color:var(--signal);box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 16%,transparent);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--signal) 45%,transparent))}
 .practice-lamp.kind-motor.on .practice-icon{animation:practice-spin 1.2s linear infinite;transform-origin:center}
 .practice-lamp.kind-motor-reverse.on .practice-icon{animation:practice-spin 1.2s linear infinite reverse;transform-origin:center}
 @keyframes practice-spin{to{transform:rotate(360deg)}}
