@@ -19,14 +19,19 @@
   const practicing=()=>document.body.classList.contains('practice');
   const practiceSelect=$('practice-example'),practiceNext=$('practice-next');
   const videoDialog=$('video-dialog'),videoEpisode=$('video-episode'),videoFrame=$('video-player'),videoTip=$('video-tip'),videoSource=$('video-source');
-  function setVideoEpisode(){
-    const option=videoEpisode.selectedOptions[0],{bvid,page,tip}=option.dataset;
-    videoTip.textContent=tip;videoFrame.title=option.textContent.trim();
+  function recommendedVideo(example){
+    return Array.from(videoEpisode.options).find(option=>example&&option.dataset.lessons?.split(/\s+/).includes(example.id))||videoEpisode.options[0];
+  }
+  function setVideoEpisode(example=practiceLesson()){
+    const option=videoEpisode.selectedOptions[0],{bvid,page,tip,relation,lessons}=option.dataset;
+    const matched=example&&lessons?.split(/\s+/).includes(example.id);
+    videoTip.textContent=(example?'当前课“'+example.title+'”：':'自定义图纸：')+(matched?relation:example?'你已手动选择不同主题的分集。':'可手动选择相关主题。')+' '+tip;
+    videoFrame.title=option.textContent.trim();
     videoSource.href='https://www.bilibili.com/video/'+encodeURIComponent(bvid)+'/?p='+encodeURIComponent(page);
     videoFrame.src='https://player.bilibili.com/player.html?isOutside=true&bvid='+encodeURIComponent(bvid)+'&p='+encodeURIComponent(page)+'&autoplay=0';
   }
-  $('open-video').onclick=()=>{videoDialog.showModal();setVideoEpisode();};
-  videoEpisode.onchange=setVideoEpisode;
+  $('open-video').onclick=()=>{const example=practiceLesson();videoEpisode.value=recommendedVideo(example).value;videoDialog.showModal();setVideoEpisode(example);};
+  videoEpisode.onchange=()=>setVideoEpisode(practiceLesson());
   videoDialog.addEventListener('close',()=>{videoFrame.src='about:blank';});
   const ladderCourse=$('ladder-course'),ladderCourseButtons=new Map();let ladderCourseCount;
   const practiceKey='plc-studio-ladder-completed-v1',practiceOrder=PlcPractice.groups.flatMap(([, ...ids])=>ids);

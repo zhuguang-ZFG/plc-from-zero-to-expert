@@ -53,18 +53,18 @@
 </dialog>
 <dialog id="video-dialog" aria-labelledby="video-dialog-title">
   <div class="video-dialog-head">
-    <div><h2 id="video-dialog-title">B 站视频教学分集</h2><p>选一集，在软件内直接播放。</p></div>
+    <div><h2 id="video-dialog-title">B 站视频教学分集</h2><p>已按当前课程推荐分集；也可以手动切换。</p></div>
     <form method="dialog"><button>关闭视频</button></form>
   </div>
-  <label for="video-episode">选择教学分集</label>
+  <label for="video-episode">当前课程推荐（可切换）</label>
   <select id="video-episode">
     <optgroup label="InoProShop 基础（建议从流水灯看起）">
-      <option value="BV1ju4y1x7D9:5" data-bvid="BV1ju4y1x7D9" data-page="5" data-tip="第 5 集：流水灯。观察程序条件如何控制现场输出。" selected>第 5 集 · 流水灯（10:41）</option>
+      <option value="BV1ju4y1x7D9:5" data-bvid="BV1ju4y1x7D9" data-page="5" data-lessons="series parallel nc hold jog mixed xor setreset overwrite direction mode sequence" data-relation="用流水灯演示条件如何影响输出，适合对照本课的触点与输出。" data-tip="第 5 集：流水灯。观察程序条件如何控制现场输出。" selected>第 5 集 · 流水灯（10:41）</option>
       <option value="BV1ju4y1x7D9:4" data-bvid="BV1ju4y1x7D9" data-page="4" data-tip="第 4 集：下载程序。看完后回到工作台继续做梯形图。">第 4 集 · 下载程序（11:32）</option>
-      <option value="BV1ju4y1x7D9:9" data-bvid="BV1ju4y1x7D9" data-page="9" data-tip="第 9 集：变量关联 I/O 与掉电保持。对照程序变量和现场点位。">第 9 集 · 变量关联 I/O 与掉电保持（17:28）</option>
+      <option value="BV1ju4y1x7D9:9" data-bvid="BV1ju4y1x7D9" data-page="9" data-lessons="weight scale range batch alarm" data-relation="演示变量关联 I/O 与保持；适合对照输入输出，但不讲数值运算细节。" data-tip="第 9 集：变量关联 I/O 与掉电保持。对照程序变量和现场点位。">第 9 集 · 变量关联 I/O 与掉电保持（17:28）</option>
     </optgroup>
     <optgroup label="程序调用补充">
-      <option value="BV18LcFzKE6a:1" data-bvid="BV18LcFzKE6a" data-page="1" data-tip="建议跳到 08:12 看 ST 程序创建及调用；这是程序结构补充，不是梯形图实操。">ST 程序创建及调用（08:12 起）</option>
+      <option value="BV18LcFzKE6a:1" data-bvid="BV18LcFzKE6a" data-page="1" data-lessons="ton tof tp edge fall ctu timeout" data-relation="这是程序创建及调用结构补充，不是定时器、边沿或计数器专项讲解。" data-tip="建议跳到 08:12 看 ST 程序创建及调用；这是程序结构补充，不是梯形图实操。">ST 程序创建及调用（08:12 起）</option>
     </optgroup>
   </select>
   <p id="video-tip" class="video-tip" aria-live="polite">第 5 集：流水灯。观察程序条件如何控制现场输出。</p>
