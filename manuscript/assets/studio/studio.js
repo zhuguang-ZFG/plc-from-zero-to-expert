@@ -18,6 +18,16 @@
   const ladder = PlcLadder.mount(document.querySelector('.ld'),(text,compile)=>{source.value=text;dirty();if(compile)void compileSource();},()=>{pause();controls();},{examples:PlcLadderLessons.list,onLoad:example=>{$('plant').value=!practicing()&&['hold','nc'].includes(example.id)?'conveyor':'none';}});
   const practicing=()=>document.body.classList.contains('practice');
   const practiceSelect=$('practice-example'),practiceNext=$('practice-next');
+  const videoDialog=$('video-dialog'),videoEpisode=$('video-episode'),videoFrame=$('video-player'),videoTip=$('video-tip'),videoSource=$('video-source');
+  function setVideoEpisode(){
+    const option=videoEpisode.selectedOptions[0],{bvid,page,tip}=option.dataset;
+    videoTip.textContent=tip;videoFrame.title=option.textContent.trim();
+    videoSource.href='https://www.bilibili.com/video/'+encodeURIComponent(bvid)+'/?p='+encodeURIComponent(page);
+    videoFrame.src='https://player.bilibili.com/player.html?isOutside=true&bvid='+encodeURIComponent(bvid)+'&p='+encodeURIComponent(page)+'&autoplay=0';
+  }
+  $('open-video').onclick=()=>{videoDialog.showModal();setVideoEpisode();};
+  videoEpisode.onchange=setVideoEpisode;
+  videoDialog.addEventListener('close',()=>{videoFrame.src='about:blank';});
   const ladderCourse=$('ladder-course'),ladderCourseButtons=new Map();let ladderCourseCount;
   const practiceKey='plc-studio-ladder-completed-v1',practiceOrder=PlcPractice.groups.flatMap(([, ...ids])=>ids);
   const practiceExamples=new Map(PlcLadderLessons.list.map(example=>[example.id,example]));
