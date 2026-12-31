@@ -192,6 +192,8 @@ function mountAxisScene(svg) {
     const c=Math.cos(pitch), s=Math.sin(pitch), a=Math.cos(yaw), b=Math.sin(yaw);
     const project=([x,y,z])=>[x*a-y*b,-z*c-(x*b+y*a)*s,z*s-(x*b+y*a)*c];
     const cell=p.armCell;
+    const workpieceContact=cell.contactPart==='workpiece'||cell.contactPart==='工件'||
+      cell.contactWith==='workpiece'||cell.contact==='workpiece';
     const joint=p.joints.map(project), origin=p.toolFrame[0];
     const tool=(length,width)=>project(origin.map((v,i)=>v+length*(p.toolFrame[1][i]-v)+width*(p.toolFrame[2][i]-v)));
     const gap=cell.jawGap/300;
@@ -228,7 +230,9 @@ function mountAxisScene(svg) {
     }
     const [cx,cy,depth]=screen(sphere);
     parts.push({depth,group:svg('circle',{cx,cy,r:cell.radius*scale/10,
-      fill:cell.holding?green:amber,stroke:'#33281a','stroke-width':1.3})});
+      fill:workpieceContact?'#f15b52':cell.holding?green:amber,stroke:'#33281a','stroke-width':1.3})});
+    if(workpieceContact)parts.push({depth,group:svg('circle',{cx,cy,r:cell.radius*scale/10*1.7,
+      fill:'none',stroke:'#ff6b5f','stroke-width':2,'data-workpiece-contact':true})});
     if(cell.contact==='floor'){
       const link=/^J([1-6])$/.exec(cell.contactPart);
       let point=cell.position,radius=cell.radius;
@@ -306,6 +310,8 @@ function mountAxisScene(svg) {
   const names={pickup:'取料台',dropoff:'放料台',obstacle:'障碍柱'};
   function drawArm(p,history,cursor){
     const cell=p.armCell;
+    const workpieceContact=cell.contactPart==='workpiece'||cell.contactPart==='工件'||
+      cell.contactWith==='workpiece'||cell.contact==='workpiece';
     p.axes.forEach((axis,i)=>{
       const signed=n=>(n>0?'+':'')+(n/10).toFixed(1)+'°';
       const hit=cell.contactPart===`J${i+1}`||cell.contactWith===`J${i+1}`;
@@ -331,9 +337,9 @@ function mountAxisScene(svg) {
           svg('text',{x:22,y:-10,fill:active?'#ffab81':'#e5f1f8',class:'arm-annotation'},names[id]));
         return label;
       });
-      if(cell.contact==='workpiece'){
+      if(workpieceContact){
         const [cx,cy]=points.workpiece;
-        badges.push(svg('circle',{cx,cy,r:13,fill:'none',stroke:'#ff7545','stroke-width':2}));
+        badges.push(svg('circle',{cx,cy,r:13,fill:'none',stroke:'#ff7545','stroke-width':2,'data-workpiece-contact':true}));
       }
       overlay.replaceChildren(...badges);
     }else points=drawFallback(p);

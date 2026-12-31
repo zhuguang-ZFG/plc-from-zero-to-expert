@@ -129,6 +129,8 @@ function createArmRenderer(canvas) {
   function render(p,view){
     if(gl.isContextLost()) return null;
     const cell=p.armCell, joints=p.joints.map(mm), position=mm(cell.position);
+    const workpieceContact=cell.contactPart==='workpiece'||cell.contactPart==='工件'||
+      cell.contactWith==='workpiece'||cell.contact==='workpiece';
     const fixtures=cell.blocks.map(({id,min,max})=>({id,min:mm(min),max:mm(max)}));
     const w=684,h=279;
     const rect=canvas.getBoundingClientRect();
@@ -226,7 +228,7 @@ function createArmRenderer(canvas) {
       cube(tool(length/2,sign*gap,0),basis,[length,6,8],hit?red:alloy,.35);
       cube(tool(length-6,sign*(gap-1),0),basis,[10,4,8],hit?red:iron);
     }
-    sphere(position,cell.radius/10,cell.contactPart==='工件'||cell.contact==='workpiece'?red:cell.holding?mint:safety,.42);
+    sphere(position,cell.radius/10,workpieceContact?red:cell.holding?mint:safety,.42);
     for(let i=0;i<3;i++){
       tube(origin,add(origin,mul(basis[i],43)),1.3,axisColors[i]);
     }
