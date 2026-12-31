@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>PLC Studio · 可执行的扫描课堂</title>
+<title>PLC Studio · 梯形图课堂</title>
 <script>try{const t=localStorage.getItem('plc-studio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
 <link rel="stylesheet" href="ladder.css">
 <link rel="stylesheet" href="studio.css">
@@ -21,7 +21,7 @@
     <a id="chapter" class="chapter-link" href="../../ch08/">对应教材 ↗</a>
   </div>
   <div class="header-actions">
-    <button id="workbench" type="button">完整工作台</button>
+    <button id="workbench" type="button">高级仿真</button>
     <button id="open-knowledge" type="button">查教材</button>
     <button id="theme" aria-label="切换深浅主题" type="button">◐ 主题</button>
     <button id="open-library" type="button">我的学习</button>
@@ -71,6 +71,7 @@
     <button type="button" id="open-interpolation">双轴直线与圆弧插补 ↗</button>
     <div id="guide" class="guide"></div>
     <div id="storage" role="status" class="hint"></div>
+    <nav id="ladder-course" class="ladder-course" aria-label="梯形图课程" hidden></nav>
   </aside>
   <section class="workspace">
     <div id="practice" class="panel">
@@ -80,7 +81,7 @@
       <div class="practice-progress"><output id="practice-progress" aria-live="polite"></output><button id="practice-next" type="button" hidden>下一课</button><button id="open-repairs" type="button">排错练习</button></div>
     </div>
     <div class="toolbar panel">
-      <button id="compile" class="primary" type="button">编译 ST</button>
+      <button id="compile" class="primary" type="button">编译梯形图</button>
       <button id="run" data-exec disabled type="button">▶ 运行</button>
       <button id="step" data-exec disabled type="button">指令单步</button>
       <button id="network-step" data-exec disabled title="生成梯形图 ST 并编译后启用；采样、每个网络、刷新各占一步" type="button">网络单步</button>
@@ -89,7 +90,7 @@
       <label class="speed">播放<select id="speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select></label>
       <span id="build-state" class="badge">内核准备中</span>
     </div>
-    <div id="diagnostic" role="status" aria-live="polite">编辑 ST → 编译 → 采样 → 执行 → 刷新 → 设备动作</div>
+    <div id="diagnostic" role="status" aria-live="polite">选择课程 → 扫描单步 → 观察输出</div>
     <div class="split">
       <section class="panel editor-panel">
         <div class="panel-heading"><h2>程序编辑</h2><button id="ladder-focus" aria-pressed="false" aria-controls="source ladder-editor" type="button">打开梯形图编辑器</button></div>

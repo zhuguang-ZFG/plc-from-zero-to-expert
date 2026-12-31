@@ -18,6 +18,7 @@
   const ladder = PlcLadder.mount(document.querySelector('.ld'),(text,compile)=>{source.value=text;dirty();if(compile)void compileSource();},()=>{pause();controls();},{examples:PlcLadderLessons.list,onLoad:example=>{$('plant').value=!practicing()&&['hold','nc'].includes(example.id)?'conveyor':'none';}});
   const practicing=()=>document.body.classList.contains('practice');
   const practiceSelect=$('practice-example'),practiceNext=$('practice-next');
+  const ladderCourse=$('ladder-course'),ladderCourseButtons=new Map();let ladderCourseCount;
   const practiceKey='plc-studio-ladder-completed-v1',practiceOrder=PlcPractice.groups.flatMap(([, ...ids])=>ids);
   const practiceExamples=new Map(PlcLadderLessons.list.map(example=>[example.id,example]));
   let practiceStep=0,practiceScan=0;
@@ -57,7 +58,8 @@
   }
   function practiceView(enabled){
     document.body.classList.toggle('practice',enabled);
-    $('workbench').textContent=enabled?'完整工作台':'梯形图入门';
+    $('workbench').textContent=enabled?'高级仿真':'返回梯形图课堂';
+    ladderCourse.hidden=!enabled;
     editRung(false);
     if(enabled){editorView(true);if(reply?.state)showPractice(reply.state);}
     controls();
@@ -73,10 +75,45 @@
     const example=practiceExamples.get(id);
     if(!example)return;
     if((!ladder.example()||ladder.document().networks.some(n=>n.comment))&&!confirm('切换练习会替换当前图纸，可在修改梯形图中撤销。继续吗？')){practiceSelect.value=ladder.example()?.id||'';return;}
-    pause();ladder.loadExample(example);editRung(false);ladder.compile();
+    pause();ladder.loadExample(example);editRung(false);ladder.compile();renderLadderCourse();
   }
   practiceSelect.onchange=()=>selectPractice(practiceSelect.value);
   practiceNext.onclick=()=>selectPractice(practiceNext.dataset.next);
+  function buildLadderCourse(){
+    const head=node('div',undefined,'ladder-course-head');
+    ladderCourseCount=node('span','0 / '+practiceOrder.length,'badge ladder-course-count');
+    head.append(node('h2','梯形图课程'),ladderCourseCount);
+    ladderCourse.append(head,node('p','24 节短课，从触点线圈到顺序控制。','hint'));
+    const groups=node('div',undefined,'ladder-course-groups');
+    for(const [label,...ids] of PlcPractice.groups){
+      const group=node('section',undefined,'ladder-course-group');
+      const list=node('ul');list.className='ladder-course-list';
+      group.append(node('h3',label));
+      for(const id of ids){
+        const example=practiceExamples.get(id);if(!example)continue;
+        const button=node('button',undefined,'ladder-course-item');button.type='button';button.dataset.lesson=id;
+        const mark=node('span','○','ladder-course-mark');mark.setAttribute('aria-hidden','true');
+        const text=node('span');text.append(node('b',example.title),node('small',example.concept));
+        button.append(mark,text);button.onclick=()=>selectPractice(id);
+        ladderCourseButtons.set(id,{button,mark});
+        const li=node('li');li.append(button);list.append(li);
+      }
+      group.append(list);groups.append(group);
+    }
+    ladderCourse.append(groups);
+  }
+  function renderLadderCourse(disabled=pathUnavailable()){
+    if(!ladderCourseButtons.size)return;
+    const active=ladder.example()?.id,unavailable=disabled||busy||fileBusy||projectBusy||grading||workerFailed;
+    for(const [id,{button,mark}] of ladderCourseButtons){
+      const done=practiceDone.has(id),current=id===active;
+      button.classList.toggle('done',done);button.classList.toggle('current',current);
+      if(current)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+      button.disabled=unavailable;mark.textContent=done?'✓':'○';
+    }
+    if(ladderCourseCount)ladderCourseCount.textContent=practiceDone.size+' / '+practiceOrder.length;
+  }
+  buildLadderCourse();
   let ladderFocus=false;
   function editorView(focus){
     ladderFocus=focus;document.querySelector('.editor-panel').classList.toggle('ladder-focus',focus);
@@ -147,7 +184,7 @@
     repairReturn=null;
     document.body.classList.remove('repair-mode');
     taskPanel.before(exercisePanel);
-    $('workbench').textContent='梯形图入门';
+    $('workbench').textContent='返回梯形图课堂';
   }
   async function leaveRepair(){
     if(pathUnavailable()||!repairReturn)return;
@@ -299,6 +336,7 @@ END_PROGRAM`}
     $('guide').textContent=example?'梯形图练习 · '+example.title+'。'+example.concept:lesson.guide;
     $('chapter').href='../../'+(example?'ch08':lesson.chapter)+'/';
     $('workbench').disabled=practiceSelect.disabled=openRepairs.disabled=unavailable||workerFailed;
+    ladderCourse.hidden=!practicing();renderLadderCourse(unavailable||workerFailed);
     if(practicing()){
       practiceSelect.value=example?.id||'';
       const lesson=practiceLesson(),steps=PlcPractice.tasks[lesson?.id],step=steps?.[practiceStep];
@@ -732,7 +770,7 @@ END_PROGRAM`}
     if(result.ok&&unit){pathProgress.completed[unit.id]={at:new Date().toISOString(),cases:result.cases.length};savePathProgress();}
     grading=false;controls();
     await compileSource();
-    if(result.ok&&fromDiagram&&compiledVersion===version)setDiagnostic('梯形图验收通过。已恢复编辑区 ST，单步观察图纸前请生成并编译。');
+    if(result.ok&&fromDiagram&&compiledVersion===version)setDiagnostic('梯形图验收通过。已恢复编辑区，可继续单步观察。');
     else if(result.ok&&!fromDiagram)setDiagnostic('自动验收通过：'+result.cases.length+' 个场景全部符合预期。当前程序已重新编译，可继续单步观察。');
     renderPath();
   }

@@ -278,7 +278,7 @@
         }
         if(!n.canvas)section.append(button('+ 并联支路',()=>{if(n.branches.length<6)commit(()=>n.branches.push([{name:'xInput',nc:false}]));}));
         const status=el('p');status.className='ld-status';section.append(status);
-        const diagram=window.document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.classList.add('ld-diagram');diagram.setAttribute('viewBox','0 0 640 '+(n.branches.length*76+36));diagram.setAttribute('role','group');diagram.setAttribute('aria-label',n.id+' 梯形图执行时读值与支路导通');
+        const diagram=window.document.createElementNS('http://www.w3.org/2000/svg','svg');diagram.classList.add('ld-diagram');        diagram.setAttribute('viewBox','0 0 640 '+(n.branches.length*96+44));diagram.setAttribute('role','group');diagram.setAttribute('aria-label',n.id+' 梯形图执行时读值与支路导通');
         diagram.classList.toggle('short-rung',n.branches.every(b=>b.length<=2));
         diagram.style.minWidth=Math.max(480,Math.max(...n.branches.map(b=>b.length))*95+140)+'px';
         const viewport=el('div');viewport.className='ld-viewport';viewport.tabIndex=0;viewport.setAttribute('role','region');viewport.setAttribute('aria-label',n.id+' 梯形图，可横向滚动查看');viewport.append(diagram);section.append(viewport);
@@ -333,9 +333,9 @@
         section.querySelector('.ld-status').textContent=n.id+' · 扫描 '+(state?.scan||0)+' · '+labels[evidence.status]+(evidence.calculation?' · '+evidence.calculation:'')+(evidence.output?' · '+n.output+'：'+bit(evidence.output.before)+' → '+bit(evidence.output.after)+'（程序值，端子在刷新阶段更新）':'');
         section.querySelector('.ld-pins').textContent=(evidence.pins||[]).map(pin=>pin.name+' '+Number(pin.before)+' → '+Number(pin.after)+(pin.name.toUpperCase().endsWith('.ET')||pin.name.toUpperCase().endsWith('.PT')?' ms':'')).join('；');
         const ns='http://www.w3.org/2000/svg',add=(tag,attrs,text,parent=svg)=>{const node=window.document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;parent.append(node);return node;};
-        const height=n.branches.length*76+36;add('path',{d:'M12 15V'+(height-10)+'M628 15V'+(height-10),class:'rail'});
+        const height=n.branches.length*96+44;add('path',{d:'M12 15V'+(height-10)+'M628 15V'+(height-10),class:'rail'});
         for(const[bi,branch]of n.branches.entries()){
-          const y=44+bi*76,branchEvidence=evidence.branches?.[bi];add('path',{d:'M12 '+y+'H35',class:branchEvidence?'energized':'wire'});add('path',{d:'M510 '+y+'H530',class:branchEvidence?.powered?'energized':'wire'});
+          const y=44+bi*96,branchEvidence=evidence.branches?.[bi];add('path',{d:'M12 '+y+'H35',class:branchEvidence?'energized':'wire'});add('path',{d:'M510 '+y+'H530',class:branchEvidence?.powered?'energized':'wire'});
           for(const[ci,c]of branch.entries()){
             const x=35+ci*475/branch.length,width=475/branch.length,contact=branchEvidence?.contacts[ci],incoming=ci?branchEvidence?.contacts[ci-1].powered:Boolean(branchEvidence),cls=contact?.powered?'energized':'wire';
             const selected=inspecting&&bi===selectedBranch&&ci===selectedContact,isBlocker=bi===selectedBranch&&ci===blocker;
@@ -351,7 +351,7 @@
           }
         }
         const block=!['coil','SET','RESET'].includes(n.kind);
-        add('path',{d:'M530 '+(44+(n.branches.length-1)*76)+'V44H'+(block?550:568),class:evidence.result?'energized':'wire'});
+        add('path',{d:'M530 '+(44+(n.branches.length-1)*96)+'V44H'+(block?550:568),class:evidence.result?'energized':'wire'});
         const powered=arithmetic(n.kind)?!!evidence.output:evidence.output?.after;
         add('path',{d:'M'+(block?614:596)+' 44H628',class:powered?'energized':'wire'});
         if(numeric(n.kind)){
