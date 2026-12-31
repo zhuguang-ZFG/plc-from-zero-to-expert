@@ -229,6 +229,25 @@ function mountAxisScene(svg) {
     const [cx,cy,depth]=screen(sphere);
     parts.push({depth,group:svg('circle',{cx,cy,r:cell.radius*scale/10,
       fill:cell.holding?green:amber,stroke:'#33281a','stroke-width':1.3})});
+    if(cell.contact==='floor'){
+      const link=/^J([1-6])$/.exec(cell.contactPart);
+      let point=cell.position,radius=cell.radius;
+      if(link){
+        const i=Number(link[1])-1, index=p.joints[i][2]<=p.joints[i+1][2]?i:i+1;
+        point=p.joints[index];radius=cell.linkRadii[i];
+      }else if(!['workpiece','工件'].includes(cell.contactPart)){
+        const forward=p.toolFrame[1].map((v,i)=>(v-origin[i])/1000);
+        const across=p.toolFrame[2].map((v,i)=>(v-origin[i])/1000);
+        const at=(x,y)=>origin.map((v,i)=>v+x*forward[i]+y*across[i]);
+        const gap=cell.jawGap,length=cell.jawLength;
+        const ends=cell.contactPart==='夹爪座'?[at(0,-gap),at(0,gap)]:
+          cell.contactPart==='左指'?[at(0,-gap),at(length,-gap)]:[at(0,gap),at(length,gap)];
+        point=ends[ends[0][2]<=ends[1][2]?0:1];
+      }
+      const [x,y,contactDepth]=screen(project([point[0],point[1],0]));
+      parts.push({depth:contactDepth,group:svg('circle',{cx:x,cy:y,r:Math.max(6,radius*scale/10*1.4),
+        fill:'#f15b52','fill-opacity':'.45',stroke:'#ffe2d6','stroke-width':1.5,'data-floor-contact':cell.contactPart})});
+    }
     const factor=Math.max(.33,scale/.66);
     all.slice(1).forEach((to,i)=>{
       const from=all[i], dx=to[0]-from[0],dy=to[1]-from[1];

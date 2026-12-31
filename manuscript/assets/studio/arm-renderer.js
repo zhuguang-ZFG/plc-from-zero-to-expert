@@ -230,6 +230,22 @@ function createArmRenderer(canvas) {
     for(let i=0;i<3;i++){
       tube(origin,add(origin,mul(basis[i],43)),1.3,axisColors[i]);
     }
+    if(cell.contact==='floor'){
+      const link=/^J([1-6])$/.exec(cell.contactPart);
+      let foot=position, radius=cell.radius/10;
+      if(link){
+        const i=Number(link[1])-1, ends=[joints[i],joints[i+1]];
+        foot=ends[ends[0][2]<=ends[1][2]?0:1];
+        radius=cell.linkRadii[i]*.1;
+      }else if(cell.contactPart==='夹爪座'){
+        const ends=[tool(0,-gap,0),tool(0,gap,0)];
+        foot=ends[ends[0][2]<=ends[1][2]?0:1];
+      }else if(cell.contactPart==='左指'||cell.contactPart==='右指'){
+        const side=cell.contactPart==='左指'?-gap:gap, ends=[tool(0,side,0),tool(length,side,0)];
+        foot=ends[ends[0][2]<=ends[1][2]?0:1];
+      }
+      tube([foot[0],foot[1],.3],[foot[0],foot[1],2],Math.max(18,radius*1.4),red,0);
+    }
     return {project,position,fixtures,origin,basis};
   }
   return {render};
