@@ -317,7 +317,7 @@ END_PROGRAM`}
   };
   Object.assign(lessons,PlcEquipment.lessons,PlcExercises.lessons);
   {const group=document.createElement('optgroup');group.label='分级练习 · 自动验收';for(const exercise of PlcExercises.list){const option=document.createElement('option');option.value=exercise.lessonId;option.textContent='练习 · '+exercise.title;group.append(option);}$('lesson').append(group);}
-  let version = 0, compiledVersion = -1, sequence = 0, busy = false, timer = null;
+  let version = 0, compiledVersion = -1, sequence = 0, busy = false, activeOperation = null, pendingAction = false, timer = null;
   let reply = null, workerFailed = false, fileBusy = false, projectBusy = false;
   let grading = false, pathProgress = loadPathProgress(), currentUnitId = null, exerciseDrafts = {}, caseItems = [], hintIndex = 0;
   let inputSignature = '', liveInputs = new Map(), liveFaults = {};
@@ -329,6 +329,7 @@ END_PROGRAM`}
   $('hmi').ontoggle=()=>controls();
   function controls() {
     const unavailable=busy||fileBusy||projectBusy||grading;
+    const actionBusy=(busy&&activeOperation!==4)||pendingAction;
     ladder.setBusy(unavailable||workerFailed);source.readOnly=fileBusy||projectBusy||grading;
     const example=ladder.example(),lesson=lessons[$('lesson').value],isExercise=Boolean(lesson.exercise);
     taskPanel.hidden=Boolean(example)||isExercise;
@@ -357,16 +358,16 @@ END_PROGRAM`}
       $('compile').hidden=false;$('inputs').hidden=Boolean(repairReturn)&&!ladder.bound();
       $('practice-result').hidden=$('practice-input').hidden=Boolean(repairReturn)&&!ladder.bound();
     }
-    const runnable = (!(practicing()||repairReturn)||ladder.bound()) && !unavailable && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
+    const runnable = (!(practicing()||repairReturn)||ladder.bound()) && !actionBusy && !fileBusy && !projectBusy && !grading && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
     document.querySelectorAll('[data-exec]').forEach(button => { button.disabled = !runnable; });
     if(timer!==null)$('run').disabled=false;
     $('network-step').disabled = !runnable || !ladder.bound();
-    $('reset').disabled = ((practicing()||repairReturn)&&!ladder.bound()) || unavailable || compiledVersion !== version || !reply?.state;
+    $('reset').disabled = ((practicing()||repairReturn)&&!ladder.bound()) || actionBusy || fileBusy || projectBusy || grading || compiledVersion !== version || !reply?.state;
     $('toggle-comment').disabled=source.readOnly;
     $('compile').disabled = unavailable || workerFailed;
     $('new-ladder').disabled = unavailable || workerFailed;
     $('history').disabled = unavailable || timer !== null || compiledVersion !== version || !reply?.history?.length;
-    $('configure').disabled = unavailable || compiledVersion !== version || !reply?.state;
+    $('configure').disabled = actionBusy || fileBusy || projectBusy || grading || compiledVersion !== version || !reply?.state;
     $('lesson').disabled = unavailable;
     $('import').disabled = unavailable;
     if($('desktop-open'))$('desktop-open').disabled=unavailable;
@@ -394,14 +395,21 @@ END_PROGRAM`}
   function dirty(clearLadder=true) { $('step-note').hidden=true; pause(); version++; compiledVersion = -1; if(clearLadder)ladder.clear(); controls(); setDiagnostic('源码已修改，请重新编译后运行。旧轨迹暂留供参考。'); }
   worker.onmessage = ({data}) => { const task = pending.get(data.id); if (task) { pending.delete(data.id); task.resolve(data); } };
   worker.onerror = event => {
-    workerFailed = true; pause(); busy = false;
+    workerFailed = true; pause(); busy = false; activeOperation = null; pendingAction = false;
     for (const task of pending.values()) task.reject(new Error(event.message || 'Worker 加载失败'));
     pending.clear(); controls(); setDiagnostic('运行内核加载失败，请'+(PlcPlatform.desktop?'重启应用。':'刷新页面。'), true);
   };
   async function command(operation, payload = '') {
-    if (busy || fileBusy || workerFailed) return null;
+    if (fileBusy || workerFailed) return null;
+    while (busy) {
+      if (activeOperation !== 4) return null;
+      pendingAction = true; controls();
+      await commandDone;
+      pendingAction = false;
+    }
+    if (workerFailed || fileBusy) { pendingAction = false; controls(); return null; }
     const focusInput=document.activeElement?.closest('.plant-controls') ? document.activeElement.getAttribute('aria-label') : null;
-    busy = true; controls();
+    busy = true; activeOperation = operation; controls();
     let finishCommand;
     commandDone=new Promise(resolve=>{finishCommand=resolve;});
     const sentVersion = version,previousCompleted=reply?.state?.task.completed??0;
@@ -432,7 +440,7 @@ END_PROGRAM`}
       return result;
     } catch (error) { pause(); setDiagnostic(error.message, true); return null; }
     finally {
-      busy = false; controls();
+      busy = false; activeOperation = null; controls();
       finishCommand();
       if(focusInput&&document.activeElement===document.body)document.querySelector('.plant-controls [aria-label="'+focusInput+'"]')?.focus();
     }
