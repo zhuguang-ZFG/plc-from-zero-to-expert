@@ -558,10 +558,13 @@ END_PROGRAM`}
       const existing=$('studio-input-'+inputIndex);
       if(existing){
         const pending=liveInputs.get(variable.name);
-        if(existing.type==='checkbox')existing.checked=pending!==undefined?Boolean(pending):variable.external;
-        else if(document.activeElement!==existing&&pending===undefined)existing.value=variable.external;
+        if(existing.type==='checkbox'){
+          existing.checked=pending!==undefined?Boolean(pending):variable.external;
+          const state=existing.closest('label')?.querySelector('.switch-state');
+          if(state)state.textContent=existing.checked?'开':'关';
+        }else if(document.activeElement!==existing&&pending===undefined)existing.value=variable.external;
         existing.dataset.bound=String(inputBound(variable.name,plant));
-        const text=existing.closest('label')?.querySelector('span');
+        const text=existing.closest('label')?.querySelector('.input-label');
         if(text){
           const mainLabel=simpleArm&&mainArm[variable.name.toLowerCase()];
           text.textContent=mainLabel||exampleLabels[variable.name]||labels[variable.name]||variable.name;
@@ -570,7 +573,7 @@ END_PROGRAM`}
         continue;
       }
       const mainLabel=simpleArm&&mainArm[variable.name.toLowerCase()];
-      const label = node('label',undefined,'check'), text = node('span',mainLabel || exampleLabels[variable.name] || labels[variable.name] || variable.name);
+      const label = node('label',undefined,'check'), text = node('span',mainLabel || exampleLabels[variable.name] || labels[variable.name] || variable.name,'input-label');
       if(!mainLabel)text.append(node('br'),node('strong',variable.name));
       label.append(text);
       const input = document.createElement('input');
@@ -580,14 +583,22 @@ END_PROGRAM`}
       if(input.type === 'checkbox') input.checked = variable.external; else input.value=variable.external;
       input.disabled = inputBound(variable.name,plant);
       input.dataset.bound=String(input.disabled);
+      if(input.type==='checkbox'){
+        const control=node('i',undefined,'switch-control'),state=node('em',input.checked?'开':'关','switch-state');
+        control.append(input,state);label.append(control);
+      }else label.append(input);
       input.addEventListener('change', async () => {
         const value = input.type==='checkbox' ? Number(input.checked) : input.value;
-        if(input.type==='checkbox')liveInputs.set(variable.name,Number(input.checked));
+        if(input.type==='checkbox'){
+          liveInputs.set(variable.name,Number(input.checked));
+          const state=input.closest('label')?.querySelector('.switch-state');
+          if(state)state.textContent=input.checked?'开':'关';
+        }
         const result=await queueLive(4,variable.name+'='+value);
         liveInputs.delete(variable.name);
         if(result?.ok) setDiagnostic(variable.name+' 的现场输入已更改，'+(timer!==null?'将在下一扫描生效；仿真继续运行。':'等待下一次采样。'));
         else if(reply?.state)render();
-      }); label.append(input); $(simpleArm&&!mainLabel?'arm-extra-inputs':'inputs').append(label);
+      }); $(simpleArm&&!mainLabel?'arm-extra-inputs':'inputs').append(label);
     }
     if(practicing()||repairReturn)showPractice(state);
     $('variables').replaceChildren(...state.variables.map(v => {
