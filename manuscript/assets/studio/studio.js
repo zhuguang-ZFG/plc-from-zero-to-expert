@@ -619,20 +619,34 @@ END_PROGRAM`}
     eventList.replaceChildren(...events.slice(-20).reverse().map(text=>node('li',text)));
     if(!events.length)eventList.append(node('li','尚无输入、输出或故障变化。记录范围为当前保留的快照窗口。'));
   }
+  const outputIcons={xLamp:'lamp',xPass:'lamp',xAlarm:'lamp',xMotor:'motor',xForward:'motor',xReverse:'motor-reverse',xTimed:'clock',xTimeout:'clock',xPulse:'pulse',xFall:'pulse',xDone:'check',xRun:'check',xFeed:'check',xProcess:'check',xLow:'check',xHigh:'check',xOutside:'check',xExact:'check',xDifferent:'check',xWithin:'check',xPrevious:'check',iCount:'value',iWeight:'value',iDelta:'value',iProduct:'value',iResult:'value'};
+  const outputStates={xLamp:['灭','亮'],xPass:['未达标','达标'],xAlarm:['正常','报警'],xMotor:['停','转'],xForward:['停','正转'],xReverse:['停','反转'],xTimed:['未到','到时'],xTimeout:['未超时','超时'],xPulse:['无','有'],xFall:['无','有'],xDone:['未满','已满'],xRun:['停','运行'],xFeed:['停','送料'],xProcess:['停','加工'],xLow:['否','是'],xHigh:['否','是'],xOutside:['否','是'],xExact:['否','是'],xDifferent:['否','是'],xWithin:['否','是'],xPrevious:['关','开']};
+  function outputIcon(kind){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('practice-icon');
+    svg.innerHTML={lamp:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',motor:'<circle cx="12" cy="12" r="2.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',pulse:'<path d="M3 14h4l2-7 4 11 2-4h6"/>',check:'<circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/>',value:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 15v-3M12 15V9M16 15v-5"/>'}[kind]||'';
+    return svg;
+  }
   function showPractice(state){
     const example=ladder.example(),labelMap=example?.labels||{};
     const outputs=state.variables.filter(v=>v.scope==='output');
     $('practice-outputs').replaceChildren(...outputs.map(v=>{
-      const lamp=node('div',undefined,'practice-lamp');
+      const kind=outputIcons[v.name],lamp=node('div',undefined,'practice-lamp'+(kind?' has-icon kind-'+kind:''));
+      if(kind)lamp.append(outputIcon(kind==='motor-reverse'?'motor':kind));
       lamp.append(node('span',v.name+'  '+Number(v.output)));
-      if(labelMap[v.name])lamp.append(node('small',labelMap[v.name]));
+      if(labelMap[v.name]){
+        const words=typeof v.output==='boolean'?(outputStates[v.name]||['关','开']):null;
+        lamp.append(node('small',labelMap[v.name]+(words?' · '+(v.output?words[1]:words[0]):'')));
+      }
       lamp.classList.toggle('on',v.output===true);return lamp;
     }));
     const inputs=state.variables.filter(v=>v.scope==='input');
     const steps=PlcPractice.tasks[example?.id];
     const describe=(list,key)=>list.map(v=>{
       const name=labelMap[v.name]||v.name,value=v[key];
-      return typeof value==='boolean'?name+' '+(value?'开':'关'):name+' '+value;
+      if(typeof value!=='boolean')return name+' '+value;
+      if(key==='output'){const words=outputStates[v.name]||['关','开'];return name+' '+(value?words[1]:words[0]);}
+      return name+' '+(value?'开':'关');
     });
     let feedback='切换输入后，点“扫描单步”查看结果。';
     if(inputs.some(v=>v.external!==v.value))feedback='输入已改变，等待下一次采样。';

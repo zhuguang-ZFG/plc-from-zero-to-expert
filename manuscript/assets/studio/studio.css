@@ -783,6 +783,13 @@ body:not(.practice,.repair-mode) :is(#practice-input,#practice-result),
 .practice-lamp.on{border-color:color-mix(in srgb,var(--signal) 35%,var(--line));background:var(--signal-soft)}
 .practice-lamp.on:before{background:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 18%,transparent),0 0 12px color-mix(in srgb,var(--signal) 55%,transparent)}
 .practice-lamp small{font:500 12px var(--font-sans);color:var(--muted);margin-left:auto;white-space:nowrap}
+.practice-lamp.has-icon:before{display:none}
+.practice-icon{width:18px;height:18px;flex:none;color:var(--line-strong);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.practice-lamp.on .practice-icon{color:var(--signal);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--signal) 45%,transparent))}
+.practice-lamp.kind-motor.on .practice-icon{animation:practice-spin 1.2s linear infinite;transform-origin:center}
+.practice-lamp.kind-motor-reverse.on .practice-icon{animation:practice-spin 1.2s linear infinite reverse;transform-origin:center}
+@keyframes practice-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.practice-lamp.kind-motor.on .practice-icon,.practice-lamp.kind-motor-reverse.on .practice-icon{animation:none}}
 .practice #practice-feedback{margin:0;padding:11px 12px;border-radius:11px;background:var(--field);border:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--muted)}
 @media(max-width:960px){
   .practice main{display:flex;flex-direction:column;max-width:1240px;margin:0 auto;padding:12px 12px 24px;gap:12px}
