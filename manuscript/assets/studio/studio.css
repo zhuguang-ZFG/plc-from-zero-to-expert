@@ -625,7 +625,7 @@ footer{padding:4px 24px 26px;color:var(--muted);font-size:10.5px;text-align:cent
 /* Ladder lessons keep the live diagram, inputs and output terminals together. */
 body:not(.practice) #practice,
 body:not(.practice,.repair-mode) :is(#practice-input,#practice-result),
-.practice :is(.project-picker,.brand small,.layout-tools,.monitor,.plant-panel>:not(.plant-controls,#practice-result),.control-heading,.editor-panel>.panel-heading,.ladder-entry,.ld>summary,.ld-library,.ld-builder-guide,.ld-body>.hint:not(.error),.ld-teaching,.ld-notes,.ld-canvas-editor,.ld-inspect-help,#step,.speed,#build-state,footer),
+.practice :is(.project-picker,.brand small,.layout-tools,.monitor,.plant-panel>:not(.plant-controls,#practice-result,#phases),.control-heading,.editor-panel>.panel-heading,.ladder-entry,.ld>summary,.ld-library,.ld-builder-guide,.ld-body>.hint:not(.error),.ld-teaching,.ld-notes,.ld-canvas-editor,.ld-inspect-help,#step,.speed,#build-state,footer),
 .practice .header-actions>:not(#workbench,#open-knowledge,#save,#theme),
 .practice .lessons>:not(#ladder-course):not(#storage),
 .practice #diagnostic:not(.error),.practice:not(.edit-rung) .ld-body>.ld-actions,
@@ -638,6 +638,10 @@ body:not(.practice,.repair-mode) :is(#practice-input,#practice-result),
 .practice .workspace{order:1}
 .practice .split{grid-template-columns:minmax(0,1fr) minmax(290px,32%);gap:16px}
 .practice .plant-panel{min-height:0;padding:18px;gap:16px}
+.practice #phases{margin:0;padding:0;gap:6px}
+.practice #phases li{display:grid;gap:3px;padding:8px 5px;white-space:normal}
+.practice #phases li small{font-size:10px;line-height:1.2;font-weight:400;color:var(--muted)}
+.practice #phases li.active small{color:var(--accent)}
 .practice .plant-controls{padding:0;margin:0;border:0}
 .practice .plant-panel h2{font-size:14px;margin:0 0 10px}
 .practice #inputs .check{cursor:pointer;padding:10px}

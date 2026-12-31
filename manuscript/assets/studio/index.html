@@ -128,7 +128,7 @@
           <p>橙色行表示两侧读数不同。用指令单步观察输入采样和输出刷新。仅显示 BOOL 输入和输出。</p>
         </details>
         <div class="metrics"><div><small>虚拟时间</small><strong id="time">0 <em>ms</em></strong></div><div><small>扫描次数</small><strong id="scans">0</strong></div><div><small>速度 / 行程</small><strong id="velocity">0</strong></div></div>
-        <ol id="phases" class="phases"><li data-phase="sample">1 采样</li><li data-phase="execute">2 执行</li><li data-phase="refresh">3 刷新</li></ol>
+        <ol id="phases" class="phases" aria-label="一次扫描的三个阶段"><li data-phase="sample"><b>1 采样</b><small>读取输入</small></li><li data-phase="execute"><b>2 执行</b><small>运行梯形图</small></li><li data-phase="refresh"><b>3 刷新</b><small>更新输出</small></li></ol>
         <div class="plant-controls">
           <h2 id="practice-input">切换输入</h2>
           <div class="control-heading"><div><div class="eyebrow">FIELD I/O</div><h3>现场操作</h3></div><p class="hint">开关改变现场输入；下次采样才进入程序。连续运行时也可以直接改变现场输入或注入故障，不必先暂停。</p></div>
