@@ -19,13 +19,22 @@
   const practicing=()=>document.body.classList.contains('practice');
   const practiceSelect=$('practice-example'),practiceNext=$('practice-next');
   const videoDialog=$('video-dialog'),videoEpisode=$('video-episode'),videoFrame=$('video-player'),videoTip=$('video-tip'),videoSource=$('video-source');
+  function episodeMatch(example,option){
+    if(!example)return{label:'手动选择',text:'自定义图纸，可按需要选择相关主题。'};
+    const direct=option.dataset.lessons?.split(/\s+/)||[],related=option.dataset.relatedLessons?.split(/\s+/)||[];
+    if(direct.includes(example.id))return{label:'主题对应',text:option.dataset.directRelation||'本集主题与当前课程对应。'};
+    if(related.includes(example.id))return{label:'相关示例',text:option.dataset.relatedRelation||'本集可补充理解当前课程。'};
+    return{label:'无直接对应',text:'当前课程没有直接对应这一集；这是手动选择的其他主题。'};
+  }
   function recommendedVideo(example){
-    return Array.from(videoEpisode.options).find(option=>example&&option.dataset.lessons?.split(/\s+/).includes(example.id))||videoEpisode.options[0];
+    const options=Array.from(videoEpisode.options);
+    const direct=options.find(option=>example&&option.dataset.lessons?.split(/\s+/).includes(example.id));
+    if(direct)return direct;
+    return options.find(option=>example&&option.dataset.relatedLessons?.split(/\s+/).includes(example.id))||options[0];
   }
   function setVideoEpisode(example=practiceLesson()){
-    const option=videoEpisode.selectedOptions[0],{bvid,page,tip,relation,lessons}=option.dataset;
-    const matched=example&&lessons?.split(/\s+/).includes(example.id);
-    videoTip.textContent=(example?'当前课“'+example.title+'”：':'自定义图纸：')+(matched?relation:example?'你已手动选择不同主题的分集。':'可手动选择相关主题。')+' '+tip;
+    const option=videoEpisode.selectedOptions[0],{bvid,page,tip}=option.dataset,match=episodeMatch(example,option);
+    videoTip.textContent=(example?'当前课：'+example.title+'。':'自定义图纸。')+match.label+'：'+match.text+' '+tip;
     videoFrame.title=option.textContent.trim();
     videoSource.href='https://www.bilibili.com/video/'+encodeURIComponent(bvid)+'/?p='+encodeURIComponent(page);
     videoFrame.src='https://player.bilibili.com/player.html?isOutside=true&bvid='+encodeURIComponent(bvid)+'&p='+encodeURIComponent(page)+'&autoplay=0';
