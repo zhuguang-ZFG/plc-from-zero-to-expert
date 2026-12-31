@@ -4,39 +4,39 @@
   const no=name=>({name,nc:false}),nc=name=>({name,nc:true});
   const diagram=(branches,output='xLamp',extra={})=>({version:1,networks:[{id:'N1',kind:'coil',output,branches,...extra}]});
   const list=[
-    {id:'series',title:'01 串联 · 两个条件都满足',concept:'AND：同一条支路的触点都闭合，输出才为 1。',
+    {id:'series',title:'01 串联 · 两个条件都满足',concept:'两个条件都满足，灯才亮。',
       steps:['载入并编译，模型选“无设备”，先观察 xLamp=0。','只把 xA 置 1，扫描一次，xB 的断点仍阻断输出。','再把 xB 置 1，扫描一次，整条支路导通；任意一个输入变 0 都会关灯。'],
       document:diagram([[no('xA'),no('xB')]])},
-    {id:'parallel',title:'02 并联 · 满足任意一条路',concept:'OR：支路中有一条导通，就能驱动同一个输出。',
+    {id:'parallel',title:'02 并联 · 满足任意一条路',concept:'任意一条路满足，灯就亮。',
       steps:['保持 xA、xB 都为 0，扫描后输出为 0。','仅把 xA 置 1，扫描后 xLamp=1；改为仅 xB=1，输出仍为 1。','两个输入都变 0，再扫描；两条路都断开，输出回到 0。'],
       document:diagram([[no('xA')],[no('xB')]])},
-    {id:'nc',title:'03 常闭 · 对输入位取反',concept:'常闭逻辑触点：读 0 时闭合，读 1 时断开。这里的 xStop 表示停止请求，不代表按钮的物理接线。',
+    {id:'nc',title:'03 常闭 · 对输入位取反',concept:'没有停止请求才允许启动；有停止请求就断开。',
       steps:['把 xStart 置 1、xStop 保持 0，扫描后 xMotor=1。','把 xStop 置 1，再扫描；常闭触点断开，即使启动仍为 1，也应停止。','同时给启动和停止请求，输出仍为 0，核对停止优先。'],
       document:diagram([[nc('xStop'),no('xStart')]],'xMotor')},
-    {id:'hold',title:'04 自保持 · 读旧值再写新值',concept:'启动支路和自保持支路并联；两条路都受 xPermit 约束。自保持触点显示本网络执行时读到的旧值。',
+    {id:'hold',title:'04 自保持 · 读旧值再写新值',concept:'按一下启动就保持运行，直到断开运行允许。',
       steps:['将 xPermit、xStart 置 1，用网络单步依次观察采样、执行、刷新。','首次执行时 xMotor 触点仍读 0，但线圈写成 1；刷新前输出端子仍为 0。','释放 xStart 再扫描，xMotor 触点读 1 并保持；断开 xPermit 后再扫描则停止。'],
       document:diagram([[no('xPermit'),no('xStart')],[no('xPermit'),no('xMotor')]],'xMotor')},
-    {id:'ton',title:'05 定时器 · 导通不等于立即输出',concept:'TON 只有在 IN 持续为 1、ET 达到 PT 后才将 Q 置 1。示例 PT=20 ms，任务周期为 10 ms。',
+    {id:'ton',title:'05 定时器 · 导通不等于立即输出',concept:'使能持续 20 ms，定时输出才打开。',
       steps:['把 xEnable 置 1，扫描第一次，定时器开始计时，ET=0、xTimed=0。','第二次扫描 ET=10 ms；第三次扫描 ET=20 ms，Q 和 xTimed 才变 1。','把 xEnable 置 0，再扫描；ET 清零，Q 和输出同时回到 0。'],
       document:diagram([[no('xEnable')]],'xTimed',{kind:'TON',instance:'delay',pt:20})},
-    {id:'edge',title:'06 上升沿 · 持续输入只触发一次',concept:'R_TRIG 比较当前 CLK 与上次调用记忆 M；只有从 0 到 1 的那一次调用输出脉冲。',
+    {id:'edge',title:'06 上升沿 · 持续输入只触发一次',concept:'输入从 0 变 1 的那一下，只输出一拍脉冲。',
       steps:['把 xSignal 置 1，扫描一次，xPulse=1；观察 CLK、Q 和 M 的变化。','保持 xSignal=1 再扫描，xPulse 回到 0，不能持续触发。','先给 0 并扫描，再给 1 并扫描，才能产生下一次脉冲。'],
       document:diagram([[no('xSignal')]],'xPulse',{kind:'R_TRIG',instance:'edge'})},
-    {id:'tof',title:'07 TOF 关断延时 · 断电后保持',concept:'TOF 在 IN=1 时立即输出；IN 变 0 后，Q 继续为 1 直到 ET 达到 PT（示例 30 ms）。',
+    {id:'tof',title:'07 TOF 关断延时 · 断电后保持',concept:'输入关掉后，输出再保持 30 ms 才关。',
       steps:['把 xEnable 置 1，扫描后 xTimed 立即为 1。','把 xEnable 置 0，继续逐次扫描：前 30 ms 内 xTimed 保持 1。','满 30 ms 后 xTimed 回到 0；重新给 xEnable=1 可再次开始。'],
       document:diagram([[no('xEnable')]],'xTimed',{kind:'TOF',instance:'offDelay',pt:30})},
-    {id:'tp',title:'08 TP 脉冲定时 · 上升沿定宽输出',concept:'TP 在 IN 的上升沿启动一次 PT 宽度的脉冲（示例 40 ms）；脉冲期间不重触发。',
+    {id:'tp',title:'08 TP 脉冲定时 · 上升沿定宽输出',concept:'输入从 0 变 1 时，输出固定保持 40 ms。',
       steps:['把 xSignal 置 1，扫描后 xPulse 立即为 1。','把 xSignal 置 0，继续扫描：40 ms 内 xPulse 保持 1，期间再次给上升沿也不会延长。','满 40 ms 后 xPulse 回到 0；之后再给新的上升沿才能重新触发。'],
       document:diagram([[no('xSignal')]],'xPulse',{kind:'TP',instance:'pulse',pt:40})},
-    {id:'ctu',title:'09 CTU 计数器 · 上升沿与复位',concept:'CTU 对 CU 的上升沿加 1；RESET 清零优先；PV=3 时 Q 置 1。可同时输出计数值 iCount。',
+    {id:'ctu',title:'09 CTU 计数器 · 上升沿与复位',concept:'每个 0 → 1 记一件，满 3 件输出为开；复位清零。',
       steps:['把 xPulse 从 0 改到 1，扫描后 iCount=1、xDone=0。','保持 xPulse=1 再扫描，计数不变；先回 0 再置 1 才会继续加 1。','计到 3 后 xDone=1；把 xReset 置 1 清零并回到 0。'],
       document:{version:1,networks:[{id:'N1',kind:'CTU',output:'xDone',instance:'counter',pv:3,reset:'xReset',count:'iCount',branches:[[{name:'xPulse',nc:false}]]}]}},
-    {id:'setreset',title:'10 SET / RESET · 置位复位与优先级',concept:'SET 线圈在支路导通时置 1 并保持；RESET 线圈在支路导通时清 0。两个网络顺序执行，后写的 RESET 优先。',
+    {id:'setreset',title:'10 SET / RESET · 置位复位与优先级',concept:'置位后保持为开；复位让它关闭。两者同时时复位优先。',
       steps:['把 xSet 置 1，扫描后 xLamp=1；释放 xSet 再扫描，xLamp 保持 1。','把 xReset 置 1，扫描后 xLamp=0；释放 xReset 不改变结果。','同时给 xSet 和 xReset，按网络顺序 RESET 优先，xLamp=0。'],
       document:{version:1,networks:[{id:'N1',kind:'SET',output:'xLamp',branches:[[{name:'xSet',nc:false}]]},{id:'N2',kind:'RESET',output:'xLamp',branches:[[{name:'xReset',nc:false}]]}]}}
   ];
   list.push({id:'weight',title:'11 ADD / GE · 重量补偿与达标判断',
-    concept:'N1 给秤读数加 2 g，N2 读取本拍补偿值，达到 100 g 时点亮合格灯。',
+    concept:'读数加 2 g 达到 100 g，就点亮合格灯。',
     steps:['闭合 xWeigh，输入 iRaw = 97，按网络单步观察 99 g 未达标。','改为 98，确认 N1 写入 100 后 N2 在同一扫描置位 xPass。','断开 xWeigh 并改变读数，观察重量保持、合格灯熄灭。'],
     document:{version:1,networks:[
       {id:'N1',kind:'ADD',left:'iRaw',right:'2',output:'iWeight',branches:[[no('xWeigh')]]},
@@ -47,44 +47,44 @@
   function lesson(id,title,concept,steps,...networks){
     list.push({id,title,concept,steps,document:{version:1,networks:networks.map((n,i)=>({...n,id:'N'+(i+1)}))}});
   }
-  lesson('jog','12 点动 · 松手即停','普通线圈每次执行都会写入当前逻辑结果。',
+  lesson('jog','12 点动 · 松手即停','按住才转，松开就停。',
     ['勾选 xJog 并扫描。','取消 xJog 再扫描，比较它和自保持的区别。'],
     rung('xMotor',[[no('xJog')]]));
-  lesson('mixed','13 串并混合 · 公共许可','两条启动路径都要经过许可触点。',
+  lesson('mixed','13 串并混合 · 公共许可','两条启动路都要先打开公共的运行允许。',
     ['只勾选 xB 并扫描。','加上 xPermit，再扫描。','改为只给 xPermit 和 xA。'],
     rung('xMotor',[[no('xPermit'),no('xA')],[no('xPermit'),no('xB')]]));
-  lesson('xor','14 异或 · 两地开关','两个开关位置不同才点亮灯。',
+  lesson('xor','14 异或 · 两地开关','只有一个开关打开时灯亮；两个都开或都关，灯灭。',
     ['只勾选 A 并扫描。','再勾选 B，扫描后看两条路各断在哪里。'],
     rung('xLamp',[[no('xA'),nc('xB')],[nc('xA'),no('xB')]]));
-  lesson('fall','15 下降沿 · 记住上一拍','先判断上次为 1 且当前为 0，再更新记忆。调换网络顺序会怎样？',
+  lesson('fall','15 下降沿 · 记住上一拍','输入从 1 变 0 的那一下，输出响一拍。',
     ['勾选 xSignal 扫描一次。','取消后扫描两次，观察脉冲只持续一拍。'],
     rung('xFall',[[no('xPrevious'),nc('xSignal')]]),rung('xPrevious',[[no('xSignal')]]));
-  lesson('overwrite','16 双线圈 · 最后一次写入','故意重复写同一输出。普通线圈条件为假也会写 0。',
+  lesson('overwrite','16 双线圈 · 最后一次写入','同一个输出写两次，以最后一次为准。',
     ['只给 xA，用网络单步观察两次写入。','再给 xB，扫描后看端子。'],
     rung('xLamp',[[no('xA')]]),rung('xLamp',[[no('xB')]]));
-  lesson('direction','17 正反转 · 冲突请求','两个方向都要求对方没有请求。同时请求时两边均断开。这里只演示逻辑互斥。',
+  lesson('direction','17 正反转 · 冲突请求','正转和反转不能同时开；同时请求时都停。',
     ['只请求正转。','再同时请求反转。','取消正转，保留反转。'],
     rung('xForward',[[no('xForwardStart'),nc('xReverseStart')]]),rung('xReverse',[[no('xReverseStart'),nc('xForwardStart')]]));
-  lesson('mode','18 手动与自动 · 模式选择','xAuto 为 0 选点动，为 1 选自动请求。',
+  lesson('mode','18 手动与自动 · 模式选择','自动模式关是点动；开是按自动请求。',
     ['给 xJog 并扫描。','保持点动并切到自动。','再给 xDemand。'],
     rung('xMotor',[[nc('xAuto'),no('xJog')],[no('xAuto'),no('xDemand')]]));
-  lesson('alarm','19 故障记忆 · 故障优先','故障存在时复位无效，故障消失后仍需复位。',
+  lesson('alarm','19 故障记忆 · 故障优先','发生故障就报警；故障消失后还要复位才熄灭。',
     ['同时给 xFault 和 xReset。','同时释放两者。','单独给复位。'],
     rung('xAlarm',[[no('xFault')],[no('xAlarm'),nc('xReset')]]));
-  lesson('timeout','20 到位超时 · 反馈监视','请求持续但未到位时计时，到位后计时器复位。',
+  lesson('timeout','20 到位超时 · 反馈监视','请求后 20 ms 仍未到位就报警；到位解除。',
     ['勾选 xStart，连续扫描三次。','给 xArrived，再扫描。'],
     rung('xTimeout',[[no('xStart'),nc('xArrived')]],{kind:'TON',instance:'watch',pt:20}));
-  lesson('sequence','21 顺序控制 · 先送料再加工','启动后保持运行，到位信号切换工序。停止时两步都关闭。',
+  lesson('sequence','21 顺序控制 · 先送料再加工','启动先送料；到位后加工；停止时全关。',
     ['给启动并扫描。','松开启动，给到位。','再给停止。'],
     rung('xRun',[[no('xStart'),nc('xStop')],[no('xRun'),nc('xStop')]]),
     rung('xFeed',[[no('xRun'),nc('xArrived')]]),rung('xProcess',[[no('xRun'),no('xArrived')]]));
-  lesson('scale','22 整数换算 · 去偏置与比例','先减 10，乘 3，再整除 2。整数除法舍去小数，输入请在 0 到 100 之间。',
+  lesson('scale','22 整数换算 · 去偏置与比例','读数减 10，乘 3，再除以 2（小数舍去）。',
     ['勾选 xEnable，输入 15 并扫描。','改成 20 再扫描。','断开使能，改变输入，观察运算结果保持。'],
     calc('iDelta','SUB','iRaw','10'),calc('iProduct','MUL','iDelta','3'),calc('iResult','DIV','iProduct','2'));
-  lesson('range','23 上下限 · 区间与越界','低于 10 或高于 20 算越界，两个边界值都合格。',
+  lesson('range','23 上下限 · 区间与越界','低于 10 或高于 20 报警；10 和 20 算正常。',
     ['勾选 xEnable，分别输入 9、10、20、21。','每次都扫描，观察哪条路径报警。'],
     calc('xLow','LT','iRaw','10'),calc('xHigh','GT','iRaw','20'),rung('xOutside',[[no('xLow')],[no('xHigh')]]));
-  lesson('batch','24 批次判定 · 等于与不等于','比较同一个数量和目标值，区分未满、刚好和超量。',
+  lesson('batch','24 批次判定 · 等于与不等于','以 3 为目标，看未满、刚好和超量。',
     ['勾选 xEnable，依次输入 2、3、4。','观察等于、不等于和小于等于三个输出。'],
     calc('xExact','EQ','iRaw','3'),calc('xDifferent','NE','iRaw','3'),calc('xWithin','LE','iRaw','3'));
   const sequenceFault={version:1,networks:[
@@ -142,5 +142,32 @@
       ]}
     }
   };
+  const labels={
+    series:{xA:'条件 A',xB:'条件 B',xLamp:'灯'},
+    parallel:{xA:'条件 A',xB:'条件 B',xLamp:'灯'},
+    nc:{xStart:'启动请求',xStop:'停止请求',xMotor:'电机'},
+    hold:{xPermit:'运行允许',xStart:'启动请求',xMotor:'电机'},
+    ton:{xEnable:'计时使能',xTimed:'定时输出'},
+    edge:{xSignal:'触发信号',xPulse:'脉冲输出'},
+    tof:{xEnable:'计时使能',xTimed:'延时输出'},
+    tp:{xSignal:'触发信号',xPulse:'脉冲输出'},
+    ctu:{xPulse:'计件脉冲',xReset:'复位',iCount:'计数值',xDone:'计满输出'},
+    setreset:{xSet:'置位请求',xReset:'复位请求',xLamp:'灯'},
+    weight:{xWeigh:'称重使能',iRaw:'原始读数',iWeight:'补偿后读数',xPass:'合格灯'},
+    jog:{xJog:'点动按钮',xMotor:'电机'},
+    mixed:{xPermit:'运行允许',xA:'支路 A',xB:'支路 B',xMotor:'电机'},
+    xor:{xA:'开关 A',xB:'开关 B',xLamp:'灯'},
+    fall:{xSignal:'输入信号',xFall:'下降沿脉冲',xPrevious:'上一拍记忆'},
+    overwrite:{xA:'条件 A',xB:'条件 B',xLamp:'灯'},
+    direction:{xForwardStart:'正转请求',xReverseStart:'反转请求',xForward:'正转输出',xReverse:'反转输出'},
+    mode:{xAuto:'自动模式',xJog:'点动请求',xDemand:'自动请求',xMotor:'电机'},
+    alarm:{xFault:'故障信号',xReset:'复位',xAlarm:'报警灯'},
+    timeout:{xStart:'启动请求',xArrived:'到位信号',xTimeout:'超时报警'},
+    sequence:{xStart:'启动按钮',xStop:'停止按钮',xArrived:'到位信号',xRun:'运行中',xFeed:'送料',xProcess:'加工'},
+    scale:{xEnable:'计算使能',iRaw:'原始读数',iDelta:'去偏置结果',iProduct:'乘 3 结果',iResult:'除 2 结果'},
+    range:{xEnable:'判断使能',iRaw:'读数',xLow:'低于 10',xHigh:'高于 20',xOutside:'越界报警'},
+    batch:{xEnable:'判断使能',iRaw:'数量',xExact:'刚好 3',xDifferent:'不是 3',xWithin:'不超过 3'}
+  };
+  for(const example of list)example.labels=labels[example.id]||{};
   return{list,repairs};
 });

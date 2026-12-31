@@ -83,7 +83,7 @@
     const head=node('div',undefined,'ladder-course-head');
     ladderCourseCount=node('span','0 / '+practiceOrder.length,'badge ladder-course-count');
     head.append(node('h2','梯形图课程'),ladderCourseCount);
-    ladderCourse.append(head,node('p','24 节短课，从触点线圈到顺序控制。','hint'));
+    ladderCourse.append(head,node('p','24 节短课，跟着提示点开关、看结果。','hint'));
     const groups=node('div',undefined,'ladder-course-groups');
     for(const [label,...ids] of PlcPractice.groups){
       const group=node('section',undefined,'ladder-course-group');
@@ -341,7 +341,7 @@ END_PROGRAM`}
       practiceSelect.value=example?.id||'';
       const lesson=practiceLesson(),steps=PlcPractice.tasks[lesson?.id],step=steps?.[practiceStep];
       $('practice-task').textContent=!ladder.bound()?'图已修改，点击“编译梯形图”后再试。':
-        step?step[0]:steps?'本课已通过。可以继续试验，也可以复位重练。':
+        step?step[0]:steps?'本课已通过。可以继续试验，或点“复位”重新练习。':
         '当前图纸可独立运行。选回原版练习即可使用自动验收。';
       const progress=steps?practiceStep+'/'+steps.length+' 步 · ':'';
       const saved=lesson&&practiceDone.has(lesson.id)&&step?'（本课已完成过）':'';
@@ -530,8 +530,9 @@ END_PROGRAM`}
     document.querySelectorAll('[data-phase]').forEach(item => item.classList.toggle('active',item.dataset.phase===phase));
     const inputVariables=state.variables.filter(v=>v.scope==='input');
     const simpleArm=state.plant.kind==='arm'&&state.plant.enabled;
+    const exampleLabels=ladder.example()?.labels||{};
     const mainArm={xenable:'启用',xclosegrip:'夹爪闭合',xreset:'故障复位',ij1:'J1 目标（0.1°）'};
-    const signature=JSON.stringify([simpleArm,inputVariables.map(v=>[v.name,v.type])]);
+    const signature=JSON.stringify([simpleArm,inputVariables.map(v=>[v.name,v.type,simpleArm?null:exampleLabels[v.name]||labels[v.name]||null])]);
     if(signature!==inputSignature){
       $('inputs').replaceChildren();$('arm-extra-inputs').replaceChildren();
       $('arm-more-inputs').open=false;inputSignature=signature;
@@ -554,7 +555,6 @@ END_PROGRAM`}
         existing.dataset.bound=String(inputBound(variable.name,plant));
         continue;
       }
-      const exampleLabels=ladder.example()?{xA:'条件 A',xB:'条件 B',xStop:'停止请求',xEnable:'计时使能',xSignal:'触发输入'}:{};
       const mainLabel=simpleArm&&mainArm[variable.name.toLowerCase()];
       const label = node('label',undefined,'check'), text = node('span',mainLabel || exampleLabels[variable.name] || labels[variable.name] || variable.name);
       if(!mainLabel)text.append(node('br'),node('strong',variable.name));
@@ -606,22 +606,32 @@ END_PROGRAM`}
     if(!events.length)eventList.append(node('li','尚无输入、输出或故障变化。记录范围为当前保留的快照窗口。'));
   }
   function showPractice(state){
+    const example=ladder.example(),labelMap=example?.labels||{};
     const outputs=state.variables.filter(v=>v.scope==='output');
     $('practice-outputs').replaceChildren(...outputs.map(v=>{
-      const lamp=node('div',v.name+'  '+Number(v.output),'practice-lamp');
+      const lamp=node('div',undefined,'practice-lamp');
+      lamp.append(node('span',v.name+'  '+Number(v.output)));
+      if(labelMap[v.name])lamp.append(node('small',labelMap[v.name]));
       lamp.classList.toggle('on',v.output===true);return lamp;
     }));
     const inputs=state.variables.filter(v=>v.scope==='input');
-    let feedback='勾选输入后，点“扫描单步”查看结果。';
+    const steps=PlcPractice.tasks[example?.id];
+    const describe=(list,key)=>list.map(v=>{
+      const name=labelMap[v.name]||v.name,value=v[key];
+      return typeof value==='boolean'?name+' '+(value?'开':'关'):name+' '+value;
+    });
+    let feedback='切换输入后，点“扫描单步”查看结果。';
     if(inputs.some(v=>v.external!==v.value))feedback='输入已改变，等待下一次采样。';
     else if(state.phase==='sample')feedback='已采样。再点“网络单步”执行梯形图。';
     else if(['execute','executed'].includes(state.phase))feedback='正在执行，端子要等刷新后才改变。';
     else if(state.phase==='refresh'){
-      feedback='第 '+state.scan+' 次扫描完成，端子已刷新。';
-      if(ladder.example()?.id==='series'){
+      if(example?.id==='series'){
         const open=inputs.find(v=>!v.value);
         feedback=open?open.name+' 断开，这条支路没有导通。试着勾选它，再扫描。':'两个常开触点都闭合，灯亮了。取消任意一个输入再扫描，灯还会亮吗？';
+      }else{
+        feedback='当前结果：'+(describe(inputs,'value').join('、')||'无输入')+' → '+(describe(outputs,'output').join('、')||'无输出')+'。';
       }
+      if(steps&&practiceStep>=steps.length)feedback='本课完成！'+feedback+' 可以点“下一课”，或点“复位”重练。';
     }
     if($('practice-feedback').textContent!==feedback)$('practice-feedback').textContent=feedback;
   }
