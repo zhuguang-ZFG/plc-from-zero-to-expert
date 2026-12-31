@@ -32,6 +32,12 @@ def exercise_line(page):
     original = page.viewport_size
     page.set_viewport_size({'width': 320, 'height': 700})
     assert lab.locator('body').evaluate('b => b.scrollWidth <= innerWidth')
+    # Wide glyphs can make the 32-character ST inputs wider than the mobile grid.
+    lab.locator('body').evaluate("b => b.style.setProperty('--font-sans', 'monospace')")
+    for selector in ('#feed', '#pack'):
+        assert lab.locator(selector).evaluate('e => e.offsetWidth <= e.parentElement.clientWidth')
+    assert lab.locator('body').evaluate('b => b.scrollWidth <= innerWidth')
+    lab.locator('body').evaluate("b => b.style.removeProperty('--font-sans')")
     page.set_viewport_size(original)
     page.locator('#line-dialog button').click()
     expect(page.locator('#scan')).to_be_enabled()
