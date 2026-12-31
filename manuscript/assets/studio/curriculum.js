@@ -26,6 +26,7 @@
     {id:'lesson-interlock',level:'intermediate',kind:'lesson',lesson:'interlock',title:'正反转互锁',brief:'互锁、换向与接触器时序',chapter:'ch08'},
     {id:'ex-interlock',level:'intermediate',kind:'exercise',lesson:'ex-interlock',title:'互锁与输送带换向',brief:'互斥、停止后换向与设备方向',chapter:'ch08'},
 
+    {id:'ex-sequence-scan',level:'mastery',kind:'exercise',lesson:'ex-sequence-scan',title:'顺序控制与同一扫描跳步',brief:'拍初状态、逐拍迁移与停止优先',chapter:'ch21'},
     {id:'lesson-cylinder',level:'mastery',kind:'lesson',lesson:'cylinder',title:'气缸往返与超时',brief:'状态机、3 s 看门狗与故障复位',chapter:'ch21'},
     {id:'ex-cylinder',level:'mastery',kind:'exercise',lesson:'ex-cylinder',title:'气缸顺序与故障复位',brief:'状态机、看门狗与复位不重启',chapter:'ch21'},
     {id:'lesson-sensors',level:'mastery',kind:'lesson',lesson:'sensors',title:'光电与接近开关',brief:'几何遮挡、响应时间与输入滤波',chapter:'ch03'},

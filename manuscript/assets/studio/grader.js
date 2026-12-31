@@ -21,27 +21,28 @@
     return [f.jam,f.feedback,f.sensor,f.drive].map(value=>value?1:0).join(',');
   }
   function findVariable(state,name){
-    const key=String(name).toLowerCase();
-    return state?.variables?.find(variable=>variable.name.toLowerCase()===key)||null;
+    if(typeof name!=='string'||!name||!Array.isArray(state?.variables))return null;
+    const key=name.toLowerCase();
+    return state.variables.find(variable=>typeof variable?.name==='string'&&variable.name.toLowerCase()===key)||null;
   }
   function pathValue(root,path){
+    if(typeof path!=='string'||!path)return{ok:false};
     let value=root;
-    for(const part of String(path).replace(/\[(\d+)\]/g,'.$1').split('.').filter(Boolean)){
-      if(value===null||value===undefined||typeof value!=='object'||!(part in value))return{ok:false};
+    for(const part of path.replace(/\[(\d+)\]/g,'.$1').split('.')){
+      if(!part||value===null||typeof value!=='object'||!Object.hasOwn(value,part))return{ok:false};
       value=value[part];
     }
     return{ok:true,value};
   }
-  function comparison(actual,check){
-    if(Object.hasOwn(check,'eq'))return actual===check.eq;
-    if(Object.hasOwn(check,'ne'))return actual!==check.ne;
-    if(Object.hasOwn(check,'gt'))return actual>check.gt;
-    if(Object.hasOwn(check,'gte'))return actual>=check.gte;
-    if(Object.hasOwn(check,'lt'))return actual<check.lt;
-    if(Object.hasOwn(check,'lte'))return actual<=check.lte;
-    if(Array.isArray(check.between))return actual>=check.between[0]&&actual<=check.between[1];
-    if(Object.hasOwn(check,'truthy'))return Boolean(actual)===Boolean(check.truthy);
-    return true;
+  const comparisons={eq:(a,b)=>a===b,ne:(a,b)=>a!==b,gt:(a,b)=>a>b,gte:(a,b)=>a>=b,lt:(a,b)=>a<b,lte:(a,b)=>a<=b,
+    between:(a,[min,max])=>a>=min&&a<=max,truthy:(a,b)=>Boolean(a)===b};
+  const operators=Object.keys(comparisons);
+  const isScalar=value=>typeof value==='boolean'||typeof value==='string'||Number.isFinite(value);
+  function comparisonValid(operator,value){
+    if(operator==='eq'||operator==='ne')return isScalar(value)||value===null;
+    if(operator==='truthy')return typeof value==='boolean';
+    if(operator==='between')return Array.isArray(value)&&value.length===2&&value.every(Number.isFinite)&&value[0]<=value[1];
+    return Number.isFinite(value);
   }
   function describe(check){
     if(check.label)return check.label;
@@ -58,59 +59,69 @@
     return name;
   }
   function evaluate(state,check){
-    if(check.noFault){
-      const ok=!state?.fault;
-      return{ok,text:(check.label||'程序不应执行故障')+(ok?'':'，实际 '+state.fault.code+' '+state.fault.message)};
+    if(!check||typeof check!=='object'||Array.isArray(check))return{ok:false,text:'验收条件无效'};
+    const keys=operators.filter(key=>Object.hasOwn(check,key));
+    if(Object.hasOwn(check,'noFault')&&check.noFault===true&&!keys.length&&check.var===undefined&&check.plant===undefined){
+      const fault=state?.fault,ok=Boolean(state&&Object.hasOwn(state,'fault')&&fault===null);
+      return{ok,text:(check.label||'程序不应执行故障')+(ok?'':fault?'，实际 '+fault.code+' '+fault.message:'，缺少故障状态')};
+    }
+    const [operator]=keys;
+    if(keys.length!==1||Object.hasOwn(check,'noFault')||(check.var===undefined)===(check.plant===undefined)||!comparisonValid(operator,check[operator])){
+      return{ok:false,text:(check.label||describe(check))+'，验收条件无效：须指定一个检查对象和一个有效的比较条件'};
     }
     let actual,exists=true;
     if(check.plant!==undefined){
       const resolved=pathValue(state?.plant,check.plant);
       exists=resolved.ok;actual=resolved.value;
     }else{
-      const variable=findVariable(state,check.var),scope=check.scope||'value';
-      if(!variable)exists=false;else actual=variable[scope];
+      const variable=findVariable(state,check.var),scope=check.scope??'value';
+      if(!variable||!['value','output','external'].includes(scope)||!Object.hasOwn(variable,scope)||variable[scope]==null)exists=false;
+      else actual=variable[scope];
     }
-    const ok=exists&&comparison(actual,check);
+    const numeric=!['eq','ne','truthy'].includes(operator);
+    const ok=exists&&(numeric?Number.isFinite(actual):isScalar(actual)||actual===null)&&comparisons[operator](actual,check[operator]);
     return{ok,text:describe(check)+(ok?'':'，实际为 '+(exists?JSON.stringify(actual):'缺少该变量或字段'))+(state?'（t='+state.time+' ms · 第 '+state.scan+' 次扫描）':'')};
   }
   async function grade(exercise,source,send){
     const result={ok:false,compileError:null,error:null,cases:[]};
     let reply;
     try{reply=await send(0,source);}catch(error){result.error='编译命令失败：'+error.message;return result;}
-    if(!reply?.ok){result.compileError=reply?.error||{code:'E_COMPILE',message:'编译失败'};return result;}
+    if(reply?.ok!==true){result.compileError=reply?.error||{code:'E_COMPILE',message:'编译失败'};return result;}
     try{reply=await send(8,configurePayload(exercise));}catch(error){result.error='设备配置失败：'+error.message;return result;}
-    if(!reply?.ok){result.error='设备配置失败：'+(reply?.error?.message||'未知错误');return result;}
+    if(reply?.ok!==true){result.error='设备配置失败：'+(reply?.error?.message||'未知错误');return result;}
     for(const test of exercise.tests||[]){
       const entry={name:test.name,ok:true,error:null,checks:[]};
       let state=null,aborted=false;
       const fail=message=>{entry.ok=false;entry.error=message;aborted=true;};
+      const update=(response,message)=>{
+        if(response?.ok!==true)fail(message+'：'+(response?.error?.message||'未知错误'));
+        else if(!Number.isFinite(response.state?.time)||!Number.isInteger(response.state?.scan))fail(message+'：没有可检查的模拟快照');
+        else state=response.state;
+        return !aborted;
+      };
       try{
-        reply=await send(5,'');
-        if(!reply?.ok)fail('复位失败：'+(reply?.error?.message||'未知错误'));
-        else state=reply.state;
+        update(await send(5,''),'复位失败');
         for(const step of aborted?[]:test.steps||[]){
+          let remaining=step.scans??0,mismatch=false;
+          if(!Number.isSafeInteger(remaining)||remaining<0||
+            (step.expect!==undefined&&!Array.isArray(step.expect))||
+            (step.everyScan&&(remaining===0||!step.expect?.length))){
+            fail('场景步的扫描次数或验收条件无效');break;
+          }
           if(step.set){
-            reply=await send(4,inputPayload(step.set));
-            if(!reply?.ok){fail('设置输入失败：'+(reply?.error?.message||'未知错误'));break;}
-            state=reply.state;
+            if(!update(await send(4,inputPayload(step.set)),'设置输入失败'))break;
           }
           if(step.faults){
-            reply=await send(7,faultPayload(step.faults));
-            if(!reply?.ok){fail('设置故障失败：'+(reply?.error?.message||'未知错误'));break;}
-            state=reply.state;
+            if(!update(await send(7,faultPayload(step.faults)),'设置故障失败'))break;
           }
-          let remaining=step.scans||0, mismatch=false;
           // Finish the interval after the first mismatch to preserve later steps' timing.
           do{
             if(remaining>0){
               const count=step.everyScan&&!mismatch?1:Math.min(1000,remaining);
-              reply=await send(9,String(count));
-              if(!reply?.ok){fail('运行中止：'+(reply?.error?.message||'未知错误'));break;}
-              state=reply.state;
+              if(!update(await send(9,String(count)),'运行中止'))break;
               remaining-=count;
             }
             if(mismatch||(!step.everyScan&&remaining>0))continue;
-            if(!state){fail('没有可检查的模拟快照');break;}
             for(const check of step.expect||[]){
               const evaluated=evaluate(state,check);
               if(!evaluated.ok){
@@ -124,7 +135,7 @@
           if(aborted)break;
         }
       }catch(error){fail('执行异常：'+error.message);}
-      if(entry.error||entry.checks.some(check=>!check.ok))entry.ok=false;
+      if(!entry.error&&!entry.checks.length)fail('场景没有验收条件');
       result.cases.push(entry);
     }
     result.ok=result.cases.length>0&&result.cases.every(entry=>entry.ok);

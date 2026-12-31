@@ -13,14 +13,16 @@
 <header class="topbar">
   <a class="brand" href="../../" aria-label="返回教材">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="var(--accent)"/><path d="M12 10v20M28 10v20M12 16h5M23 16h5M12 25h5M23 25h5" stroke="var(--accent-text)" stroke-width="2.4" stroke-linecap="round"/><circle cx="22.5" cy="20.5" r="3" fill="var(--accent-text)"/></svg></span>
-    <span class="brand-text"><b>PLC<span>STUDIO</span></b><small>可执行的扫描课堂 · Rust + WASM</small></span>
+    <span class="brand-text"><b>PLC<span>STUDIO</span></b><small>梯形图学习与仿真</small></span>
   </a>
   <div class="project-picker">
     <label for="lesson">当前工程</label>
-    <select id="lesson"><option value="start">01 启保停与输出刷新</option><option value="count">02 光电消抖与合格计件</option><option value="interlock">03 正反转互锁</option><option value="cylinder">04 气缸往返与超时</option></select>
+    <select id="lesson"><option value="ladder">梯形图入门</option><option value="start">01 启保停与输出刷新</option><option value="count">02 光电消抖与合格计件</option><option value="interlock">03 正反转互锁</option><option value="cylinder">04 气缸往返与超时</option></select>
     <a id="chapter" class="chapter-link" href="../../ch08/">对应教材 ↗</a>
   </div>
   <div class="header-actions">
+    <button id="workbench" type="button">完整工作台</button>
+    <button id="open-knowledge" type="button">查教材</button>
     <button id="theme" aria-label="切换深浅主题" type="button">◐ 主题</button>
     <button id="open-library" type="button">我的学习</button>
     <button id="save" type="button">保存工程</button>
@@ -28,6 +30,27 @@
     <label class="button">导入<input id="import" type="file" accept=".json" hidden></label>
   </div>
 </header>
+<dialog id="knowledge" aria-labelledby="knowledge-title">
+  <form method="dialog" class="library-row"><h2 id="knowledge-title">PLC 教材与练习</h2><button>关闭</button></form>
+  <p>24 个可运行的梯形图练习在主界面的课程菜单中。这里可以查全书，包括仿真暂未覆盖的知识。</p>
+  <p class="library-row"><a href="../../learning-path/index.html">全书学习路径</a><a href="../../ladder-cases/index.html">梯形图案例</a><a href="../../workbench/index.html">实训入口</a></p>
+  <label for="knowledge-query">搜索教材</label>
+  <input id="knowledge-query" type="search" placeholder="输入关键词" maxlength="80">
+  <p id="knowledge-status" role="status"></p>
+  <div id="knowledge-results"></div>
+</dialog>
+<dialog id="repair-picker" aria-labelledby="repair-picker-title">
+  <form method="dialog" class="library-row"><h2 id="repair-picker-title">梯形图排错练习</h2><button>关闭</button></form>
+  <p>先预测故障图的输出，再修改图纸。验收会自动重放几组输入，包括容易漏掉的边界情况。</p>
+  <div id="repair-choices" class="library-row"></div>
+</dialog>
+<dialog id="repair-exit" aria-labelledby="repair-exit-title">
+  <form method="dialog">
+    <h2 id="repair-exit-title">返回梯形图练习？</h2>
+    <p>将恢复进入排错前的图纸。若要保留当前排错图，请先保存或导出。</p>
+    <div class="library-row"><button type="submit" value="cancel" autofocus>继续排错</button><button type="submit" value="return">返回课堂</button></div>
+  </form>
+</dialog>
 <dialog id="library" aria-labelledby="library-title">
   <div class="library-row"><h2 id="library-title">我的学习</h2><button id="close-library">关闭</button></div>
   <div id="level-summary"></div>
@@ -50,6 +73,12 @@
     <div id="storage" role="status" class="hint"></div>
   </aside>
   <section class="workspace">
+    <div id="practice" class="panel">
+      <div class="practice-title"><label for="practice-example">梯形图练习</label><select id="practice-example"><option value="" disabled>我的梯形图</option></select>
+        <button id="edit-rung" aria-pressed="false" type="button">修改梯形图</button></div>
+      <p id="practice-task"></p>
+      <div class="practice-progress"><output id="practice-progress" aria-live="polite"></output><button id="practice-next" type="button" hidden>下一课</button><button id="open-repairs" type="button">排错练习</button></div>
+    </div>
     <div class="toolbar panel">
       <button id="compile" class="primary" type="button">编译 ST</button>
       <button id="run" data-exec disabled type="button">▶ 运行</button>
@@ -100,11 +129,13 @@
         <div class="metrics"><div><small>虚拟时间</small><strong id="time">0 <em>ms</em></strong></div><div><small>扫描次数</small><strong id="scans">0</strong></div><div><small>速度 / 行程</small><strong id="velocity">0</strong></div></div>
         <ol id="phases" class="phases"><li data-phase="sample">1 采样</li><li data-phase="execute">2 执行</li><li data-phase="refresh">3 刷新</li></ol>
         <div class="plant-controls">
+          <h2 id="practice-input">切换输入</h2>
           <div class="control-heading"><div><div class="eyebrow">FIELD I/O</div><h3>现场操作</h3></div><p class="hint">开关改变现场输入；下次采样才进入程序。连续运行时也可以直接改变现场输入或注入故障，不必先暂停。</p></div>
           <div id="inputs"></div>
           <p id="arm-quick-guide" hidden>到取料位后闭合夹爪，输入 −300 到放料位，再松开夹爪。</p>
           <details id="arm-more-inputs" hidden><summary>更多轴和反馈</summary><div id="arm-extra-inputs"></div></details>
         </div>
+        <section id="practice-result"><h2>输出端子</h2><div id="practice-outputs"></div><p id="practice-feedback" role="status"></p></section>
         <details class="device-config" id="device-config">
           <summary>设备参数与故障</summary>
           <label>模型<select id="plant"><option value="none">无设备 · 手动输入</option><option value="conveyor">输送带 + 光电</option><option value="cylinder">单电控气缸</option></select></label>
@@ -184,6 +215,8 @@
 </script>
 <script src="platform.js" defer></script>
 <script src="ladder-lessons.js" defer></script>
+<script src="ladder-practice.js" defer></script>
+<script src="knowledge.js" defer></script>
 <script src="ladder-canvas.js" defer></script>
 <script src="ladder.js" defer></script>
 <script src="lesson-guide.js" defer></script>

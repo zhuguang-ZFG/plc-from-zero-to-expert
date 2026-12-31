@@ -621,3 +621,86 @@ footer{padding:4px 24px 26px;color:var(--muted);font-size:10.5px;text-align:cent
 #hmi-settings{margin-top:10px}#hmi-settings summary{font-size:11px;color:var(--muted)}
 #hmi-tags label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px;align-items:center;margin:5px 0;font-size:12px;overflow-wrap:anywhere}
 #hmi-tags input{width:100%;min-width:0;min-height:40px}
+
+/* Ladder lessons keep the live diagram, inputs and output terminals together. */
+body:not(.practice) #practice,
+body:not(.practice,.repair-mode) :is(#practice-input,#practice-result),
+.practice :is(.project-picker,.brand small,.layout-tools,.monitor,.plant-panel>:not(.plant-controls,#practice-result),.control-heading,.editor-panel>.panel-heading,.ladder-entry,.ld>summary,.ld-library,.ld-builder-guide,.ld-body>.hint:not(.error),.ld-teaching,.ld-notes,.ld-canvas-editor,.ld-inspect-help,#step,.speed,#build-state,footer),
+.practice .header-actions>:not(#workbench,#open-knowledge,#save,#theme),
+.practice .lessons>:not(#storage),.practice .lessons:has(#storage:empty),
+.practice #diagnostic:not(.error),.practice:not(.edit-rung) .ld-body>.ld-actions,
+.practice:not(.edit-rung) .ld-network>:is(.ld-actions,.ld-branch,button),
+.practice .ld-body>.ld-actions>button:nth-last-child(-n+2){display:none}
+.practice .ld-body>.error{color:var(--warn);font-size:14px}
+.practice main{display:flex;flex-direction:column;max-width:1240px;margin:auto;padding-top:clamp(12px,4vh,44px)}
+.practice .workspace,.practice .lessons{width:100%}
+.practice .lessons{position:static;order:2}
+.practice .split{grid-template-columns:minmax(0,1fr) minmax(300px,30%)}
+.practice .plant-panel{min-height:0;padding:18px;gap:16px}
+.practice .plant-controls{padding:0;margin:0;border:0}
+.practice .plant-panel h2{font-size:14px;margin:0 0 10px}
+.practice #inputs .check{cursor:pointer;padding:10px}
+.practice #inputs .check:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.practice #practice-result{border-top:1px solid var(--line);padding-top:16px}
+.practice-lamp{font:600 16px var(--font-mono);display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.practice-lamp:before{content:'';flex:none;width:16px;height:16px;background:var(--line-strong);border-radius:50%}
+.practice-lamp.on:before{background:var(--signal);box-shadow:0 0 0 4px var(--accent-soft)}
+#practice-feedback{font-size:14px;line-height:1.7;margin:12px 0 0}
+#practice{padding:18px 22px}
+.practice-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.practice-title label{font-size:16px;font-weight:700}
+#practice-example{font-size:14px;max-width:100%;min-width:0}
+#edit-rung{margin-left:auto}
+#practice-task{margin:12px 0 0;line-height:1.7;font-size:15px}
+.practice-progress{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+#knowledge{width:min(38rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px)}
+#knowledge::backdrop{background:#0008}
+#knowledge-title{margin:0;font-size:18px}
+#knowledge form{justify-content:space-between}
+#knowledge-query{display:block;width:100%;margin-top:6px}
+#knowledge-results details{padding:8px 0;border-top:1px solid var(--line)}
+#knowledge-results li{margin:8px 0;overflow-wrap:anywhere}
+.practice #scan{order:-1;background:var(--accent);color:var(--accent-text)}
+.practice .ld-network{margin:0;border:0;display:flex;flex-direction:column}
+.practice .ld-viewport{order:-2}
+.practice .ld-status{order:-1}
+.practice .ld-diagram{width:100%}
+.practice .ld-diagram text{font-size:13px}
+.practice .ld{padding:14px;margin:0;border:0}
+.practice .ld-branch{font-size:13px}
+:is(#repair-picker,#repair-exit){width:min(32rem,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px)}
+:is(#repair-picker,#repair-exit)::backdrop{background:#0008}
+:is(#repair-picker-title,#repair-exit-title){margin:0;font-size:18px}
+#repair-picker form{justify-content:space-between}
+.repair-mode :is(.lessons,.project-picker,.layout-tools,.monitor,.ladder-entry,.editor-caption,.editor-panel>.panel-heading,.ld-library,.ld-builder-guide,.ld-canvas-editor,.control-heading,#step,.speed,#build-state,footer),
+.repair-mode .plant-panel>:not(.plant-controls,#practice-result),
+.repair-mode .header-actions>:not(#workbench,#open-knowledge,#save,#export,#theme),
+.repair-mode .exercise-panel>:is(.eyebrow,h3,.exercise-goals,.exercise-scope-note,.exercise-actions,.exercise-hints,#next-unit){display:none}
+.repair-mode main{display:block;max-width:1240px;margin:auto}
+.repair-mode .workspace{width:100%}
+.repair-mode .exercise-panel{margin-top:0}
+.repair-mode .exercise-panel{display:flex;flex-direction:column}
+.repair-mode .exercise-panel :is(.exercise-cases,.grade-result){order:1}
+.repair-mode .exercise-cases li:not(.case-fail){display:none}
+.repair-mode .exercise-cases:not(:has(.case-fail)){display:none}
+.repair-mode .ld-network{display:flex;flex-direction:column}
+.repair-mode .ld-viewport{order:-2}
+.repair-mode .ld-status{order:-1}
+.repair-mode .ld-notes,.repair-mode #diagnostic:not(.error),
+.repair-mode .plant-panel:has(#practice-result[hidden]){display:none}
+.repair-mode .split:has(#practice-result[hidden]){grid-template-columns:minmax(0,1fr)}
+.repair-mode #practice-result{padding:12px}
+.repair-mode .plant-panel{min-height:0}
+.repair-mode .plant-controls #practice-input{margin-top:0;font-size:14px}
+@media(max-width:850px){
+  .practice .split{grid-template-columns:minmax(0,1fr)}
+  .practice .plant-panel{padding:12px;gap:10px}
+  .practice main,.practice #practice,.practice .ld{padding:8px}
+  .practice-title{gap:6px}
+  .practice #practice-example{order:3;width:100%}
+  .practice #practice-task{font-size:13px;margin-top:6px}
+  .practice .brand-mark,.practice #theme{display:none}
+  .practice .ld-diagram.short-rung{min-width:0!important}
+  .practice .ld-diagram.short-rung text{font-size:18px}
+  .practice .short-rung .ld-diagram-contact text:last-child{transform:translateY(6px)}
+}

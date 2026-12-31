@@ -45,7 +45,31 @@ const exampleScenarios={
   ctu:[['xPulse=1',false],['xPulse=0',false],['xPulse=1',false],['xPulse=0',false],['xPulse=1',true]],
   setreset:[['xSet=1\nxReset=0',true],['xSet=0',true],['xReset=1',false],['xSet=1\nxReset=1',false],['xReset=0\nxSet=0',false],['xSet=1',true]]
 };
-for(const example of examples)test('learning example '+example.id+' matches its promised scan behavior',async()=>{
+const practice=require('../manuscript/assets/studio/ladder-practice.js');
+test('the practice menu covers each lesson exactly once',()=>{
+  const ids=examples.map(e=>e.id).sort();
+  assert.deepEqual(practice.groups.flatMap(group=>group.slice(1)).sort(),ids);
+  assert.deepEqual(Object.keys(practice.tasks).sort(),ids);
+});
+for(const example of examples)test('guided scans: '+example.id,async()=>{
+  const send=await session(),generated=ladder.generate(example.document);
+  assert.equal(send(0,generated.source).ok,true);
+  for(const step of practice.tasks[example.id]){
+    const inputs=Object.entries(step[1]).map(([key,value])=>key+'='+value);
+    assert.equal(send(4,inputs.join(String.fromCharCode(10))).ok,true);
+    let state=send(3).state;
+    if(example.id==='ctu'&&step[2].iCount===3){
+      for(let i=0;i<2;i++){send(4,'xPulse=0');send(3);send(4,'xPulse=1');state=send(3).state;}
+    }
+    if(['ton','tof','tp','timeout'].includes(example.id)){
+      for(let i=0;i<5&&!practice.matches(step,state);i++)state=send(3).state;
+    }
+    assert.ok(practice.matches(step,state),step[0]);
+    assert.ok(!practice.matches(step,{...state,phase:'executed'}));
+    assert.ok(!practice.matches(step,{...state,variables:state.variables.map(v=>({...v,output:null}))}));
+  }
+});
+for(const example of examples.filter(e=>exampleScenarios[e.id]))test('learning example '+example.id+' matches its promised scan behavior',async()=>{
   const send=await session(),generated=ladder.generate(example.document);
   assert.equal(send(0,generated.source).ok,true);
   for(const [input,expected] of exampleScenarios[example.id]){

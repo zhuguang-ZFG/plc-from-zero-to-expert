@@ -12,12 +12,14 @@ rustup target add wasm32-unknown-unknown
 python tools/build_desktop.py
 ```
 
-输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.15-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
+输出到仓库 `dist/`：独立运行的 `PLC-Studio-0.1.17-windows-x64.exe` 与 NSIS 安装程序。仅构建独立 EXE 可运行 `python tools/build_desktop.py --no-bundle`。独立 EXE 需要系统已安装 Microsoft Edge WebView2；安装程序会在缺少运行时时下载安装，因此首次安装缺少运行时的电脑需要联网。应用运行时不依赖在线编译服务或本地 HTTP 服务器。
 
 开发运行：在 `desktop/` 执行 `npm ci`，再执行 `npm run dev`。CLI 使用固定版本，Rust 使用提交的 Cargo.lock；新增依赖后核对锁文件。`cargo-platform` 锁定为 0.3.2，以兼容 Rust 1.95，避免新版的 1.97 要求。
 
 ## 使用
 
+- 0.1.17 支持六轴机械臂的三维碰撞停机和工件取放，提供斜视、侧视和俯视。也可跟踪伺服滑台、对照步进命令与实际角度，并展开控制柜查看数字量采样及输出刷新。
+- 0.1.16 可在设备现场放大运行或扫描单步。输送带同步显示光电遮挡、检测、输出、滤波和 PLC 采样，气缸剖面显示供气侧、限位、行程和出力。
 - 0.1.15 新增“我的学习”，支持命名保存工程、回滚最近 10 个旧版本、查看分阶段进度和最近 20 次全量成绩、导出统计及打印运动实训报告。
 - 0.1.14 学习路径扩展至 22 个单元。运动控制综合实训支持本机成绩与源码保存、错题复练和 JSON 报告导出。只有练习稿全量评分达到 100 分才计入学习进度。
 - 0.1.13 新增最近超期详情，保留分阶段耗时、输入映像和输出端子值，支持实验报告导出。
@@ -51,7 +53,7 @@ cargo test --manifest-path desktop/src-tauri/Cargo.toml --locked
 cargo clippy --manifest-path desktop/src-tauri/Cargo.toml --locked --all-targets -- -D warnings
 node --test tests/studio-platform.test.cjs
 python -m pip install -r requirements-browser.txt
-python tests/studio_desktop.py dist/PLC-Studio-0.1.15-windows-x64.exe
+python tests/studio_desktop.py dist/PLC-Studio-0.1.17-windows-x64.exe
 ```
 
 离线站点暂存于 `.tmp/desktop-site/`；App 图标由 `tools/build_desktop.py` 生成，构建产物与依赖缓存不提交。桌面依赖采用各自许可证，Rust 核心仍保持无第三方依赖。桌面版本没有改变 PLC 支持范围和教学语义。

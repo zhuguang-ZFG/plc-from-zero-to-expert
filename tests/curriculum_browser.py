@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def exercise_curriculum(page, base, scan):
     page.goto(base)
     page.evaluate('localStorage.clear()')
-    page.reload()
+    page.goto(base+'?lesson=start')
     expect(scan).to_be_enabled(timeout=20000)
     path = page.locator('.path-panel')
     expect(path).to_be_visible()
-    expect(path.locator('.path-unit')).to_have_count(22)
+    expect(path.locator('.path-unit')).to_have_count(23)
     expect(path.locator('.path-level')).to_have_count(3)
-    expect(page.locator('.path-badge')).to_have_text('0 / 22')
+    expect(page.locator('.path-badge')).to_have_text('0 / 23')
 
     expect(path.locator('.path-unit[data-unit="lesson-pto"]')).to_have_count(1)
 
@@ -34,7 +34,7 @@ def exercise_curriculum(page, base, scan):
     expect(scan).to_be_enabled(timeout=20000)
     expect(page.locator('.exercise-cases li.case-fail')).to_have_count(2)
     expect(page.locator('.exercise-cases li.case-fail').first).to_contain_text('实际')
-    expect(page.locator('.path-badge')).to_have_text('0 / 22')
+    expect(page.locator('.path-badge')).to_have_text('0 / 23')
 
     # Grading restores a runnable session for manual steps.
     page.locator('#hmi > summary').click()
@@ -61,11 +61,11 @@ def exercise_curriculum(page, base, scan):
     expect(scan).to_be_enabled(timeout=20000)
     expect(page.locator('#next-unit')).to_be_visible()
     expect(page.locator('#next-unit')).to_contain_text('继续下一关')
-    expect(page.locator('.path-badge')).to_have_text('1 / 22')
+    expect(page.locator('.path-badge')).to_have_text('1 / 23')
     expect(page.locator('.path-unit[data-unit="ex-basic-logic"]')).to_have_class(re.compile(r'\bdone\b'))
     page.reload()
     expect(scan).to_be_enabled(timeout=20000)
-    expect(page.locator('.path-badge')).to_have_text('1 / 22')
+    expect(page.locator('.path-badge')).to_have_text('1 / 23')
     expect(page.locator('.path-unit[data-unit="ex-basic-logic"]')).to_have_class(re.compile(r'\bdone\b'))
 
     # Drafts survive switching units; the plant is fixed per exercise.
@@ -124,11 +124,11 @@ def exercise_curriculum(page, base, scan):
     expect(scan).to_be_enabled(timeout=20000)
     expect(page.locator('.task-list .complete')).to_have_count(4)
     expect(path.locator('.path-unit[data-unit="lesson-start"]')).to_have_class(re.compile(r'\bdone\b'))
-    expect(page.locator('.path-badge')).to_have_text('2 / 22')
+    expect(page.locator('.path-badge')).to_have_text('2 / 23')
 
     # Reset clears both observation and graded progress.
     page.locator('.path-reset').click()
-    expect(page.locator('.path-badge')).to_have_text('0 / 22')
+    expect(page.locator('.path-badge')).to_have_text('0 / 23')
     expect(page.locator('.task-list .complete')).to_have_count(0)
 
     # A timed exercise fails from its starter and shows per-case details.
@@ -156,7 +156,7 @@ def exercise_curriculum(page, base, scan):
     expect(page.locator('#grade-result')).to_contain_text('验收通过', timeout=20000)
     expect(scan).to_be_enabled(timeout=20000)
     expect(page.locator('#source')).to_have_value(draft)
-    expect(page.locator('.path-badge')).to_have_text('1 / 22')
+    expect(page.locator('.path-badge')).to_have_text('1 / 23')
     page.set_viewport_size({'width': 390, 'height': 844})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
     page.locator('.path-panel').scroll_into_view_if_needed()

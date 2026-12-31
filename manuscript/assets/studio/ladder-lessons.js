@@ -42,14 +42,74 @@
       {id:'N1',kind:'ADD',left:'iRaw',right:'2',output:'iWeight',branches:[[no('xWeigh')]]},
       {id:'N2',kind:'GE',left:'iWeight',right:'100',output:'xPass',branches:[[no('xWeigh')]]}
     ]}});
+  const rung=(output,branches,extra={})=>({kind:'coil',output,branches,...extra});
+  const calc=(output,kind,left,right,enable='xEnable')=>rung(output,[[no(enable)]],{kind,left,right});
+  function lesson(id,title,concept,steps,...networks){
+    list.push({id,title,concept,steps,document:{version:1,networks:networks.map((n,i)=>({...n,id:'N'+(i+1)}))}});
+  }
+  lesson('jog','12 点动 · 松手即停','普通线圈每次执行都会写入当前逻辑结果。',
+    ['勾选 xJog 并扫描。','取消 xJog 再扫描，比较它和自保持的区别。'],
+    rung('xMotor',[[no('xJog')]]));
+  lesson('mixed','13 串并混合 · 公共许可','两条启动路径都要经过许可触点。',
+    ['只勾选 xB 并扫描。','加上 xPermit，再扫描。','改为只给 xPermit 和 xA。'],
+    rung('xMotor',[[no('xPermit'),no('xA')],[no('xPermit'),no('xB')]]));
+  lesson('xor','14 异或 · 两地开关','两个开关位置不同才点亮灯。',
+    ['只勾选 A 并扫描。','再勾选 B，扫描后看两条路各断在哪里。'],
+    rung('xLamp',[[no('xA'),nc('xB')],[nc('xA'),no('xB')]]));
+  lesson('fall','15 下降沿 · 记住上一拍','先判断上次为 1 且当前为 0，再更新记忆。调换网络顺序会怎样？',
+    ['勾选 xSignal 扫描一次。','取消后扫描两次，观察脉冲只持续一拍。'],
+    rung('xFall',[[no('xPrevious'),nc('xSignal')]]),rung('xPrevious',[[no('xSignal')]]));
+  lesson('overwrite','16 双线圈 · 最后一次写入','故意重复写同一输出。普通线圈条件为假也会写 0。',
+    ['只给 xA，用网络单步观察两次写入。','再给 xB，扫描后看端子。'],
+    rung('xLamp',[[no('xA')]]),rung('xLamp',[[no('xB')]]));
+  lesson('direction','17 正反转 · 冲突请求','两个方向都要求对方没有请求。同时请求时两边均断开。这里只演示逻辑互斥。',
+    ['只请求正转。','再同时请求反转。','取消正转，保留反转。'],
+    rung('xForward',[[no('xForwardStart'),nc('xReverseStart')]]),rung('xReverse',[[no('xReverseStart'),nc('xForwardStart')]]));
+  lesson('mode','18 手动与自动 · 模式选择','xAuto 为 0 选点动，为 1 选自动请求。',
+    ['给 xJog 并扫描。','保持点动并切到自动。','再给 xDemand。'],
+    rung('xMotor',[[nc('xAuto'),no('xJog')],[no('xAuto'),no('xDemand')]]));
+  lesson('alarm','19 故障记忆 · 故障优先','故障存在时复位无效，故障消失后仍需复位。',
+    ['同时给 xFault 和 xReset。','同时释放两者。','单独给复位。'],
+    rung('xAlarm',[[no('xFault')],[no('xAlarm'),nc('xReset')]]));
+  lesson('timeout','20 到位超时 · 反馈监视','请求持续但未到位时计时，到位后计时器复位。',
+    ['勾选 xStart，连续扫描三次。','给 xArrived，再扫描。'],
+    rung('xTimeout',[[no('xStart'),nc('xArrived')]],{kind:'TON',instance:'watch',pt:20}));
+  lesson('sequence','21 顺序控制 · 先送料再加工','启动后保持运行，到位信号切换工序。停止时两步都关闭。',
+    ['给启动并扫描。','松开启动，给到位。','再给停止。'],
+    rung('xRun',[[no('xStart'),nc('xStop')],[no('xRun'),nc('xStop')]]),
+    rung('xFeed',[[no('xRun'),nc('xArrived')]]),rung('xProcess',[[no('xRun'),no('xArrived')]]));
+  lesson('scale','22 整数换算 · 去偏置与比例','先减 10，乘 3，再整除 2。整数除法舍去小数，输入请在 0 到 100 之间。',
+    ['勾选 xEnable，输入 15 并扫描。','改成 20 再扫描。','断开使能，改变输入，观察运算结果保持。'],
+    calc('iDelta','SUB','iRaw','10'),calc('iProduct','MUL','iDelta','3'),calc('iResult','DIV','iProduct','2'));
+  lesson('range','23 上下限 · 区间与越界','低于 10 或高于 20 算越界，两个边界值都合格。',
+    ['勾选 xEnable，分别输入 9、10、20、21。','每次都扫描，观察哪条路径报警。'],
+    calc('xLow','LT','iRaw','10'),calc('xHigh','GT','iRaw','20'),rung('xOutside',[[no('xLow')],[no('xHigh')]]));
+  lesson('batch','24 批次判定 · 等于与不等于','比较同一个数量和目标值，区分未满、刚好和超量。',
+    ['勾选 xEnable，依次输入 2、3、4。','观察等于、不等于和小于等于三个输出。'],
+    calc('xExact','EQ','iRaw','3'),calc('xDifferent','NE','iRaw','3'),calc('xWithin','LE','iRaw','3'));
+  const sequenceFault={version:1,networks:[
+    {id:'N1',...rung('xWasFeed',[[no('xFeed')]])},
+    {id:'N2',...rung('xFeed',[[nc('xStop'),nc('xProcess'),no('xStart')],[nc('xStop'),no('xWasFeed')]])},
+    {id:'N3',...rung('xProcess',[[nc('xStop'),no('xProcess')],[nc('xStop'),no('xFeed'),no('xArrived')]])},
+    {id:'N4',...rung('xFeed',[[no('xProcess')]],{kind:'RESET'})}
+  ]};
   const repairs={
+    'sequence-scan':{
+      title:'顺序控制 · 同一扫描跳步',
+      prompt:'从待机开始，xStop=0，同时接通启动 xStart 和到位 xArrived。故障图第 1 拍的加工输出 xProcess 是 0 还是 1？',
+      prediction:1,
+      reason:'N2 刚写入 xFeed=1，N3 就用这个新值判断到位，首拍直接进入加工。用网络单步比较 N1 保存的 xWasFeed 与 N2 写入的 xFeed，再检查 N3 第 2 支路。',
+      document:sequenceFault
+    },
     'basic-logic':{
+      title:'串并联与触点极性',
       prompt:'故障图中 xC 和 xD 都用常开触点。只有 xC=1，其余输入为 0，第一拍 xLamp 是多少？',
       prediction:0,
       reason:'上支路的 xA、xB 都断开。下支路的 xD 读到 0，常开触点阻断能流。检查第 2 支路的触点极性。',
       document:diagram([[no('xA'),no('xB')],[no('xC'),no('xD')]])
     },
     'timer-edge':{
+      title:'TON 延时与扫描节拍',
       prompt:'故障图的 TON 预设为 10 ms。每 10 ms 扫描一次，从首拍起 xEnable=1，第 2 拍 xTimed 是多少？',
       prediction:1,
       reason:'第 1 拍 ET=0，第 2 拍 ET=10 ms，已经达到图中的 PT。对照 30 ms 的要求，检查 N1 的预设时间。',
@@ -58,7 +118,17 @@
         {id:'N2',kind:'R_TRIG',instance:'edge',output:'xPulse',branches:[[no('xSignal')]]}
       ]}
     },
+    ctu:{
+      title:'CTU 复位与虚假上升沿',
+      prompt:'第 1 拍同时接通 xPulse 和 xReset。第 2 拍只松开 xReset，xPulse 一直保持为 1。故障图第 2 拍的 iCount 是 0 还是 1？',
+      prediction:1,
+      reason:'复位本身已经由 RESET 处理。N1 在 CU 前又串了 xReset 常闭触点，复位时把 CU 压成 0，松开复位时 CU 才变成 1。虽然 xPulse 没有新的上升沿，CTU 却计了一次。',
+      document:{version:1,networks:[
+        {id:'N1',kind:'CTU',output:'xDone',instance:'counter',pv:3,reset:'xReset',count:'iCount',branches:[[no('xPulse'),nc('xReset')]]}
+      ]}
+    },
     interlock:{
+      title:'正反转同时请求',
       prompt:'初始静止，允许运行。反转启动请求在正转启动支路中误用了常开触点。两个启动请求同时为 1，第一拍 xForward 是多少？',
       prediction:1,
       reason:'N1 读到旧的 xReverse=0，两个启动请求又同时接通，正转误启动。检查 N1 的启动支路，再验证单独正转和反转。',

@@ -15,7 +15,68 @@
   }
   function readTiming(){return timingSettings(Object.fromEntries(timingIds.map(id=>[id,$(id).valueAsNumber])));}
   function applyTiming(data){for(const id of timingIds)$(id).value=data[id];}
-  const ladder = PlcLadder.mount(document.querySelector('.ld'),(text,compile)=>{source.value=text;dirty();if(compile)void compileSource();},()=>{pause();controls();},{examples:PlcLadderLessons.list,onLoad:example=>{$('plant').value=['hold','nc'].includes(example.id)?'conveyor':'none';}});
+  const ladder = PlcLadder.mount(document.querySelector('.ld'),(text,compile)=>{source.value=text;dirty();if(compile)void compileSource();},()=>{pause();controls();},{examples:PlcLadderLessons.list,onLoad:example=>{$('plant').value=!practicing()&&['hold','nc'].includes(example.id)?'conveyor':'none';}});
+  const practicing=()=>document.body.classList.contains('practice');
+  const practiceSelect=$('practice-example'),practiceNext=$('practice-next');
+  const practiceKey='plc-studio-ladder-completed-v1',practiceOrder=PlcPractice.groups.flatMap(([, ...ids])=>ids);
+  const practiceExamples=new Map(PlcLadderLessons.list.map(example=>[example.id,example]));
+  let practiceStep=0,practiceScan=0;
+  const practiceDone=new Set();
+  try{
+    const saved=JSON.parse(localStorage.getItem(practiceKey));
+    if(Array.isArray(saved))for(const id of saved)if(practiceExamples.has(id))practiceDone.add(id);
+  }catch{}
+  for(const [label,...ids] of PlcPractice.groups){
+    const group=document.createElement('optgroup');group.label=label;
+    for(const id of ids)group.append(new Option(practiceExamples.get(id).title,id));
+    practiceSelect.append(group);
+  }
+  function practiceLesson(){
+    if(practicing()&&$('lesson').value==='ladder'&&$('plant').value==='none')return ladder.example();
+  }
+  function observePractice(result,previousCompleted){
+    const example=practiceLesson(),steps=PlcPractice.tasks[example?.id];
+    if(!steps||practiceStep>=steps.length)return;
+    practiceScan=Math.max(practiceScan,previousCompleted);
+    for(const state of result.history.slice(0,result.cursor+1)){
+      const completed=state.task.completed;
+      if(state.phase!=='refresh'||completed<=practiceScan)continue;
+      practiceScan=completed;
+      if(PlcPractice.matches(steps[practiceStep],state)&&++practiceStep===steps.length){
+        practiceDone.add(example.id);
+        try{localStorage.setItem(practiceKey,JSON.stringify([...practiceDone]));}catch{}
+        break;
+      }
+    }
+  }
+  function editRung(enabled){
+    document.body.classList.toggle('edit-rung',enabled);
+    $('edit-rung').setAttribute('aria-pressed',String(enabled));
+    $('compile').hidden=practicing()&&!enabled&&ladder.bound();
+    $('edit-rung').textContent=enabled?'收起编辑':'修改梯形图';
+  }
+  function practiceView(enabled){
+    document.body.classList.toggle('practice',enabled);
+    $('workbench').textContent=enabled?'完整工作台':'梯形图入门';
+    editRung(false);
+    if(enabled){editorView(true);if(reply?.state)showPractice(reply.state);}
+    controls();
+  }
+  $('edit-rung').onclick=()=>editRung(!document.body.classList.contains('edit-rung'));
+  $('workbench').onclick=()=>{
+    if(repairReturn){repairExit.returnValue='';repairExit.showModal();return;}
+    if(practicing()){practiceView(false);return;}
+    if($('lesson').value==='ladder'&&ladder.bound()&&$('plant').value==='none')practiceView(true);
+    else if(confirm('打开第一课会替换当前程序和梯形图。已保存好当前工程吗？'))loadLesson('ladder').catch(e=>setDiagnostic(e.message,true));
+  };
+  function selectPractice(id){
+    const example=practiceExamples.get(id);
+    if(!example)return;
+    if((!ladder.example()||ladder.document().networks.some(n=>n.comment))&&!confirm('切换练习会替换当前图纸，可在修改梯形图中撤销。继续吗？')){practiceSelect.value=ladder.example()?.id||'';return;}
+    pause();ladder.loadExample(example);editRung(false);ladder.compile();
+  }
+  practiceSelect.onchange=()=>selectPractice(practiceSelect.value);
+  practiceNext.onclick=()=>selectPractice(practiceNext.dataset.next);
   let ladderFocus=false;
   function editorView(focus){
     ladderFocus=focus;document.querySelector('.editor-panel').classList.toggle('ladder-focus',focus);
@@ -56,6 +117,52 @@
   taskPanel.before(exercisePanel);
   const repair=node('details',undefined,'repair-panel');
   exercisePanel.insertBefore(repair,exActions);
+  const repairPicker=$('repair-picker'),repairExit=$('repair-exit'),openRepairs=$('open-repairs');
+  let repairReturn=null;
+  openRepairs.onclick=()=>repairPicker.showModal();
+  repairExit.onclose=()=>{if(repairExit.returnValue==='return')void leaveRepair().catch(e=>setDiagnostic(e.message,true));};
+  for(const [id,task] of Object.entries(PlcLadderLessons.repairs)){
+    const choice=node('button',task.title);choice.type='button';
+    choice.onclick=()=>void enterRepair(id).catch(e=>setDiagnostic(e.message,true));
+    $('repair-choices').append(choice);
+  }
+  async function enterRepair(id){
+    if(pathUnavailable()||!practicing())return;
+    const previous={project:project(),editor:ladder.editorState(),steps:practiceStep,editing:document.body.classList.contains('edit-rung')};
+    repairPicker.close();
+    projectBusy=true;controls();
+    try{
+      await loadLesson(PlcExercises.byId[id].lessonId);
+      repairReturn=previous;
+      document.body.classList.add('repair-mode');
+      document.querySelector('.workspace').prepend(exercisePanel);
+      $('workbench').textContent='返回梯形图练习';
+      ladder.restore(PlcLadderLessons.repairs[id].document);
+      editorView(true);repair.open=true;
+    }finally{projectBusy=false;controls();}
+    repair.querySelector('summary').focus();
+  }
+  function clearRepairView(){
+    if(!repairReturn)return;
+    repairReturn=null;
+    document.body.classList.remove('repair-mode');
+    taskPanel.before(exercisePanel);
+    $('workbench').textContent='梯形图入门';
+  }
+  async function leaveRepair(){
+    if(pathUnavailable()||!repairReturn)return;
+    const previous=repairReturn;
+    projectBusy=true;controls();
+    try{
+      // The in-memory classroom draft can include rungs that are not ready to compile.
+      await loadLesson(previous.project.lesson,previous.project);
+      ladder.restoreEditor(previous.editor);
+      if(previous.editor.bound)ladder.bind(source.value,compiledVersion===version);
+      practiceStep=previous.steps;
+      practiceView(true);editRung(previous.editing);
+    }finally{projectBusy=false;controls();}
+    openRepairs.focus();
+  }
   function showRepair(exercise){
     const task=PlcLadderLessons.repairs[exercise.id];
     repair.open=false;repair.hidden=!task;repair.replaceChildren();
@@ -87,6 +194,7 @@
   const fullScreen=document.createElement('button');fullScreen.textContent='⛶ 全屏工作台';fullScreen.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{setDiagnostic('当前浏览器不支持全屏，请使用浏览器的全屏快捷键。');}};
   layoutBar.append(splitLabel,fullScreen);document.querySelector('.toolbar').after(layoutBar);
   const lessons = {
+    ladder:{title:'梯形图入门',chapter:'ch08',plant:'none',guide:'从左到右读触点，再看右侧线圈。',source:PlcLadder.generate(PlcLadderLessons.list[0].document).source},
     start: {title:'启保停与输出刷新', chapter:'ch08', plant:'conveyor', guide:'先把启动置 1，扫描一次，再释放启动。电机应保持；断开允许条件，输出应停止。用指令单步区分程序值与输出端子。', source:
 `PROGRAM StartStop
 VAR_INPUT
@@ -187,14 +295,35 @@ END_PROGRAM`}
     ladder.setBusy(unavailable||workerFailed);source.readOnly=fileBusy||projectBusy||grading;
     const example=ladder.example(),lesson=lessons[$('lesson').value],isExercise=Boolean(lesson.exercise);
     taskPanel.hidden=Boolean(example)||isExercise;
-    exercisePanel.hidden=Boolean(example)||!isExercise;
+    exercisePanel.hidden=!isExercise||(!repairReturn&&Boolean(example));
     $('guide').textContent=example?'梯形图练习 · '+example.title+'。'+example.concept:lesson.guide;
     $('chapter').href='../../'+(example?'ch08':lesson.chapter)+'/';
-    const runnable = !unavailable && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
+    $('workbench').disabled=practiceSelect.disabled=openRepairs.disabled=unavailable||workerFailed;
+    if(practicing()){
+      practiceSelect.value=example?.id||'';
+      const lesson=practiceLesson(),steps=PlcPractice.tasks[lesson?.id],step=steps?.[practiceStep];
+      $('practice-task').textContent=!ladder.bound()?'图已修改，点击“编译梯形图”后再试。':
+        step?step[0]:steps?'本课已通过。可以继续试验，也可以复位重练。':
+        '当前图纸可独立运行。选回原版练习即可使用自动验收。';
+      const progress=steps?practiceStep+'/'+steps.length+' 步 · ':'';
+      const saved=lesson&&practiceDone.has(lesson.id)&&step?'（本课已完成过）':'';
+      const status=progress+'已完成 '+practiceDone.size+'/'+practiceOrder.length+' 课'+saved;
+      if($('practice-progress').textContent!==status)$('practice-progress').textContent=status;
+      const next=steps&&!step?practiceOrder[practiceOrder.indexOf(lesson.id)+1]:null;
+      practiceNext.dataset.next=next||'';practiceNext.hidden=!next;practiceNext.disabled=unavailable||workerFailed;
+      $('compile').hidden=ladder.bound()&&!document.body.classList.contains('edit-rung');
+      $('practice-result').hidden=!ladder.bound();
+      $('inputs').hidden=!ladder.bound();
+      $('practice-input').hidden=!ladder.bound();
+    }else{
+      $('compile').hidden=false;$('inputs').hidden=Boolean(repairReturn)&&!ladder.bound();
+      $('practice-result').hidden=$('practice-input').hidden=Boolean(repairReturn)&&!ladder.bound();
+    }
+    const runnable = (!(practicing()||repairReturn)||ladder.bound()) && !unavailable && !workerFailed && compiledVersion === version && reply?.state && !reply.state.fault;
     document.querySelectorAll('[data-exec]').forEach(button => { button.disabled = !runnable; });
     if(timer!==null)$('run').disabled=false;
     $('network-step').disabled = !runnable || !ladder.bound();
-    $('reset').disabled = unavailable || compiledVersion !== version || !reply?.state;
+    $('reset').disabled = ((practicing()||repairReturn)&&!ladder.bound()) || unavailable || compiledVersion !== version || !reply?.state;
     $('toggle-comment').disabled=source.readOnly;
     $('compile').disabled = unavailable || workerFailed;
     $('new-ladder').disabled = unavailable || workerFailed;
@@ -216,7 +345,7 @@ END_PROGRAM`}
     hintButton.disabled=gradeButton.disabled||hintIndex>=((lessons[$('lesson').value]?.exercise?.hints)||[]).length;
     if(!nextButton.hidden)nextButton.disabled=unavailable||workerFailed||nextButton.dataset.next==='';
     const fieldUnavailable=fileBusy||projectBusy||grading||workerFailed||(!timer&&busy);
-    document.querySelectorAll('#inputs input, #jam, #feedback, #sensor, #drive-failure').forEach(input=>{
+    document.querySelectorAll('.plant-controls input, #jam, #feedback, #sensor, #drive-failure').forEach(input=>{
       const bound=input.dataset.bound==='true';
       input.disabled=fieldUnavailable||compiledVersion!==version||!reply?.state||bound;
     });
@@ -233,11 +362,11 @@ END_PROGRAM`}
   };
   async function command(operation, payload = '') {
     if (busy || fileBusy || workerFailed) return null;
-    const focusInput=document.activeElement?.closest('#inputs') ? document.activeElement.getAttribute('aria-label') : null;
+    const focusInput=document.activeElement?.closest('.plant-controls') ? document.activeElement.getAttribute('aria-label') : null;
     busy = true; controls();
     let finishCommand;
     commandDone=new Promise(resolve=>{finishCommand=resolve;});
-    const sentVersion = version;
+    const sentVersion = version,previousCompleted=reply?.state?.task.completed??0;
     try {
       const data = await new Promise((resolve, reject) => {
         const id = ++sequence; pending.set(id, {resolve, reject});
@@ -245,6 +374,7 @@ END_PROGRAM`}
       });
       if (data.version !== version) return null;
       const result = data.result;
+      if (operation === 0 || (operation === 5 && result.ok)) practiceStep=practiceScan=0;
       if (operation === 0) { compiledVersion = result.ok ? version : -1; ladder.bind(payload,result.ok); }
       reply = result;
       if (!result.ok) {
@@ -258,6 +388,7 @@ END_PROGRAM`}
         setDiagnostic('t = '+s.time+' ms · '+(explanation[s.phase]||s.phase));
       }
       if(operation===6&&result.ok)applyTiming({...result.state.task,periodMs:result.state.period});
+      if(result.ok&&[2,3,9,10,11].includes(operation))observePractice(result,previousCompleted);
       if(result.state) render();
       if(result.ok&&[2,3,9,10,11].includes(operation))for(const state of result.history||[])tasks.observe(state,result.history,result.cursor);
       return result;
@@ -265,7 +396,7 @@ END_PROGRAM`}
     finally {
       busy = false; controls();
       finishCommand();
-      if(focusInput&&document.activeElement===document.body)document.querySelector('#inputs [aria-label="'+focusInput+'"]')?.focus();
+      if(focusInput&&document.activeElement===document.body)document.querySelector('.plant-controls [aria-label="'+focusInput+'"]')?.focus();
     }
   }
   function queueLive(operation,payload){
@@ -278,6 +409,7 @@ END_PROGRAM`}
     return run;
   }
   function selectLine(line) {
+    if(practicing())practiceView(false);
     editorView(false);
     const lines = source.value.split('\n'), start = lines.slice(0,line-1).reduce((n,s) => n+s.length+1,0);
     source.focus(); source.setSelectionRange(start,start+(lines[line-1]?.length || 0));
@@ -302,7 +434,7 @@ END_PROGRAM`}
   const labels = {xStart:'启动请求',xPermit:'运行允许',xEnable:'接收计件',xResetEvent:'计件复位',xReset:'故障复位',xPhotoPulse:'光电脉冲捕获',iPhotoCount:'光电累计上升沿',xPhotoBlocked:'光电遮挡',xFeedback:'电机反馈',xExtended:'伸出到位',xRetracted:'缩回原位',xForwardStart:'正转请求',xReverseStart:'反转请求',xA:'条件 A',xB:'条件 B',xC:'条件 C',xD:'条件 D',xStop:'停止请求',xSignal:'边沿输入',xPulse:'脉冲输入',xCloseGrip:'夹爪闭合',iTarget:'目标位置 0.1 mm',iJ1:'J1 目标 0.1°',iJ2:'J2 目标 0.1°',iJ3:'J3 目标 0.1°',iJ4:'J4 目标 0.1°',iJ5:'J5 目标 0.1°',iJ6:'J6 目标 0.1°'};
   function inputBound(name, plant) {
     if(plant.enabled&&plant.motorEnabled&&name.toLowerCase()==='xoverload')return true;
-    return plant.enabled && ((plant.kind==='stepper'&&['xptobusy','xptodone','xptoerror','xhscoverflow','iactualhz','iptosent','ihsccount'].includes(name.toLowerCase())) || ['xFeedback','xProximity'].includes(name) || (plant.kind==='line'&&['xstopped','isorted','xextended','xretracted'].includes(name.toLowerCase())) || (['line','conveyor'].includes(plant.kind)&&['xphotoblocked','xphotopulse','iphotocount'].includes(name.toLowerCase())) || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
+    return plant.enabled && ((plant.kind==='stepper'&&['xptobusy','xptodone','xptoerror','xhscoverflow','iactualhz','iptosent','ihsccount'].includes(name.toLowerCase())) || ['xFeedback','xProximity'].includes(name) || (plant.kind==='line'&&['xstopped','isorted','xextended','xretracted'].includes(name.toLowerCase())) || (['line','conveyor'].includes(plant.kind)&&['xphotoblocked','xphotopulse','iphotocount'].includes(name.toLowerCase())) || (['cylinder','servo'].includes(plant.kind)&&['xExtended','xRetracted'].includes(name)) || (plant.kind==='arm'&&['xworkpieceheld','xarmcollision'].includes(name.toLowerCase())) || (['servo','stepper','arm'].includes(plant.kind)&&['xAxisReady','xInPosition','xAxisFault','iActualPosition','xGripperClosed',...Array.from({length:6},(_,i)=>'iActualJoint'+(i+1))].includes(name)));
   }
   function node(tag, text, cls) { const element=document.createElement(tag); if (text !== undefined) element.textContent=text; if(cls)element.className=cls; return element; }
   function showOverrun(event){
@@ -326,6 +458,7 @@ END_PROGRAM`}
     ]):[['无输入输出变量','—']]));
   }
   $('overrun-detail').ontoggle=()=>showOverrun(reply?.overrun);
+  let previousDeviceConfigOpen=false;
   // Use the compiled source line, so notes also follow edits and restored projects.
   function showStepNote(line){
     const note=$('step-note');
@@ -404,6 +537,7 @@ END_PROGRAM`}
         else if(reply?.state)render();
       }); label.append(input); $(simpleArm&&!mainLabel?'arm-extra-inputs':'inputs').append(label);
     }
+    if(practicing()||repairReturn)showPractice(state);
     $('variables').replaceChildren(...state.variables.map(v => {
       const tr = document.createElement('tr'), name = node('td',v.name); name.append(node('small',v.type)); tr.append(name);
       for(const value of [v.external,v.value,v.output]) tr.append(node('td',value === null ? '—' : typeof value==='boolean' ? Number(value).toString() : value.toString(),value === true ? 'true' : ''));
@@ -432,6 +566,26 @@ END_PROGRAM`}
     }
     eventList.replaceChildren(...events.slice(-20).reverse().map(text=>node('li',text)));
     if(!events.length)eventList.append(node('li','尚无输入、输出或故障变化。记录范围为当前保留的快照窗口。'));
+  }
+  function showPractice(state){
+    const outputs=state.variables.filter(v=>v.scope==='output');
+    $('practice-outputs').replaceChildren(...outputs.map(v=>{
+      const lamp=node('div',v.name+'  '+Number(v.output),'practice-lamp');
+      lamp.classList.toggle('on',v.output===true);return lamp;
+    }));
+    const inputs=state.variables.filter(v=>v.scope==='input');
+    let feedback='勾选输入后，点“扫描单步”查看结果。';
+    if(inputs.some(v=>v.external!==v.value))feedback='输入已改变，等待下一次采样。';
+    else if(state.phase==='sample')feedback='已采样。再点“网络单步”执行梯形图。';
+    else if(['execute','executed'].includes(state.phase))feedback='正在执行，端子要等刷新后才改变。';
+    else if(state.phase==='refresh'){
+      feedback='第 '+state.scan+' 次扫描完成，端子已刷新。';
+      if(ladder.example()?.id==='series'){
+        const open=inputs.find(v=>!v.value);
+        feedback=open?open.name+' 断开，这条支路没有导通。试着勾选它，再扫描。':'两个常开触点都闭合，灯亮了。取消任意一个输入再扫描，灯还会亮吗？';
+      }
+    }
+    if($('practice-feedback').textContent!==feedback)$('practice-feedback').textContent=feedback;
   }
   function drawWaves() {
     const pto=reply.state.plant.kind==='stepper'&&reply.state.variables.some(v=>v.scope==='output'&&v.name.toLowerCase()==='xptostart');
@@ -524,7 +678,7 @@ END_PROGRAM`}
     });
     exCases.replaceChildren(...caseItems);
     const hints=exercise.hints||[];hintIndex=0;hintList.hidden=true;hintList.replaceChildren();hintButton.textContent='查看提示（共 '+hints.length+' 条）';hintButton.hidden=!hints.length;
-    gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','尚未验收：修改程序后点击“自动验收”。','hint'));
+    gradeResult.className='grade-result';gradeResult.replaceChildren(node('p','尚未验收。','hint'));
   }
   function showHint(){
     if(pathUnavailable())return;
@@ -597,6 +751,8 @@ END_PROGRAM`}
   }
   async function loadLesson(key, saved) {
     pause(); if(busy||grading)return;
+    clearRepairView();
+    if(practicing())practiceView(false);
     editorView(false);
     const previousKey=$('lesson').value,previousLesson=lessons[previousKey];
     if(previousLesson?.exercise&&previousKey!==key)exerciseDrafts[previousKey]=source.value;
@@ -614,7 +770,10 @@ END_PROGRAM`}
     }
     if (!lesson.source) { const result=await fetch('../examples/ladder/FB_QualifiedBatch.st'); if(!result.ok)throw new Error('教材源码加载失败'); lesson.source=await result.text(); }
     source.value=saved?.source ?? (lesson.exercise&&exerciseDrafts[key]!==undefined?exerciseDrafts[key]:lesson.source);
-    $('plant').value=saved?.plant??lesson.plant; dirty(); await compileSource(); renderPath();
+    $('plant').value=saved?.plant??lesson.plant;
+    if(key==='ladder'&&!saved){ladder.restore(PlcLadderLessons.list[0].document);practiceView(true);}
+    dirty();await compileSource();renderPath();
+    if(practicing()&&ladder.bound())await command(3);
   }
   $('compile').onclick=()=>ladderFocus?ladder.compile():compileSource();
   $('source-location').tabIndex=0;
@@ -710,7 +869,7 @@ END_PROGRAM`}
   }
   applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
   $('theme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
-  function project() {return {format:'plc-studio',version:1,lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value),timing:readTiming(),equipment:equipment.read()};}
+  function project() {return {format:'plc-studio',version:1,practice:practicing(),lesson:$('lesson').value,source:source.value,ladder:ladder.document(),plant:$('plant').value,onDelay:Number($('on-delay').value),offDelay:Number($('off-delay').value),travel:Number($('travel').value),timing:readTiming(),equipment:equipment.read()};}
   async function download(name,text,type='application/json') {
     if(PlcPlatform.desktop){
       if(busy||fileBusy||projectBusy)return false;
@@ -749,6 +908,9 @@ END_PROGRAM`}
       afterValidation?.();
       await loadLesson(data.lesson,{...data,timing,equipment:equipmentData});
       if(data.ladder){ladder.restore(data.ladder);ladder.bind(source.value,compiledVersion===version);}
+      if(data.lesson==='ladder'&&data.practice===true&&data.plant==='none'&&ladder.bound()){
+        practiceView(true);
+      }
     }finally{projectBusy=false;controls();}
   }
   $('import').onchange=async()=>{if(busy||fileBusy||projectBusy)return;pause();try{const file=$('import').files[0];if(!file)return;if(file.size>1048576)throw new Error('工程文件不能超过 1 MB');await importProject(file.text().then(JSON.parse));$('storage').textContent='工程已导入；仿真从初始状态开始。';}catch(e){setDiagnostic('导入失败：'+e.message,true);}finally{$('import').value='';}};
@@ -802,7 +964,7 @@ END_PROGRAM`}
     if(requested&&Object.hasOwn(lessons,requested))return loadLesson(requested);
     let saved;try{saved=localStorage.getItem('plc-studio-v1');}catch{}
     if(saved){try{await importProject(JSON.parse(saved));$('storage').textContent=PlcPlatform.desktop?'已恢复本机最近编辑的工程；仿真从初始状态开始。':'已恢复此浏览器保存的工程。';return;}catch{$('storage').textContent='保存的工程不可用，已打开默认实验。';}}
-    await loadLesson('start');
+    await loadLesson('ladder');
     renderPath();
   })().catch(e=>setDiagnostic(e.message,true));
 })();

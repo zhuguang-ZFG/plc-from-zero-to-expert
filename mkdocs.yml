@@ -8,7 +8,7 @@ site_dir: site
 
 nav:
   - 首页: index.md
-  - Rust 编译与仿真: studio.md
+  - 梯形图课堂: studio.md
   - 桌面实验台: workbench.md
   - 短脉冲捕手: pulse-lab.md
   - 故障状态机: state-lab.md

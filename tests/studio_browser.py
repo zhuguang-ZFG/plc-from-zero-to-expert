@@ -11,6 +11,7 @@ from scheduler_browser import exercise_scheduler
 from curriculum_browser import exercise_curriculum
 from browser_support import launch_browser
 from line_browser import exercise_line
+from repair_browser import exercise_repair, exercise_repair_draft
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,6 +37,82 @@ def run():
             page.goto(base)
             scan=page.locator('#scan')
             expect(scan).to_be_enabled()
+            expect(page.locator('#practice-example')).to_have_value('series')
+            expect(page.locator('.ld-diagram')).to_be_visible()
+            for selector in ('#source','.monitor','.scene-frame','.ld-canvas-editor'):
+                expect(page.locator(selector)).to_be_hidden()
+            def toggle(name):
+                page.locator('#inputs input[aria-label="'+name+'"]').click()
+                expect(scan).to_be_enabled()
+            def advance(selector='#scan'):
+                page.locator(selector).click()
+                expect(scan).to_be_enabled()
+            def choose_example(key):
+                page.locator('#practice-example').select_option(key)
+                expect(page.locator('#network-step')).to_be_enabled()
+            lamp=page.locator('#practice-outputs')
+            progress=page.locator('#practice-progress')
+            expect(page.locator('#practice-example optgroup option')).to_have_count(24)
+            advance()
+            expect(progress).to_contain_text('0/2')
+            toggle('xA')
+            expect(progress).to_contain_text('0/2')
+            advance()
+            expect(progress).to_contain_text('1/2')
+            expect(lamp).to_contain_text('xLamp 0')
+            expect(page.locator('#practice-feedback')).to_contain_text('xB')
+            page.locator('.ld-diagram-contact').last.press('Enter')
+            expect(page.locator('.ld-inspector')).to_have_attribute('open','')
+            page.locator('.ld-inspector summary').click()
+            toggle('xB');advance()
+            expect(lamp).to_contain_text('xLamp 1')
+            expect(progress).to_contain_text('已完成 1/24 课')
+            page.screenshot(path=str(ROOT/'.tmp/ladder-first.png'))
+            page.set_viewport_size({'width':390,'height':840})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            expect(page.locator('#inputs')).to_be_in_viewport()
+            page.screenshot(path=str(ROOT/'.tmp/ladder-mobile.png'))
+            page.locator('#open-knowledge').click()
+            expect(page.locator('#knowledge-status')).to_contain_text('24 章')
+            assert page.locator('#knowledge').evaluate('(el) => el.scrollWidth <= el.clientWidth')
+            links=page.locator('#knowledge-results a').evaluate_all('(links) => links.map(a => a.href)')
+            for chapter in range(1,25):
+                matches=[url for url in links if url.endswith(f'/ch{chapter:02}/index.html')]
+                assert len(matches)==1 and page.request.get(matches[0]).ok
+            page.locator('#knowledge-query').fill('输入映像')
+            expect(page.locator('#knowledge-status')).to_contain_text('找到')
+            page.locator('#knowledge button').click()
+            expect(page.locator('#knowledge')).to_be_hidden()
+            page.set_viewport_size({'width':1440,'height':1100})
+            exercise_repair(page)
+            page.locator('#practice-next').click()
+            expect(scan).to_be_enabled()
+            expect(page.locator('#practice-example')).to_have_value('parallel')
+            exercise_repair_draft(page)
+            toggle('xA');advance()
+            expect(lamp).to_contain_text('xLamp 1')
+            choose_example('nc');toggle('xStart');toggle('xStop');advance()
+            expect(lamp).to_contain_text('xMotor 0')
+            choose_example('hold');toggle('xPermit');toggle('xStart')
+            advance('#network-step');advance('#network-step')
+            expect(progress).to_contain_text('0/3')
+            expect(lamp).to_contain_text('xMotor 0')
+            expect(page.locator('.ld-status')).to_contain_text('xMotor：0 → 1')
+            advance('#network-step');toggle('xStart');advance()
+            expect(lamp).to_contain_text('xMotor 1')
+            toggle('xPermit');advance()
+            expect(lamp).to_contain_text('xMotor 0')
+            page.locator('#save').click();page.goto(base);expect(scan).to_be_enabled()
+            expect(page.locator('#practice-example')).to_have_value('hold')
+            expect(progress).to_contain_text('0/3 步 · 已完成 2/24 课')
+            page.locator('#edit-rung').click()
+            page.locator('.ld-contact button').first.click()
+            expect(scan).to_be_disabled();expect(lamp).to_be_hidden()
+            advance('#compile');expect(lamp).to_be_visible()
+            expect(page.locator('#practice-task')).to_contain_text('原版练习')
+            page.locator('#workbench').click();expect(page.locator('.monitor')).to_be_visible()
+            page.evaluate('localStorage.clear()')
+            page.goto(base+'?lesson=start');expect(scan).to_be_enabled()
             exercise_line(page)
             exercise_scheduler(page)
             initial = page.locator('#source').input_value()
@@ -251,7 +328,7 @@ def run():
                 if target == 'best':
                     assert data == motion_report
                 else:
-                    assert data['total'] == len(data['units']) == 22
+                    assert data['total'] == len(data['units']) == 23
                     assert data['motion']['best'] == 100 and data['motion']['attempts'] == 3
                     assert [p['score'] for p in data['motion']['trend']] == [0, 90, 100]
                     assert 'source' not in json.dumps(data)
@@ -314,21 +391,21 @@ def run():
             page.keyboard.press('Enter')
             builder.get_by_label('N1 画布触点变量',exact=True).fill('xSavedContact')
             page.keyboard.press('Control+s')
-            page.reload();expect(scan).to_be_enabled()
+            page.goto(base);expect(scan).to_be_enabled()
             page.locator('#ladder-focus').click()
             expect(page.locator('.ld-canvas [data-node=c1]')).to_have_attribute('transform','translate(400 220)')
             expect(page.locator('.ld-canvas [data-node=c1]')).to_contain_text('xSavedContact')
             edge=page.locator('.ld-canvas [data-edge="0"]')
             edge.focus();edge.press('Delete')
             page.keyboard.press('Control+s')
-            page.reload();expect(scan).to_be_enabled()
+            page.goto(base);expect(scan).to_be_enabled()
             page.locator('#ladder-focus').click()
             expect(page.locator('.ld-canvas [data-edge]')).to_have_count(3)
             expect(page.locator('.ld-canvas-editor [role=status]')).to_contain_text('未连接')
             expect(page.locator('#network-step')).to_be_disabled()
             page.locator('.editor-panel').screenshot(path=str(ROOT/'.tmp/studio-free-canvas.png'))
             page.evaluate('localStorage.clear()')
-            page.goto(base);expect(scan).to_be_enabled()
+            page.goto(base+'?lesson=start');expect(scan).to_be_enabled()
 
             page.get_by_role('checkbox',name='xStart',exact=True).focus()
             page.keyboard.press('Space')
@@ -368,7 +445,7 @@ def run():
             page.locator('#scan-settings > summary').click()
             page.locator('#periodMs').fill('17')
             page.locator('#jitterMs').fill('3')
-            page.locator('#save').click();page.reload();expect(scan).to_be_enabled()
+            page.locator('#save').click();page.goto(base);expect(scan).to_be_enabled()
             expect(page.locator('#stroke')).to_have_value('250')
             assert 'xMotor := TRUE' in page.locator('#source').input_value()
             with page.expect_download() as info:
@@ -583,7 +660,7 @@ def run():
             expect(page.locator('#ladder-focus')).to_have_attribute('aria-pressed','true')
             expect(page.locator('#compile')).to_have_text('编译梯形图')
             examples=page.get_by_role('combobox',name='梯形图学习示例',exact=True)
-            expect(examples.locator('option')).to_have_count(11)
+            expect(examples.locator('option')).to_have_count(24)
             examples.select_option('series')
             ld.get_by_role('button',name='载入示例（可撤销）',exact=True).click()
             assert page.locator('#source').input_value()==original

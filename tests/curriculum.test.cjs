@@ -37,6 +37,7 @@ test('curriculum maps every unit to an observation lesson or graded exercise acr
     assert.ok(unit&&unit.kind==='exercise',exercise.id);
     assert.equal(unit.level,exercise.level);
     assert.ok(exercise.tests.length>=3,exercise.id);
+    assert.ok(Array.isArray(exercise.objectives)&&exercise.objectives.length,exercise.id);
     assert.notEqual(exercise.starter,exercise.solution);
     assert.ok(equipment.normalized(exercise.settings),exercise.id);
   }
@@ -75,18 +76,35 @@ test('fault predictions match kernel outputs and repaired diagrams pass the full
   const cases=[
     ['basic-logic','xC=1',1,'xLamp',n=>{n.branches[1][1].nc=true;}],
     ['timer-edge','xEnable=1',2,'xTimed',n=>{n.pt=30;}],
-    ['interlock','xPermit=1\nxForwardStart=1\nxReverseStart=1',1,'xForward',n=>{n.branches[0][3].nc=true;}]
+    ['ctu','xPulse=1\nxReset=1',1,'iCount',n=>{n.branches[0].pop();},'xReset=0'],
+    ['interlock','xPermit=1\nxForwardStart=1\nxReverseStart=1',1,'xForward',n=>{n.branches[0][3].nc=true;}],
+    ['sequence-scan','xStart=1\nxArrived=1',1,'xProcess',n=>{n.branches[1][1].name='xWasFeed';},null,2]
   ];
-  for(const [id,inputs,scans,output,fix] of cases){
+  assert.deepEqual(cases.map(([id])=>id).sort(),Object.keys(repairs).sort());
+  for(const [id,inputs,scans,output,fix,followup,network=0] of cases){
     const task=repairs[id],exercise=exercises.byId[id],send=await session();
     const doc=structuredClone(task.document),source=ladder.generate(doc).source;
     assert.equal(send(0,source).ok,true,id);
     assert.equal(send(4,inputs).ok,true,id);
-    const state=send(9,String(scans)).state;
+    let state=send(9,String(scans)).state;
+    if(followup){
+      assert.equal(state.variables.find(v=>v.name===output).output,0);
+      assert.equal(send(4,followup).ok,true);
+      state=send(9,'1').state;
+    }
     assert.equal(Number(state.variables.find(v=>v.name===output).output),task.prediction,id);
     const faulty=await grader.grade(exercise,source,send);
     assert.ok(faulty.cases.some(c=>c.checks.some(check=>!check.ok)),id);
-    fix(doc.networks[0]);
+    if(id==='ctu')assert.match(faulty.cases[4].checks.find(check=>!check.ok).text,/第 1 拍首次不符.*第 2 次扫描/);
+    if(id==='sequence-scan'){
+      assert.equal(state.variables.find(v=>v.name==='xFeed').output,false);
+      assert.equal(state.variables.find(v=>v.name==='xWasFeed').value,false);
+      const write=ladder.evidenceFor(doc.networks[2],ladder.generate(doc).networks.N3,state);
+      assert.equal(write.branches[1].contacts[1].raw,true,'N3 读到 N2 刚写入的送料位');
+      assert.match(faulty.cases[0].checks.find(check=>!check.ok).text,/第 1 拍首次不符/);
+      assert.ok(faulty.cases.slice(1).every(c=>c.ok));
+    }
+    fix(doc.networks[network]);
     const result=await grader.grade(exercise,ladder.generate(doc).source,send);
     assert.equal(result.ok,true,JSON.stringify(result.cases.filter(c=>!c.ok)));
   }
@@ -138,7 +156,7 @@ test('grader reports compile errors, missing variables and observable mismatches
 });
 
 test('ladder examples cover CTU, TOF, TP, SET and RESET and all compile',async()=>{
-  assert.equal(ladderLessons.length,11);
+  assert.equal(ladderLessons.length,24);
   for(const example of ladderLessons){
     const generated=ladder.generate(example.document);
     const send=await session();
@@ -207,4 +225,45 @@ test('grading resets kernel state between scenarios and keeps faults isolated',a
     {faults:{jam:false},set:{xStart:0},scans:2,expect:[{plant:'jam',eq:false},{var:'xFault',scope:'output',eq:true,label:'清除卡住但未复位时故障保持'}]}
   ]}]},source,send);
   assert.equal(jammed.ok,true,JSON.stringify(jammed.cases));
+});
+
+test('grading rejects scenarios with missing assertions, operators or observable fields',async()=>{
+  const exercise=exercises.byId['basic-logic'];
+  const send=await session();
+  for(const steps of [
+    [{scans:1}],
+    [{scans:1,expect:[{var:'xLamp'}]}],
+    [{scans:1,expect:[{var:'xLamp',scope:'outpt',ne:true}]}],
+    [{scans:1,expect:[{var:'xLamp',scope:'external',ne:true}]}],
+    [{scans:1,expect:[{var:'xLamp',gte:0}]}],
+    [{scans:1,expect:[{var:'xLamp',truthy:'false'}]}],
+    [{scans:1,expect:[{var:'xLamp',eq:false,ne:false}]}],
+    [{scans:1,expect:[{var:'xLamp',noFault:true}]}],
+    [{everyScan:true,expect:[{var:'xLamp',eq:false}]}],
+    [{scans:-1,expect:[{var:'xLamp',eq:false}]}],
+    [{scans:1,expect:[{plant:'constructor',truthy:true}]}],
+    [{scans:1,expect:[{plant:'',truthy:true}]}]
+  ]){
+    const result=await grader.grade({...exercise,tests:[{name:'invalid scenario',steps}]},exercise.solution,send);
+    assert.equal(result.ok,false,JSON.stringify(steps));
+  }
+});
+
+test('a fault check requires a snapshot that explicitly reports the fault field',()=>{
+  assert.equal(grader.evaluate({time:0,scan:0},{noFault:true}).ok,false);
+  assert.equal(grader.evaluate({fault:null},{noFault:true}).ok,true);
+  assert.equal(grader.evaluate({fault:{code:'E_TEST',message:'fault'}},{noFault:true}).ok,false);
+});
+
+test('grading stops when a simulator command claims success without a snapshot',async()=>{
+  const exercise=exercises.byId['basic-logic'];
+  for(const operation of [5,4,7,9]){
+    const send=await session();
+    const fixture={...exercise,tests:[{name:'missing snapshot',steps:[
+      {set:{xA:1},faults:{jam:false},scans:1,expect:[{var:'xLamp',eq:false}]}
+    ]}]};
+    const result=await grader.grade(fixture,exercise.solution,(code,payload)=>code===operation?{ok:true,state:{}}:send(code,payload));
+    assert.equal(result.ok,false,String(operation));
+    assert.match(result.cases[0].error,/模拟快照/);
+  }
 });

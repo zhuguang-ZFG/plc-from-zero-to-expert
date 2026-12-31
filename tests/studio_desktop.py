@@ -6,6 +6,7 @@ from ctypes import wintypes
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import subprocess
 import time
@@ -16,6 +17,7 @@ from canvas_browser import exercise_canvas
 from curriculum_browser import exercise_curriculum
 from equipment_browser import exercise_equipment
 from scheduler_browser import exercise_scheduler
+from repair_browser import exercise_repair, exercise_repair_draft
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -162,7 +164,18 @@ def run(executable):
             def value(name, column=2):
                 return page.locator('#variables tr').filter(has=page.locator('td:first-child', has_text=name)).first.locator('td').nth(column)
 
-            page.locator('.ld > summary').click()
+            expect(page.locator('#practice-example')).to_have_value('series')
+            page.locator('#open-knowledge').click()
+            expect(page.locator('#knowledge-status')).to_contain_text('24 章')
+            page.locator('#knowledge-query').fill('输入映像')
+            expect(page.locator('#knowledge-status')).to_contain_text('找到')
+            page.locator('#knowledge button').click()
+            exercise_repair(page)
+            page.locator('#practice-example').select_option('hold')
+            expect(page.locator('#network-step')).to_be_enabled()
+            exercise_repair_draft(page)
+            click_ready('#workbench')
+            page.locator('#ladder-focus').click()
             page.locator('.ld').get_by_role('button', name='生成 ST', exact=True).click()
             click_ready('#compile')
             for name in ('xPermit', 'xStart'):
@@ -247,8 +260,8 @@ def run(executable):
             exercise_scheduler(page)
             exercise_equipment(page)
             page.locator('#lesson').select_option('count')
+            expect(page.locator('#source')).to_have_value(re.compile('FUNCTION_BLOCK FB_QualifiedBatch'))
             expect(scan).to_be_enabled()
-            assert 'FUNCTION_BLOCK FB_QualifiedBatch' in page.locator('#source').input_value()
             page.get_by_role('checkbox', name='xEnable', exact=True).check();expect(scan).to_be_enabled()
             for _ in range(3):click_ready('#scan')
             page.get_by_role('checkbox', name='xPhotoBlocked', exact=True).check();expect(scan).to_be_enabled()
@@ -304,7 +317,7 @@ def run(executable):
                 if target == 'best':
                     assert data == report
                 else:
-                    assert data['total'] == 22 and data['motion']['best'] == 100
+                    assert data['total'] == 23 and data['motion']['best'] == 100
             page.locator('#close-library').click()
             assert not errors, errors
             recovered_source=source+'\n(* desktop recovery *)'

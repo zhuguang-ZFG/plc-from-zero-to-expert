@@ -6,6 +6,28 @@
   else root.PlcExercises=api;
 })(globalThis,()=>{
   'use strict';
+  const sequenceSource=feedContact=>`PROGRAM FeedSequence
+VAR_INPUT
+  xStart : BOOL;
+  xArrived : BOOL;
+  xStop : BOOL;
+END_VAR
+VAR_OUTPUT
+  xFeed : BOOL;
+  xProcess : BOOL;
+END_VAR
+VAR
+  xWasFeed : BOOL;
+END_VAR
+xWasFeed := xFeed;
+xFeed := NOT xStop AND ((NOT xProcess AND xStart) OR xWasFeed);
+xProcess := NOT xStop AND (xProcess OR (${feedContact} AND xArrived));
+IF xProcess THEN xFeed := FALSE; END_IF;
+END_PROGRAM`;
+  const sequenceOutputs=(feed,process)=>[
+    {var:'xFeed',scope:'output',eq:feed,label:'送料端子 xFeed'},
+    {var:'xProcess',scope:'output',eq:process,label:'加工端子 xProcess'}
+  ];
   const lineHeader=`PROGRAM SortingLine
 VAR_INPUT
   xStart : BOOL;
@@ -360,6 +382,12 @@ END_PROGRAM`,
         {name:'持续高电平只计一次',steps:[{set:{xPulse:1,xReset:0},scans:3,everyScan:true,expect:[{var:'iCount',eq:1,label:'xPulse 保持 3 个扫描，iCount 只增加 1'}]}]},
         {name:'复位清零',steps:[{set:{xPulse:1,xReset:0},scans:1},{set:{xPulse:0,xReset:1},scans:1,expect:[{var:'iCount',eq:0},{var:'xDone',scope:'output',eq:false}]}]},
         {name:'复位时保持高电平不立即重计',steps:[{set:{xPulse:1,xReset:0},scans:1},{set:{xReset:1},scans:1,expect:[{var:'iCount',eq:0}]},{scans:2,expect:[{var:'iCount',eq:0,label:'高电平保持且复位期间不产生新上升沿'}]}]},
+        {name:'复位和脉冲同拍，松开复位不能凭空计数',steps:[
+          {set:{xPulse:1,xReset:1},scans:1,expect:[{var:'iCount',scope:'output',eq:0,label:'复位优先，计数端子为 0'}]},
+          {set:{xReset:0},scans:2,everyScan:true,expect:[{var:'iCount',scope:'output',eq:0,label:'xPulse 一直为 1，松开复位后计数端子仍为 0'}]},
+          {set:{xPulse:0},scans:1},
+          {set:{xPulse:1},scans:1,expect:[{var:'iCount',scope:'output',eq:1,label:'新的上升沿计一次'}]}
+        ]},
         {name:'达到设定值后继续计数且完成保持',steps:[
           {set:{xPulse:0,xReset:0},scans:1},
           {set:{xPulse:1},scans:1},{set:{xPulse:0},scans:1},
@@ -729,10 +757,10 @@ END_PROGRAM`,
       id:'arm', level:'mastery', chapter:'ch13',
       title:'分级练习：六轴机械臂限位保护',
       brief:'六关节目标钳位、越界标记与夹爪',
-      summary:'PLC 在输出前保护机械臂：将 iJ1…iJ6 按关节限位 ±1800 / ±900 / ±1350 / ±1800 / ±1200 / ±1800（0.1°）钳位后送入 iJoint1…iJoint6；任一输入越界时 xLimitFault=1，但设备继续按安全目标运动且不报警。xGrip 跟随 xCloseGrip 且受 xEnable 约束。',
+      summary:'将 iJ1…iJ6 按关节限位 ±1800 / ±900 / ±1350 / ±1800 / ±1200 / ±1800（0.1°）钳位后送入 iJoint1…iJoint6。任一输入越界时置位 xLimitFault。设备另行检测运动路径上的碰撞。xGrip 跟随 xCloseGrip 且受 xEnable 约束。',
       mission:'实现 6 个 INT 目标的独立钳位与越界判断；自动验收通过真实六轴模型检查关节位置、到位、限位标记与夹爪反馈。',
       objectives:['用 IF 对 INT 目标逐关节限幅','区分“输入越界”“安全输出”和“设备报警”','在真实关节模型上验证钳位后仍能安全到位'],
-      hints:['先逐个关节把目标复制到输出，再用两个 IF 分别处理上限和下限。','xLimitFault 要根据原始 iJ1..iJ6 判断越界，而输出 iJoint1..iJoint6 使用钳位后的安全值。','安全钳位不触发设备报警；只有越过关节限位的目标才置 xLimitFault。'],
+      hints:['先逐个关节把目标复制到输出，再用两个 IF 分别处理上限和下限。','xLimitFault 要根据原始 iJ1..iJ6 判断越界，输出 iJoint1..iJoint6 使用钳位后的值。','关节目标合法时 xLimitFault 保持为 0，运动路径仍可能发生碰撞。'],
       plant:'arm', settings:{targetSpeed:120,acceleration:400,deceleration:400},
       starter:`PROGRAM ArmLimitExercise
 VAR_INPUT
@@ -830,16 +858,17 @@ xGrip := xCloseGrip AND xEnable;
 END_PROGRAM`,
       tests:[
         {name:'有效目标定位到位并闭合夹爪',steps:[
-          {set:{xEnable:1,xReset:0,xCloseGrip:1,iJ1:300,iJ2:-350,iJ3:650,iJ4:0,iJ5:-300,iJ6:0},scans:170,expect:[
+          {set:{xEnable:1,xReset:0,xCloseGrip:0,iJ1:300,iJ2:-350,iJ3:650,iJ4:0,iJ5:-300,iJ6:0},scans:170,expect:[
             {plant:'inPosition',eq:true},
             {plant:'axes[0].position',eq:300},
             {plant:'axes[1].position',eq:-350},
             {plant:'axes[2].position',eq:650},
-            {plant:'gripperClosed',eq:true},
+            {plant:'gripperClosed',eq:false},
             {plant:'axisAlarm',eq:false},
             {var:'xLimitFault',scope:'output',eq:false},
             {var:'xAxisEnable',scope:'output',eq:true}
-          ]}
+          ]},
+          {set:{xCloseGrip:1},scans:20,expect:[{plant:'gripperClosed',eq:true},{plant:'armCell.holding',eq:true}]}
         ]},
         {name:'正向超限目标被钳位且不触发设备报警',steps:[
           {set:{xEnable:1,xReset:0,xCloseGrip:0,iJ1:2000,iJ2:-1200,iJ3:1500,iJ4:0,iJ5:0,iJ6:0},scans:200,expect:[
@@ -868,13 +897,13 @@ END_PROGRAM`,
             {plant:'inPosition',eq:true}
           ]}
         ]},
-        {name:'边界值合法通过且不标记越界',steps:[
+        {name:'关节边界值合法，碰撞仍会停机',steps:[
           {set:{xEnable:1,xReset:0,xCloseGrip:0,iJ1:1800,iJ2:-900,iJ3:1350,iJ4:-1800,iJ5:1200,iJ6:-1800},scans:220,expect:[
             {var:'xLimitFault',scope:'output',eq:false,label:'恰好等于限位时 xLimitFault 保持 0'},
-            {plant:'inPosition',eq:true},
-            {plant:'axisAlarm',eq:false},
-            {plant:'axes[0].position',eq:1800},
-            {plant:'axes[4].position',eq:1200}
+            {var:'iJoint1',scope:'output',eq:1800},
+            {var:'iJoint5',scope:'output',eq:1200},
+            {plant:'inPosition',eq:false},
+            {plant:'axisAlarm',eq:true}
           ]}
         ]},
         {name:'夹爪随使能控制',steps:[
@@ -960,6 +989,37 @@ END_PROGRAM`,
         ]}
       ]}
   ];
+  list.push({
+    id:'sequence-scan',level:'mastery',chapter:'ch21',plant:'none',settings:{},
+    title:'顺序控制与同一扫描跳步',
+    summary:'待机 → 送料 → 加工。用两个步骤位和一份拍初快照观察扫描顺序。',
+    mission:'启动后首拍必须送料。只有在本拍开始时已在送料，且本拍到位，才可进入加工。加工保持到停止。',
+    objectives:['区分拍初的送料位与本拍刚写入的值。','保证送料和加工端子互斥，停止覆盖到位与启动。'],
+    hints:['用网络单步查看 N1 保存的 xWasFeed，再比较 N2 写入的 xFeed。','检查触发加工的支路究竟读取哪一个送料位。','优先检查同拍竞争，其次复查单独启动和到位后的保持。'],
+    starter:sequenceSource('xFeed'),solution:sequenceSource('xWasFeed'),
+    tests:[
+      {name:'启动和到位同拍，首拍只送料',steps:[
+        {set:{xStart:1,xArrived:1},scans:1,everyScan:true,expect:sequenceOutputs(true,false)},
+        {set:{xStart:0},scans:1,expect:sequenceOutputs(false,true)}]},
+      {name:'等待到位时保持送料，到位后保持加工',steps:[
+        {set:{xStart:1},scans:1,expect:sequenceOutputs(true,false)},
+        {set:{xStart:0},scans:3,everyScan:true,expect:sequenceOutputs(true,false)},
+        {set:{xArrived:1},scans:1,expect:sequenceOutputs(false,true)},
+        {set:{xArrived:0},scans:3,everyScan:true,expect:sequenceOutputs(false,true)}]},
+      {name:'正在送料时，停止优先于到位和启动',steps:[
+        {set:{xStart:1},scans:1,expect:sequenceOutputs(true,false)},
+        {set:{xArrived:1,xStop:1},scans:1,everyScan:true,expect:sequenceOutputs(false,false)},
+        {set:{xStart:0,xStop:0},scans:3,everyScan:true,expect:sequenceOutputs(false,false)}]},
+      {name:'加工中停止，待机后可以重新启动',steps:[
+        {set:{xStart:1},scans:1},
+        {set:{xStart:0,xArrived:1},scans:1,expect:sequenceOutputs(false,true)},
+        {set:{xStop:1},scans:1,expect:sequenceOutputs(false,false)},
+        {set:{xStop:0,xArrived:0},scans:1,expect:sequenceOutputs(false,false)},
+        {set:{xStart:1},scans:1,expect:sequenceOutputs(true,false)}]},
+      {name:'待机时启动、到位、停止同时接通',steps:[
+        {set:{xStart:1,xArrived:1,xStop:1},scans:3,everyScan:true,expect:sequenceOutputs(false,false)}]}
+    ]
+  });
   const byId=Object.fromEntries(list.map(exercise=>[exercise.id,exercise]));
   const lessons={};
   for(const exercise of list){
