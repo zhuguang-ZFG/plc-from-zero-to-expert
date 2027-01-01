@@ -153,8 +153,15 @@
       }
     }
     if(network.kind==='CTU'){
-      const cv=pin('CV'),pv=pin('PV'),q=pin('Q'),cu=pin('CU'),reset=pin('RESET');
-      if(cv&&pv&&q&&cu&&reset&&evidence.result!==null)steps.push('计数器：CU = '+bit(evidence.result)+'，RESET = '+bit(reset.after)+'，PV = '+pv.after+'，CV = '+cv.before+' → '+cv.after+'，Q = '+bit(q.after)+'。'+(evidence.result?'CU 导通；只在 0 → 1 的调用中计数值加 1。':'CU 为 0；保持当前计数值。'));
+      const cv=pin('CV'),pv=pin('PV'),q=pin('Q'),cu=pin('CU'),reset=pin('RESET'),m=pin('M');
+      if(cv&&pv&&q&&cu&&reset&&m&&evidence.result!==null){
+        const reason=reset.after?'复位优先，计数值清零；即使 CU 同时上升也不计数。'
+          :!cu.after?'CU 为 0；保持计数值，并记住 0，等待下一次上升沿。'
+          :m.before?'CU 保持为 1，没有新上升沿，不重复计数。'
+          :cv.after===cv.before?'检测到 0 → 1，但计数已达 INT 上限，保持 32767。'
+          :'检测到 0 → 1，计数值加 1。';
+        steps.push('计数器：CU = '+bit(cu.after)+'，RESET = '+bit(reset.after)+'，上次调用记忆 M = '+bit(m.before)+'，PV = '+pv.after+'，CV = '+cv.before+' → '+cv.after+'，Q = '+bit(q.after)+'。'+reason);
+      }
     }
     if(network.kind==='R_TRIG'){const m=pin('M'),q=pin('Q');if(m&&q&&evidence.result!==null)steps.push('上升沿：上次调用记忆 M = '+bit(m.before)+'，本次 CLK = '+bit(evidence.result)+'，Q = '+bit(q.after)+'；只有 0 → 1 的调用产生一次脉冲。');}
     const output=evidence.output?'写入：'+network.output+' 从 '+bit(evidence.output.before)+' 变为 '+bit(evidence.output.after)+'。这是本网络当时的程序写入；后续网络仍可覆盖，设备端子在刷新阶段更新。':'函数块已调用，输出赋值尚未执行；继续单步查看写入结果。';

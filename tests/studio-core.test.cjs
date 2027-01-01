@@ -46,6 +46,30 @@ const exampleScenarios={
   setreset:[['xSet=1\nxReset=0',true],['xSet=0',true],['xReset=1',false],['xSet=1\nxReset=1',false],['xReset=0\nxSet=0',false],['xSet=1',true]]
 };
 const practice=require('../manuscript/assets/studio/ladder-practice.js');
+for(const id of ['hold','ton','ctu'])test('temporary repair preserves '+id+' runtime and history',async()=>{
+  const send=await session(),baseline=await session();
+  const example=examples.find(example=>example.id===id);
+  const source=ladder.generate(example.document).source;
+  const input={hold:'xPermit=1\nxStart=1',ton:'xEnable=1',ctu:'xPulse=1'}[id];
+  for(const [operation,payload] of [[0,source],[4,input],[3,''],[2,''],[6,'2']]){
+    assert.deepEqual(send(operation,payload),baseline(operation,payload));
+  }
+  const before=baseline(1);
+  assert.equal(send(22).ok,true);
+  assert.equal(send(0,ladder.generate(examples.find(example=>example.id==='series').document).source).ok,true);
+  assert.equal(send(9,'12').ok,true);
+  assert.equal(send(22).ok,false);
+  assert.equal(send(0,'invalid').ok,false);
+  assert.deepEqual(send(23),before);
+  assert.deepEqual(send(2),baseline(2));
+  assert.deepEqual(send(3),baseline(3));
+  assert.equal(send(22).ok,true);
+  assert.equal(send(0,source).ok,true);
+  const repair=send(1);
+  assert.deepEqual(send(24),repair);
+  assert.equal(send(23).ok,false);
+  assert.deepEqual(send(1),repair);
+});
 test('the practice menu covers each lesson exactly once',()=>{
   const ids=examples.map(e=>e.id).sort();
   assert.deepEqual(practice.groups.flatMap(group=>group.slice(1)).sort(),ids);
@@ -242,6 +266,30 @@ test('NC, timer waiting and rising-edge explanations use actual block evidence',
       assert.match(held.steps[4],/M = 1.*CLK = 1.*Q = 0/);
     }
   }
+});
+
+test('CTU explanations distinguish reset priority, held inputs and a fresh edge',async()=>{
+  const send=await session(),doc=examples.find(e=>e.id==='ctu').document,n=doc.networks[0],g=ladder.generate(doc);
+  assert.equal(send(0,g.source).ok,true);
+  function scan(payload,pattern,count){
+    assert.equal(send(4,payload).ok,true);
+    const result=send(3);assert.equal(result.ok,true);
+    const e=ladder.evidenceFor(n,g.networks.N1,result.state);
+    assert.equal(e.pins.find(p=>p.name==='counter.CV').after,count);
+    assert.match(ladder.explainFor(n,e).steps[4],pattern);
+    return result;
+  }
+  scan('xReset=1\nxPulse=0',/复位优先.*清零/,0);
+  scan('xReset=1\nxPulse=1',/复位优先.*清零/,0);
+  scan('xReset=0\nxPulse=1',/保持为 1.*不重复计数/,0);
+  scan('xPulse=0',/CU 为 0.*下一次上升沿/,0);
+  const edge=scan('xPulse=1',/M = 0.*检测到 0 → 1.*加 1/,1);
+  scan('xPulse=1',/M = 1.*保持为 1.*不重复计数/,1);
+  scan('xReset=1',/复位优先.*清零/,0);
+  scan('xReset=0',/保持为 1.*不重复计数/,0);
+  const restored=send(6,String(edge.cursor));
+  assert.deepEqual(ladder.explainFor(n,ladder.evidenceFor(n,g.networks.N1,restored.state)),
+    ladder.explainFor(n,ladder.evidenceFor(n,g.networks.N1,edge.state)));
 });
 
 test('duplicate coils retain separate network writes and replay evidence',async()=>{

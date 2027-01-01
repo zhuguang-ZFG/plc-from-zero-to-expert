@@ -18,6 +18,7 @@ from curriculum_browser import exercise_curriculum
 from equipment_browser import exercise_equipment
 from scheduler_browser import exercise_scheduler
 from repair_browser import exercise_repair, exercise_repair_draft
+from studio_video_browser import exercise_studio_video
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -170,6 +171,7 @@ def run(executable):
             page.locator('#knowledge-query').fill('输入映像')
             expect(page.locator('#knowledge-status')).to_contain_text('找到')
             page.locator('#knowledge button').click()
+            exercise_studio_video(page, responsive=False)
             exercise_repair(page)
             page.locator('#practice-example').select_option('hold')
             expect(page.locator('#network-step')).to_be_enabled()

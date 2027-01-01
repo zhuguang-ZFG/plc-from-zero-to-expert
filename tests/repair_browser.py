@@ -2,10 +2,60 @@
 from playwright.sync_api import expect
 
 
+def classroom_state(page):
+    return page.evaluate("""() => ({
+        inputs: [...document.querySelectorAll('#inputs input')].map(input =>
+            [input.getAttribute('aria-label'), input.type === 'checkbox' ? input.checked : input.value]),
+        variables: document.getElementById('variables').textContent,
+        history: [document.getElementById('history').value, document.getElementById('history').max],
+        stats: document.getElementById('scan-stats').textContent,
+        instruction: document.getElementById('source-location').textContent,
+        waves: document.getElementById('waves').innerHTML
+    })""")
+
+
+def exercise_repair_resume(page):
+    runtime = classroom_state(page)
+    progress = page.locator('#practice-progress').text_content()
+    page.locator('#open-repairs').click()
+    page.locator('#repair-picker').get_by_role('button', name='CTU 复位与虚假上升沿').click()
+    page.locator('#compile').click()
+    expect(page.locator('#scan')).to_be_enabled()
+    page.locator('#inputs').get_by_role('checkbox', name='xPulse', exact=True).check()
+    expect(page.locator('#scan')).to_be_enabled()
+    page.locator('#scan').click()
+    expect(page.locator('#workbench')).to_be_enabled()
+    page.locator('#workbench').click()
+    page.locator('#repair-exit').get_by_role('button', name='返回课堂').click()
+    expect(page.locator('body.repair-mode')).to_have_count(0)
+    expect(page.locator('#scan')).to_be_enabled()
+    expect(page.locator('#practice-progress')).to_have_text(progress)
+    restored = classroom_state(page)
+    assert restored == runtime, {key: (runtime[key], restored[key]) for key in runtime if runtime[key] != restored[key]}
+
+
+def exercise_repair_abandon(page):
+    page.locator('#save').click()
+    project = page.evaluate("localStorage.getItem('plc-studio-v1')")
+    page.locator('#open-repairs').click()
+    page.locator('#repair-picker').get_by_role('button', name='CTU 复位与虚假上升沿').click()
+    expect(page.locator('#import')).to_be_enabled()
+    page.locator('#import').set_input_files({
+        'name': 'classroom.json', 'mimeType': 'application/json', 'buffer': project.encode('utf-8')
+    })
+    expect(page.locator('#storage')).to_have_text('工程已导入；仿真从初始状态开始。')
+    expect(page.locator('#scan')).to_be_enabled()
+    expect(page.locator('#workbench')).to_have_text('高级仿真')
+    expect(page.locator('#practice-example')).to_have_value('series')
+    # A stale suspended session would reject the next repair entry.
+    exercise_repair_resume(page)
+
+
 def exercise_repair(page):
     example = page.locator('#practice-example')
     previous = example.input_value()
     progress = page.locator('#practice-progress').text_content()
+    runtime = classroom_state(page)
     page.locator('#open-repairs').click()
     picker = page.locator('#repair-picker')
     expect(picker.locator('#repair-choices button')).to_have_count(5)
@@ -44,9 +94,11 @@ def exercise_repair(page):
     expect(page.locator('#grade-result')).to_contain_text('6 / 6')
     page.locator('#workbench').click()
     exit_dialog.get_by_role('button', name='返回课堂').click()
+    expect(page.locator('body.repair-mode')).to_have_count(0)
     expect(page.locator('#scan')).to_be_enabled()
     expect(example).to_have_value(previous)
     expect(page.locator('#practice-progress')).to_have_text(progress)
+    assert classroom_state(page) == runtime, 'Returning from repair must resume the classroom runtime'
 
     page.locator('#open-repairs').click()
     picker.get_by_role('button', name='顺序控制 · 同一扫描跳步').click()
@@ -73,9 +125,11 @@ def exercise_repair(page):
     assert saved['cases'] == 5
     page.locator('#workbench').click()
     exit_dialog.get_by_role('button', name='返回课堂').click()
+    expect(page.locator('body.repair-mode')).to_have_count(0)
     expect(scan).to_be_enabled()
     expect(example).to_have_value(previous)
     expect(page.locator('#practice-progress')).to_have_text(progress)
+    assert classroom_state(page) == runtime, 'Repeated repairs must preserve the same classroom runtime'
 
 
 def exercise_repair_draft(page):
@@ -98,6 +152,7 @@ def exercise_repair_draft(page):
     expect(redo).to_be_disabled()
     page.locator('#workbench').click()
     page.locator('#repair-exit').get_by_role('button', name='返回课堂').click()
+    expect(page.locator('body.repair-mode')).to_have_count(0)
     expect(edit).to_have_attribute('aria-pressed', 'true')
     expect(field).to_have_value('')
     expect(scan).to_be_disabled()

@@ -7,9 +7,33 @@ pub struct Session {
     history: VecDeque<Snapshot>,
     history_cost: usize,
     cursor: usize,
+    suspended: Option<Box<Session>>,
 }
 impl Session {
     pub fn dispatch(&mut self, operation: u32, payload: &str) -> String {
+        // One temporary lesson may replace the active session without losing its runtime.
+        match operation {
+            22 => {
+                if self.suspended.is_some() {
+                    return self.reply(Err(Self::error("已有暂存的课堂会话")));
+                }
+                let classroom = std::mem::take(self);
+                self.suspended = Some(Box::new(classroom));
+                return self.reply(Ok(()));
+            }
+            23 => {
+                let Some(classroom) = self.suspended.take() else {
+                    return self.reply(Err(Self::error("没有可恢复的课堂会话")));
+                };
+                *self = *classroom;
+                return self.reply(Ok(()));
+            }
+            24 => {
+                self.suspended = None;
+                return self.reply(Ok(()));
+            }
+            _ => {}
+        }
         if operation == 21 {
             return crate::scheduler::dispatch(payload);
         }
@@ -368,6 +392,56 @@ impl Session {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn suspended_classroom_restores_history_and_in_flight_execution() {
+        let mut session = Session::default();
+        let mut baseline = Session::default();
+        let source = "PROGRAM P VAR_INPUT x:BOOL; END_VAR VAR_OUTPUT q:BOOL; END_VAR VAR t:TON; END_VAR t(IN:=x,PT:=T#20ms); q:=t.Q; END_PROGRAM";
+        for (operation, payload) in [(0, source), (4, "x=1"), (3, ""), (2, ""), (2, ""), (6, "3")] {
+            assert_eq!(
+                session.dispatch(operation, payload),
+                baseline.dispatch(operation, payload)
+            );
+        }
+        let before = baseline.dispatch(1, "");
+        assert!(session.dispatch(22, "").contains("\"ok\":true"));
+        session.dispatch(0, "PROGRAM Repair VAR q:BOOL; END_VAR q:=TRUE; END_PROGRAM");
+        session.dispatch(9, "40");
+        session.dispatch(5, "");
+        assert!(session
+            .dispatch(0, "invalid source")
+            .contains("\"ok\":false"));
+        assert_eq!(session.dispatch(23, ""), before);
+        assert_eq!(session.dispatch(2, ""), baseline.dispatch(2, ""));
+        assert_eq!(session.dispatch(3, ""), baseline.dispatch(3, ""));
+        assert_eq!(
+            session.history_cost,
+            session.history.iter().map(Snapshot::cost).sum()
+        );
+    }
+
+    #[test]
+    fn only_one_classroom_can_be_suspended_and_discard_keeps_the_active_lesson() {
+        let mut session = Session::default();
+        let source = "PROGRAM P VAR q:BOOL; END_VAR q:=NOT q; END_PROGRAM";
+        session.dispatch(0, source);
+        session.dispatch(3, "");
+        let classroom = session.dispatch(1, "");
+        session.dispatch(22, "");
+        session.dispatch(0, source);
+        let repair = session.dispatch(1, "");
+        assert!(session.dispatch(22, "").contains("\"ok\":false"));
+        assert_eq!(session.dispatch(1, ""), repair);
+        assert_eq!(session.dispatch(23, ""), classroom);
+        session.dispatch(22, "");
+        session.dispatch(0, source);
+        assert_eq!(session.dispatch(24, ""), repair);
+        assert!(session.dispatch(23, "").contains("\"ok\":false"));
+        assert_eq!(session.dispatch(1, ""), repair);
+        session.dispatch(22, "");
+        assert_eq!(session.dispatch(23, ""), repair);
+    }
 
     #[test]
     fn history_budget_tracks_eviction_branch_reset_and_recompile() {

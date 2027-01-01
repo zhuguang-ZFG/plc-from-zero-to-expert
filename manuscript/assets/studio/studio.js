@@ -57,6 +57,15 @@
       if(current)item.setAttribute('aria-current','true');
       const heading=node('div',undefined,'video-mapping-heading');
       heading.append(node('strong',option.textContent.trim()),node('span',(current?'当前选中 · ':'')+match.label,'video-mapping-badge'));
+      const watch=node('button',current?'当前分集':'观看此分集','video-watch');
+      watch.type='button';watch.dataset.episode=option.value;
+      watch.setAttribute('aria-label','观看：'+option.textContent.trim());
+      watch.setAttribute('aria-pressed',String(current));
+      watch.onclick=()=>{
+        if(videoEpisode.value!==option.value){videoEpisode.value=option.value;setVideoEpisode();}
+        Array.from(videoMappingList.querySelectorAll('.video-watch')).find(button=>button.dataset.episode===option.value)?.focus({preventScroll:true});
+      };
+      heading.append(watch);
       item.append(heading,node('p',match.text));
       const direct=appendCourseLine(item,'直接对应',option.dataset.lessons?.split(/\s+/),example?.id);
       const related=appendCourseLine(item,'相关课程',option.dataset.relatedLessons?.split(/\s+/),example?.id);
@@ -78,7 +87,7 @@
   const ladderCourse=$('ladder-course'),ladderCourseButtons=new Map();let ladderCourseCount;
   const practiceKey='plc-studio-ladder-completed-v1',practiceOrder=PlcPractice.groups.flatMap(([, ...ids])=>ids);
   const practiceExamples=new Map(PlcLadderLessons.list.map(example=>[example.id,example]));
-  let practiceStep=0,practiceScan=0;
+  let practiceStep=0,practiceScans=[];
   const practiceDone=new Set();
   try{
     const saved=JSON.parse(localStorage.getItem(practiceKey));
@@ -95,12 +104,14 @@
   function observePractice(result,previousCompleted){
     const example=practiceLesson(),steps=PlcPractice.tasks[example?.id];
     if(!steps||practiceStep>=steps.length)return;
-    practiceScan=Math.max(practiceScan,previousCompleted);
+    let practiceScan=previousCompleted;
     for(const state of result.history.slice(0,result.cursor+1)){
       const completed=state.task.completed;
       if(state.phase!=='refresh'||completed<=practiceScan)continue;
       practiceScan=completed;
-      if(PlcPractice.matches(steps[practiceStep],state)&&++practiceStep===steps.length){
+      if(!PlcPractice.matches(steps[practiceStep],state))continue;
+      practiceScans.push(completed);
+      if(++practiceStep===steps.length){
         practiceDone.add(example.id);
         try{localStorage.setItem(practiceKey,JSON.stringify([...practiceDone]));}catch{}
         break;
@@ -140,7 +151,8 @@
     const head=node('div',undefined,'ladder-course-head');
     ladderCourseCount=node('span','0 / '+practiceOrder.length,'badge ladder-course-count');
     head.append(node('h2','梯形图课程'),ladderCourseCount);
-    ladderCourse.append(head,node('p','24 节短课，跟着提示点开关、看结果。','hint'));
+    const meter=node('progress');meter.id='lab-course-meter';meter.max=practiceOrder.length;meter.value=0;meter.setAttribute('aria-label','课程完成进度');
+    ladderCourse.append(node('div','LEARNING TRAIL','eyebrow'),head,node('p','从第一个触点，到点亮整条逻辑。','hint'),meter);
     const groups=node('div',undefined,'ladder-course-groups');
     for(const [label,...ids] of PlcPractice.groups){
       const group=node('section',undefined,'ladder-course-group');
@@ -149,8 +161,8 @@
       for(const id of ids){
         const example=practiceExamples.get(id);if(!example)continue;
         const button=node('button',undefined,'ladder-course-item');button.type='button';button.dataset.lesson=id;
-        const mark=node('span','○','ladder-course-mark');mark.setAttribute('aria-hidden','true');
-        const text=node('span');text.append(node('b',example.title),node('small',example.concept));
+        const mark=node('span',String(practiceOrder.indexOf(id)+1).padStart(2,'0'),'ladder-course-mark');mark.setAttribute('aria-hidden','true');
+        const text=node('span');text.append(node('b',example.title.replace(/^\d+\s*/,'')),node('small',example.concept));
         button.append(mark,text);button.onclick=()=>selectPractice(id);
         ladderCourseButtons.set(id,{button,mark});
         const li=node('li');li.append(button);list.append(li);
@@ -166,9 +178,10 @@
       const done=practiceDone.has(id),current=id===active;
       button.classList.toggle('done',done);button.classList.toggle('current',current);
       if(current)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
-      button.disabled=unavailable;mark.textContent=done?'✓':'○';
+      button.disabled=unavailable;mark.textContent=done?'✓':String(practiceOrder.indexOf(id)+1).padStart(2,'0');
     }
     if(ladderCourseCount)ladderCourseCount.textContent=practiceDone.size+' / '+practiceOrder.length;
+    $('lab-course-meter').value=practiceDone.size;
   }
   buildLadderCourse();
   let ladderFocus=false;
@@ -222,10 +235,15 @@
   }
   async function enterRepair(id){
     if(pathUnavailable()||!practicing())return;
-    const previous={project:project(),editor:ladder.editorState(),steps:practiceStep,editing:document.body.classList.contains('edit-rung')};
+    const previous={project:project(),editor:ladder.editorState(),steps:practiceStep,scans:[...practiceScans],compiled:compiledVersion===version,editing:document.body.classList.contains('edit-rung')};
     repairPicker.close();
+    pause();
     projectBusy=true;controls();
+    let suspended=false;
     try{
+      const result=await command(22);
+      if(!result?.ok)throw new Error(result?.error?.message||'无法暂存课堂会话');
+      suspended=true;
       await loadLesson(PlcExercises.byId[id].lessonId);
       repairReturn=previous;
       document.body.classList.add('repair-mode');
@@ -233,11 +251,18 @@
       $('workbench').textContent='返回梯形图练习';
       ladder.restore(PlcLadderLessons.repairs[id].document);
       editorView(true);repair.open=true;
+    }catch(error){
+      if(suspended&&!workerFailed)await restoreClassroom(previous);
+      throw error;
     }finally{projectBusy=false;controls();}
     repair.querySelector('summary').focus();
   }
-  function clearRepairView(){
+  async function clearRepairView(discard=true){
     if(!repairReturn)return;
+    if(discard){
+      const result=await command(24);
+      if(!result?.ok)throw new Error('无法结束维修练习');
+    }
     repairReturn=null;
     document.body.classList.remove('repair-mode');
     taskPanel.before(exercisePanel);
@@ -248,14 +273,22 @@
     const previous=repairReturn;
     projectBusy=true;controls();
     try{
-      // The in-memory classroom draft can include rungs that are not ready to compile.
-      await loadLesson(previous.project.lesson,previous.project);
-      ladder.restoreEditor(previous.editor);
-      if(previous.editor.bound)ladder.bind(source.value,compiledVersion===version);
-      practiceStep=previous.steps;
-      practiceView(true);editRung(previous.editing);
+      await restoreClassroom(previous);
     }finally{projectBusy=false;controls();}
     openRepairs.focus();
+  }
+  async function restoreClassroom(previous){
+    // Restore the runtime directly; draft source may be invalid or differ from the running program.
+    await loadLesson(previous.project.lesson,previous.project,true);
+    const result=await command(23);
+    if(!result?.ok)throw new Error(result?.error?.message||'无法恢复课堂会话');
+    compiledVersion=previous.compiled?version:-1;
+    ladder.restoreEditor(previous.editor);
+    if(previous.editor.bound)ladder.bind(source.value,previous.compiled);
+    practiceStep=previous.steps;practiceScans=[...previous.scans];
+    practiceView(true);editRung(previous.editing);
+    render();
+    setDiagnostic(previous.compiled?'已返回课堂，仿真暂停在离开时的状态；可继续单步。':'已返回课堂并恢复草稿；请编译后继续。');
   }
   function showRepair(exercise){
     const task=PlcLadderLessons.repairs[exercise.id];
@@ -398,6 +431,19 @@ END_PROGRAM`}
     if(practicing()){
       practiceSelect.value=example?.id||'';
       const lesson=practiceLesson(),steps=PlcPractice.tasks[lesson?.id],step=steps?.[practiceStep];
+      const number=practiceOrder.indexOf(example?.id);
+      $('lab-number').textContent=number<0?'自由实验':'实验 '+String(number+1).padStart(2,'0')+' / '+practiceOrder.length;
+      $('lab-title').textContent=example?.title.replace(/^\d+\s*/,'')||'让逻辑亮起来';
+      const stepMeter=$('lab-steps');stepMeter.hidden=!steps||!ladder.bound();
+      if(steps){
+        stepMeter.setAttribute('aria-valuemax',String(steps.length));stepMeter.setAttribute('aria-valuenow',String(practiceStep));
+        stepMeter.setAttribute('aria-valuetext',practiceStep+'/'+steps.length+' 步');
+        const signature=lesson.id+':'+practiceStep;
+        if(stepMeter.dataset.signature!==signature){
+          stepMeter.dataset.signature=signature;stepMeter.replaceChildren(...steps.map((_,i)=>{const segment=node('span',undefined,i<practiceStep?'done':i===practiceStep?'current':'');segment.setAttribute('aria-hidden','true');return segment;}));
+        }
+      }
+      $('practice').classList.toggle('lab-complete',Boolean(steps&&!step&&ladder.bound()));
       $('practice-task').textContent=!ladder.bound()?'图已修改，点击“编译梯形图”后再试。':
         step?step[0]:steps?'本课已通过。可以继续试验，或点“复位”重新练习。':
         '当前图纸可独立运行。选回原版练习即可使用自动验收。';
@@ -477,7 +523,14 @@ END_PROGRAM`}
       });
       if (data.version !== version) return null;
       const result = data.result;
-      if (operation === 0 || (operation === 5 && result.ok)) practiceStep=practiceScan=0;
+      if (operation === 0 || (operation === 5 && result.ok)) {practiceStep=0;practiceScans=[];}
+      else if(result.ok&&operation===6){
+        // Keep future checkpoints while viewing history; only mutations discard them.
+        practiceStep=practiceScans.filter(scan=>scan<=result.state.task.completed).length;
+      }else if(operation!==1&&operation!==6&&reply?.cursor<reply?.history?.length-1&&result.cursor===result.history?.length-1){
+        // A faulting execution can also record a state and replace the old future.
+        practiceScans=practiceScans.slice(0,practiceStep);
+      }
       if (operation === 0) { compiledVersion = result.ok ? version : -1; ladder.bind(payload,result.ok); }
       reply = result;
       if (!result.ok) {
@@ -893,9 +946,9 @@ END_PROGRAM`}
     if(unit.id===currentUnitId&&unit.lesson===$('lesson').value)return;
     await loadLesson(unit.lesson);
   }
-  async function loadLesson(key, saved) {
+  async function loadLesson(key, saved, restoring=false) {
     pause(); if(busy||grading)return;
-    clearRepairView();
+    await clearRepairView(!restoring);
     if(practicing())practiceView(false);
     editorView(false);
     const previousKey=$('lesson').value,previousLesson=lessons[previousKey];
@@ -916,7 +969,7 @@ END_PROGRAM`}
     source.value=saved?.source ?? (lesson.exercise&&exerciseDrafts[key]!==undefined?exerciseDrafts[key]:lesson.source);
     $('plant').value=saved?.plant??lesson.plant;
     if(key==='ladder'&&!saved){ladder.restore(PlcLadderLessons.list[0].document);practiceView(true);}
-    dirty();await compileSource();renderPath();
+    dirty();if(!restoring)await compileSource();renderPath();
     if(practicing()&&ladder.bound())await command(3);
   }
   $('compile').onclick=()=>ladderFocus?ladder.compile():compileSource();

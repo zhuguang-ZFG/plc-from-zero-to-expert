@@ -33,6 +33,9 @@ impl Axis {
             self.precise_velocity * self.precise_velocity / (2 * i64::from(decel.max(1)) * 10_000);
         let goal = if !enabled
             || distance == 0
+            // Brake to zero before using the acceleration rate in the new direction.
+            || (self.precise_velocity != 0
+                && self.precise_velocity.signum() != distance.signum())
             || (self.precise_velocity.signum() == distance.signum() && distance.abs() <= stopping)
         {
             0

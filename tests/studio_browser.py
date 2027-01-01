@@ -11,7 +11,8 @@ from scheduler_browser import exercise_scheduler
 from curriculum_browser import exercise_curriculum
 from browser_support import launch_browser
 from line_browser import exercise_line
-from repair_browser import exercise_repair, exercise_repair_draft
+from repair_browser import exercise_repair, exercise_repair_draft, exercise_repair_resume, exercise_repair_abandon
+from studio_video_browser import exercise_studio_video
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,6 +39,8 @@ def run():
             scan=page.locator('#scan')
             expect(scan).to_be_enabled()
             expect(page.locator('#practice-example')).to_have_value('series')
+            expect(page.locator('#lab-title')).to_contain_text('串联')
+            expect(page.locator('#lab-steps')).to_have_attribute('aria-valuenow','0')
             expect(page.locator('.ld-diagram')).to_be_visible()
             for selector in ('#source','.monitor','.scene-frame','.ld-canvas-editor'):
                 expect(page.locator(selector)).to_be_hidden()
@@ -59,14 +62,54 @@ def run():
             expect(progress).to_contain_text('0/2')
             advance()
             expect(progress).to_contain_text('1/2')
+            expect(page.locator('#lab-steps')).to_have_attribute('aria-valuenow','1')
             expect(lamp).to_contain_text('xLamp 0')
             expect(page.locator('#practice-feedback')).to_contain_text('xB')
+            # Seeking restores the attempt at that scan; branching discards its future.
+            page.locator('#workbench').click()
+            history = page.locator('#history')
+            future = history.input_value()
+            def seek(index):
+                history.fill(str(index))
+                history.dispatch_event('change')
+                expect(scan).to_be_enabled()
+            seek(0)
+            page.locator('#workbench').click()
+            expect(progress).to_contain_text('0/2')
+            page.locator('#workbench').click()
+            seek(future)
+            page.locator('#workbench').click()
+            expect(progress).to_contain_text('1/2')
+            expect(page.locator('#lab-steps')).to_have_attribute('aria-valuenow','1')
+            page.locator('#workbench').click()
+            seek(0)
+            page.locator('#workbench').click()
+            toggle('xB'); advance()
+            expect(progress).to_contain_text('0/2')
+            toggle('xB'); toggle('xA'); advance()
+            expect(progress).to_contain_text('1/2')
             page.locator('.ld-diagram-contact').last.press('Enter')
             expect(page.locator('.ld-inspector')).to_have_attribute('open','')
             page.locator('.ld-inspector summary').click()
             toggle('xB');advance()
             expect(lamp).to_contain_text('xLamp 1')
             expect(progress).to_contain_text('已完成 1/24 课')
+            expect(page.locator('#lab-steps')).to_have_attribute('aria-valuenow','2')
+            expect(page.locator('#practice')).to_have_class('panel lab-complete')
+            assert page.locator('#lab-course-meter').evaluate('(el) => el.value') == 1
+            page.locator('#workbench').click()
+            finished = history.input_value()
+            seek(0)
+            page.locator('#workbench').click()
+            expect(progress).to_contain_text('0/2 步 · 已完成 1/24 课')
+            expect(page.locator('#lab-steps')).to_have_attribute('aria-valuenow','0')
+            expect(page.locator('#practice')).not_to_have_class('panel lab-complete')
+            expect(page.locator('#practice-next')).to_be_hidden()
+            page.locator('#workbench').click()
+            seek(finished)
+            page.locator('#workbench').click()
+            expect(progress).to_contain_text('2/2 步 · 已完成 1/24 课')
+            expect(page.locator('#practice-next')).to_be_visible()
             page.screenshot(path=str(ROOT/'.tmp/ladder-first.png'))
             page.set_viewport_size({'width':390,'height':840})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -84,6 +127,15 @@ def run():
             page.locator('#knowledge button').click()
             expect(page.locator('#knowledge')).to_be_hidden()
             page.set_viewport_size({'width':1440,'height':1100})
+            video_page = browser.new_page(viewport={'width':1440,'height':1100})
+            try:
+                video_page.on('pageerror', page_error)
+                video_page.goto(base)
+                expect(video_page.locator('#scan')).to_be_enabled()
+                exercise_studio_video(video_page)
+                exercise_repair_abandon(video_page)
+            finally:
+                video_page.close()
             exercise_repair(page)
             page.locator('#practice-next').click()
             expect(scan).to_be_enabled()
@@ -98,6 +150,7 @@ def run():
             expect(progress).to_contain_text('0/3')
             expect(lamp).to_contain_text('xMotor 0')
             expect(page.locator('.ld-status')).to_contain_text('xMotor：0 → 1')
+            exercise_repair_resume(page)
             advance('#network-step');toggle('xStart');advance()
             expect(lamp).to_contain_text('xMotor 1')
             toggle('xPermit');advance()

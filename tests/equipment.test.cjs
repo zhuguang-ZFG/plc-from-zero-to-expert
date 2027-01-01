@@ -38,6 +38,25 @@ for(const [id,lesson]of Object.entries(equipment.lessons))test('actual WASM comp
   assert.equal(send(9,'400').history.some(s=>s.plant.sensor),true);
  }
 });
+test('servo reversal brakes before accelerating backward and replays in WASM',async()=>{
+ const send=await session(),lesson=equipment.lessons.servo;
+ assert.equal(send(0,lesson.source).ok,true);
+ assert.equal(configure(send,'servo',{acceleration:10,deceleration:100000}).ok,true);
+ assert.equal(send(4,'xEnable=1').ok,true);
+ const moving=send(9,'100');assert.equal(moving.ok,true);
+ assert.ok(moving.state.plant.speed>0);assert.ok(moving.state.plant.position>0);
+ assert.equal(send(4,'iTarget=0').ok,true);
+ const reversing=send(3);assert.equal(reversing.ok,true);
+ const first=send(3);assert.equal(first.ok,true);
+ assert.ok(first.state.plant.speed<=0&&first.state.plant.speed>=-1,JSON.stringify(first.state.plant.axes));
+ const end=send(9,'10');assert.equal(end.ok,true);
+ assert.ok(end.state.plant.speed>=-2);assert.equal(end.state.plant.axisAlarm,false);
+ assert.equal(send(6,String(reversing.cursor)).ok,true);
+ assert.deepEqual(send(9,'11').state,end.state);
+ const arrived=send(9,'500');assert.equal(arrived.ok,true);
+ assert.equal(arrived.state.plant.position,0);assert.equal(arrived.state.plant.inPosition,true);
+});
+
 test('switch interference preserves geometry, validates settings and yields to stuck-high',async()=>{
  const send=await session();send(0,equipment.lessons.sensors.source);
  const base='conveyor,1,20,30,1000,200,500,500,2,3,100,60,1,200,16';

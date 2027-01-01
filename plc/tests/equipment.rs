@@ -78,6 +78,39 @@ fn servo_startup_uses_acceleration_even_when_deceleration_is_much_larger() {
     assert!(s.plant().position <= 7);
     assert_eq!(s.plant().velocity, 1);
 }
+#[test]
+fn servo_reversal_brakes_to_zero_then_uses_acceleration_and_replays() {
+    let mut s = sim(AXIS, PlantKind::Servo);
+    let mut p = Plant::new(PlantKind::Servo);
+    p.acceleration = 10;
+    p.deceleration = 100000;
+    s.set_plant(p).unwrap();
+    input(&mut s, "enable", true);
+    s.scan_at(0).unwrap();
+    s.scan_at(1000).unwrap();
+    assert!(s.plant().velocity > 0);
+    assert!(s.plant().position > 0);
+    s.set_input("target", Value::Int(0)).unwrap();
+    s.scan_at(1010).unwrap();
+    let reversing = s.snapshot();
+    s.scan_at(1011).unwrap();
+    assert_eq!(
+        s.plant().velocity,
+        0,
+        "reversal must brake before accelerating backward"
+    );
+    s.scan_at(1111).unwrap();
+    assert!((-2..=0).contains(&s.plant().velocity));
+    assert!(!s.plant().motion.alarm);
+    let expected = s.json();
+    s.restore(&reversing).unwrap();
+    s.scan_at(1011).unwrap();
+    s.scan_at(1111).unwrap();
+    assert_eq!(s.json(), expected);
+    s.scan_at(5000).unwrap();
+    assert_eq!(s.plant().position, 0);
+    assert!(s.plant().motion.in_position);
+}
 fn loaded_conveyor(mass: u32, start: u32, trip: u32) -> Simulator {
     let mut s = sim(
         "PROGRAM P VAR_INPUT f:BOOL; r:BOOL; reset:BOOL; xOverload:BOOL; END_VAR VAR_OUTPUT xMotor:BOOL; xReverse:BOOL; xMotorReset:BOOL; alarm:BOOL; END_VAR xMotor:=f; xReverse:=r; xMotorReset:=reset; alarm:=xOverload; END_PROGRAM",
