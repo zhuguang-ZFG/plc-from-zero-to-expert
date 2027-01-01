@@ -19,7 +19,7 @@
   const practicing=()=>document.body.classList.contains('practice');
   const practiceSelect=$('practice-example'),practiceNext=$('practice-next');
   const videoDialog=$('video-dialog'),videoEpisode=$('video-episode'),videoFrame=$('video-player'),videoTip=$('video-tip'),videoSource=$('video-source');
-  const videoMappingList=$('video-mapping-list');
+  const videoMappingList=$('video-mapping-list'),videoLessonTitles=new Map(PlcLadderLessons.list.map(lesson=>[lesson.id,lesson.title]));
   function episodeRank(example,option){
     if(!example)return 0;
     if(option.dataset.lessons?.split(/\s+/).includes(example.id))return 2;
@@ -42,6 +42,14 @@
     }
     return related||options[0];
   }
+  function appendCourseLine(item,label,ids,currentId){
+    const mapped=(ids||[]).map(id=>[id,videoLessonTitles.get(id)]).filter(([,title])=>title);
+    if(!mapped.length)return false;
+    const line=node('p',undefined,'video-course-line'),tags=node('span',undefined,'video-course-tags');
+    line.append(node('strong',label+'：'));
+    for(const[id,title]of mapped)tags.append(node('span',title,'video-course-tag'+(id===currentId?' current':'')));
+    line.append(tags);item.append(line);return true;
+  }
   function renderVideoMappings(example,selected,selectedMatch){
     videoMappingList.replaceChildren(...Array.from(videoEpisode.options,option=>{
       const current=option===selected,match=current?selectedMatch:episodeMatch(example,option);
@@ -50,6 +58,9 @@
       const heading=node('div',undefined,'video-mapping-heading');
       heading.append(node('strong',option.textContent.trim()),node('span',(current?'当前选中 · ':'')+match.label,'video-mapping-badge'));
       item.append(heading,node('p',match.text));
+      const direct=appendCourseLine(item,'直接对应',option.dataset.lessons?.split(/\s+/),example?.id);
+      const related=appendCourseLine(item,'相关课程',option.dataset.relatedLessons?.split(/\s+/),example?.id);
+      if(!direct&&!related)item.append(node('p','课程关系：通用工程步骤，未绑定到具体课堂。','video-course-line'));
       return item;
     }));
   }
