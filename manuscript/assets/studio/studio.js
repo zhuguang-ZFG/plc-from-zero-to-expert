@@ -19,22 +19,44 @@
   const practicing=()=>document.body.classList.contains('practice');
   const practiceSelect=$('practice-example'),practiceNext=$('practice-next');
   const videoDialog=$('video-dialog'),videoEpisode=$('video-episode'),videoFrame=$('video-player'),videoTip=$('video-tip'),videoSource=$('video-source');
+  const videoMappingList=$('video-mapping-list');
+  function episodeRank(example,option){
+    if(!example)return 0;
+    if(option.dataset.lessons?.split(/\s+/).includes(example.id))return 2;
+    return option.dataset.relatedLessons?.split(/\s+/).includes(example.id)?1:0;
+  }
   function episodeMatch(example,option){
-    if(!example)return{label:'手动选择',text:'自定义图纸，可按需要选择相关主题。'};
-    const direct=option.dataset.lessons?.split(/\s+/)||[],related=option.dataset.relatedLessons?.split(/\s+/)||[];
-    if(direct.includes(example.id))return{label:'主题对应',text:option.dataset.directRelation||'本集主题与当前课程对应。'};
-    if(related.includes(example.id))return{label:'相关示例',text:option.dataset.relatedRelation||'本集可补充理解当前课程。'};
-    return{label:'无直接对应',text:'当前课程没有直接对应这一集；这是手动选择的其他主题。'};
+    const rank=episodeRank(example,option);
+    if(rank===2)return{label:'主题对应',text:option.dataset.directRelation};
+    if(rank===1)return{label:'相关示例',text:option.dataset.relatedRelation};
+    return{label:example?'无直接对应':'手动选择',text:option.dataset.tip};
   }
   function recommendedVideo(example){
-    const options=Array.from(videoEpisode.options);
-    const direct=options.find(option=>example&&option.dataset.lessons?.split(/\s+/).includes(example.id));
-    if(direct)return direct;
-    return options.find(option=>example&&option.dataset.relatedLessons?.split(/\s+/).includes(example.id))||options[0];
+    const options=videoEpisode.options;
+    if(!example)return options[0];
+    let related;
+    for(const option of options){
+      const rank=episodeRank(example,option);
+      if(rank===2)return option;
+      if(rank===1&&!related)related=option;
+    }
+    return related||options[0];
+  }
+  function renderVideoMappings(example,selected,selectedMatch){
+    videoMappingList.replaceChildren(...Array.from(videoEpisode.options,option=>{
+      const current=option===selected,match=current?selectedMatch:episodeMatch(example,option);
+      const item=node('li',undefined,'video-mapping-item');
+      if(current)item.setAttribute('aria-current','true');
+      const heading=node('div',undefined,'video-mapping-heading');
+      heading.append(node('strong',option.textContent.trim()),node('span',(current?'当前选中 · ':'')+match.label,'video-mapping-badge'));
+      item.append(heading,node('p',match.text));
+      return item;
+    }));
   }
   function setVideoEpisode(example=practiceLesson()){
-    const option=videoEpisode.selectedOptions[0],{bvid,page,tip}=option.dataset,match=episodeMatch(example,option);
-    videoTip.textContent=(example?'当前课：'+example.title+'。':'自定义图纸。')+match.label+'：'+match.text+' '+tip;
+    const option=videoEpisode.selectedOptions[0],{bvid,page}=option.dataset,match=episodeMatch(example,option);
+    videoTip.textContent=(example?'当前课：'+example.title+'。':'自定义图纸。')+match.label+'：'+match.text;
+    renderVideoMappings(example,option,match);
     videoFrame.title=option.textContent.trim();
     videoSource.href='https://www.bilibili.com/video/'+encodeURIComponent(bvid)+'/?p='+encodeURIComponent(page);
     videoFrame.src='https://player.bilibili.com/player.html?isOutside=true&bvid='+encodeURIComponent(bvid)+'&p='+encodeURIComponent(page)+'&autoplay=0';
