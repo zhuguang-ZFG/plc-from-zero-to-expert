@@ -15,6 +15,7 @@ pub mod session;
 // The bridge contains no unsafe blocks or raw-pointer dereferences.
 #[allow(unsafe_code)]
 mod wasm;
+mod workbench;
 pub use compiler::{compile, Program, Variable};
 pub use plant::{MotorConfig, Plant, PlantKind};
 pub use runtime::{Phase, ScanTiming, Simulator, Snapshot};

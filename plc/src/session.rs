@@ -34,6 +34,9 @@ impl Session {
             }
             _ => {}
         }
+        if operation == 25 {
+            return crate::workbench::dispatch(payload);
+        }
         if operation == 21 {
             return crate::scheduler::dispatch(payload);
         }

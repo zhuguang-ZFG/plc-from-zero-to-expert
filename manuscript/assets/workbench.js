@@ -1,44 +1,72 @@
-/* Discrete scan teaching model. The reader owns every transition. */
+/* Discrete scan state is executed by the PLC Rust/WASM teaching kernel.
+   Canvas rendering, undo history and user interaction remain in this browser layer. */
 (function (root) {
   "use strict";
-  function initial() {
-    return { phase: 0, cycles: 0, start: false, stop: false,
-      imageStart: false, imageStop: false, run: false, output: false };
-  }
-  function step(state) {
-    const next = { ...state };
-    if (state.phase === 0) {
-      next.imageStart = state.start;
-      next.imageStop = state.stop;
-    } else if (state.phase === 1) {
-      next.run = (state.imageStart || state.run) && !state.imageStop;
+
+  let core;
+  const encoder = new TextEncoder(), decoder = new TextDecoder();
+  const ready = (async () => {
+    let bytes;
+    if (typeof module !== "undefined" && module.exports) {
+      const fs = require("node:fs");
+      const path = require("node:path");
+      bytes = fs.readFileSync(path.join(__dirname, "studio", "plc_lesson.wasm"));
     } else {
-      next.output = state.run;
-      next.cycles += 1;
+      const response = await fetch(new URL("../assets/studio/plc_lesson.wasm", root.location.href));
+      if (!response.ok) throw new Error("Rust PLC 教学内核加载失败");
+      bytes = await response.arrayBuffer();
     }
-    next.phase = (state.phase + 1) % 3;
-    return next;
+    core = (await WebAssembly.instantiate(bytes, {})).instance.exports;
+  })();
+
+  function encodeState(state) {
+    return [state.phase ?? 0, state.cycles ?? 0, state.start, state.stop, state.imageStart,
+      state.imageStop, state.run, state.output].map(value =>
+      typeof value === "boolean" || value == null ? Number(!!value) : value).join("|");
   }
-  function solved(kind, before, after, evidence) {
-    if (before.phase !== 2) return false;
-    if (kind === "hold") return evidence.started && !after.imageStart && !after.imageStop && after.output;
-    if (kind === "priority") return after.imageStart && after.imageStop && !after.run && !after.output;
-    if (kind === "miss") return evidence.missed && !after.imageStart && !after.run && !after.output;
-    return false;
+
+  async function invoke(payload) {
+    await ready;
+    core.plc_input_clear();
+    for (const byte of encoder.encode(payload)) core.plc_input_byte(byte);
+    core.plc_dispatch(25);
+    const result = JSON.parse(decoder.decode(new Uint8Array(core.memory.buffer,
+      core.plc_result_ptr(), core.plc_result_len())));
+    if (!result.ok) throw new Error(result.error);
+    return result;
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = { initial, step, solved };
-  if (!root.document) return;
+
+  const model = {
+    initial: async () => (await invoke("init")).state,
+    step: async state => (await invoke("step|" + encodeState(state))).state,
+    solved: async (kind, before, after, evidence) => {
+      const payload = ["solved", kind, encodeState(before), encodeState(after),
+        !!evidence.started, !!evidence.rose, !!evidence.missed]
+        .map(value => typeof value === "boolean" ? Number(value) : value).join("|");
+      return (await invoke(payload)).solved;
+    },
+    ready
+  };
+  if (typeof module !== "undefined" && module.exports) { module.exports = model; return; }
   const phases = ["采样输入", "执行程序", "刷新输出"];
   const challenges = {
     hold: ["先启动电机，再松开启动信号，让它在新的一轮扫描后继续运行。", "先让 Q0.0 变成 1，再把启动拨回 0，完整走一轮。", "松手后仍在运行：上一轮留下的 xRun 维持了回路。"],
     priority: ["把启动和停止都拨到 1，完成一轮扫描，验证谁优先。", "两个外部输入都要在采样前置 1，再执行到输出刷新。", "停止优先：NOT xStop 为 0，启动与自保持都无法让 xRun 置 1。"],
     miss: ["让启动信号完整地出现又消失在两次采样之间，完成本轮，观察 PLC 是否发现它。", "先采样 0；在下一次采样前把启动拨到 1，再拨回 0，随后执行、刷新。", "脉冲被漏掉了：端子变化过，输入映像却一直是 0。"],
   };
-  function init() {
+  async function init() {
+    try { await model.ready; }
+    catch (error) {
+      for (const lab of root.document.querySelectorAll("[data-plc-lab]")) {
+        const feedback = lab.querySelector("[data-lab-feedback]");
+        if (feedback) feedback.textContent = error.message;
+      }
+      return;
+    }
     for (const lab of root.document.querySelectorAll("[data-plc-lab]")) {
       if (lab.dataset.ready) continue;
       lab.dataset.ready = "true";
-      let state = initial();
+      let state = await model.initial();
       let challenge = null;
       let complete = false;
       let evidence = { started: false, rose: false, missed: false };
@@ -135,8 +163,8 @@
         find("[data-lab-ladder-state]").textContent = "当前触点：Start = " + bit(state.imageStart) + "，xRun = " + bit(state.run) + "，Stop = " + bit(state.imageStop) + "；物理输出 Q0.0 = " + bit(state.output) + "。";
         renderTrace();
       }
-      function reset() {
-        state = initial();
+      async function reset() {
+        state = await model.initial();
         complete = false;
         evidence = { started: false, rose: false, missed: false };
         undo.length = 0;
@@ -162,10 +190,10 @@
           render();
         });
       }
-      find("[data-lab-next]").addEventListener("click", () => {
+      find("[data-lab-next]").addEventListener("click", async () => {
         checkpoint();
         const before = state;
-        state = step(state);
+        state = await model.step(state);
         record(["采", "算", "刷"][before.phase]);
         if (before.phase === 0) { evidence.rose = false; evidence.missed = false; }
         if (state.output) evidence.started = true;
@@ -179,7 +207,7 @@
         history.unshift((state.cycles + (before.phase === 2 ? 0 : 1)) + " 轮 / " + message);
         history.splice(6);
 
-        if (challenge && !complete && solved(challenge, before, state, evidence)) {
+        if (challenge && !complete && await model.solved(challenge, before, state, evidence)) {
           complete = true;
           result.textContent = "完成。" + challenges[challenge][2] + " 可以换个任务继续试。";
         }
@@ -197,18 +225,18 @@
         result.textContent = previous.result;
         render();
       });
-      find("[data-lab-reset]").addEventListener("click", reset);
+      find("[data-lab-reset]").addEventListener("click", () => { void reset(); });
       for (const button of lab.querySelectorAll("[data-lab-challenge]")) {
-        button.addEventListener("click", () => {
+        button.addEventListener("click", async () => {
           challenge = button.dataset.labChallenge;
-          reset();
+          await reset();
           for (const choice of lab.querySelectorAll("[data-lab-challenge]")) choice.setAttribute("aria-pressed", String(choice === button));
           find("[data-lab-task]").textContent = challenges[challenge][0];
           find("[data-lab-hint]").textContent = challenges[challenge][1];
         });
       }
       for (const button of lab.querySelectorAll("button[disabled]")) button.disabled = false;
-      reset();
+      await reset();
     }
   }
   if (root.document$?.subscribe) root.document$.subscribe(init);
